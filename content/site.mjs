@@ -1,11 +1,11 @@
 // Product copy and public download identity shared by both pages.
 // Update publicVersion only after the VTT release and its ZIP are published.
 export const project = 'https://github.com/Gravewright/gravewright';
-export const publicVersion = '0.3.7';
+export const publicVersion = '0.3.8';
 export const release = `${project}/releases/tag/v${publicVersion}`;
 export const download = `${project}/releases/download/v${publicVersion}/Gravewright-${publicVersion}-django.zip`;
 export const dndProject = 'https://github.com/Gravewright/dnd-srd-5e';
-export const dndRelease = `${dndProject}/releases/tag/v0.2.0`;
+export const dndRelease = 'https://github.com/Gravewright/marketplace/releases/tag/gravewright.5e-srd-v0.2.2';
 export const swadeProject = 'https://github.com/Gravewright/Savage-Worlds-Compatibility-Package-for-Gravewright';
 export const swadeName = 'Savage Worlds Compatibility Package for Gravewright';
 export const swadeVersion = '0.1.4';
@@ -20,8 +20,8 @@ export const locales = {
     "otherLabel": "Português",
     "docs": "en",
     "suffix": "",
-    "title": "Gravewright 0.3.7 — Universal VTT and interactive maps",
-    "description": "Build interactive maps, choose scene audiences and prepare your campaign in a free, open-source universal VTT. Gravewright 0.3.7 for Windows, Linux and macOS.",
+    "title": "Gravewright 0.3.8 — Universal VTT and interactive maps",
+    "description": "Build interactive maps, choose scene audiences and prepare your campaign in a free, open-source universal VTT. Gravewright 0.3.8 for Windows, Linux and macOS.",
     "skip": "Skip to content",
     "home": "Gravewright home",
     "navigation": "Main navigation",
@@ -39,7 +39,7 @@ export const locales = {
     "explore": "Explore Map Builder",
     "notes": "Available release",
     "documentation": "Documentation",
-    "downloadHint": "Available now: 0.3.7 Alpha · Windows, Linux and macOS installers included",
+    "downloadHint": "Available now: 0.3.8 Alpha · Windows, Linux and macOS installers included",
     "systemHint": "Your game, your tools · Independent systems, modules and PDF sheets",
     "panelLabel": "Everything starts at your table",
     "panelAria": "Your campaign with Gravewright",
@@ -118,22 +118,22 @@ export const locales = {
       ]
     ],
     "releaseLabel": "The latest Alpha",
-    "releaseTitle": "Keep your session moving.",
-    "releaseCopy": "Gravewright 0.3.7 reduces the work needed to update cards, combat, tokens and audio. Faster drag previews, lighter spatial audio and smaller audio messages help keep shared sessions responsive as more players connect.",
+    "releaseTitle": "Make the table your own.",
+    "releaseCopy": "Gravewright 0.3.8 adds a personal dock, shared measurements and drawings, and compendium folders. Compatible systems can roll encounter initiative in one operation, with shared results and private GM rolls.",
     "releaseFeatures": [
-  [
-    "Lighter scene updates",
-    "Cards and combat need fewer database queries, while drag previews load only the tokens being moved."
-  ],
-  [
-    "Faster spatial audio",
-    "Audio skips unnecessary distance and wall checks, and sends changed fields instead of repeating unchanged catalogs."
-  ],
-  [
-    "More responsive shared sessions",
-    "Background scene reads have a concurrency limit to reduce contention as more players connect. Presence checks also avoid unnecessary writes."
-  ]
-],
+      [
+        "Your tools, in your order",
+        "Reorder, hide or pin dock controls for your profile and campaign, while keeping your keyboard shortcuts."
+      ],
+      [
+        "Measure and draw together",
+        "Save measurements, titles and Mini Paint drawings with the scene. Players edit their own work; GM-layer content stays private."
+      ],
+      [
+        "Organize content and initiative",
+        "Browse system compendiums in folders and set access for a whole folder. Compatible systems can roll initiative for an encounter in one operation."
+      ]
+    ],
     "installLabel": "Start your campaign",
     "installTitle": "Your first table is a few steps away.",
     "installCopy": "Download the ZIP for Windows, Linux or macOS, run your platform’s installer and create your first table in the browser. Use the generated Runner whenever you are ready to play.",
@@ -170,15 +170,15 @@ export const locales = {
     "extensionsCopy": "Gravewright provides the tabletop. Independent systems bring game-specific sheets and rules; modules add tools such as translations and 3D dice. Use a compatible system or mapped PDFs for your group’s game, and build your own extensions through the documented API.",
     "systemLabel": "Optional system example · Available in the Marketplace",
     "systemTitle": "DnD 5e SRD",
-    "systemVersion": "0.2.0",
+    "systemVersion": "0.2.2",
     "systemCopy": "DnD 5e SRD is one independent system you can install in Gravewright. It adds dedicated sheets, licensed compendiums and supported automations for the 2014 and 2024 rules.",
     "systemFacts": [
       [
-        "2,535",
-        "SRD entries"
+        "2,535 + 647",
+        "Items and monsters"
       ],
       [
-        "20",
+        "22",
         "Compendium packs"
       ],
       [
@@ -186,9 +186,9 @@ export const locales = {
         "Selectable rules"
       ]
     ],
-    "systemNote": "DnD 5e SRD 0.2.0 includes 317 SRD 5.1 and 330 SRD 5.2.1 monsters, plus 2,535 item entries. Players can copy readable items into editable sheets. Validated with VTT 0.3.5 and 0.2.3. Download the system ZIP, install it locally and select 0.2.0 in table Extensions. Compendium content remains English; library imports remain GM-only.",
+    "systemNote": "DnD 5e SRD 0.2.2 includes 2,535 item entries and 647 monsters in 22 packs. VTT 0.3.8 groups them by edition and supports initiative batches. This release also corrects armor, hit-point and equipment automation. Install 0.2.2 from Systems and select it in the table’s Extensions. Compatible with released VTT 0.2.3 and 0.3.7 through the existing workflows. Compendium content remains English; library imports remain GM-only.",
     "systemAction": "Explore DnD 5e SRD",
-    "systemDownload": "Get version 0.2.0",
+    "systemDownload": "Get version 0.2.2",
     "swadeLabel": "Optional compatibility package · Available in the Marketplace",
     "swadeDetails": "Explore sheets, item templates and automation",
     "swadeCopy": "Version 0.1.4 makes sheets more compact and names actor types Wild Card and Extra. The GM chooses the type when creating the actor; sheet setup no longer offers a type selector. The package retains its 13 empty item templates and SWADE automation.",
@@ -254,8 +254,8 @@ export const locales = {
         "Your campaigns stay on your host. The default portable installation stores the database and uploaded media in the application folder; you can configure other locations. Stop the Runner and back up the database, media, configuration and installed extensions before an upgrade."
       ],
       [
-        "Is 0.3.7 available to download?",
-        "Yes. Gravewright 0.3.7 Alpha is available now. The ZIP includes installers for Windows, Linux and macOS. Systems and modules are installed separately. Back up your installation and read the release notes before upgrading, especially if your installation reports the older, incorrectly numbered 3.0.1 version."
+        "Is 0.3.8 available to download?",
+        "Yes. Gravewright 0.3.8 Alpha is available now. The ZIP includes installers for Windows, Linux and macOS. Systems and modules are installed separately. Back up your installation and read the release notes before upgrading, especially if your installation reports the older, incorrectly numbered 3.0.1 version. Run the normal installer migration step before starting the updated server."
       ],
       [
         "What can I build with Map Builder?",
@@ -267,7 +267,7 @@ export const locales = {
       ],
       [
         "Can I play with DnD 5e SRD?",
-        "DnD 5e SRD 0.2.0 includes 317 SRD 5.1 and 330 SRD 5.2.1 monsters, plus 2,535 item entries. Players can copy readable items into editable sheets. Validated with VTT 0.3.5 and 0.2.3. Download the system ZIP, install it locally and select 0.2.0 in table Extensions. Compendium content remains English; library imports remain GM-only."
+        "DnD 5e SRD 0.2.2 includes 2,535 item entries and 647 monsters in 22 packs. VTT 0.3.8 groups them by edition and supports initiative batches. This release also corrects armor, hit-point and equipment automation. Install 0.2.2 from Systems and select it in the table’s Extensions. Compatible with released VTT 0.2.3 and 0.3.7 through the existing workflows. Compendium content remains English; library imports remain GM-only."
       ],
       [
         "How do I install the Savage Worlds compatibility package?",
@@ -332,24 +332,20 @@ export const locales = {
     ],
     "releaseGuides": [
       [
-        "Scenes, tokens and table controls",
-        "user-guide"
+        "Shared drawing and personal dock",
+        "frontend"
       ],
       [
-        "Map Builder and Smart Objects",
-        "map-builder"
+        "Compendium folders and system packages",
+        "modules"
+      ],
+      [
+        "Initiative batches and public API",
+        "api"
       ],
       [
         "Upgrade and recovery",
         "upgrading"
-      ],
-      [
-        "Campaign manager",
-        "campaign-management"
-      ],
-      [
-        "PDF System",
-        "pdf-system"
       ]
     ],
     "releaseMediaTitle": "Inside Gravewright 0.3.2"
@@ -361,8 +357,8 @@ export const locales = {
     "otherLabel": "English",
     "docs": "pt-BR",
     "suffix": ".pt-BR",
-    "title": "Gravewright 0.3.7 — VTT universal e mapas interativos",
-    "description": "Crie mapas interativos, escolha os jogadores de cada cena e prepare sua campanha em um VTT universal gratuito e open source. Gravewright 0.3.7 para Windows, Linux e macOS.",
+    "title": "Gravewright 0.3.8 — VTT universal e mapas interativos",
+    "description": "Crie mapas interativos, escolha os jogadores de cada cena e prepare sua campanha em um VTT universal gratuito e open source. Gravewright 0.3.8 para Windows, Linux e macOS.",
     "skip": "Pular para o conteúdo",
     "home": "Página inicial do Gravewright",
     "navigation": "Navegação principal",
@@ -380,7 +376,7 @@ export const locales = {
     "explore": "Explore o Map Builder",
     "notes": "Versão disponível",
     "documentation": "Documentação",
-    "downloadHint": "Disponível agora: 0.3.7 Alpha · Instaladores Windows, Linux e macOS incluídos",
+    "downloadHint": "Disponível agora: 0.3.8 Alpha · Instaladores Windows, Linux e macOS incluídos",
     "systemHint": "Seu jogo, suas ferramentas · Sistemas independentes, módulos e fichas PDF",
     "panelLabel": "Tudo começa na sua mesa",
     "panelAria": "Sua campanha com o Gravewright",
@@ -459,22 +455,22 @@ export const locales = {
       ]
     ],
     "releaseLabel": "A nova Alpha",
-    "releaseTitle": "Mantenha o ritmo da sessão.",
-    "releaseCopy": "O Gravewright 0.3.7 reduz o trabalho necessário para atualizar cartas, combate, tokens e áudio. Prévias de arraste mais rápidas, áudio espacial mais leve e mensagens menores de áudio ajudam a manter a resposta da sessão com mais jogadores conectados.",
+    "releaseTitle": "Deixe a mesa do seu jeito.",
+    "releaseCopy": "O Gravewright 0.3.8 traz dock pessoal, medições e desenhos compartilhados e pastas de compêndios. Sistemas compatíveis podem rolar a iniciativa do encontro em uma operação, com resultados compartilhados e rolagens privadas do mestre.",
     "releaseFeatures": [
-  [
-    "Atualizações de cena mais leves",
-    "Cartas e combate usam menos consultas ao banco, enquanto as prévias de arraste carregam apenas os tokens movimentados."
-  ],
-  [
-    "Áudio espacial mais rápido",
-    "O áudio evita cálculos desnecessários de distância e paredes e envia campos alterados sem repetir catálogos que não mudaram."
-  ],
-  [
-    "Sessões compartilhadas mais ágeis",
-    "As leituras de cena em segundo plano têm um limite de concorrência para reduzir a disputa por recursos com mais jogadores. Verificações de presença também evitam gravações desnecessárias."
-  ]
-],
+      [
+        "Suas ferramentas, na sua ordem",
+        "Reordene, oculte ou fixe controles da dock por perfil e campanha, preservando seus atalhos de teclado."
+      ],
+      [
+        "Meça e desenhe em conjunto",
+        "Salve medições, títulos e desenhos do Mini Paint na cena. Jogadores editam o próprio trabalho; conteúdo da camada GM fica privado."
+      ],
+      [
+        "Organize conteúdo e iniciativa",
+        "Explore compêndios de sistemas em pastas e defina acesso para a pasta inteira. Sistemas compatíveis podem rolar a iniciativa do encontro em uma operação."
+      ]
+    ],
     "installLabel": "Comece sua campanha",
     "installTitle": "Sua primeira mesa está a poucos passos.",
     "installCopy": "Baixe o ZIP para Windows, Linux ou macOS, execute o instalador da sua plataforma e crie a primeira mesa pelo navegador. Use o Runner gerado sempre que estiver pronto para jogar.",
@@ -511,25 +507,25 @@ export const locales = {
     "extensionsCopy": "O Gravewright oferece a mesa virtual. Sistemas independentes trazem fichas e regras de cada jogo; módulos acrescentam ferramentas como traduções e dados 3D. Use um sistema compatível ou PDFs mapeados para o jogo do grupo e crie suas extensões com a API documentada.",
     "systemLabel": "Exemplo de sistema opcional · Disponível no Marketplace",
     "systemTitle": "DnD 5e SRD",
-    "systemVersion": "0.2.0",
+    "systemVersion": "0.2.2",
     "systemCopy": "DnD 5e SRD é um dos sistemas independentes que você pode instalar no Gravewright. Ele acrescenta fichas próprias, compêndios licenciados e automações compatíveis com as regras de 2014 e 2024.",
     "systemFacts": [
       [
-        "2.535",
-        "Entradas do SRD"
+        "2.535 + 647",
+        "Itens e monstros"
       ],
       [
-        "20",
+        "22",
         "Compêndios"
       ],
       [
         "2014 / 2024",
-        "Regras à escolha"
+        "Regras selecionáveis"
       ]
     ],
-    "systemNote": "DnD 5e SRD 0.2.0 inclui 317 monstros do SRD 5.1 e 330 do SRD 5.2.1, além de 2.535 entradas de itens. Jogadores podem copiar itens legíveis para fichas editáveis. Validado com VTT 0.3.5 e 0.2.3. Baixe o ZIP do sistema, instale localmente e selecione 0.2.0 nas Extensões da mesa. Os compêndios continuam em inglês; importações para a biblioteca são exclusivas do mestre.",
+    "systemNote": "DnD 5e SRD 0.2.2 inclui 2.535 itens e 647 monstros em 22 compêndios. O VTT 0.3.8 organiza o conteúdo por edição e oferece iniciativa em lote. A versão também corrige automações de armadura, pontos de vida e equipamentos. Instale a 0.2.2 em Sistemas e selecione-a nas Extensões da mesa. Compatível com os VTTs publicados 0.2.3 e 0.3.7 pelos fluxos existentes. Os compêndios continuam em inglês; importações para a biblioteca são exclusivas do mestre.",
     "systemAction": "Conheça o DnD 5e SRD",
-    "systemDownload": "Baixar a versão 0.2.0",
+    "systemDownload": "Baixar a versão 0.2.2",
     "swadeLabel": "Pacote de compatibilidade opcional · Disponível no Marketplace",
     "swadeDetails": "Conheça as fichas, os modelos de itens e as automações",
     "swadeCopy": "A versão 0.1.4 deixa as fichas mais compactas e usa os tipos Carta Selvagem e Extra. O mestre escolhe o tipo ao criar o personagem; o setup da ficha não oferece mais esse seletor. O pacote mantém seus 13 modelos vazios de itens e as automações de SWADE.",
@@ -595,8 +591,8 @@ export const locales = {
         "As campanhas ficam no seu host. A instalação portátil padrão guarda o banco de dados e a mídia enviada na pasta do aplicativo; você pode configurar outros locais. Encerre o Runner e faça backup do banco, da mídia, das configurações e das extensões instaladas antes de atualizar."
       ],
       [
-        "A 0.3.7 já está disponível para baixar?",
-        "Sim. O Gravewright 0.3.7 Alpha já está disponível. O ZIP inclui instaladores para Windows, Linux e macOS. Sistemas e módulos são instalados separadamente. Faça backup da instalação e leia as notas antes de atualizar, especialmente se sua instalação informa a antiga numeração incorreta 3.0.1."
+        "A 0.3.8 já está disponível para baixar?",
+        "Sim. O Gravewright 0.3.8 Alpha já está disponível. O ZIP inclui instaladores para Windows, Linux e macOS. Sistemas e módulos são instalados separadamente. Faça backup da instalação e leia as notas antes de atualizar, especialmente se sua instalação informa a antiga numeração incorreta 3.0.1. Execute a migração normal do instalador antes de iniciar o servidor atualizado."
       ],
       [
         "O que posso criar com o Map Builder?",
@@ -608,7 +604,7 @@ export const locales = {
       ],
       [
         "Posso jogar com o DnD 5e SRD?",
-        "DnD 5e SRD 0.2.0 inclui 317 monstros do SRD 5.1 e 330 do SRD 5.2.1, além de 2.535 entradas de itens. Jogadores podem copiar itens legíveis para fichas editáveis. Validado com VTT 0.3.5 e 0.2.3. Baixe o ZIP do sistema, instale localmente e selecione 0.2.0 nas Extensões da mesa. Os compêndios continuam em inglês; importações para a biblioteca são exclusivas do mestre."
+        "DnD 5e SRD 0.2.2 inclui 2.535 itens e 647 monstros em 22 compêndios. O VTT 0.3.8 organiza o conteúdo por edição e oferece iniciativa em lote. A versão também corrige automações de armadura, pontos de vida e equipamentos. Instale a 0.2.2 em Sistemas e selecione-a nas Extensões da mesa. Compatível com os VTTs publicados 0.2.3 e 0.3.7 pelos fluxos existentes. Os compêndios continuam em inglês; importações para a biblioteca são exclusivas do mestre."
       ],
       [
         "Como instalo o pacote de compatibilidade Savage Worlds?",
@@ -673,24 +669,20 @@ export const locales = {
     ],
     "releaseGuides": [
       [
-        "Cenas, tokens e controles da mesa",
-        "user-guide"
+        "Desenhos compartilhados e dock pessoal",
+        "frontend"
       ],
       [
-        "Map Builder e Objetos Inteligentes",
-        "map-builder"
+        "Pastas de compêndios e pacotes de sistema",
+        "modules"
+      ],
+      [
+        "Iniciativa em lote e API pública",
+        "api"
       ],
       [
         "Atualização e recuperação",
         "upgrading"
-      ],
-      [
-        "Gestor de campanhas",
-        "campaign-management"
-      ],
-      [
-        "PDF System",
-        "pdf-system"
       ]
     ],
     "releaseMediaTitle": "Por dentro do Gravewright 0.3.2"

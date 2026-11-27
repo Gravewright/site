@@ -1,7 +1,7 @@
-// Product procedures derived from the public Gravewright 0.3.3 project.
+// Product procedures derived from the public Gravewright 0.3.8 project.
 const userGuide = ['docs/en/user-guide.md', 'docs/pt-BR/user-guide.md'];
 const builderGuide = ['docs/en/map-builder.md', 'docs/pt-BR/map-builder.md'];
-const releaseNotes = ['docs/releases/0.3.2.md', 'docs/releases/0.3.3.md'];
+const releaseNotes = ['docs/releases/0.3.2.md', 'docs/releases/0.3.3.md', 'docs/releases/0.3.8.md'];
 const article = (slug, group, sourcePaths, en, pt, related = [], mediaIds = []) => ({
   slug, group, sourcePaths, en, pt, related, mediaIds,
 });
@@ -12,7 +12,7 @@ export const wikiArticles = [
     text('Your first session', 'Go from an installed Gravewright to a shared scene with characters, notes and dice.', `
 ## Choose your role
 
-Gravewright is a self-hosted virtual tabletop played in a browser. One person operates the installation; campaign game masters prepare the adventure; players join campaigns. These responsibilities are related but have different permissions. Version 0.3.3 is an alpha preview: plan a short rehearsal before relying on a new feature during play.
+Gravewright is a self-hosted virtual tabletop played in a browser. One person operates the installation; campaign game masters prepare the adventure; players join campaigns. These responsibilities are related but have different permissions. Version 0.3.8 is an alpha preview: plan a short rehearsal before relying on a new feature during play.
 
 If someone already hosts your game, ask for its address and invitation code. You do not need another server installation to join.
 
@@ -37,7 +37,7 @@ Check campaign membership, document permissions and the broadcast scene before r
     text('Sua primeira sessão', 'Da instalação a uma cena compartilhada com personagens, anotações e dados.', `
 ## Escolha seu papel
 
-Gravewright é uma mesa virtual hospedada por você e acessada pelo navegador. Uma pessoa opera a instalação; os mestres de cada campanha preparam a aventura; jogadores entram nas campanhas. Essas responsabilidades têm permissões diferentes. A versão 0.3.3 é uma prévia alpha: ensaie recursos novos antes de depender deles durante a partida.
+Gravewright é uma mesa virtual hospedada por você e acessada pelo navegador. Uma pessoa opera a instalação; os mestres de cada campanha preparam a aventura; jogadores entram nas campanhas. Essas responsabilidades têm permissões diferentes. A versão 0.3.8 é uma prévia alpha: ensaie recursos novos antes de depender deles durante a partida.
 
 Se alguém já hospeda sua mesa, peça o endereço e o código de convite. Não é necessário instalar outro servidor para participar.
 
@@ -490,9 +490,15 @@ Under **Mouse pointers**, choose **Show participants' pointers** and **Share my 
 
 Mappings stay with your profile on this device. The list covers the table's supported tools and windows; gestures inside individual tools keep their own controls. Shortcuts do not take over normal text entry or modal keyboard navigation.
 
-## Label a local measurement
+## Customize your dock
 
-Open **Measurement**, choose a line or area shape and drag on the map. Enable **Title** for the selected marking and type in the field beside its displayed dimensions. For example, label an area **Dangerous ground**. The text follows that marking alongside its size. Measurements and their titles stay local to this browser session; use a shared scene object or handout when other players need a persistent label. Drawing remains available through Mini Paint; the separate Shapes tool is removed.
+Open **Table settings → Preferences → Customize the dock**. Reorder or hide tools, and pin panels to the dock or keep them in the Panels menu. The layout is saved separately for each profile and campaign on this device and synchronizes across tabs. Restore defaults resets the layout while preserving keyboard shortcuts. Only controls available to your role can be customized.
+
+## Share measurements and drawings
+
+Open **Measurement**, choose a line or area shape and drag on the map. Enable **Title** for the selected marking and type in the field beside its displayed dimensions. For example, label an area **Dangerous ground**. Completed measurements and titles are saved with the campaign and reach authorized viewers of the scene; the title follows movement and zoom and stays visible after closing the tool.
+
+Use **Draw** (default shortcut **B**) to open Mini Paint. Players can edit, erase and clear their own drawings and measurements; GMs can edit everyone's. Work created in the GM layer stays private to GMs. Streamers can view public work but cannot edit it. **Clear my drawings** removes only the player's drawings; a GM's **Clear layer** affects the active layer. Concurrent edits preserve other participants' work, and a conflict refreshes the scene before another attempt.
 
 ## Reconnect and finish
 
@@ -537,9 +543,15 @@ Em **Ponteiros do mouse**, escolha **Mostrar ponteiros dos participantes** e **C
 
 As combinações ficam no seu perfil neste dispositivo. A lista abrange ferramentas e janelas suportadas da mesa; gestos internos de cada ferramenta mantêm seus próprios controles. Os atalhos preservam a digitação normal e a navegação por teclado nas janelas.
 
-## Dê um título à medição local
+## Personalize sua dock
 
-Abra **Medição**, escolha uma linha ou forma de área e arraste no mapa. Habilite **Título** na marcação selecionada e escreva no campo junto das dimensões exibidas. Por exemplo, identifique uma área como **Terreno perigoso**. O texto acompanha a marcação junto do tamanho. Medições e títulos ficam somente nesta sessão do navegador; use um objeto compartilhado da cena ou material quando os outros jogadores precisarem de uma indicação persistente. O desenho continua disponível no Mini Paint; a ferramenta separada de Formas foi removida.
+Abra **Configurações da mesa → Preferências → Personalizar a dock**. Reordene ou oculte ferramentas e fixe painéis na dock ou mantenha-os no menu Painéis. A organização é salva separadamente por perfil e campanha neste dispositivo e sincronizada entre abas. Restaurar padrões recupera a organização e preserva os atalhos. Só controles disponíveis para seu papel podem ser personalizados.
+
+## Compartilhe medições e desenhos
+
+Abra **Medição**, escolha uma linha ou forma de área e arraste no mapa. Habilite **Título** na marcação selecionada e escreva no campo junto das dimensões exibidas. Por exemplo, identifique uma área como **Terreno perigoso**. Medições concluídas e títulos ficam salvos na campanha e chegam a quem está autorizado a ver a cena; o título acompanha o movimento e zoom e continua visível depois de fechar a ferramenta.
+
+Use **Desenhar** (atalho padrão **B**) para abrir o Mini Paint. Jogadores editam, apagam e limpam os próprios desenhos e medições; mestres podem editar os de todos. Trabalho criado na camada GM fica privado para mestres. Streamers veem o conteúdo público sem poder editar. **Limpar meus desenhos** remove só os desenhos do jogador; **Limpar camada**, para o mestre, afeta a camada ativa. Edições simultâneas preservam o trabalho alheio, e um conflito atualiza a cena antes de outra tentativa.
 
 ## Reconecte e encerre
 
@@ -1205,6 +1217,10 @@ Se não puder rolar iniciativa, confira fórmula e valores exigidos pela ficha. 
 
 A compendium is a reusable content pack rather than a full installation backup. Campaign packs can contain supported actors, items, journals, scenes and decks. Installed system packages may also provide catalogs. The core's generic item support does not mean the native PDF system includes item types.
 
+## Browse system folders
+
+Systems can group their compendiums into nested folders. Folders start closed; searches and filters open matching folders, and clearing the search restores your previous view. As GM, use a folder's **⋯** button to set player and streamer access for every pack beneath it, including subfolders. Roles left at **No change** retain each pack's access. These folders organize the catalog without changing imported documents or pack IDs.
+
 ## Build a campaign pack
 
 1. As GM, create a compendium with a meaningful name.
@@ -1231,6 +1247,10 @@ Only distribute content you own or are authorized to redistribute. A reusable st
 ## O que um compêndio contém
 
 Um compêndio é um pacote de conteúdo reutilizável, não um backup completo. Pacotes da campanha podem conter atores, itens, diários, cenas e baralhos suportados. Sistemas instalados também podem fornecer catálogos. Suporte genérico a itens no núcleo não significa que o sistema PDF nativo inclua tipos de item.
+
+## Explore pastas de sistemas
+
+Sistemas podem agrupar seus compêndios em pastas e subpastas. Elas começam fechadas; buscas e filtros abrem as pastas com resultados, e limpar a busca restaura a visão anterior. Como mestre, use o botão **⋯** da pasta para definir acesso de jogadores e streamers a todos os compêndios dentro dela, incluindo subpastas. Funções mantidas em **Não alterar** preservam o acesso de cada compêndio. As pastas organizam o catálogo sem modificar documentos importados ou IDs dos compêndios.
 
 ## Monte um pacote da campanha
 

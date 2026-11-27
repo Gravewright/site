@@ -2,6 +2,7 @@ import contracts from './extension-contracts.json' with {type:'json'};
 
 const baseGuides={actors:'tutorial-actors',tokens:'tutorial-tokens',maps:'tutorial-maps',journals:'tutorial-journal-management',items:'tutorial-items',combat:'tutorial-combat',cards:'tutorial-cards',audio:'tutorial-audio',compendiums:'tutorial-compendium-module',clocks:'clocks',clues:'clues',mindmaps:'mindmaps',mapBuilder:'map-builder',blueprints:'map-builder',library:'api',system:'api',ownership:'api'};
 function guide(domain,method){
+  if(domain==='combat'&&method==='rollInitiativeBatch')return 'api';
   if(domain==='maps'&&['navigate','exportUniversalVtt','importUniversalVtt'].includes(method))return 'universal-vtt';
   if(domain==='actors'&&method==='saveSheet')return 'tutorial-sheet-module';
   if(domain==='actors'&&method==='deleteAsset')return 'tutorial-assets';
