@@ -1,7 +1,7 @@
 // Product copy and public download identity shared by both pages.
 // Update publicVersion only after the VTT release and its ZIP are published.
 export const project = 'https://github.com/Gravewright/gravewright';
-export const publicVersion = '0.3.8';
+export const publicVersion = '0.3.9';
 export const release = `${project}/releases/tag/v${publicVersion}`;
 export const download = `${project}/releases/download/v${publicVersion}/Gravewright-${publicVersion}-django.zip`;
 export const dndProject = 'https://github.com/Gravewright/dnd-srd-5e';
@@ -20,8 +20,8 @@ export const locales = {
     "otherLabel": "Português",
     "docs": "en",
     "suffix": "",
-    "title": "Gravewright 0.3.8 — Universal VTT and interactive maps",
-    "description": "Build interactive maps, choose scene audiences and prepare your campaign in a free, open-source universal VTT. Gravewright 0.3.8 for Windows, Linux and macOS.",
+    "title": "Gravewright 0.3.9 — Universal VTT and interactive maps",
+    "description": "Build interactive maps, choose scene audiences and prepare your campaign in a free, open-source universal VTT. Gravewright 0.3.9 for Windows, Linux and macOS.",
     "skip": "Skip to content",
     "home": "Gravewright home",
     "navigation": "Main navigation",
@@ -39,7 +39,7 @@ export const locales = {
     "explore": "Explore Map Builder",
     "notes": "Available release",
     "documentation": "Documentation",
-    "downloadHint": "Available now: 0.3.8 Alpha · Windows, Linux and macOS installers included",
+    "downloadHint": "Available now: 0.3.9 Alpha · Windows, Linux and macOS installers included",
     "systemHint": "Your game, your tools · Independent systems, modules and PDF sheets",
     "panelLabel": "Everything starts at your table",
     "panelAria": "Your campaign with Gravewright",
@@ -118,20 +118,20 @@ export const locales = {
       ]
     ],
     "releaseLabel": "The latest Alpha",
-    "releaseTitle": "Make the table your own.",
-    "releaseCopy": "Gravewright 0.3.8 adds a personal dock, shared measurements and drawings, and compendium folders. Compatible systems can roll encounter initiative in one operation, with shared results and private GM rolls.",
+    "releaseTitle": "More content. Smoother play.",
+    "releaseCopy": "Gravewright 0.3.9 adds compendium modules and reusable journals, keeps one installed version of each package and updates the board without rebuilding the whole scene.",
     "releaseFeatures": [
       [
-        "Your tools, in your order",
-        "Reorder, hide or pin dock controls for your profile and campaign, while keeping your keyboard shortcuts."
+        "Bring content to your campaign",
+        "Activate compendium modules for your system or journal collections for any table. Import diaries, quests, quest boards and roll tables."
       ],
       [
-        "Measure and draw together",
-        "Save measurements, titles and Mini Paint drawings with the scene. Players edit their own work; GM-layer content stays private."
+        "Keep packages together",
+        "See one card per package, find available updates and replace an installed version while preserving table selections and saved module data."
       ],
       [
-        "Organize content and initiative",
-        "Browse system compendiums in folders and set access for a whole folder. Compatible systems can roll initiative for an encounter in one operation."
+        "Keep the scene moving",
+        "Drawing and card changes preserve running effects. Lights reuse their shadows, and token artwork uses fewer draw calls."
       ]
     ],
     "installLabel": "Start your campaign",
@@ -254,8 +254,8 @@ export const locales = {
         "Your campaigns stay on your host. The default portable installation stores the database and uploaded media in the application folder; you can configure other locations. Stop the Runner and back up the database, media, configuration and installed extensions before an upgrade."
       ],
       [
-        "Is 0.3.8 available to download?",
-        "Yes. Gravewright 0.3.8 Alpha is available now. The ZIP includes installers for Windows, Linux and macOS. Systems and modules are installed separately. Back up your installation and read the release notes before upgrading, especially if your installation reports the older, incorrectly numbered 3.0.1 version. Run the normal installer migration step before starting the updated server."
+        "Is 0.3.9 available to download?",
+        "Yes. Gravewright 0.3.9 Alpha is available now. The ZIP includes installers for Windows, Linux and macOS. Systems and modules are installed separately. Back up your installation and read the release notes before upgrading, especially if your installation reports the older, incorrectly numbered 3.0.1 version. This release adds no database migrations relative to 0.3.8; follow the normal installer workflow before restarting and reload connected tabs."
       ],
       [
         "What can I build with Map Builder?",
@@ -332,16 +332,16 @@ export const locales = {
     ],
     "releaseGuides": [
       [
-        "Shared drawing and personal dock",
+        "Board rendering and lighting",
         "frontend"
       ],
       [
-        "Compendium folders and system packages",
+        "Compendium modules and package updates",
         "modules"
       ],
       [
-        "Initiative batches and public API",
-        "api"
+        "Map tile quality",
+        "configuration"
       ],
       [
         "Upgrade and recovery",
@@ -357,8 +357,8 @@ export const locales = {
     "otherLabel": "English",
     "docs": "pt-BR",
     "suffix": ".pt-BR",
-    "title": "Gravewright 0.3.8 — VTT universal e mapas interativos",
-    "description": "Crie mapas interativos, escolha os jogadores de cada cena e prepare sua campanha em um VTT universal gratuito e open source. Gravewright 0.3.8 para Windows, Linux e macOS.",
+    "title": "Gravewright 0.3.9 — VTT universal e mapas interativos",
+    "description": "Crie mapas interativos, escolha os jogadores de cada cena e prepare sua campanha em um VTT universal gratuito e open source. Gravewright 0.3.9 para Windows, Linux e macOS.",
     "skip": "Pular para o conteúdo",
     "home": "Página inicial do Gravewright",
     "navigation": "Navegação principal",
@@ -376,7 +376,7 @@ export const locales = {
     "explore": "Explore o Map Builder",
     "notes": "Versão disponível",
     "documentation": "Documentação",
-    "downloadHint": "Disponível agora: 0.3.8 Alpha · Instaladores Windows, Linux e macOS incluídos",
+    "downloadHint": "Disponível agora: 0.3.9 Alpha · Instaladores Windows, Linux e macOS incluídos",
     "systemHint": "Seu jogo, suas ferramentas · Sistemas independentes, módulos e fichas PDF",
     "panelLabel": "Tudo começa na sua mesa",
     "panelAria": "Sua campanha com o Gravewright",
@@ -455,20 +455,20 @@ export const locales = {
       ]
     ],
     "releaseLabel": "A nova Alpha",
-    "releaseTitle": "Deixe a mesa do seu jeito.",
-    "releaseCopy": "O Gravewright 0.3.8 traz dock pessoal, medições e desenhos compartilhados e pastas de compêndios. Sistemas compatíveis podem rolar a iniciativa do encontro em uma operação, com resultados compartilhados e rolagens privadas do mestre.",
+    "releaseTitle": "Mais conteúdo. Mais fluidez.",
+    "releaseCopy": "O Gravewright 0.3.9 traz módulos de compêndio e diários reutilizáveis, mantém uma versão instalada de cada pacote e atualiza o tabuleiro sem reconstruir a cena inteira.",
     "releaseFeatures": [
       [
-        "Suas ferramentas, na sua ordem",
-        "Reordene, oculte ou fixe controles da dock por perfil e campanha, preservando seus atalhos de teclado."
+        "Traga conteúdo para sua campanha",
+        "Ative módulos de compêndio para seu sistema ou coleções de diários para qualquer mesa. Importe diários, missões, quadros de missões e tabelas de rolagem."
       ],
       [
-        "Meça e desenhe em conjunto",
-        "Salve medições, títulos e desenhos do Mini Paint na cena. Jogadores editam o próprio trabalho; conteúdo da camada GM fica privado."
+        "Mantenha os pacotes organizados",
+        "Veja um cartão por pacote, encontre atualizações e substitua a versão instalada preservando as seleções das mesas e os dados salvos do módulo."
       ],
       [
-        "Organize conteúdo e iniciativa",
-        "Explore compêndios de sistemas em pastas e defina acesso para a pasta inteira. Sistemas compatíveis podem rolar a iniciativa do encontro em uma operação."
+        "Mantenha a cena em movimento",
+        "Desenhos e cartas preservam os efeitos em execução. Luzes reutilizam suas sombras e a arte dos tokens exige menos chamadas de desenho."
       ]
     ],
     "installLabel": "Comece sua campanha",
@@ -591,8 +591,8 @@ export const locales = {
         "As campanhas ficam no seu host. A instalação portátil padrão guarda o banco de dados e a mídia enviada na pasta do aplicativo; você pode configurar outros locais. Encerre o Runner e faça backup do banco, da mídia, das configurações e das extensões instaladas antes de atualizar."
       ],
       [
-        "A 0.3.8 já está disponível para baixar?",
-        "Sim. O Gravewright 0.3.8 Alpha já está disponível. O ZIP inclui instaladores para Windows, Linux e macOS. Sistemas e módulos são instalados separadamente. Faça backup da instalação e leia as notas antes de atualizar, especialmente se sua instalação informa a antiga numeração incorreta 3.0.1. Execute a migração normal do instalador antes de iniciar o servidor atualizado."
+        "A 0.3.9 já está disponível para baixar?",
+        "Sim. O Gravewright 0.3.9 Alpha já está disponível. O ZIP inclui instaladores para Windows, Linux e macOS. Sistemas e módulos são instalados separadamente. Faça backup da instalação e leia as notas antes de atualizar, especialmente se sua instalação informa a antiga numeração incorreta 3.0.1. Esta versão não acrescenta migrações de banco em relação à 0.3.8; siga o fluxo normal do instalador antes de reiniciar e recarregue as abas conectadas."
       ],
       [
         "O que posso criar com o Map Builder?",
@@ -669,16 +669,16 @@ export const locales = {
     ],
     "releaseGuides": [
       [
-        "Desenhos compartilhados e dock pessoal",
+        "Renderização e iluminação do tabuleiro",
         "frontend"
       ],
       [
-        "Pastas de compêndios e pacotes de sistema",
+        "Módulos de compêndio e atualização de pacotes",
         "modules"
       ],
       [
-        "Iniciativa em lote e API pública",
-        "api"
+        "Qualidade dos tiles de mapas",
+        "configuration"
       ],
       [
         "Atualização e recuperação",

@@ -67,7 +67,7 @@ suíte <code>gravewright.realtime.tests.test_dispatch_dependencies</code> compar
 reais antes e depois dos comandos para manter essa tabela completa. Assim, os
 módulos só recebem avisos <code>api.changed</code> dos domínios que um commit pode alterar.</p></li></ul>
 <p>Este guia descreve o transporte atual. A
-<a href="https://github.com/Gravewright/gravewright/blob/4a3db949c28df4d83ad734a6b9e02ebda30ffe17/docs/pt-BR/realtime-direction.md">direção do tempo real</a> aprovada registra as mudanças
+<a href="https://github.com/Gravewright/gravewright/blob/6c8e561230bdb46b8f962a1390e3e39f9bdb1ec3/docs/pt-BR/realtime-direction.md">direção do tempo real</a> aprovada registra as mudanças
 planejadas e a situação de cada etapa.</p>
 <p>O banco padrão é SQLite com <code>transaction_mode=&#39;IMMEDIATE&#39;</code>. Os serviços expressam a
 serialização com transações atômicas e bloqueios de campanha ou vínculo. SQLite não
@@ -86,7 +86,7 @@ caíram) no máximo uma vez a cada meio TTL em cada processo, lendo antes de apa
 e exige que Host da requisição e Origin do navegador correspondam ao esquema,
 domínio e porta efetiva. Sem ela, usa o esquema ASGI <code>ws</code>/<code>wss</code>, assumindo HTTP quando
 ausente. Fixar a origem pública permite TLS direto no Daphne mesmo quando seu
-adaptador WebSocket omite <code>scheme</code>. O <a href="https://github.com/Gravewright/gravewright/blob/4a3db949c28df4d83ad734a6b9e02ebda30ffe17/config/proxy.py">adaptador de proxy</a>
+adaptador WebSocket omite <code>scheme</code>. O <a href="https://github.com/Gravewright/gravewright/blob/6c8e561230bdb46b8f962a1390e3e39f9bdb1ec3/config/proxy.py">adaptador de proxy</a>
 aceita um único valor válido de <code>X-Forwarded-Proto</code> apenas de um par conectado em
 <code>TRUSTED_PROXIES</code>, restaurando o esquema para HTTP e WebSockets. Veja
 <a href="deployment.html">Implantação</a> para TLS, confiança em proxies e arquivos estáticos.</p>
@@ -129,7 +129,7 @@ outros processos revalidem na hora (<code>gravewright/realtime/access.py</code> 
 Código que altere essas linhas sem sinais de modelo, como <code>QuerySet.update</code>, precisa
 chamar <code>access.revoke</code>; edições feitas direto no banco são percebidas quando o
 resultado em cache expira. Os comandos de escrita continuam autorizados pelos seus
-serviços. Veja a <a href="https://github.com/Gravewright/gravewright/blob/4a3db949c28df4d83ad734a6b9e02ebda30ffe17/docs/pt-BR/realtime-direction.md#etapa-6-autorização-do-transporte-em-cache">etapa 6 da direção do tempo real</a>.</p>
+serviços. Veja a <a href="https://github.com/Gravewright/gravewright/blob/6c8e561230bdb46b8f962a1390e3e39f9bdb1ec3/docs/pt-BR/realtime-direction.md#etapa-6-autorização-do-transporte-em-cache">etapa 6 da direção do tempo real</a>.</p>
 <p>As amostras reaproveitam a resposta a &quot;este membro pode ver esta cena&quot; pela mesma
 regra (<code>SceneStreamMixin.scene_answer</code> em <code>scene_stream.py</code>): cursores repassados, a
 identidade do ponteiro de quem envia, as amostras de câmera do mestre e a drenagem de
@@ -223,7 +223,7 @@ todos os módulos não faz os envelopes seguintes reenviarem os outros.
 Leituras pesadas de projeção compartilham um limite configurável de concorrência
 por event loop; as travas por projeção ainda preservam a ordem de leitura/envio.
 Presença, amostras, escritas e envios não consomem essas vagas. Veja a
-<a href="https://github.com/Gravewright/gravewright/blob/4a3db949c28df4d83ad734a6b9e02ebda30ffe17/docs/pt-BR/realtime-direction.md">Direção de tempo real</a>.
+<a href="https://github.com/Gravewright/gravewright/blob/6c8e561230bdb46b8f962a1390e3e39f9bdb1ec3/docs/pt-BR/realtime-direction.md">Direção de tempo real</a>.
 Manipuladores Python de <code>resource_changed</code>
 são callbacks confiáveis dentro do processo; não são tarefas duráveis entre processos
 nem uma sandbox para código não confiável.</p>
@@ -361,8 +361,8 @@ do banco, verifica novamente a autorização e confirma um <code>Message</code> 
 e destinatários definidos. Uma repetição bem-sucedida recupera o resultado salvo;
 uma reserva expirada ou interrompida exige outra requisição, sem rolar novamente de
 forma silenciosa. A função pura <code>api.dice.evaluate</code> não persiste nem publica dados.
-Consulte a <a href="https://github.com/Gravewright/gravewright/blob/4a3db949c28df4d83ad734a6b9e02ebda30ffe17/gravewright/dice/grammar/ARCHITECTURE.pt-BR.md">arquitetura da gramática</a>
-e a <a href="https://github.com/Gravewright/gravewright/blob/4a3db949c28df4d83ad734a6b9e02ebda30ffe17/gravewright/dice/grammar/notation/GRAMMAR.pt-BR.md">especificação da notação</a>
+Consulte a <a href="https://github.com/Gravewright/gravewright/blob/6c8e561230bdb46b8f962a1390e3e39f9bdb1ec3/gravewright/dice/grammar/ARCHITECTURE.pt-BR.md">arquitetura da gramática</a>
+e a <a href="https://github.com/Gravewright/gravewright/blob/6c8e561230bdb46b8f962a1390e3e39f9bdb1ec3/gravewright/dice/grammar/notation/GRAMMAR.pt-BR.md">especificação da notação</a>
 disponíveis em português.</p>
 <h3 id="itens-combate-cartas-audio-e-compendios">Itens, combate, cartas, áudio e compêndios</h3>
 <p>Esses cinco domínios usam <code>table/domain.py</code> para vínculos, transações e recibos. Seus
@@ -425,4 +425,4 @@ arquivos e gerencia backup, migrações, reinício e recuperação. O mesmo supe
 ativa apps Django do marketplace em ambientes Python isolados.
 Preferências do servidor e auditoria usam modelos separados; recursos
 habilitados dependem da configuração. Leia <a href="deployment.html">Implantação</a> e
-<a href="development.html">Desenvolvimento</a> antes de ampliar esses fluxos.</p></div></article><nav class="kb-pagination" aria-label="Continue a leitura"><a href="getting-started.html"><span>Anterior ←</span><strong>Primeiros passos</strong></a><a href="code-map.html"><span>Próximo →</span><strong>Mapa do código</strong></a></nav><aside class="kb-ai-callout"><span class="kb-eyebrow">Desenvolva com IA</span><h2>Como usar a IA para esta tarefa</h2><p>Forneça os arquivos relevantes, um objetivo concreto e os passos de validação. Estes guias trazem prompts adaptáveis.</p><div class="kb-ai-links"><a href="ai-debug-bug.html">Como usar a IA para investigar um bug</a><a href="ai-contribute-core.html">Como usar a IA para contribuir com o core</a><a href="ai.html">Ver todos os guias de IA →</a></div></aside><div class="kb-sources"><p>Fonte no projeto</p><a href="https://github.com/Gravewright/gravewright/blob/4a3db949c28df4d83ad734a6b9e02ebda30ffe17/docs/en/architecture.md">docs/en/architecture.md</a><a href="https://github.com/Gravewright/gravewright/blob/4a3db949c28df4d83ad734a6b9e02ebda30ffe17/docs/pt-BR/architecture.md">docs/pt-BR/architecture.md</a></div><footer class="kb-page-footer"><p>Baseado no Gravewright <strong>0.3.8</strong> · <a href="https://github.com/Gravewright/gravewright/commit/4a3db949c28df4d83ad734a6b9e02ebda30ffe17">4a3db94</a></p><a href="#main-content">Voltar ao topo ↑</a></footer></main><aside class="kb-toc"><nav aria-label="Nesta página"><p>Nesta página</p><ul><li><a href="#divisoes-da-aplicacao-em-execucao">Divisões da aplicação em execução</a></li><li><a href="#identidade-e-autorizacao">Identidade e autorização</a></li><li><a href="#comandos-tentativas-repetidas-e-revisoes">Comandos, tentativas repetidas e revisões</a></li><li><a href="#comportamento-dos-dominios">Comportamento dos domínios</a></li><li><a href="#arquivos-portateis-e-administracao">Arquivos portáteis e administração</a></li></ul></nav><div class="kb-reference-version"><span>Versão de referência</span><strong>0.3.8</strong><span>Docs para devs</span></div></aside></div><div class="toast" role="status" aria-live="polite" data-toast></div></body></html>
+<a href="development.html">Desenvolvimento</a> antes de ampliar esses fluxos.</p></div></article><nav class="kb-pagination" aria-label="Continue a leitura"><a href="getting-started.html"><span>Anterior ←</span><strong>Primeiros passos</strong></a><a href="code-map.html"><span>Próximo →</span><strong>Mapa do código</strong></a></nav><aside class="kb-ai-callout"><span class="kb-eyebrow">Desenvolva com IA</span><h2>Como usar a IA para esta tarefa</h2><p>Forneça os arquivos relevantes, um objetivo concreto e os passos de validação. Estes guias trazem prompts adaptáveis.</p><div class="kb-ai-links"><a href="ai-debug-bug.html">Como usar a IA para investigar um bug</a><a href="ai-contribute-core.html">Como usar a IA para contribuir com o core</a><a href="ai.html">Ver todos os guias de IA →</a></div></aside><div class="kb-sources"><p>Fonte no projeto</p><a href="https://github.com/Gravewright/gravewright/blob/6c8e561230bdb46b8f962a1390e3e39f9bdb1ec3/docs/en/architecture.md">docs/en/architecture.md</a><a href="https://github.com/Gravewright/gravewright/blob/6c8e561230bdb46b8f962a1390e3e39f9bdb1ec3/docs/pt-BR/architecture.md">docs/pt-BR/architecture.md</a></div><footer class="kb-page-footer"><p>Baseado no Gravewright <strong>0.3.9</strong> · <a href="https://github.com/Gravewright/gravewright/commit/6c8e561230bdb46b8f962a1390e3e39f9bdb1ec3">6c8e561</a></p><a href="#main-content">Voltar ao topo ↑</a></footer></main><aside class="kb-toc"><nav aria-label="Nesta página"><p>Nesta página</p><ul><li><a href="#divisoes-da-aplicacao-em-execucao">Divisões da aplicação em execução</a></li><li><a href="#identidade-e-autorizacao">Identidade e autorização</a></li><li><a href="#comandos-tentativas-repetidas-e-revisoes">Comandos, tentativas repetidas e revisões</a></li><li><a href="#comportamento-dos-dominios">Comportamento dos domínios</a></li><li><a href="#arquivos-portateis-e-administracao">Arquivos portáteis e administração</a></li></ul></nav><div class="kb-reference-version"><span>Versão de referência</span><strong>0.3.9</strong><span>Docs para devs</span></div></aside></div><div class="toast" role="status" aria-live="polite" data-toast></div></body></html>

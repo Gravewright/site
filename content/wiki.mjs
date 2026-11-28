@@ -1,7 +1,7 @@
-// Product procedures derived from the public Gravewright 0.3.8 project.
+// Product procedures derived from the public Gravewright 0.3.9 project.
 const userGuide = ['docs/en/user-guide.md', 'docs/pt-BR/user-guide.md'];
 const builderGuide = ['docs/en/map-builder.md', 'docs/pt-BR/map-builder.md'];
-const releaseNotes = ['docs/releases/0.3.2.md', 'docs/releases/0.3.3.md', 'docs/releases/0.3.8.md'];
+const releaseNotes = ['docs/releases/0.3.2.md', 'docs/releases/0.3.3.md', 'docs/releases/0.3.8.md', 'docs/releases/0.3.9.md'];
 const article = (slug, group, sourcePaths, en, pt, related = [], mediaIds = []) => ({
   slug, group, sourcePaths, en, pt, related, mediaIds,
 });
@@ -12,7 +12,7 @@ export const wikiArticles = [
     text('Your first session', 'Go from an installed Gravewright to a shared scene with characters, notes and dice.', `
 ## Choose your role
 
-Gravewright is a self-hosted virtual tabletop played in a browser. One person operates the installation; campaign game masters prepare the adventure; players join campaigns. These responsibilities are related but have different permissions. Version 0.3.8 is an alpha preview: plan a short rehearsal before relying on a new feature during play.
+Gravewright is a self-hosted virtual tabletop played in a browser. One person operates the installation; campaign game masters prepare the adventure; players join campaigns. These responsibilities are related but have different permissions. Version 0.3.9 is an alpha preview: plan a short rehearsal before relying on a new feature during play.
 
 If someone already hosts your game, ask for its address and invitation code. You do not need another server installation to join.
 
@@ -37,7 +37,7 @@ Check campaign membership, document permissions and the broadcast scene before r
     text('Sua primeira sessão', 'Da instalação a uma cena compartilhada com personagens, anotações e dados.', `
 ## Escolha seu papel
 
-Gravewright é uma mesa virtual hospedada por você e acessada pelo navegador. Uma pessoa opera a instalação; os mestres de cada campanha preparam a aventura; jogadores entram nas campanhas. Essas responsabilidades têm permissões diferentes. A versão 0.3.8 é uma prévia alpha: ensaie recursos novos antes de depender deles durante a partida.
+Gravewright é uma mesa virtual hospedada por você e acessada pelo navegador. Uma pessoa opera a instalação; os mestres de cada campanha preparam a aventura; jogadores entram nas campanhas. Essas responsabilidades têm permissões diferentes. A versão 0.3.9 é uma prévia alpha: ensaie recursos novos antes de depender deles durante a partida.
 
 Se alguém já hospeda sua mesa, peça o endereço e o código de convite. Não é necessário instalar outro servidor para participar.
 
@@ -1211,15 +1211,23 @@ Efeitos e condições podem avançar nos limites de turno/rodada conforme sistem
 Se não puder rolar iniciativa, confira fórmula e valores exigidos pela ficha. Se um jogador não consegue encerrar o turno, confira controle do token/ator e combatente atual. Se o combate parece ausente depois de trocar de mapa, abra o encontro da cena correta. Após conflito de revisão, reconecte e use o rastreador atual, sem forçar dados antigos da ordem.
 `), ['tokens', 'chat-dice', 'systems-modules']),
 
-  article('compendiums', 'content', [...userGuide, 'gravewright/compendiums/services.py', 'gravewright/compendiums/catalog.py', 'gravewright/compendiums/graph.py'],
+  article('compendiums', 'content', [...userGuide, ...releaseNotes, 'docs/en/modules.md', 'docs/pt-BR/modules.md', 'gravewright/compendiums/services.py', 'gravewright/compendiums/catalog.py', 'gravewright/compendiums/graph.py'],
     text('Compendiums and reusable content', 'Collect reusable campaign material, lock finished packs and import compatible entries.', `
 ## What a compendium contains
 
-A compendium is a reusable content pack rather than a full installation backup. Campaign packs can contain supported actors, items, journals, scenes and decks. Installed system packages may also provide catalogs. The core's generic item support does not mean the native PDF system includes item types.
+A compendium is a reusable content pack rather than a full installation backup. Campaign packs can contain supported actors, items, journals, scenes and decks. Installed system packages and compendium modules may also provide collections. The core's generic item support does not mean the native PDF system includes item types.
 
-## Browse system folders
+## Activate an installed collection
 
-Systems can group their compendiums into nested folders. Folders start closed; searches and filters open matching folders, and clearing the search restores your previous view. As GM, use a folder's **⋯** button to set player and streamer access for every pack beneath it, including subfolders. Roles left at **No change** retain each pack's access. These folders organize the catalog without changing imported documents or pack IDs.
+The owner installs a compendium module from **Modules**. The GM then activates it in the table's **Settings → Extensions**. A module for one system requires that system and, when declared, a compatible package version. A journal-only module without a system requirement works in any table. If activation fails, read its message and check the selected system and version.
+
+Installed collections accept diaries, quests, quest boards and roll tables. Imported journals are placed in folders named after the collection and pack. Item and spell packs are player-readable by default; actor and journal packs stay private to the GM until shared. Importing stays a GM action. Imported documents remain in the campaign after the module is deactivated or removed.
+
+If the table later uses a system version outside a module's required range, that module stays selected but its packs are hidden. Choose a compatible system/module version to restore them; other available collections remain visible.
+
+## Browse collection folders
+
+Packages can group their compendiums into nested folders. Folders start closed; searches and filters open matching folders, and clearing the search restores your previous view. As GM, use a folder's **⋯** button to set player and streamer access for every pack beneath it, including subfolders. Roles left at **No change** retain each pack's access. These folders organize the catalog without changing imported documents or pack IDs.
 
 ## Build a campaign pack
 
@@ -1246,11 +1254,19 @@ Only distribute content you own or are authorized to redistribute. A reusable st
     text('Compêndios e conteúdo reutilizável', 'Reúna materiais, bloqueie pacotes finalizados e importe entradas compatíveis.', `
 ## O que um compêndio contém
 
-Um compêndio é um pacote de conteúdo reutilizável, não um backup completo. Pacotes da campanha podem conter atores, itens, diários, cenas e baralhos suportados. Sistemas instalados também podem fornecer catálogos. Suporte genérico a itens no núcleo não significa que o sistema PDF nativo inclua tipos de item.
+Um compêndio é um pacote de conteúdo reutilizável, não um backup completo. Pacotes da campanha podem conter atores, itens, diários, cenas e baralhos suportados. Pacotes de sistema instalados e módulos de compêndio também podem fornecer coleções. Suporte genérico a itens no núcleo não significa que o sistema PDF nativo inclua tipos de item.
 
-## Explore pastas de sistemas
+## Ative uma coleção instalada
 
-Sistemas podem agrupar seus compêndios em pastas e subpastas. Elas começam fechadas; buscas e filtros abrem as pastas com resultados, e limpar a busca restaura a visão anterior. Como mestre, use o botão **⋯** da pasta para definir acesso de jogadores e streamers a todos os compêndios dentro dela, incluindo subpastas. Funções mantidas em **Não alterar** preservam o acesso de cada compêndio. As pastas organizam o catálogo sem modificar documentos importados ou IDs dos compêndios.
+O proprietário instala o módulo de compêndio em **Módulos**. O mestre o ativa nas **Configurações → Extensões** da mesa. Um módulo para um sistema exige esse sistema e, quando declarada, uma versão compatível do pacote. Um módulo apenas de diários sem requisito de sistema funciona em qualquer mesa. Se a ativação falhar, leia a mensagem e confira o sistema e a versão selecionados.
+
+Coleções instaladas aceitam diários, missões, quadros de missões e tabelas de rolagem. Diários importados ficam em pastas com os nomes da coleção e do compêndio. Compêndios de itens e magias permitem leitura de jogadores por padrão; atores e diários ficam privados do mestre até serem compartilhados. Importar continua sendo uma ação do mestre. Os documentos importados permanecem na campanha depois que o módulo é desativado ou removido.
+
+Se a mesa passar a usar uma versão do sistema fora da faixa exigida por um módulo, ele continua selecionado, mas seus compêndios ficam ocultos. Escolha uma versão compatível de sistema/módulo para restaurá-los; as outras coleções disponíveis permanecem visíveis.
+
+## Explore pastas de coleções
+
+Pacotes podem agrupar seus compêndios em pastas e subpastas. Elas começam fechadas; buscas e filtros abrem as pastas com resultados, e limpar a busca restaura a visão anterior. Como mestre, use o botão **⋯** da pasta para definir acesso de jogadores e streamers a todos os compêndios dentro dela, incluindo subpastas. Funções mantidas em **Não alterar** preservam o acesso de cada compêndio. As pastas organizam o catálogo sem modificar documentos importados ou IDs dos compêndios.
 
 ## Monte um pacote da campanha
 
@@ -1283,6 +1299,7 @@ Distribua somente conteúdo próprio ou autorizado. Uma estrutura reutilizável,
 | --- | --- | --- |
 | RPG system | Sheets, document types and its own rules/content | Owner installs; campaign selects the system |
 | Browser module | Table tools and interface extensions | Owner installs; GM activates for the table |
+| Compendium module | Reusable content for a required system, or journals for any system | Owner installs; GM activates for the table |
 | Trusted Django app | Server-wide extension | Owner activates with a managed restart |
 
 The native PDF system remains available without a marketplace. Installing a system does not include every book or catalog for that game.
@@ -1296,7 +1313,13 @@ The native PDF system remains available without a marketplace. Installing a syst
 5. Select the system for the campaign, or have its GM activate the browser module in **Settings → Extensions**.
 6. Reload existing clients when required and test with both GM and player accounts.
 
-Installing a new version does not automatically replace the exact release active in every table. Activation is a separate selection. Server apps require the owner's server-wide activation and managed restart.
+## Update an installed package
+
+Each package has one installed card. When a newer compatible catalog version is available, its card shows **Update available** and both versions. Installing another version from the catalog or a local ZIP replaces the installed one, moves tables to the new version and preserves interface replacements and saved module data. An active language stays active. Server apps switch versions after the supervised restart.
+
+The host refuses an older version while a newer one is installed. To return to an older release, remove the installed package first; saved module data is not reverted. A package ID cannot change its kind. Existing installations with several versions show the newest usable one, or the newest revoked release if none remains usable. The next install or update replaces older versions and moves their tables.
+
+Installed cards identify **Compendiums**, the required system under **For**, and **Django · Server**, alongside catalog categories. Search matches these tags. A newly installed module still needs the GM's table activation; server apps require the owner's global activation and managed restart.
 
 ## Trust and language
 
@@ -1324,6 +1347,7 @@ An empty marketplace may mean missing catalog/key configuration or unavailable n
 | --- | --- | --- |
 | Sistema de RPG | Fichas, tipos de documento e suas regras/conteúdo | Proprietário instala; campanha escolhe o sistema |
 | Módulo de navegador | Ferramentas e extensões da interface | Proprietário instala; mestre ativa na mesa |
+| Módulo de compêndio | Conteúdo reutilizável para um sistema exigido, ou diários para qualquer sistema | Proprietário instala; mestre ativa na mesa |
 | App Django confiável | Extensão para todo o servidor | Proprietário ativa com reinício gerenciado |
 
 O sistema PDF nativo permanece disponível sem marketplace. Instalar um sistema não inclui todos os livros ou catálogos daquele jogo.
@@ -1337,7 +1361,13 @@ O sistema PDF nativo permanece disponível sem marketplace. Instalar um sistema 
 5. Selecione o sistema na campanha, ou peça ao mestre para ativar o módulo em **Configurações → Extensões**.
 6. Recarregue clientes existentes quando necessário e teste como mestre e jogador.
 
-Instalar uma versão nova não substitui automaticamente a release exata ativa em todas as mesas. Ativação é uma escolha separada. Apps de servidor exigem ativação global pelo proprietário e reinício gerenciado.
+## Atualize um pacote instalado
+
+Cada pacote tem um cartão instalado. Quando existe uma versão mais nova e compatível no catálogo, o cartão mostra **Atualização disponível** e as duas versões. Instalar outra versão pelo catálogo ou por ZIP local substitui a instalada, passa as mesas para a versão nova e preserva substituições de interface e dados salvos do módulo. Um idioma ativo continua ativo. Apps de servidor trocam de versão após o reinício supervisionado.
+
+O host recusa uma versão anterior enquanto há uma mais nova instalada. Para voltar, remova antes o pacote instalado; os dados salvos do módulo não são revertidos. Um ID de pacote não pode mudar de tipo. Instalações que já têm várias versões mostram a mais nova utilizável, ou a revogada mais nova se nenhuma continuar utilizável. A próxima instalação ou atualização substitui as versões antigas e passa suas mesas para ela.
+
+Os cartões identificam **Compêndios**, o sistema exigido em **Para** e **Django · Servidor**, além das categorias do catálogo. A busca encontra essas etiquetas. Um módulo recém-instalado ainda exige ativação pelo mestre na mesa; apps de servidor exigem ativação global pelo proprietário e reinício gerenciado.
 
 ## Confiança e idioma
 

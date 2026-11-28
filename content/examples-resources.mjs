@@ -295,14 +295,14 @@ function packBody(lang) {
 
 Um pack usa o campo \`type\`, chamado de “kind de pack” na documentação. Ele é diferente de \`entry.kind\` retornado pelo diretório e de \`entry.type\`, o tipo de documento do sistema. Não coloque \`kind\` na raiz de manifest.json.
 
-Há duas origens com limites diferentes: coleções fornecidas por um pacote de sistema instalado e catálogos locais preparados pelo operador. Todos os dados Beacon abaixo são fictícios e originais.
+Coleções podem vir de sistemas instalados, módulos de compêndio ou catálogos locais do operador. Desde a 0.3.9, sistemas e módulos aceitam journal_pack; um módulo pode exigir um sistema com content.requiresSystem ou fornecer apenas diários para qualquer mesa. Veja o [contrato dos pacotes](docs:modules). Os exemplos baixáveis abaixo preservam seus três packs de sistema e o catálogo local. Todos os dados Beacon abaixo são fictícios e originais.
 
 | type do pack | kind no diretório | Em sistema instalado | Em catálogo local |
 | --- | --- | --- | --- |
 | actor_pack | actor | Sim | Sim |
 | item_pack | item | Sim | Sim |
 | spell_pack | item | Sim | Sim |
-| journal_pack | journal | Não | Sim |
+| journal_pack | journal | Sim, desde 0.3.9 | Sim |
 | scene_pack | scene | Não | Sim |
 | card_pack | deck | Não | Sim |
 | deck_pack | deck | Não | Sim |
@@ -313,14 +313,14 @@ Use a release alvo que suporta \`content.compendiums\`; o recurso existe desde o
 
 A pack uses \`type\`, called a “pack kind” in documentation. It differs from \`entry.kind\` returned by the directory and from \`entry.type\`, the system's document type. Do not put \`kind\` at the root of manifest.json.
 
-There are two origins with different limits: collections supplied by an installed system package and local catalogs prepared by the operator. All Beacon data below is original and synthetic.
+Collections can come from installed systems, compendium modules or operator-managed local catalogs. Since 0.3.9, systems and modules accept journal_pack; a module can require a system through content.requiresSystem or provide only journals for any table. See the [package contract](docs:modules). The downloadable examples below retain their three system packs and local catalog. All Beacon data below is original and synthetic.
 
 | Pack type | Directory kind | Installed system | Local catalog |
 | --- | --- | --- | --- |
 | actor_pack | actor | Yes | Yes |
 | item_pack | item | Yes | Yes |
 | spell_pack | item | Yes | Yes |
-| journal_pack | journal | No | Yes |
+| journal_pack | journal | Yes, since 0.3.9 | Yes |
 | scene_pack | scene | No | Yes |
 | card_pack | deck | No | Yes |
 | deck_pack | deck | No | Yes |
@@ -376,13 +376,13 @@ print("Collection accepted")`);
 
 Esta é uma integração de arquivos do operador do host, não uma capacidade de escrita oferecida ao módulo de navegador. No checkout de desenvolvimento, use a pasta configurada em settings.GRAVEWRIGHT_CONTENT_ROOT; não presuma um diretório global nem edite a .env para experimentar. A [configuração](configuration.html) e o Runner determinam a raiz efetiva.
 
-O catálogo local usa uma subpasta com index.json e um array campaigns contendo UUIDs reais autorizados pelo operador. O UUID abaixo é fictício: troque-o pelo da sua campanha descartável, configurada com example.beacon. Esses catálogos são somente leitura na mesa. journal_pack/scene_pack/card_pack/deck_pack pertencem a esta origem e são rejeitados em content.compendiums de um pacote instalado.
+O catálogo local usa uma subpasta com index.json e um array campaigns contendo UUIDs reais autorizados pelo operador. O UUID abaixo é fictício: troque-o pelo da sua campanha descartável, configurada com example.beacon. Esses catálogos são somente leitura na mesa. scene_pack/card_pack/deck_pack continuam exclusivos desta origem. Na 0.3.9, journal_pack também pode vir de pacotes instalados, usando o formato nativo de diários descrito no [contrato dos pacotes](docs:modules).
 
 [Baixe o index.json local completo](../../assets/examples/compendiums/local/index.json) e [a arte original beacon.webp](../../assets/examples/compendiums/local/artwork/beacon.webp). Preserve a árvore local/index.json e local/artwork/beacon.webp. Cada bloco abaixo é um pack completo para o array packs do index. A configuração mínima da coleção é:` : `## Local catalogs: operator preparation
 
 This is a host-operator file integration, not a browser module write capability. In a development checkout use the directory configured by settings.GRAVEWRIGHT_CONTENT_ROOT; do not assume a global directory or edit .env for an experiment. [Configuration](configuration.html) and the Runner determine the effective root.
 
-A local catalog uses a subdirectory with index.json and a campaigns array containing real campaign UUIDs authorized by the operator. The UUID below is synthetic: replace it with your disposable campaign using example.beacon. These catalogs are read only in the tabletop. journal_pack/scene_pack/card_pack/deck_pack belong to this origin and are rejected in an installed package's content.compendiums.
+A local catalog uses a subdirectory with index.json and a campaigns array containing real campaign UUIDs authorized by the operator. The UUID below is synthetic: replace it with your disposable campaign using example.beacon. These catalogs are read only in the tabletop. scene_pack/card_pack/deck_pack remain exclusive to this origin. In 0.3.9, journal_pack can also come from installed packages, using the native journal format described in the [package contract](docs:modules).
 
 [Download the complete local index.json](../../assets/examples/compendiums/local/index.json) and [original beacon.webp artwork](../../assets/examples/compendiums/local/artwork/beacon.webp). Preserve local/index.json and local/artwork/beacon.webp. Each block below is one complete pack for the index packs array. The minimal collection wrapper is:`;
   const wrapper = json({ name: localCompendiumCollection.name, systemId: 'example.beacon', campaigns: localCompendiumCollection.campaigns, packs: [] });
@@ -428,21 +428,21 @@ shutil.copy2(artwork, destination / "artwork" / "beacon.webp")
 print(destination)`);
   const end = pt ? `## Erros e verificações finais
 
-Coleção de sistema com tipo não registrado, systemId errado, IDs repetidos ou um dos quatro packs exclusivos de catálogo local falha na validação antes da instalação. Na mesa, uma versão não ativa/revogada ou bytes alterados tornam o conteúdo indisponível. Não use falha de integridade como motivo para editar o pacote instalado: gere nova versão.
+Coleção de sistema com tipo não registrado, systemId errado, IDs repetidos ou um dos três packs exclusivos de catálogo local falha na validação antes da instalação. Na mesa, uma versão não ativa/revogada ou bytes alterados tornam o conteúdo indisponível. Não use falha de integridade como motivo para editar o pacote instalado: gere nova versão.
 
 No catálogo local, campaigns ausente ou com UUID errado faz o catálogo não aparecer. Card/deck exige de 1 a 500 cartas, quantity inteiro entre 1 e 500, total de até 500 e WebP válido de até 10 MiB dentro da pasta do catálogo; caminho externo ou arquivo faltante falha. Confira a árvore e o resultado de cada importação. A visibilidade inicial é do GM; conceda leitura pelo fluxo de permissões e confirme que o jogador pode ler, mas não importar.
 
 ## Como usar a IA para criar packs de conteúdo original
 
-> Confira content.py, catalog.py e o manifesto da release alvo. Crie um sistema instalado com um actor_pack, um item_pack e um spell_pack usando somente descritores declarados, systemId correto e conteúdo original. Gere JSONs completos, valide com validate_collection e mostre state/read/import. Explique por que journal_pack, scene_pack, card_pack e deck_pack não podem entrar nesse ZIP; se eu pedir catálogo local, use a setting efetiva e campanhas explícitas sem sobrescrever arquivos existentes.` : `## Errors and final checks
+> Confira content.py, catalog.py e o manifesto da release alvo. Crie um sistema instalado com um actor_pack, um item_pack e um spell_pack usando somente descritores declarados, systemId correto e conteúdo original. Gere JSONs completos, valide com validate_collection e mostre state/read/import. Na 0.3.9, explique o formato de journal_pack e por que scene_pack, card_pack e deck_pack não podem entrar nesse ZIP; se eu pedir catálogo local, use a setting efetiva e campanhas explícitas sem sobrescrever arquivos existentes.` : `## Errors and final checks
 
-An installed-system collection with unregistered document types, a wrong systemId, duplicate IDs or one of the four local-only pack types fails validation before installation. In the tabletop, an inactive/revoked version or changed approved bytes makes content unavailable. Do not repair integrity failures by editing installed files: prepare a new version.
+An installed-system collection with unregistered document types, a wrong systemId, duplicate IDs or one of the three local-only pack types fails validation before installation. In the tabletop, an inactive/revoked version or changed approved bytes makes content unavailable. Do not repair integrity failures by editing installed files: prepare a new version.
 
 For local catalogs, missing campaigns or a wrong UUID hides the catalog. Cards/decks require 1–500 cards, integer quantity between 1 and 500, at most 500 expanded cards and valid WebP files up to 10 MiB inside the catalog directory; external paths and missing files fail. Check the directory tree and every import result. Packs start GM-visible; grant reading through the permission flow and confirm that a player may read but cannot import.
 
 ## How to use AI to create original-content packs
 
-> Inspect content.py, catalog.py and the target release manifest. Build an installed system with one actor_pack, one item_pack and one spell_pack using only declared document types, the correct systemId and original content. Provide complete JSONs, validate with validate_collection and demonstrate state/read/import. Explain why journal_pack, scene_pack, card_pack and deck_pack cannot enter that ZIP; if I request a local catalog, use the effective setting and explicit campaigns without replacing existing files.`;
+> Inspect content.py, catalog.py and the target release manifest. Build an installed system with one actor_pack, one item_pack and one spell_pack using only declared document types, the correct systemId and original content. Provide complete JSONs, validate with validate_collection and demonstrate state/read/import. For 0.3.9, explain the journal_pack format and why scene_pack, card_pack and deck_pack cannot enter that ZIP; if I request a local catalog, use the effective setting and explicit campaigns without replacing existing files.`;
   return intro + manifest + '\n' + files + main + '\n' + installed + '\n\n' + limits + validate + '\n' + localIntro + wrapper + '\n' + localCases + '\n\n' + localSetup + installCode + '\n' + end;
 }
 
