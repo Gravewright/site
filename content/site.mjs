@@ -1,7 +1,7 @@
 // Product copy and public download identity shared by both pages.
 // Update publicVersion only after the VTT release and its ZIP are published.
 export const project = 'https://github.com/Gravewright/gravewright';
-export const publicVersion = '0.3.9';
+export const publicVersion = '0.3.10';
 export const release = `${project}/releases/tag/v${publicVersion}`;
 export const download = `${project}/releases/download/v${publicVersion}/Gravewright-${publicVersion}-django.zip`;
 export const dndProject = 'https://github.com/Gravewright/dnd-srd-5e';
@@ -20,8 +20,8 @@ export const locales = {
     "otherLabel": "Português",
     "docs": "en",
     "suffix": "",
-    "title": "Gravewright 0.3.9 — Universal VTT and interactive maps",
-    "description": "Build interactive maps, choose scene audiences and prepare your campaign in a free, open-source universal VTT. Gravewright 0.3.9 for Windows, Linux and macOS.",
+    "title": "Gravewright 0.3.10 — Universal VTT and interactive maps",
+    "description": "Build interactive maps, choose scene audiences and prepare your campaign in a free, open-source universal VTT. Gravewright 0.3.10 for Windows, Linux and macOS.",
     "skip": "Skip to content",
     "home": "Gravewright home",
     "navigation": "Main navigation",
@@ -39,7 +39,7 @@ export const locales = {
     "explore": "Explore Map Builder",
     "notes": "Available release",
     "documentation": "Documentation",
-    "downloadHint": "Available now: 0.3.9 Alpha · Windows, Linux and macOS installers included",
+    "downloadHint": "Available now: 0.3.10 Alpha · Windows, Linux and macOS installers included",
     "systemHint": "Your game, your tools · Independent systems, modules and PDF sheets",
     "panelLabel": "Everything starts at your table",
     "panelAria": "Your campaign with Gravewright",
@@ -118,20 +118,20 @@ export const locales = {
       ]
     ],
     "releaseLabel": "The latest Alpha",
-    "releaseTitle": "More content. Smoother play.",
-    "releaseCopy": "Gravewright 0.3.9 adds compendium modules and reusable journals, keeps one installed version of each package and updates the board without rebuilding the whole scene.",
+    "releaseTitle": "Stay connected. Keep playing.",
+    "releaseCopy": "Gravewright 0.3.10 fixes repeated reconnections with large compendium collections, reduces database waiting during play and adds clearer server diagnostics.",
     "releaseFeatures": [
       [
-        "Bring content to your campaign",
-        "Activate compendium modules for your system or journal collections for any table. Import diaries, quests, quest boards and roll tables."
+        "Open larger collections",
+        "Large compendium directories travel in smaller messages. Current browser copies avoid downloading the same directory again."
       ],
       [
-        "Keep packages together",
-        "See one card per package, find available updates and replace an installed version while preserving table selections and saved module data."
+        "Spend less time waiting",
+        "Table updates use fewer database queries, and module storage reads no longer hold the write lock that other actions need."
       ],
       [
-        "Keep the scene moving",
-        "Drawing and card changes preserve running effects. Lights reuse their shadows, and token artwork uses fewer draw calls."
+        "Find the cause of a problem",
+        "Timestamped server logs record errors and slow database operations, helping hosts investigate interruptions."
       ]
     ],
     "installLabel": "Start your campaign",
@@ -254,8 +254,8 @@ export const locales = {
         "Your campaigns stay on your host. The default portable installation stores the database and uploaded media in the application folder; you can configure other locations. Stop the Runner and back up the database, media, configuration and installed extensions before an upgrade."
       ],
       [
-        "Is 0.3.9 available to download?",
-        "Yes. Gravewright 0.3.9 Alpha is available now. The ZIP includes installers for Windows, Linux and macOS. Systems and modules are installed separately. Back up your installation and read the release notes before upgrading, especially if your installation reports the older, incorrectly numbered 3.0.1 version. This release adds no database migrations relative to 0.3.8; follow the normal installer workflow before restarting and reload connected tabs."
+        "Is 0.3.10 available to download?",
+        "Yes. Gravewright 0.3.10 Alpha is available now. The ZIP includes installers for Windows, Linux and macOS. Systems and modules are installed separately. Back up your installation and read the release notes before upgrading, especially if your installation reports the older, incorrectly numbered 3.0.1 version. This release adds no database migrations relative to 0.3.9; follow the normal installer workflow before restarting and reload connected tabs."
       ],
       [
         "What can I build with Map Builder?",
@@ -332,15 +332,15 @@ export const locales = {
     ],
     "releaseGuides": [
       [
-        "Board rendering and lighting",
-        "frontend"
+        "Realtime delivery and access",
+        "architecture"
       ],
       [
-        "Compendium modules and package updates",
+        "Module storage and compendiums",
         "modules"
       ],
       [
-        "Map tile quality",
+        "Database diagnostics",
         "configuration"
       ],
       [
@@ -357,8 +357,8 @@ export const locales = {
     "otherLabel": "English",
     "docs": "pt-BR",
     "suffix": ".pt-BR",
-    "title": "Gravewright 0.3.9 — VTT universal e mapas interativos",
-    "description": "Crie mapas interativos, escolha os jogadores de cada cena e prepare sua campanha em um VTT universal gratuito e open source. Gravewright 0.3.9 para Windows, Linux e macOS.",
+    "title": "Gravewright 0.3.10 — VTT universal e mapas interativos",
+    "description": "Crie mapas interativos, escolha os jogadores de cada cena e prepare sua campanha em um VTT universal gratuito e open source. Gravewright 0.3.10 para Windows, Linux e macOS.",
     "skip": "Pular para o conteúdo",
     "home": "Página inicial do Gravewright",
     "navigation": "Navegação principal",
@@ -376,7 +376,7 @@ export const locales = {
     "explore": "Explore o Map Builder",
     "notes": "Versão disponível",
     "documentation": "Documentação",
-    "downloadHint": "Disponível agora: 0.3.9 Alpha · Instaladores Windows, Linux e macOS incluídos",
+    "downloadHint": "Disponível agora: 0.3.10 Alpha · Instaladores Windows, Linux e macOS incluídos",
     "systemHint": "Seu jogo, suas ferramentas · Sistemas independentes, módulos e fichas PDF",
     "panelLabel": "Tudo começa na sua mesa",
     "panelAria": "Sua campanha com o Gravewright",
@@ -455,20 +455,20 @@ export const locales = {
       ]
     ],
     "releaseLabel": "A nova Alpha",
-    "releaseTitle": "Mais conteúdo. Mais fluidez.",
-    "releaseCopy": "O Gravewright 0.3.9 traz módulos de compêndio e diários reutilizáveis, mantém uma versão instalada de cada pacote e atualiza o tabuleiro sem reconstruir a cena inteira.",
+    "releaseTitle": "Mantenha a conexão. Continue jogando.",
+    "releaseCopy": "O Gravewright 0.3.10 corrige reconexões repetidas com grandes coleções de compêndios, reduz a espera pelo banco durante o jogo e melhora o diagnóstico do servidor.",
     "releaseFeatures": [
       [
-        "Traga conteúdo para sua campanha",
-        "Ative módulos de compêndio para seu sistema ou coleções de diários para qualquer mesa. Importe diários, missões, quadros de missões e tabelas de rolagem."
+        "Abra coleções maiores",
+        "Diretórios grandes de compêndios viajam em mensagens menores. Cópias atualizadas no navegador evitam baixar o mesmo diretório de novo."
       ],
       [
-        "Mantenha os pacotes organizados",
-        "Veja um cartão por pacote, encontre atualizações e substitua a versão instalada preservando as seleções das mesas e os dados salvos do módulo."
+        "Espere menos durante o jogo",
+        "Atualizações da mesa usam menos consultas ao banco, e leituras do armazenamento de módulos deixam de segurar o bloqueio de escrita necessário para outras ações."
       ],
       [
-        "Mantenha a cena em movimento",
-        "Desenhos e cartas preservam os efeitos em execução. Luzes reutilizam suas sombras e a arte dos tokens exige menos chamadas de desenho."
+        "Encontre a causa de um problema",
+        "Logs com data e hora registram erros do servidor e operações lentas do banco para ajudar a investigar interrupções."
       ]
     ],
     "installLabel": "Comece sua campanha",
@@ -591,8 +591,8 @@ export const locales = {
         "As campanhas ficam no seu host. A instalação portátil padrão guarda o banco de dados e a mídia enviada na pasta do aplicativo; você pode configurar outros locais. Encerre o Runner e faça backup do banco, da mídia, das configurações e das extensões instaladas antes de atualizar."
       ],
       [
-        "A 0.3.9 já está disponível para baixar?",
-        "Sim. O Gravewright 0.3.9 Alpha já está disponível. O ZIP inclui instaladores para Windows, Linux e macOS. Sistemas e módulos são instalados separadamente. Faça backup da instalação e leia as notas antes de atualizar, especialmente se sua instalação informa a antiga numeração incorreta 3.0.1. Esta versão não acrescenta migrações de banco em relação à 0.3.8; siga o fluxo normal do instalador antes de reiniciar e recarregue as abas conectadas."
+        "A 0.3.10 já está disponível para baixar?",
+        "Sim. O Gravewright 0.3.10 Alpha já está disponível. O ZIP inclui instaladores para Windows, Linux e macOS. Sistemas e módulos são instalados separadamente. Faça backup da instalação e leia as notas antes de atualizar, especialmente se sua instalação informa a antiga numeração incorreta 3.0.1. Esta versão não acrescenta migrações de banco em relação à 0.3.9; siga o fluxo normal do instalador antes de reiniciar e recarregue as abas conectadas."
       ],
       [
         "O que posso criar com o Map Builder?",
@@ -669,15 +669,15 @@ export const locales = {
     ],
     "releaseGuides": [
       [
-        "Renderização e iluminação do tabuleiro",
-        "frontend"
+        "Entregas em tempo real e acesso",
+        "architecture"
       ],
       [
-        "Módulos de compêndio e atualização de pacotes",
+        "Armazenamento de módulos e compêndios",
         "modules"
       ],
       [
-        "Qualidade dos tiles de mapas",
+        "Diagnósticos do banco",
         "configuration"
       ],
       [
