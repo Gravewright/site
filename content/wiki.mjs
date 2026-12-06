@@ -1,7 +1,7 @@
-// Product procedures derived from the public Gravewright 0.3.10 project.
+// Product procedures derived from the public Gravewright 0.4.0 project.
 const userGuide = ['docs/en/user-guide.md', 'docs/pt-BR/user-guide.md'];
 const builderGuide = ['docs/en/map-builder.md', 'docs/pt-BR/map-builder.md'];
-const releaseNotes = ['docs/releases/0.3.2.md', 'docs/releases/0.3.3.md', 'docs/releases/0.3.8.md', 'docs/releases/0.3.9.md', 'docs/releases/0.3.10.md'];
+const releaseNotes = ['docs/releases/0.3.2.md', 'docs/releases/0.3.3.md', 'docs/releases/0.3.8.md', 'docs/releases/0.3.9.md', 'docs/releases/0.3.10.md', 'docs/releases/0.4.0.md'];
 const article = (slug, group, sourcePaths, en, pt, related = [], mediaIds = []) => ({
   slug, group, sourcePaths, en, pt, related, mediaIds,
 });
@@ -12,13 +12,13 @@ export const wikiArticles = [
     text('Your first session', 'Go from an installed Gravewright to a shared scene with characters, notes and dice.', `
 ## Choose your role
 
-Gravewright is a self-hosted virtual tabletop played in a browser. One person operates the installation; campaign game masters prepare the adventure; players join campaigns. These responsibilities are related but have different permissions. Version 0.3.10 is an alpha preview: plan a short rehearsal before relying on a new feature during play.
+Gravewright is a self-hosted virtual tabletop played in a browser. One person operates the installation; campaign game masters prepare the adventure; players join campaigns. These responsibilities are related but have different permissions. Version 0.4.0 is an alpha preview: plan a short rehearsal before relying on a new feature during play.
 
 If someone already hosts your game, ask for its address and invitation code. You do not need another server installation to join.
 
 ## Prepare your first game
 
-1. The host follows [Installation](wiki:installation), starts the generated Runner and opens the supplied address. On a new installation, create the first owner at **/setup**.
+1. The host follows [Installation](wiki:installation), opens the graphical launcher, chooses **Prepare and start** and opens the supplied address. On a new installation, create the first owner at **/setup**.
 2. The owner creates a campaign in the campaign library. Choose the native PDF system or a compatible installed system for the sheets you intend to use.
 3. Open the tabletop. Create or upload a scene, configure its grid and prepare it privately.
 4. Create actors, attach or configure their sheets, assign player access and place their tokens.
@@ -37,13 +37,13 @@ Check campaign membership, document permissions and the broadcast scene before r
     text('Sua primeira sessão', 'Da instalação a uma cena compartilhada com personagens, anotações e dados.', `
 ## Escolha seu papel
 
-Gravewright é uma mesa virtual hospedada por você e acessada pelo navegador. Uma pessoa opera a instalação; os mestres de cada campanha preparam a aventura; jogadores entram nas campanhas. Essas responsabilidades têm permissões diferentes. A versão 0.3.10 é uma prévia alpha: ensaie recursos novos antes de depender deles durante a partida.
+Gravewright é uma mesa virtual hospedada por você e acessada pelo navegador. Uma pessoa opera a instalação; os mestres de cada campanha preparam a aventura; jogadores entram nas campanhas. Essas responsabilidades têm permissões diferentes. A versão 0.4.0 é uma prévia alpha: ensaie recursos novos antes de depender deles durante a partida.
 
 Se alguém já hospeda sua mesa, peça o endereço e o código de convite. Não é necessário instalar outro servidor para participar.
 
 ## Prepare sua primeira partida
 
-1. O responsável segue [Instalação](wiki:installation), inicia o Runner gerado e abre o endereço informado. Numa instalação nova, cria o primeiro proprietário em **/setup**.
+1. O responsável segue [Instalação](wiki:installation), abre o launcher gráfico, escolhe **Preparar e iniciar** e abre o endereço informado. Numa instalação nova, cria o primeiro proprietário em **/setup**.
 2. O proprietário cria uma campanha na biblioteca. Escolha o sistema PDF nativo ou um sistema instalado compatível com as fichas pretendidas.
 3. Abra a mesa. Crie ou envie uma cena, configure a grade e prepare-a em particular.
 4. Crie atores, anexe ou configure suas fichas, conceda acesso aos jogadores e coloque seus tokens.
@@ -60,68 +60,76 @@ As duas sessões devem mostrar a cena transmitida pretendida. O jogador deve con
 Confira vínculo com a campanha, permissões dos documentos e cena transmitida antes de reenviar conteúdo. Se o tabuleiro estiver vazio, confira suporte a WebGL e erros de rede no navegador. Reconectar ou atualizar recarrega o estado autorizado para aquela conta. Faça backup antes de importações ou atualizações importantes.
 `), ['installation', 'campaigns', 'scenes']),
 
-  article('installation', 'setup', ['README.md', 'README.pt-BR.md', 'docs/en/windows-runner.md', 'docs/pt-BR/windows-runner.md', 'docs/en/linux-runner.md', 'docs/en/macos-runner.md'],
-    text('Install and start Gravewright', 'Prepare a portable installation on Windows, Linux or macOS and understand what the Runner does.', `
-## Before you begin
+  article('installation', 'setup', ['docs/en/launcher.md', 'docs/pt-BR/launcher.md', 'docs/en/windows-runner.md', 'docs/pt-BR/windows-runner.md', 'docs/en/linux-runner.md', 'docs/pt-BR/linux-runner.md', 'docs/en/macos-runner.md', 'docs/pt-BR/macos-runner.md'],
+    text("Install and start Gravewright", "Choose your platform package and use the graphical launcher to prepare, start, stop and repair the VTT.", `## Choose your download
 
-Download the complete official release ZIP and extract it to a writable folder. Preserve the folder structure. The installer prepares dependencies and configuration; the generated Runner starts an installation that has already been prepared. Missing tools and packages require internet for their first download.
+Download the complete **Windows**, **Linux** or **macOS** package for your computer from the official 0.4.0 release. The separate **Source code** ZIP includes the native installers for terminal, server and recovery workflows. Extract the entire package into a writable folder; do not move the executable away from its application files.
 
-| Platform | Installer | Start after installation |
+| Platform | Graphical package | Open after extraction |
 | --- | --- | --- |
-| Windows x64 | Install Windows.bat | Gravewright Runner.bat |
-| Linux x64 / ARM64 | bash "./Install Linux.sh" | Gravewright Runner.sh |
-| macOS Intel / Apple Silicon | Install macOS.command | Gravewright Runner.command |
+| Windows x64 | Windows ZIP | Gravewright.exe |
+| Linux x64 | Linux ZIP, including AppImage | The included Gravewright AppImage |
+| macOS Apple Silicon | macOS ARM64 ZIP | Gravewright.app |
+| macOS Intel | macOS x64 ZIP | Gravewright.app |
 
-Windows requires Windows 10 version 1803 or newer, or Windows 11. macOS requires 13.5 or newer. Managed Linux downloads target glibc distributions. Intel Macs also need Apple Command Line Tools and the SDK; the initial cryptography build may take longer.
+The graphical packages include their own launcher runtime. The first preparation downloads missing VTT dependencies and needs internet. Windows requires Windows 10 version 1803 or newer, or Windows 11. The AppImage targets x86_64 with glibc 2.35+ and FUSE; the source installer supports other documented Linux configurations, including ARM64. macOS requires 13.5 or newer; Intel Macs also require Apple's Command Line Tools and SDK. Graphical packages are currently unsigned and unnotarized. See the [launcher reference](docs:launcher) and your platform guide for requirements.
 
-## Install and launch
+## Prepare, play and stop
 
-1. Run the installer for your platform from the extracted installation and answer its configuration prompts.
-2. Start the generated Runner. Keep its terminal open while playing.
-3. Open the address shown; the usual local address is **http://127.0.0.1:3000**.
-4. Create the owner at **/setup**, then enter the campaign library.
-5. Press **Ctrl+C** in the Runner terminal when you want to stop the server.
+1. Open Gravewright and click **Prepare and start**. Keep the window open while it prepares dependencies, migrations and assets.
+2. When the VTT is ready, open the browser with **Open VTT** if it did not open automatically. The default local address is **http://127.0.0.1:3000**.
+3. On a new installation, create the owner account at **/setup**. Enter the campaign library and prepare your first table.
+4. Use **Start VTT** on subsequent launches. Keep the launcher open while playing.
+5. Use **Stop VTT** to shut down cleanly. Closing the browser alone leaves the server running; closing the launcher asks whether to stop it.
+
+Launcher **Settings** controls its language, port and automatic browser opening. The VTT's own language, installation name and network access are configured inside the VTT. Changing the launcher's language does not translate the table.
 
 ## Find your files
 
-Defaults stay inside this installation: configuration and secrets in **.env**, database in **data/gravewright.sqlite3**, uploads and packages in **data/media/**, logs in **data/logs/**, tools and caches in **data/runner/**. Keep these together when backing up. Two extracted installations have independent state.
+Defaults stay inside this installation: secrets in **.env**, installation preferences in **data/configuration.json**, database in **data/gravewright.sqlite3**, uploads and packages in **data/media/**, application logs in **data/logs/**, launcher preferences/logs in **data/launcher/** and tools/caches in **data/runner/**. Preserve the complete matching configuration, database and media in a backup. Two extracted installations keep independent state. See [settings migration and recovery](docs:upgrading) before upgrading an older host.
 
-## Recover from startup problems
+## Recover from a startup problem
 
-If the Runner says prepared tools are missing, rerun the installer in the complete folder. Rerun it after moving or updating the installation. On Linux/macOS, use bash with the quoted script name if double-click launch fails. A permission failure needs the reported folder made writable; do not move only the database as a workaround.
+**Open logs** opens the launcher's diagnostic folder. **Verify installation** can apply pending migrations and collect assets; it is not a read-only inspection. **Repair installation** repeats dependency preparation and regenerates the Runner without erasing campaigns. Back up before a repair involving a new schema. After moving the complete installation, the launcher prepares its new location. A permission error reports the path that must be made writable; no global-storage fallback is used.
 
-The generated Runner serves the local computer on loopback. Remote players need an intentionally configured public host with HTTPS and WebSockets; see the developer deployment reference. A running local address alone does not make your table reachable over the internet.
+The source ZIP retains **Install Windows.bat**, **Install Linux.sh** and **Install macOS.command** and their generated Runners. Follow [Windows](docs:windows-runner), [Linux](docs:linux-runner) or [macOS](docs:macos-runner) for terminal and recovery commands. A standalone AppImage still needs the extracted VTT source beside it.
+
+Network reachability follows the VTT's network settings. A working loopback address alone does not make the table available to remote players. Follow [hosting](docs:deployment) for LAN/public access, HTTPS and WebSockets.
 `),
-    text('Instalar e iniciar o Gravewright', 'Prepare uma instalação portátil no Windows, Linux ou macOS e entenda o Runner.', `
-## Antes de começar
+    text("Instalar e iniciar o Gravewright", "Escolha o pacote da plataforma e use o launcher gr\u00e1fico para preparar, iniciar, parar e reparar o VTT.", `## Escolha seu download
 
-Baixe o ZIP completo da release oficial e extraia-o para uma pasta gravável. Preserve sua estrutura. O instalador prepara dependências e configuração; o Runner gerado inicia uma instalação já preparada. Ferramentas e pacotes ausentes precisam de internet no primeiro download.
+Baixe o pacote completo **Windows**, **Linux** ou **macOS** para seu computador na release oficial 0.4.0. O ZIP separado de **Código-fonte** inclui os instaladores nativos para terminal, servidor e recuperação. Extraia o pacote inteiro numa pasta gravável; mantenha o executável junto aos arquivos da aplicação.
 
-| Plataforma | Instalador | Iniciar após instalar |
+| Plataforma | Pacote gráfico | Abra após extrair |
 | --- | --- | --- |
-| Windows x64 | Install Windows.bat | Gravewright Runner.bat |
-| Linux x64 / ARM64 | bash "./Install Linux.sh" | Gravewright Runner.sh |
-| macOS Intel / Apple Silicon | Install macOS.command | Gravewright Runner.command |
+| Windows x64 | ZIP Windows | Gravewright.exe |
+| Linux x64 | ZIP Linux, com AppImage | O AppImage do Gravewright incluído |
+| macOS Apple Silicon | ZIP macOS ARM64 | Gravewright.app |
+| macOS Intel | ZIP macOS x64 | Gravewright.app |
 
-O Windows exige Windows 10 versão 1803 ou superior, ou Windows 11. O macOS exige 13.5 ou superior. Os downloads Linux gerenciados atendem distribuições glibc. Macs Intel também precisam das Command Line Tools e do SDK Apple; a primeira compilação de cryptography pode demorar mais.
+Os pacotes gráficos incluem o runtime do launcher. O primeiro preparo baixa dependências ausentes do VTT e precisa de internet. O Windows exige Windows 10 versão 1803 ou superior, ou Windows 11. O AppImage atende x86_64 com glibc 2.35+ e FUSE; o instalador do código-fonte atende outras configurações Linux documentadas, inclusive ARM64. O macOS exige 13.5 ou superior; Macs Intel também precisam das Command Line Tools e SDK Apple. Os pacotes gráficos ainda não têm assinatura nem notarização. Confira a [referência do launcher](docs:launcher) e o guia da plataforma.
 
-## Instale e inicie
+## Prepare, jogue e encerre
 
-1. Execute o instalador da plataforma na instalação extraída e responda às perguntas de configuração.
-2. Inicie o Runner gerado. Mantenha seu terminal aberto durante a partida.
-3. Abra o endereço informado; o endereço local habitual é **http://127.0.0.1:3000**.
-4. Crie o proprietário em **/setup** e entre na biblioteca de campanhas.
-5. Pressione **Ctrl+C** no terminal do Runner para encerrar o servidor.
+1. Abra o Gravewright e clique em **Preparar e iniciar**. Mantenha a janela aberta durante o preparo de dependências, migrações e assets.
+2. Quando o VTT estiver pronto, use **Abrir VTT** se o navegador não abrir automaticamente. O endereço local padrão é **http://127.0.0.1:3000**.
+3. Numa instalação nova, crie a conta proprietária em **/setup**. Entre na biblioteca de campanhas e prepare a primeira mesa.
+4. Nas próximas execuções, use **Iniciar VTT**. Mantenha o launcher aberto durante a partida.
+5. Use **Parar VTT** para encerrar corretamente. Fechar somente o navegador mantém o servidor ativo; fechar o launcher pergunta se deseja pará-lo.
+
+As **Configurações** do launcher controlam seu idioma, porta e abertura automática do navegador. O idioma do VTT, nome da instalação e acesso de rede são configurados dentro do VTT. Alterar o idioma do launcher não traduz a mesa.
 
 ## Encontre seus arquivos
 
-Os padrões ficam dentro desta instalação: configuração e segredos em **.env**, banco em **data/gravewright.sqlite3**, uploads e pacotes em **data/media/**, logs em **data/logs/**, ferramentas e caches em **data/runner/**. Inclua esse conjunto no backup. Duas instalações extraídas mantêm estados independentes.
+Os padrões ficam na instalação: segredos em **.env**, preferências da instalação em **data/configuration.json**, banco em **data/gravewright.sqlite3**, uploads e pacotes em **data/media/**, logs da aplicação em **data/logs/**, preferências/logs do launcher em **data/launcher/** e ferramentas/caches em **data/runner/**. Preserve o conjunto correspondente de configuração, banco e mídias no backup. Duas instalações extraídas mantêm estados independentes. Leia [migração de configurações e recuperação](docs:upgrading) antes de atualizar um host antigo.
 
 ## Recupere uma falha de inicialização
 
-Se o Runner informar ferramentas preparadas ausentes, execute novamente o instalador na pasta completa. Faça isso também depois de mover ou atualizar a instalação. No Linux/macOS, use bash com o nome do script entre aspas se a abertura por clique falhar. Uma falha de permissão exige tornar gravável a pasta indicada; não mova somente o banco como solução.
+**Abrir logs** abre a pasta de diagnóstico do launcher. **Verificar instalação** pode aplicar migrações pendentes e coletar assets; não é uma consulta somente de leitura. **Reparar instalação** repete o preparo das dependências e regenera o Runner sem apagar campanhas. Faça backup antes de um reparo que envolva novo esquema. Depois de mover a instalação completa, o launcher prepara o novo local. Erros de permissão informam o caminho que precisa ser gravável; não há desvio para armazenamento global.
 
-O Runner gerado atende o computador local em loopback. Jogadores remotos precisam de hospedagem pública configurada intencionalmente com HTTPS e WebSockets; consulte a referência de implantação para devs. Um endereço local funcionando não torna a mesa acessível pela internet.
+O ZIP de código-fonte mantém **Install Windows.bat**, **Install Linux.sh**, **Install macOS.command** e os Runners gerados. Consulte [Windows](docs:windows-runner), [Linux](docs:linux-runner) ou [macOS](docs:macos-runner) para comandos de terminal e recuperação. Um AppImage avulso ainda precisa do código-fonte extraído do VTT ao lado.
+
+O acesso de rede segue as configurações do VTT. Um endereço loopback funcionando não disponibiliza a mesa a jogadores remotos. Siga [hospedagem](docs:deployment) para acesso local/público, HTTPS e WebSockets.
 `), ['getting-started', 'backups-updates']),
 
   article('campaigns', 'campaign', [...userGuide, ...releaseNotes, 'gravewright/campaigns/services.py', 'gravewright/campaigns/streamer.py'],
@@ -569,7 +577,7 @@ Ao terminar, pare o áudio, confirme o salvamento de edições importantes e fa�
 | A plain colored surface | New scene → Empty map | A native scene with your chosen dimensions and optional grid |
 | A finished map image | New scene → Upload map | A native scene |
 | An editable map you want to build | New scene → Map Builder | An editable project, then a generated scene |
-| A finished image to decorate in the Builder | Library → Import → Import ready-made map | A project background with editable additions |
+| A finished image to decorate in the Builder | Library → Import assets → Import ready-made map | A project background with editable additions |
 | A .uvtt, .dd2vtt or .df2vtt file | Import Universal VTT | A native scene with supported geometry and lighting |
 
 A normal image upload does not discover walls or reconstruct original layers. Universal VTT imported through the scene directory creates a native scene; imported through Builder it creates a linked scene and editable project. The flattened background remains one image.
@@ -613,7 +621,7 @@ If players see the previous map, check the broadcast and the success of scene ge
 | Superfície de cor única | Nova cena → Mapa vazio | Cena nativa com dimensões escolhidas e grade opcional |
 | Imagem de mapa pronta | Nova cena → Enviar mapa | Cena nativa |
 | Mapa que você deseja construir e editar | Nova cena → Map Builder | Projeto editável e depois cena gerada |
-| Imagem pronta para complementar no Builder | Biblioteca → Importar → Importar mapa pronto | Fundo do projeto com acréscimos editáveis |
+| Imagem pronta para complementar no Builder | Biblioteca → Importar assets → Importar mapa pronto | Fundo do projeto com acréscimos editáveis |
 | Arquivo .uvtt, .dd2vtt ou .df2vtt | Importar Universal VTT | Cena nativa com geometria e luzes suportadas |
 
 Enviar uma imagem comum não detecta paredes nem reconstrói camadas originais. Universal VTT importado pela lista de cenas cria uma cena nativa; pelo Builder cria uma cena vinculada e um projeto editável. O fundo achatado continua sendo uma única imagem.
@@ -1407,24 +1415,28 @@ Only a current campaign GM can edit Builder projects. Open **Scenes → New scen
 
 Use **Edit Scene** on the table to open the current scene's linked project or adopt its compatible native geometry. Adoption and **Import Universal VTT** share the native scene adapter. A Builder import creates a linked scene and editable project; a scene-directory import creates only the scene, which can be adopted later. A flattened background remains one image: source brushes and artwork layers cannot be reconstructed. Review import warnings and test the grid, doors and lights before player activation. See [Universal VTT](wiki:universal-vtt).
 
+## Generate a map or ask the assistant
+
+In 0.4.0, **Procedural dungeons** creates twelve kinds of editable maps. Choose optional features, an exterior entrance and water coverage before applying a preview; follow [Procedural maps](wiki:procedural-maps). For configured AI tools, **Builder menu → GM assistant** attaches the saved project and current selection; see [GM assistant and ComfyUI](wiki:gm-assistant). Manual and assisted work use the same native objects and validation.
+
 ## Build your first room
 
-1. Name the project in the header. Set dimensions, cell size and background in **Panels → Settings**.
-2. Choose **Tiles** for grid-oriented materials or **Painting** for softer terrain work. Configure the brush in **Panels → Tools**.
-3. Import authorized images in **Library → Import** and classify them as floor, wall, door or object. Families and collections help organize reusable materials.
+1. Name the project in the header. Set dimensions, cell size and background in **☰ → Map settings**.
+2. Choose **Tiles** for grid-oriented materials or **Painting** for softer terrain work. Configure the brush in **tool options bar**.
+3. Import authorized images in **Library → Import assets** and classify them as floor, wall, door or object. Families and collections help organize reusable materials.
 4. Paint the floor, draw walls and doors and add objects, lights or effects. A door is an independent segment; uploading a map image does not detect its walls.
-5. Use **Panels → Layers** to select, name, lock or hide editor layers. Use **Panels → Selection** for selected-element properties.
+5. Use **Layers** to select, name, lock or hide editor layers. Use **Selection** for selected-element properties.
 6. Wait for the saved status, then inspect **Preview**. Hidden editor layers still appear in preview and generation.
-7. Choose **Generate scene**. Later reopen the project through **Panels → Projects** or **Edit with MapBuilder** on its linked scene, then choose **Update scene**.
+7. Choose **Generate scene**. Later reopen the project through **Saved projects** or **Edit with MapBuilder** on its linked scene, then choose **Update scene**.
 8. Activate the scene for players when ready.
 
 ## Import a finished image
 
-Choose **Library → Import → Import ready-made map**, select an upload or existing campaign image and enter map dimensions in cells and cell size. This creates a background beneath your additions. It does not reconstruct the image's original objects. Changing the background preserves existing coordinates; a dimension change that would exclude objects is refused.
+Choose **Library → Import assets → Import ready-made map**, select an upload or existing campaign image and enter map dimensions in cells and cell size. This creates a background beneath your additions. It does not reconstruct the image's original objects. Changing the background preserves existing coordinates; a dimension change that would exclude objects is refused.
 
 ## Edit an object's properties, appearance and behavior
 
-Select the element and right-click it, press **Shift+F10** or use the keyboard's context-menu key. On touch screens, open **Panels → Selection → Object options**. The same menu offers **Properties**, **Appearance** and **Behavior**, plus the native editor, **Edit nodes**, torch components or presence filters when that element supports them. **Duplicate**, **Rotate** and **Delete** are also available.
+Select the element and right-click it, press **Shift+F10** or use the keyboard's context-menu key. On touch screens, open **Selection → Object options**. The same menu offers **Properties**, **Appearance** and **Behavior**, plus the native editor, **Edit nodes**, torch components or presence filters when that element supports them. **Duplicate**, **Rotate** and **Delete** are also available.
 
 Use Properties for the element's name and supported settings, Appearance for its artwork and visual configuration, and Behavior for its interaction. Enter or leave a name field to apply it; Escape discards that field's pending edit. Names of up to 120 characters keep the element's identity and node connections. Applied property changes save automatically and can be undone. Objects and Empty Objects also offer **Ready-made models**; follow [Smart Objects](wiki:smart-objects) for all 14 models and their editable nodes.
 
@@ -1471,7 +1483,7 @@ Updating preserves scene-only tokens, images, lights, effects, drawings and fog,
 
 Autosave records completed edits after a short pause; the header shows waiting, saving or saved. **Ctrl+S** synchronizes immediately. Returning to the game waits for pending saves; a failure keeps the editor open for retry or explicit discard. A lost response retries the same operation rather than creating another write. A revision conflict pauses saving and keeps the draft: use the explicit reload/copy choices above. **Discard changes** removes only unacknowledged work. If the initial project or library load fails, use **Retry**; editing stays blocked so an empty replacement is not created.
 
-Projects allow 32 layers, 2,000 combined objects, 256 classified images and a 1 MB document. Dimensions are 1–200 cells and 16–256 pixels per cell, subject to a shared 16,777,216-pixel image limit or a smaller host limit. Image uploads are limited to 25 MB and 40 million decoded pixels. Maximum dimensions cannot all be used simultaneously.
+In 0.4.0 the defaults are 64 layers, 8,000 combined project objects, 1,024 classified images and a 4,000,000-byte project document. Floors, walls, doors, decorations, lights, particles, shaders and regions all count toward those 8,000 objects. Scene generation has a separate 20,000-native-object budget, including split wall segments and managed surfaces; this is not an extra allowance for effects. Dimensions are 1–400 cells and 16–256 pixels per cell, sharing a 64,000,000-pixel raster budget. The owner can adjust limits in **Settings → Map Builder**; the server enforces the active limits and separate contour/brush budgets. Image uploads allow 25 MB and 40 million decoded pixels. The individual maximums cannot all be used simultaneously. Universal VTT has its own smaller interchange limits.
 
 A browser draft is recovery help, not a backup. **Remove asset** deletes the campaign resource and may affect other maps; Undo cannot restore the deleted file. Players and streamers cannot edit Builder projects; test player interaction separately from GM editing.
 `),
@@ -1492,24 +1504,28 @@ Somente um mestre atual da campanha pode editar projetos. Abra **Cenas → Nova 
 
 Use **Editar cena** na mesa para abrir o projeto vinculado à cena atual ou adotar sua geometria nativa compatível. A adoção e **Importar Universal VTT** compartilham o adaptador nativo de cenas. Importar pelo Builder cria cena vinculada e projeto editável; pelo diretório cria apenas a cena, adotável depois. O fundo achatado continua uma imagem: pinceladas e camadas de arte originais não podem ser reconstruídas. Confira os avisos e teste grade, portas e luzes antes de ativar para jogadores. Veja [Universal VTT](wiki:universal-vtt).
 
+## Gere um mapa ou peça ao assistente
+
+Na 0.4.0, **Masmorras procedurais** cria doze tipos de mapas editáveis. Escolha recursos opcionais, entrada externa e cobertura de água antes de aplicar a prévia; siga [Mapas procedurais](wiki:procedural-maps). Com IA configurada, **Menu do Builder → Assistente do mestre** envia o projeto salvo e a seleção atual; veja [Assistente do mestre e ComfyUI](wiki:gm-assistant). Trabalho manual e assistido usam os mesmos objetos e validação nativos.
+
 ## Construa a primeira sala
 
-1. Nomeie o projeto no cabeçalho. Defina dimensões, célula e fundo em **Painéis → Configurações**.
-2. Escolha **Tiles** para materiais orientados à grade ou **Pintura** para terreno suave. Configure o pincel em **Painéis → Ferramentas**.
-3. Importe imagens autorizadas em **Biblioteca → Importar**, classificando-as como chão, parede, porta ou objeto. Famílias e coleções organizam materiais reutilizáveis.
+1. Nomeie o projeto no cabeçalho. Defina dimensões, célula e fundo em **☰ → Configurações do mapa**.
+2. Escolha **Tiles** para materiais orientados à grade ou **Pintura** para terreno suave. Configure o pincel em **barra de opções da ferramenta**.
+3. Importe imagens autorizadas em **Biblioteca → Importar assets**, classificando-as como chão, parede, porta ou objeto. Famílias e coleções organizam materiais reutilizáveis.
 4. Pinte o chão, trace paredes e portas e adicione objetos, luzes ou efeitos. Uma porta é um segmento independente; enviar um mapa não detecta suas paredes.
-5. Use **Painéis → Camadas** para selecionar, nomear, bloquear ou ocultar camadas de edição. Use **Painéis → Seleção** para propriedades do elemento selecionado.
+5. Use **Camadas** para selecionar, nomear, bloquear ou ocultar camadas de edição. Use **Seleção** para propriedades do elemento selecionado.
 6. Aguarde o estado salvo e confira a **Prévia**. Camadas ocultas do editor continuam na prévia e geração.
-7. Escolha **Gerar cena**. Depois reabra por **Painéis → Projetos** ou **Editar com MapBuilder** na cena vinculada e use **Atualizar cena**.
+7. Escolha **Gerar cena**. Depois reabra por **Projetos salvos** ou **Editar com MapBuilder** na cena vinculada e use **Atualizar cena**.
 8. Ative a cena para jogadores quando estiver pronta.
 
 ## Importe uma imagem pronta
 
-Escolha **Biblioteca → Importar → Importar mapa pronto**, selecione upload ou imagem da campanha e informe dimensões em células e tamanho da célula. Isso cria o fundo sob seus acréscimos. Não reconstrói objetos originais da imagem. Trocar o fundo preserva coordenadas; dimensões que excluiriam objetos são recusadas.
+Escolha **Biblioteca → Importar assets → Importar mapa pronto**, selecione upload ou imagem da campanha e informe dimensões em células e tamanho da célula. Isso cria o fundo sob seus acréscimos. Não reconstrói objetos originais da imagem. Trocar o fundo preserva coordenadas; dimensões que excluiriam objetos são recusadas.
 
 ## Edite propriedades, aparência e comportamento
 
-Selecione o elemento e clique com o botão direito, pressione **Shift+F10** ou use a tecla de menu de contexto. Em telas de toque, abra **Painéis → Seleção → Opções do objeto**. O mesmo menu oferece **Propriedades**, **Aparência** e **Comportamento**, além do editor nativo, **Editar nós**, componentes de tocha ou filtros de presença quando suportados pelo elemento. **Duplicar**, **Girar** e **Excluir** também estão disponíveis.
+Selecione o elemento e clique com o botão direito, pressione **Shift+F10** ou use a tecla de menu de contexto. Em telas de toque, abra **Seleção → Opções do objeto**. O mesmo menu oferece **Propriedades**, **Aparência** e **Comportamento**, além do editor nativo, **Editar nós**, componentes de tocha ou filtros de presença quando suportados pelo elemento. **Duplicar**, **Girar** e **Excluir** também estão disponíveis.
 
 Use Propriedades para nome e ajustes suportados, Aparência para imagens e configuração visual, e Comportamento para a interação. Pressione Enter ou saia do campo de nome para aplicar; Escape descarta a edição pendente daquele campo. Nomes de até 120 caracteres preservam identidade e conexões dos nós. Alterações aplicadas são salvas automaticamente e podem ser desfeitas. Objetos e Objetos vazios também oferecem **Modelos prontos**; veja os 14 modelos e seus nós editáveis em [Objetos Inteligentes](wiki:smart-objects).
 
@@ -1556,10 +1572,10 @@ Atualizar preserva tokens, imagens, luzes, efeitos, desenhos e neblina exclusivo
 
 O autosave registra edições concluídas após uma pausa curta; o cabeçalho mostra alterações aguardando, salvando ou salvas. **Ctrl+S** sincroniza imediatamente. Voltar ao jogo aguarda salvamentos pendentes; uma falha mantém o editor aberto para tentar novamente ou descartar explicitamente. Perder uma resposta repete a mesma operação sem criar outra escrita. Conflitos de revisão pausam o salvamento e preservam o rascunho: use as opções explícitas de recarregar/copiar acima. **Descartar alterações** remove somente trabalho não confirmado. Se o carregamento inicial do projeto ou biblioteca falhar, use **Tentar novamente**; a edição fica bloqueada para não criar uma substituição vazia.
 
-Projetos aceitam 32 camadas, 2.000 objetos combinados, 256 imagens classificadas e documento de 1 MB. Dimensões de 1–200 células e células de 16–256 pixels compartilham o limite de 16.777.216 pixels da imagem, ou um teto menor do host. Uploads de imagem aceitam até 25 MB e 40 milhões de pixels decodificados. Não é possível usar simultaneamente todos os máximos.
+Na 0.4.0, os padrões são 64 camadas, 8.000 objetos combinados no projeto, 1.024 imagens classificadas e documento de 4.000.000 bytes. Pisos, paredes, portas, decorações, luzes, partículas, shaders e regiões entram juntos nos 8.000 objetos. A geração da cena tem um limite separado de 20.000 objetos nativos, incluindo segmentos de parede e superfícies gerenciadas; não é uma cota extra para efeitos. Dimensões de 1–400 células e células de 16–256 pixels compartilham o limite de 64.000.000 pixels do raster. O proprietário pode ajustar limites em **Configurações → Map Builder**; o servidor aplica os valores ativos e limites separados de contornos/pincel. Uploads aceitam 25 MB e 40 milhões de pixels decodificados. Não é possível usar todos os máximos simultaneamente. Universal VTT mantém limites próprios menores para intercâmbio.
 
 O rascunho do navegador ajuda na recuperação, mas não é backup. **Remover asset** exclui o recurso da campanha e pode afetar outros mapas; Desfazer não recupera o arquivo. Jogadores e streamers não podem editar projetos; teste a interação de jogadores separadamente da edição como mestre.
-`), ['smart-objects', 'scenes', 'universal-vtt'], ['builder']),
+`), ['procedural-maps', 'gm-assistant', 'smart-objects', 'scenes', 'universal-vtt'], ['builder']),
 
   article('smart-objects', 'builder', [...builderGuide, ...releaseNotes, 'gravewright/maps/blueprint_runtime.py', 'gravewright/maps/builder.py'],
     text('Smart Objects: models, nodes and safe playtests', 'Start with an interactive model, customize its logic and test behavior before applying it to the game.', `
@@ -1569,13 +1585,17 @@ Doors, objects, levers, torches, Empty Objects and presence regions share a visu
 
 Doors offer **On interact** and **On destroy**. Objects also support **On area enter/exit**; regions offer area entry/exit and destruction. Named signals provide **On signal**. An event starts execution; it does not compare a state or choose an image by itself. Legacy state-specific interaction/entry/exit graphs and change events are discarded rather than migrated; recreate their behavior with current events and logic nodes.
 
+## Choose artwork that fits a door
+
+Door images are fitted into a thin segment and rotated with it. Use overhead artwork whose ratio follows opening length divided by thickness: a one-cell opening at 0.2-cell thickness needs approximately 5:1 art. A frontal door portrait will look flattened. The manual asset editor and selected-door **Appearance** show a fitted preview; inspect it before applying. Changing the image does not change the opening or its collision. This is the same contract used by the [MCP assistant](wiki:gm-assistant).
+
 ## Turn uploaded artwork into a Smart Object
 
 Import your image through the library, classify it as an **Object** and place it on the map. With **Selection** or **Objects** active, double-click it with the left mouse button to open its Blueprint. You can also choose **Edit nodes** in its context menu or **Smart object** in its Behavior properties. Existing artwork, geometry and any authored behavior are preserved. Build your own graph there, or use the ready-made catalog when it suits the mechanism.
 
 ## Activate effects when a token crosses an area
 
-1. Select the object and open **Panels → Selection**.
+1. Select the object and open **Selection**.
 2. Enable **Circular activation area** and set **Activation radius (cells)**. The circle is centered on the object and moves with it; its radius is independent of the image dimensions.
 3. Open the Blueprint and connect **On area enter** or **On area exit** to the intended light, sound, message or other supported action. Area events need no direct click on the artwork.
 4. Test a token entering, leaving and crossing the whole area. A path across the entire circle can produce both events. Use conditions if the effect should run only for the first arrival, last departure or a matching token.
@@ -1669,13 +1689,17 @@ Portas, objetos, alavancas, tochas, Objetos vazios e regiões de presença compa
 
 Portas oferecem **Ao interagir** e **Ao destruir**. Objetos também têm **Ao entrar/sair da área**; regiões oferecem entrada/saída e destruição. Sinais nomeados fornecem **Ao receber sinal**. O evento inicia execução; não compara estado nem escolhe imagem sozinho. Grafos antigos de interação/entrada/saída por estado e eventos de mudança são descartados, sem migração das ações; recrie o comportamento com eventos e lógica atuais.
 
+## Escolha uma imagem adequada à porta
+
+A imagem da porta é ajustada a um segmento fino e gira junto com ele. Use arte vista de cima com proporção comprimento da abertura dividido pela espessura: uma abertura de uma célula com espessura de 0,2 célula pede aproximadamente 5:1. Uma porta desenhada de frente fica achatada. O editor manual de assets e **Aparência** da porta selecionada mostram uma prévia ajustada; confira antes de aplicar. Trocar a imagem não altera abertura nem colisão. O [assistente MCP](wiki:gm-assistant) usa o mesmo contrato.
+
 ## Transforme uma imagem enviada em Objeto Inteligente
 
 Importe a imagem pela biblioteca, classifique-a como **Objeto** e coloque-a no mapa. Com **Seleção** ou **Objetos** ativo, dê dois cliques com o botão esquerdo para abrir o Blueprint. Também é possível escolher **Editar nós** no menu de contexto ou **Objeto inteligente** nas propriedades de Comportamento. A imagem, a geometria e os comportamentos autorais existentes são preservados. Monte seu próprio grafo ou use o catálogo de modelos prontos quando ele servir ao mecanismo.
 
 ## Ative efeitos quando um token cruzar uma área
 
-1. Selecione o objeto e abra **Painéis → Seleção**.
+1. Selecione o objeto e abra **Seleção**.
 2. Habilite **Área de ativação circular** e ajuste o **Raio de ativação (células)**. O círculo fica centrado no objeto e o acompanha; seu raio é independente das dimensões da imagem.
 3. Abra o Blueprint e conecte **Ao entrar na área** ou **Ao sair da área** à ação pretendida de luz, som, mensagem ou outro efeito suportado. Esses eventos não exigem clique direto na imagem.
 4. Teste a entrada, a saída e a travessia completa com um token. Um trajeto que cruza todo o círculo pode produzir os dois eventos. Use condições quando o efeito deva ocorrer somente na primeira chegada, última saída ou para um token correspondente.
@@ -1844,7 +1868,7 @@ A importação aceita formato numérico **0.2** ou **0.3**; a exportação escre
 
 Availability depends on permissions and host options. Before restoring campaign content, preserve the current state and read the consequences shown by the interface.
 
-In 0.3.2, selected campaign exports/copies include clocks, clues, mind maps, preparation, journal history and reusable PDF mappings. Typed references remap included targets while omitted ones stay inert; local page/chapter/topic IDs and authored text stay exact. Portable copies clear source member/editor grants rather than granting new access. Snapshots are for recovery within the same campaign. See [upgrade and recovery](docs:upgrading) for the seven migrations added since 0.3.1, including the PDF mapping-template table.
+In 0.3.2, selected campaign exports/copies include clocks, clues, mind maps, preparation, journal history and reusable PDF mappings. Typed references remap included targets while omitted ones stay inert; local page/chapter/topic IDs and authored text stay exact. Portable copies clear source member/editor grants rather than granting new access. Snapshots are for recovery within the same campaign. See [upgrade and recovery](docs:upgrading) for the complete pending migrations for your source version; 0.4.0 also adds assistant records and table language-package activation.
 
 ## Make a full backup
 
@@ -1861,6 +1885,8 @@ The default database is **data/gravewright.sqlite3**, not a root **db.sqlite3**.
 The owner can open the library notification bell and choose **View update**, or go to **Administration → Updates**. Review installed/available versions and release notes, create a backup, then choose the install action when ready. Keep the Runner open while download, verification, dependency preparation, backup, migration and restart complete. Table connections are interrupted during the change; the page reloads after the expected version is confirmed.
 
 The bell is informational; it does not automatically authorize an installation. Installed release notes remain available offline. Direct ASGI deployments require their operator's update procedure rather than assuming the local Runner workflow applies.
+
+The graphical launcher’s **Updates** button opens the same owner-only screen while the VTT is running. Source updates preserve the graphical binaries; replacing the launcher itself requires the complete platform package with the application closed. In 0.4.0, preserve **data/configuration.json** and the Runner’s legacy-settings backup as well as **.env**.
 
 ## Manual replacement and recovery
 
@@ -1882,7 +1908,7 @@ Pending Blueprint Delay/Timer jobs are excluded from exports, snapshots and copi
 
 A disponibilidade depende de permissões e opções da instalação. Antes de restaurar conteúdo, preserve o estado atual e leia as consequências exibidas na interface.
 
-Na 0.3.2, exportações/cópias selecionadas incluem relógios, pistas, mapas mentais, preparação, histórico de diários e modelos PDF reutilizáveis. Referências tipadas remapeiam destinos incluídos e deixam omitidos inertes; IDs locais de página/capítulo/tópico e texto autoral permanecem exatos. Cópias portáteis limpam concessões de membros/editores da origem, sem conceder acesso novo. Snapshots recuperam a mesma campanha. Veja as sete migrações desde a 0.3.1 em [atualização e recuperação](docs:upgrading), incluindo a tabela de modelos de mapeamento PDF.
+Na 0.3.2, exportações/cópias selecionadas incluem relógios, pistas, mapas mentais, preparação, histórico de diários e modelos PDF reutilizáveis. Referências tipadas remapeiam destinos incluídos e deixam omitidos inertes; IDs locais de página/capítulo/tópico e texto autoral permanecem exatos. Cópias portáteis limpam concessões de membros/editores da origem, sem conceder acesso novo. Snapshots recuperam a mesma campanha. Confira todas as migrações pendentes para sua versão de origem em [atualização e recuperação](docs:upgrading); a 0.4.0 também acrescenta registros do assistente e ativação de pacotes de idioma por mesa.
 
 ## Faça um backup completo
 
@@ -1900,6 +1926,8 @@ O proprietário pode abrir o sino da biblioteca e escolher **Ver atualização**
 
 O sino informa; não autoriza instalação automaticamente. Notas da versão instalada continuam disponíveis offline. Hospedagem ASGI direta exige o procedimento do operador, sem presumir o mesmo fluxo do Runner local.
 
+O botão **Atualizações** do launcher gráfico abre a mesma tela do proprietário enquanto o VTT está ativo. Atualizações do código-fonte preservam os binários gráficos; trocar o próprio launcher exige o pacote completo da plataforma com a aplicação fechada. Na 0.4.0, preserve também **data/configuration.json** e o backup de configurações antigas feito pelo Runner, além do **.env**.
+
 ## Substituição manual e recuperação
 
 Pare o Runner, preserve **.env**, dados/mídias configurados, extensões locais e estado de recuperação, substitua arquivos da aplicação pela release completa verificada e execute o instalador. ZIP reemitido com a mesma versão exige instalação manual porque o atualizador compara versões.
@@ -1908,4 +1936,180 @@ Se a recuperação falhar, preserve diretórios de transação e backup e confir
 
 Trabalhos pendentes de Delay/Temporizador ficam fora de exportações, snapshots e cópias, mas entram no backup completo do banco. Um banco restaurado pode retomar trabalhos vencidos ao iniciar. Ao inspecionar uma cópia de recuperação, o operador pode desabilitar seu executor de automação até retomar intencionalmente.
 `), ['installation', 'compendiums', 'smart-objects']),
+  {
+  "slug": "procedural-maps",
+  "group": "builder",
+  "sourcePaths": [
+    "docs/en/map-builder.md",
+    "docs/pt-BR/map-builder.md",
+    "docs/releases/0.4.0.md"
+  ],
+  "related": [
+    "map-builder",
+    "smart-objects",
+    "gm-assistant"
+  ],
+  "en": {
+    "title": "Generate a procedural map",
+    "summary": "Choose optional features, entrances and water coverage, preview the result and keep editing it by hand.",
+    "body": `## Choose the kind of place
+
+As campaign GM, open a Map Builder project and choose **Procedural dungeons** in its header. The twelve types are Dungeon, Cave, Hybrid, Castle, Temple, Catacombs, Labyrinth, Ruins, Forest, City, World map and Puzzle dungeon. Choose a variant to change its terrain and palette. Only controls used by that type are enabled. The same seed and settings reproduce the same layout.
+
+1. Set dimensions in cells, rooms and extra connections. “Rooms” can mean clearings, buildings or provinces, depending on the type. Castles need at least five rooms and 24 × 22 cells; temples need four rooms.
+2. Choose doors, traps and lighting where supported. **No lights** also suppresses lights from lava and placed objects.
+3. Review **Materials**. Only the base floor/ground is mandatory. Every other surface and object can be unchecked; removing walls removes their collision too.
+4. For an object, check its slot and select an image, an asset family or **Upload image**. Objects start unchecked and require artwork; they do not appear just because a tree/chest slot exists. An asset family varies images across placements.
+5. Use **Base floor only** for a minimal layout: it unchecks optional slots and disables lights, traps and puzzle mechanisms.
+
+## Add an entrance to an enclosed map
+
+With walls enabled, choose **Exterior entrance**: Automatic, North, South, East or West. **Entrance access** extends a path, stairs or a bridge to that edge. No additional entrance keeps the existing gates. The route preserves the room layout and doors; a puzzle uses its entrance room to retain the lock sequence. If the requested side cannot fit, choose Automatic or another seed.
+
+## Set the water area
+
+For a variant that has water, lava, ice or sewage, **Water coverage (%)** is an integer from 0 to 100 of the whole map. Blank uses the variant default; zero removes the liquid and its glow. Unchecking the water slot omits it entirely.
+
+Choose **Banks and beaches**, **Show shallow and deep water**, **Keep dry paths between rooms** and water crossings independently. Dry routes can reduce the available water area. Bridges keep water beneath them; shallow crossings remain wet. These surfaces do not impose movement penalties by themselves.
+
+Check the preview’s **actual** coverage. Enclosed maps can flood only available floor; cities preserve building interiors. A world map adjusts sea level, and 100% creates ocean only. Rounding and available terrain mean a requested percentage is not always achievable.
+
+## Preview, apply and revise
+
+**Generate preview** displays a temporary result without saving it, with editing paused. **Settings** reopens the options, **Generate another** changes the seed, and **Discard** restores the current project.
+
+**Apply** replaces the project content in one undoable step. It retains the project name and image library, but replaces a ready-made background and earlier layout. **Undo** restores that previous map. After applying, floors, walls, doors, objects, lights and mechanisms are ordinary editable elements on named layers. Saving does not generate a scene or activate it for players: use the [Map Builder scene workflow](wiki:map-builder).
+
+Before play, inspect routes, doorway collisions, water coverage and lighting. Test puzzle/Smart Object behavior and rehearse as a player; generation does not supply a system’s damage or movement rules.
+`
+  },
+  "pt": {
+    "title": "Gerar um mapa procedural",
+    "summary": "Escolha recursos opcionais, entradas e cobertura de água, visualize o resultado e continue editando à mão.",
+    "body": `## Escolha o tipo de lugar
+
+Como mestre, abra um projeto do Map Builder e escolha **Masmorras procedurais** no cabeçalho. Os doze tipos são Masmorra, Caverna, Híbrido, Castelo, Templo, Catacumbas, Labirinto, Ruínas, Floresta, Cidade, Mapa-múndi e Masmorra de enigmas. A variante altera terreno e paleta. Só ficam ativos os controles usados por aquele tipo. A mesma semente e configurações reproduzem o mesmo desenho.
+
+1. Defina dimensões em células, salas e conexões extras. “Salas” pode significar clareiras, edifícios ou províncias. Castelos exigem pelo menos cinco salas e 24 × 22 células; templos exigem quatro salas.
+2. Escolha portas, armadilhas e iluminação quando disponíveis. **Sem luzes** também suprime luzes de lava e objetos colocados.
+3. Confira **Materiais**. Somente o piso/chão básico é obrigatório. Qualquer outra superfície ou objeto pode ser desmarcado; remover paredes também remove sua colisão.
+4. Para um objeto, marque a opção e selecione uma imagem, família de assets ou **Enviar imagem**. Objetos começam desmarcados e precisam de arte; não aparecem só porque existe uma opção árvore/baú. Uma família varia as imagens entre instâncias.
+5. Use **Somente piso básico** para um desenho mínimo: desmarca os extras e desativa luzes, armadilhas e mecanismos de enigmas.
+
+## Adicione uma entrada ao mapa fechado
+
+Com paredes habilitadas, escolha **Entrada externa**: Automática, Norte, Sul, Leste ou Oeste. **Acesso da entrada** estende caminho, escadas ou ponte até essa borda. Sem entrada adicional mantém os portões existentes. O trajeto preserva salas e portas; enigmas usam a sala de entrada para manter a sequência de fechaduras. Se o lado pedido não couber, escolha Automática ou outra semente.
+
+## Defina a área de água
+
+Numa variante com água, lava, gelo ou esgoto, **Cobertura de água (%)** aceita um inteiro de 0 a 100 do mapa inteiro. Em branco usa o padrão da variante; zero remove líquido e brilho. Desmarcar a opção de água também a omite.
+
+Escolha **Margens e praias**, **Mostrar águas rasas e profundas**, **Manter caminhos secos entre as salas** e travessias de forma independente. Caminhos secos podem reduzir a área disponível. Pontes mantêm água embaixo; travessias rasas continuam molhadas. Essas superfícies não impõem penalidades de movimento sozinhas.
+
+Confira a cobertura **real** informada na prévia. Mapas fechados só inundam o piso disponível; cidades preservam interiores. O mapa-múndi ajusta o nível do mar, e 100% cria somente oceano. Arredondamento e terreno disponível podem impedir a porcentagem solicitada.
+
+## Visualize, aplique e revise
+
+**Gerar prévia** mostra um resultado temporário sem salvá-lo, com edição pausada. **Configurações** reabre as opções, **Gerar outro** troca a semente e **Descartar** restaura o projeto atual.
+
+**Aplicar** substitui o conteúdo do projeto numa alteração que pode ser desfeita. Mantém nome e biblioteca de imagens, mas troca o fundo pronto e o desenho anterior. **Desfazer** restaura esse mapa. Após aplicar, pisos, paredes, portas, objetos, luzes e mecanismos são elementos comuns editáveis em camadas nomeadas. Salvar não gera cena nem a ativa para jogadores: siga o [fluxo de cenas do Map Builder](wiki:map-builder).
+
+Antes de jogar, confira caminhos, colisões das portas, água e luzes. Teste comportamentos dos enigmas/Objetos Inteligentes e ensaie como jogador; a geração não fornece regras de dano ou movimento de um sistema.
+`
+  }
+},
+  {
+  "slug": "gm-assistant",
+  "group": "builder",
+  "sourcePaths": [
+    "docs/en/mcp.md",
+    "docs/pt-BR/mcp.md",
+    "docs/en/launcher.md",
+    "docs/pt-BR/launcher.md"
+  ],
+  "related": [
+    "map-builder",
+    "smart-objects",
+    "procedural-maps",
+    "permissions"
+  ],
+  "en": {
+    "title": "Use the GM assistant and ComfyUI",
+    "summary": "Connect an AI client, make verified map edits and optionally generate artwork through approved ComfyUI workflows.",
+    "body": `## Configure the assistant on the VTT server
+
+Gravewright provides campaign-scoped MCP tools; the connected client provides the AI model and its subscription or API billing. The endpoint is disabled by default. For the in-app chat, install and sign in to a supported Claude Code or Codex CLI on the computer running the VTT, set **GRAVEWRIGHT_ASSISTANT_CLI=claude,codex** (or one client) in the installation’s **.env**, and restart. Follow the [MCP reference](docs:mcp) for exact setup and optional external-client tokens; do not paste credentials into chat.
+
+The campaign GM opens **GM assistant** from the dock (default shortcut **Ctrl+I**) or **Builder menu → GM assistant**. Players do not get editing access through this chat. Select the configured client/model; a new client starts a new conversation. No model, ComfyUI checkpoint or image-generation subscription is included in the VTT download.
+
+## Make a map change you can inspect
+
+1. Open the intended saved project. Select the actual elements if the request should affect only them.
+2. Ask for a specific result: “Connect this lever to the exit door and test it”, “Use this stone family for the selected floors”, or “Add a warm light beside the entrance.”
+3. The in-Builder chat saves the draft, attaches the current project revision and selection, and pauses editing in that tab during the request. External MCP clients must discover the project explicitly; they do not inherit the browser selection.
+4. The client reads native capabilities/catalogs and previews its proposed changes. It can add floors, walls, doors, objects, lights, particles, shaders and regions, replace artwork, apply catalog Smart Objects or author connected nodes. Locked layers must first be unlocked in the Builder.
+5. Inspect the reply’s actual changes and use **Open** to select affected elements. **Undo this request** reverses its edits newest first; conflicting later manual edits are refused rather than overwritten. Imported images remain in the library after map undo.
+
+Applying an edit saves the **project**, not its live scene. When you want the linked scene changed, explicitly ask **Update scene** or use the Builder’s button. The assistant’s update tool checks project and scene revisions. Activating a scene for players is a separate step. After a conflict, refresh and reconcile the draft; do not force an old request through with a new version number.
+
+## Check behavior and artwork
+
+Ask the assistant to use the native catalog first, bind real targets and test the graph. It may create custom nodes when the required behavior is supported. A behavior rehearsal predicts changes without delivering sounds/messages or movement to players; it uses GM authority, does not advance delays/timers and does not replace a real player permission test. Shader compilation still happens in the browser, so inspect the rendered effect too. RPG damage and rules belong to the system package.
+
+New images require a capable connected client or configured ComfyUI. A text reply saying an image was made is not a library asset: generation must return real bytes, import them and obtain an asset ID before placement. For doors, request top-down overhead artwork suitable for a thin segment, not a frontal door portrait. Transparent objects need actual alpha; tiling floors need a workflow designed for seamless surfaces. These requirements apply equally to manual imports.
+
+## Enable optional ComfyUI generation
+
+The existing Gravewright MCP connection provides this integration; a second MCP connector is unnecessary. Run ComfyUI with the required models/nodes on an address reachable from the VTT server.
+
+1. Set **GRAVEWRIGHT_COMFYUI_URL=http://127.0.0.1:8188** in **.env**, adapting it to your server. Empty disables generation. The adapter uses ComfyUI’s local/server HTTP API, not Comfy Cloud authentication.
+2. Add operator-approved profiles under **data/comfyui/workflows/**. Start with the example linked in the [MCP reference](docs:mcp), choose an installed checkpoint, or export a custom graph using ComfyUI’s **Export (API)**.
+3. The profile contains **workflow**, mapped **inputs** (prompt required; negative prompt, dimensions and seed optional) and **outputNodes**. The assistant can use approved profiles, not submit arbitrary graphs or server paths.
+4. Restart the VTT after configuration. Ask it to list available workflows, generate one image, check the job, import the chosen output and apply it to your project. Import and placement are separate operations.
+
+## Continue after a slow request
+
+A request can time out while keeping changes already made. Read the returned change list before retrying. ComfyUI jobs continue independently: ask the assistant to list existing jobs and resume checking the saved job instead of submitting duplicates. Completed images are not imported automatically in the background. Closing chat or undoing map edits does not cancel generation; use ComfyUI to cancel its jobs. For an unknown/submitting result, inspect ComfyUI before explicitly creating a replacement. Keep its history and output files until the result has been imported.
+`
+  },
+  "pt": {
+    "title": "Usar o assistente do mestre e o ComfyUI",
+    "summary": "Conecte um cliente de IA, faça alterações verificáveis no mapa e gere arte opcionalmente por workflows aprovados do ComfyUI.",
+    "body": `## Configure o assistente no servidor do VTT
+
+O Gravewright oferece ferramentas MCP restritas à campanha; o cliente conectado fornece o modelo de IA e sua assinatura ou cobrança de API. O endpoint começa desativado. Para o chat interno, instale e autentique uma CLI suportada do Claude Code ou Codex no computador que executa o VTT, defina **GRAVEWRIGHT_ASSISTANT_CLI=claude,codex** (ou um cliente) no **.env** da instalação e reinicie. Siga a [referência MCP](docs:mcp) para configuração exata e tokens opcionais de clientes externos; não cole credenciais na conversa.
+
+O mestre abre **Assistente do mestre** pelo dock (atalho padrão **Ctrl+I**) ou **Menu do Builder → Assistente do mestre**. Jogadores não recebem acesso de edição por esse chat. Selecione cliente/modelo configurado; trocar o cliente inicia outra conversa. O download do VTT não inclui modelo, checkpoint ComfyUI nem assinatura de geração de imagens.
+
+## Faça uma alteração que possa conferir
+
+1. Abra o projeto salvo correto. Selecione os elementos atuais caso o pedido afete somente eles.
+2. Peça um resultado concreto: “Conecte esta alavanca à porta de saída e teste”, “Use esta família de pedra nos pisos selecionados” ou “Adicione uma luz quente ao lado da entrada”.
+3. O chat no Builder salva o rascunho, anexa revisão e seleção atuais e pausa a edição naquela aba durante o pedido. Clientes MCP externos precisam localizar o projeto explicitamente; não herdam a seleção do navegador.
+4. O cliente lê capacidades/catálogos nativos e valida uma prévia das alterações. Pode adicionar pisos, paredes, portas, objetos, luzes, partículas, shaders e regiões, trocar imagens, aplicar Objetos Inteligentes do catálogo ou criar nodes conectados. Camadas bloqueadas devem primeiro ser desbloqueadas no Builder.
+5. Confira as alterações reais na resposta e use **Abrir** para selecionar os elementos afetados. **Desfazer este pedido** reverte suas edições da mais recente para a mais antiga; alterações manuais posteriores em conflito são preservadas. Imagens importadas continuam na biblioteca após desfazer o mapa.
+
+Aplicar uma edição salva o **projeto**, não a cena ao vivo. Quando quiser alterar a cena vinculada, peça explicitamente **Atualizar cena** ou use o botão do Builder. A ferramenta do assistente confere revisões do projeto e da cena. Ativar a cena para jogadores é outra etapa. Após conflito, atualize e concilie o rascunho; não force um pedido antigo usando um número de versão novo.
+
+## Confira comportamento e arte
+
+Peça ao assistente para usar primeiro o catálogo nativo, vincular alvos reais e testar o grafo. Ele pode criar nodes próprios quando o comportamento necessário é suportado. O ensaio prevê alterações sem enviar sons/mensagens ou movimento a jogadores; usa autoridade de mestre, não avança atrasos/temporizadores e não substitui teste de permissão com jogador real. O shader ainda compila no navegador: confira também o efeito renderizado. Dano e regras de RPG pertencem ao pacote do sistema.
+
+Imagens novas exigem cliente conectado capaz de gerá-las ou ComfyUI configurado. Dizer na resposta que uma imagem foi criada não cria um asset: é necessário gerar bytes reais, importar e obter um ID antes de posicionar. Para portas, peça arte vista de cima adequada a um segmento fino, não retrato frontal de porta. Objetos transparentes precisam de alpha real; pisos repetidos precisam de workflow próprio para textura sem emendas. Isso também vale para importações manuais.
+
+## Habilite a geração opcional pelo ComfyUI
+
+A conexão MCP existente do Gravewright oferece a integração; não é preciso outro conector MCP. Execute o ComfyUI com os modelos/nodes necessários num endereço acessível pelo servidor do VTT.
+
+1. Defina **GRAVEWRIGHT_COMFYUI_URL=http://127.0.0.1:8188** no **.env**, adaptando ao servidor. Vazio desativa a geração. O adaptador usa a API HTTP local/de servidor do ComfyUI, não autenticação Comfy Cloud.
+2. Adicione perfis aprovados pelo operador em **data/comfyui/workflows/**. Comece pelo exemplo ligado na [referência MCP](docs:mcp), escolha um checkpoint instalado ou exporte um grafo próprio com **Export (API)** do ComfyUI.
+3. O perfil contém **workflow**, **inputs** mapeados (prompt obrigatório; prompt negativo, dimensões e semente opcionais) e **outputNodes**. O assistente usa perfis aprovados, sem enviar grafos arbitrários ou caminhos do servidor.
+4. Reinicie o VTT após configurar. Peça para listar workflows, gerar uma imagem, conferir o job, importar a saída escolhida e aplicá-la ao projeto. Importar e posicionar são operações distintas.
+
+## Continue depois de um pedido demorado
+
+Um pedido pode exceder o prazo mantendo alterações já feitas. Leia a lista retornada antes de repetir. Jobs do ComfyUI continuam independentemente: peça para listar os existentes e retomar a consulta ao job salvo, em vez de duplicar pedidos. Imagens concluídas não são importadas automaticamente em segundo plano. Fechar o chat ou desfazer o mapa não cancela geração; use o ComfyUI para cancelar seus jobs. Num resultado desconhecido/em envio, confira o ComfyUI antes de criar outra solicitação explicitamente. Preserve histórico e saídas até importar o resultado.
+`
+  }
+},
 ];

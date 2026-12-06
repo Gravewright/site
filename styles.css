@@ -716,6 +716,8 @@ h1 {
 .hero { min-height: min(900px, 100svh); }
 .hero-actions { margin-bottom: 14px; }
 .download-hint { margin-bottom: 22px; font-size: .79rem; color: var(--muted); }
+.platform-downloads { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); gap: 12px; margin: 22px 0; }
+.platform-downloads .button { min-width: 0; padding: 10px 12px; text-align: center; border-color: var(--accent); }
 .language-link { color: var(--accent-bright); }
 .main-nav { gap: 21px; }
 .media-frame > video { display: block; width: 100%; height: auto; background: #090b0e; }

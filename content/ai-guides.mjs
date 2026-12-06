@@ -136,7 +136,82 @@ const guides = [
       request:['Implemente esta alteração genérica focada: [exemplo antes/depois]. Release alvo: [versão].','Leia AGENTS.md e CONTRIBUTING.pt-BR.md, confira git status, implementação/testes responsáveis e preserve trabalho existente.','Mantenha validação, autorização e persistência nos serviços. Preserve Django/Jinja2/Datastar/JavaScript nativo/PixiJS e os modais existentes.','Preserve armazenamento local à instalação, isolamento de campanhas, recibos/revisões e notificações após commit. Não acrescente condicionais por sistema de RPG no core.','Se mudar um contrato de navegador, edite gravewright/modules/contracts/frontend.json e regenere com scripts/generate_frontend_api.py; revise fonte e arquivo gerado juntos.','Use testes focados significativos, inspecione mudanças visuais com dados sintéticos, alinhe documentação inglês/português e preserve avisos de terceiros.','Entregue diff final, comandos/resultados de validação e limitações reais. Prepare uma contribuição revisável; publique ou faça merge somente dentro da autorização desta tarefa.'],
       validation:['Execute os checks Django/node/navegador pertinentes descritos no repositório.','Revise o diff procurando dados privados, alterações sem relação, edição apenas de gerados e mudanças em migrações publicadas.','Confira traduções e comportamento visual real; use execução nativa em mudanças de Runner/instalador/updater.'],
       done:'A mudança está na camada correta, preserva compatibilidade e dados e possui diff focado com evidências reais de validação.'}
+  },
+{
+  "slug": "ai-mcp-map",
+  "sources": [
+    "docs/en/mcp.md",
+    "docs/pt-BR/mcp.md",
+    "docs/en/map-builder.md",
+    "docs/pt-BR/map-builder.md"
+  ],
+  "en": {
+    "title": "Use AI to edit a map through MCP",
+    "summary": "Plan a catalog-based mechanism, preview and test it, then apply the exact edit to a 0.4.0 project.",
+    "goal": "Configure an original lantern-and-gate mechanism in an existing saved Map Builder project, with optional approved ComfyUI artwork. Keep project editing, scene updating and player activation distinct.",
+    "context": [
+      "The installed 0.4.0 MCP reference and the exact project ID/current selection.",
+      "Native map capabilities, catalogs, existing assets and the project revision returned by the server.",
+      "The intended trigger, door/light targets, player audience and whether updating the live scene is authorized.",
+      "If artwork is requested: approved ComfyUI profiles or the connected client’s actual image-generation capability."
+    ],
+    "steps": [
+      "Configure the in-app CLI or an external campaign-scoped MCP connection using the reference.",
+      "Open the intended project and select targets. Give a concrete visual/behavior request.",
+      "Read context and catalog bindings; preview the batch and rehearse the graph.",
+      "Apply only the exact validated preview. Inspect the changed elements and image fit in the real Builder.",
+      "Update the linked scene only when requested, check it privately and activate for players separately."
+    ],
+    "request": [
+      "Target: Gravewright 0.4.0. Project: [project ID]. Authorized edit: [elements and desired result].",
+      "Read current context, capabilities and catalog. Prefer a built-in Smart Object when it fits; otherwise connect supported nodes and preserve unrelated events.",
+      "Bind the existing gate and light by actual IDs. Preview changes and test the behavior before applying the exact preview hash/version with a fresh logical request ID.",
+      "If new artwork is required, first check actual image-generation capability or approved ComfyUI workflows. Generate real bytes, import them, then place the returned asset ID. Use overhead door art matching opening/thickness; do not substitute a text claim for an image.",
+      "After a timeout, inspect edits and saved image jobs before retrying. Do not resubmit a ComfyUI job with unknown submission outcome.",
+      "Report project edits separately from scene updates. Update the linked scene only if explicitly authorized, using both current revisions; do not activate it for players without authorization."
+    ],
+    "validation": [
+      "Confirm changed elements render correctly and retain their IDs/geometry when only artwork changes.",
+      "Run a behavior rehearsal, then test permitted/denied interactions with a real player; GM rehearsal is not a permission test and does not advance timers.",
+      "Verify a conflict preserves the draft and later manual edits; use Undo this request only against its actual edit history.",
+      "Check ComfyUI job state, imported asset and final placement separately. An imported image may remain after undo."
+    ],
+    "done": "The actual saved elements, behavior and requested scene state match the request, with a concrete change report and no unreported pending jobs."
+  },
+  "pt": {
+    "title": "Usar IA para editar um mapa pelo MCP",
+    "summary": "Planeje um mecanismo pelo catálogo, valide e teste, depois aplique a alteração exata ao projeto 0.4.0.",
+    "goal": "Configure um mecanismo original de lanterna e portão num projeto salvo do Map Builder, com arte opcional de workflow ComfyUI aprovado. Diferencie edição do projeto, atualização da cena e ativação para jogadores.",
+    "context": [
+      "Referência MCP da 0.4.0 instalada e ID exato do projeto/seleção atual.",
+      "Capacidades, catálogos, assets e revisão do projeto retornados pelo servidor.",
+      "Gatilho desejado, alvos de porta/luz, público e autorização ou não para atualizar a cena ao vivo.",
+      "Se houver pedido de arte: perfis ComfyUI aprovados ou capacidade real de geração do cliente conectado."
+    ],
+    "steps": [
+      "Configure a CLI interna ou conexão MCP externa restrita à campanha seguindo a referência.",
+      "Abra o projeto correto e selecione alvos. Peça um resultado visual/comportamental concreto.",
+      "Leia contexto e vínculos do catálogo; valide a prévia e ensaie o grafo.",
+      "Aplique somente a prévia exata validada. Confira elementos e ajuste das imagens no Builder real.",
+      "Atualize a cena vinculada somente quando pedido, confira em particular e ative para jogadores separadamente."
+    ],
+    "request": [
+      "Alvo: Gravewright 0.4.0. Projeto: [ID]. Edição autorizada: [elementos e resultado desejado].",
+      "Leia contexto, capacidades e catálogo atuais. Prefira Objeto Inteligente pronto quando adequado; senão conecte nodes suportados preservando eventos sem relação com a mudança.",
+      "Vincule portão e luz existentes pelos IDs reais. Valide as mudanças e teste antes de aplicar o hash/versão exatos com ID novo para essa operação lógica.",
+      "Se precisar de arte nova, confira primeiro capacidade real de gerar imagens ou workflows ComfyUI aprovados. Gere bytes reais, importe e posicione o asset retornado. Use arte de porta vista de cima proporcional à abertura/espessura; não substitua imagem por declaração textual.",
+      "Após timeout, confira edições e jobs de imagem salvos antes de repetir. Não reenvie um job ComfyUI cujo resultado de envio é desconhecido.",
+      "Informe edições de projeto separadas de atualizações da cena. Atualize a cena vinculada somente se autorizado, com ambas as revisões atuais; não ative para jogadores sem autorização."
+    ],
+    "validation": [
+      "Confira renderização dos elementos e preservação de IDs/geometria quando a mudança é só de arte.",
+      "Ensaie o comportamento e teste interação permitida/negada com jogador real; ensaio de mestre não testa permissão nem avança temporizadores.",
+      "Confira que conflitos preservam rascunho e edições manuais posteriores; use Desfazer este pedido sobre seu histórico real.",
+      "Confira separadamente estado do job ComfyUI, asset importado e posicionamento final. A imagem importada pode permanecer após desfazer."
+    ],
+    "done": "Elementos salvos, comportamento e estado solicitado da cena correspondem ao pedido, com relato concreto e sem jobs pendentes omitidos."
   }
+}
 ];
 
 // Add current native workflows without changing the target-host requirement of

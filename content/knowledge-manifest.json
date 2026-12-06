@@ -1,6 +1,6 @@
 {
   "version": "0.4.0",
-  "sourceRevision": "2a18f707683b81029265c9538f910e6f0169bb8c",
+  "sourceRevision": "65c046944adc290a13d8fad664024ec2ecc83e19",
   "pages": [
     {
       "path": "wiki/en/index.html",
@@ -186,6 +186,20 @@
       "locale": "en",
       "area": "wiki",
       "slug": "backups-updates",
+      "images": 0
+    },
+    {
+      "path": "wiki/en/procedural-maps.html",
+      "locale": "en",
+      "area": "wiki",
+      "slug": "procedural-maps",
+      "images": 0
+    },
+    {
+      "path": "wiki/en/gm-assistant.html",
+      "locale": "en",
+      "area": "wiki",
+      "slug": "gm-assistant",
       "images": 0
     },
     {
@@ -847,6 +861,13 @@
       "images": 0
     },
     {
+      "path": "docs/en/ai-mcp-map.html",
+      "locale": "en",
+      "area": "docs",
+      "slug": "ai-mcp-map",
+      "images": 0
+    },
+    {
       "path": "wiki/pt-BR/index.html",
       "locale": "pt",
       "area": "wiki",
@@ -1030,6 +1051,20 @@
       "locale": "pt",
       "area": "wiki",
       "slug": "backups-updates",
+      "images": 0
+    },
+    {
+      "path": "wiki/pt-BR/procedural-maps.html",
+      "locale": "pt",
+      "area": "wiki",
+      "slug": "procedural-maps",
+      "images": 0
+    },
+    {
+      "path": "wiki/pt-BR/gm-assistant.html",
+      "locale": "pt",
+      "area": "wiki",
+      "slug": "gm-assistant",
       "images": 0
     },
     {
@@ -1688,6 +1723,13 @@
       "locale": "pt",
       "area": "docs",
       "slug": "ai-contribute-core",
+      "images": 0
+    },
+    {
+      "path": "docs/pt-BR/ai-mcp-map.html",
+      "locale": "pt",
+      "area": "docs",
+      "slug": "ai-mcp-map",
       "images": 0
     }
   ]

@@ -4,7 +4,7 @@ export const project = 'https://github.com/Gravewright/gravewright';
 export const publicVersion = '0.4.0';
 export const release = `${project}/releases/tag/v${publicVersion}`;
 export const download = release;
-export const platformDownloads = [["Windows x64", "windows-x64"], ["Linux x64 · AppImage", "linux-x86_64"], ["macOS · Apple Silicon", "macos-arm64"], ["macOS · Intel", "macos-x86_64"]].map(([label, platform]) => [label, `${project}/releases/download/v${publicVersion}/Gravewright-${publicVersion}-${platform}.zip`]);
+export const platformDownloads = [["Windows · x64", "windows-x64"], ["macOS · Apple Silicon", "macos-arm64"], ["macOS · Intel", "macos-x86_64"], ["Linux · x64 / AppImage", "linux-x86_64"], ["Source code", "django"]].map(([label, platform]) => [label, `${project}/releases/download/v${publicVersion}/Gravewright-${publicVersion}-${platform}.zip`]);
 export const dndProject = 'https://github.com/Gravewright/dnd-srd-5e';
 export const dndRelease = 'https://github.com/Gravewright/marketplace/releases/tag/gravewright.5e-srd-v0.2.2';
 export const swadeProject = 'https://github.com/Gravewright/Savage-Worlds-Compatibility-Package-for-Gravewright';
@@ -255,7 +255,7 @@ export const locales = {
         "Your campaigns stay on your host. The default portable installation stores the database and uploaded media in the application folder; you can configure other locations. Stop the Runner and back up the database, media, configuration and installed extensions before an upgrade."
       ],
       [
-        "Is 0.3.10 available to download?",
+        "Is 0.4.0 available to download?",
         "Yes. Gravewright 0.4.0 Alpha is available now. Platform ZIPs include the graphical launcher and the full application. Systems and modules are installed separately. Back up your installation and read the release notes before upgrading, especially if your installation reports the older, incorrectly numbered 3.0.1 version. This release migrates installation settings and adds assistant records. Follow the upgrade guide and reload connected tabs."
       ],
       [
@@ -297,7 +297,7 @@ export const locales = {
     "transcript": "Read the transcript",
     "musicCredit": "Music",
     "systemDetails": "See this optional system in action",
-    "builderLabel": "Map Builder · Updated in 0.3.3",
+    "builderLabel": "Map Builder · Updated in 0.4.0",
     "builderTitle": "Build the map. Connect what happens next.",
     "builderCopy": "Paint a map, import finished artwork or bring in Universal VTT geometry. Align and group objects, save reusable models and give your own artwork Smart Object behaviors, activation areas and shader controls. Rehearse as a player before generating or updating the linked scene; your project saves automatically as you prepare.",
     "builderSteps": [
@@ -596,7 +596,7 @@ export const locales = {
         "As campanhas ficam no seu host. A instalação portátil padrão guarda o banco de dados e a mídia enviada na pasta do aplicativo; você pode configurar outros locais. Encerre o Runner e faça backup do banco, da mídia, das configurações e das extensões instaladas antes de atualizar."
       ],
       [
-        "A 0.3.10 já está disponível para baixar?",
+        "A 0.4.0 já está disponível para baixar?",
         "Sim. O Gravewright 0.4.0 Alpha já está disponível. Os ZIPs por plataforma incluem launcher gráfico e a aplicação completa. Sistemas e módulos são instalados separadamente. Faça backup da instalação e leia as notas antes de atualizar, especialmente se sua instalação informa a antiga numeração incorreta 3.0.1. Esta versão migra configurações da instalação e acrescenta registros do assistente. Siga o guia de atualização e recarregue as abas conectadas."
       ],
       [
@@ -638,7 +638,7 @@ export const locales = {
     "transcript": "Ler a transcrição",
     "musicCredit": "Música",
     "systemDetails": "Veja este sistema opcional em uso",
-    "builderLabel": "Map Builder · Novidades da 0.3.3",
+    "builderLabel": "Map Builder · Novidades da 0.4.0",
     "builderTitle": "Crie o mapa. Conecte o que acontece depois.",
     "builderCopy": "Pinte um mapa, importe uma imagem pronta ou traga a geometria de um Universal VTT. Alinhe e agrupe objetos, salve modelos reutilizáveis e dê às suas imagens comportamentos de Objetos Inteligentes, áreas de ativação e controle de shaders. Ensaie como jogador antes de gerar ou atualizar a cena vinculada; o projeto é salvo automaticamente durante a preparação.",
     "builderSteps": [

@@ -17,6 +17,7 @@ const link = (url, text, cls = '') => `<a${cls ? ` class="${cls}"` : ''} href="$
 const heading = (label, title) => `<div class="section-heading"><p class="section-label">${escape(label)}</p><h2>${escape(title)}</h2></div>`;
 const cards = (items, cls = '') => `<div class="focus-grid ${cls}">${items.map(([title, copy]) => `<article><h3>${escape(title)}</h3><p>${escape(copy)}</p></article>`).join('')}</div>`;
 const steps = (items) => `<ol class="focus-grid beginner-grid setup-steps">${items.map(([title, copy], i) => `<li><span class="step-number">0${i + 1}</span><h3>${escape(title)}</h3><p>${escape(copy)}</p></li>`).join('')}</ol>`;
+const downloads = locale => `<div class="platform-downloads" role="group" aria-label="${locale === 'en' ? 'Download for your platform' : 'Baixar para sua plataforma'}">${platformDownloads.map(([label, url]) => link(url, (label === 'Source code' && locale === 'pt' ? 'Código-fonte' : label) + ' ↓', 'button button-secondary')).join('')}</div>`;
 
 async function figure(id, locale, hero = false) {
   const item = media.find(item => item.id === id);
@@ -90,7 +91,8 @@ for (const [locale, t] of Object.entries(locales)) {
   <section class="hero shell" id="top">
     <div class="hero-copy"><p class="eyebrow">${t.eyebrow}</p><div class="hero-brand"><span class="hero-icon">${logo}</span><h1>Gravewright</h1></div>
       <p class="hero-lead">${t.lead}</p><p class="hero-meta">${t.intro}</p>
-      <div class="hero-actions">${link(download, t.download, 'button button-primary')}${link('#map-builder', t.explore, 'button button-secondary')}</div>
+      ${downloads(locale)}
+      <div class="hero-actions">${link('#map-builder', t.explore + ' →', 'text-link')}</div>
       <p class="download-hint">${t.downloadHint}</p><div class="quick-links">${link(release, t.notes + ' ↗')}${link(wiki, locale === 'en' ? 'Product wiki →' : 'Wiki do produto →')}${link(docs, locale === 'en' ? 'Developer docs →' : 'Docs para devs →')}</div>
       ${link('#extensions', t.systemHint, 'system-teaser')}
     </div>
@@ -120,7 +122,7 @@ for (const [locale, t] of Object.entries(locales)) {
     <div class="release-media" role="group" aria-label="${escape(t.releaseMediaTitle)}">${(await Promise.all(['campaign', 'manager-032', 'mindmap-032', 'journal-032', 'progress-032', 'pdf-032'].filter(id => media.some(item => item.id === id)).map(id => figure(id, locale)))).join('')}</div>
   </section>
   <section class="section shell" id="install">${heading(t.installLabel, t.installTitle)}<div class="section-copy"><p>${t.installCopy}</p><p class="requirements-line">${t.requirement}</p></div>
-    ${steps(t.steps)}<div class="quick-links platform-downloads">${platformDownloads.map(([label, url]) => link(url, label + " ↓", "button button-secondary")).join('')}</div><div class="install-actions">${link(download, t.download, 'button button-primary')}<div class="runner-guides"><span>${escape(t.runnerGuide)}</span><div class="quick-links">${t.runnerGuides.map(([name, page]) => link(doc(page.replace(/\.md$/, '')), name + ' ↗')).join('')}</div></div></div>
+    ${downloads(locale)}${steps(t.steps)}<div class="install-actions">${link(release, t.notes + ' ↗', 'button button-secondary')}<div class="runner-guides"><span>${escape(t.runnerGuide)}</span><div class="quick-links">${t.runnerGuides.map(([name, page]) => link(doc(page.replace(/\.md$/, '')), name + ' ↗')).join('')}</div></div></div>
     <aside class="hosting-note"><h3>${t.localTitle}</h3><p>${t.localCopy}</p>${link(doc('deployment'), t.deployment + ' ↗', 'text-link')}</aside>
     <div class="install-layout"><div class="install-copy"><p class="section-label">${t.sourceLabel}</p><h3>${t.sourceTitle}</h3><p>${t.sourceCopy}</p></div>
       <div class="terminal"><div class="terminal-header"><span>${t.sourceHeader}</span><button type="button" data-copy="source">${t.copy}</button></div>
@@ -153,7 +155,7 @@ for (const [locale, t] of Object.entries(locales)) {
   </section>
   <section class="section shell" id="questions">${heading(t.faqLabel, t.faqTitle)}<div class="faq-list">${t.faq.map(([q, a]) => `<details><summary>${escape(q)}</summary><p>${escape(a)}</p></details>`).join('')}</div></section>
   <section class="section shell" id="contribute">${heading(t.contributeLabel, t.contributeTitle)}<div class="contribute-layout"><p class="contribution-copy">${t.contributeCopy}</p><div class="resource-card">${link(file('CONTRIBUTING'), t.contribute + ' ↗')}${link(docs, t.documentation + ' ↗')}${link(project + '/issues', t.issues + ' ↗')}${link(file('SECURITY'), t.security + ' ↗')}</div></div></section>
-  <section class="final-cta shell"><span class="hero-icon">${logo}</span><div><p class="section-label">${t.finalLabel}</p><h2>${t.finalTitle}</h2></div>${link(download, t.download, 'button button-primary')}</section>
+  <section class="final-cta shell"><span class="hero-icon">${logo}</span><div><p class="section-label">${t.finalLabel}</p><h2>${t.finalTitle}</h2></div>${link('#install', t.download, 'button button-primary')}</section>
 </main>
 <footer class="site-footer"><div class="shell footer-inner"><div><a class="brand footer-brand" href="#top">Gravewright</a><p>${t.footer}</p></div><p>${publicVersion} · ${link(file('LICENSING'), locale === 'en' ? 'GPL-3.0-only + module permission' : 'GPL-3.0-only + permissão para módulos')}</p>${link('#top', t.top + ' ↑')}</div></footer>
 <div class="toast" role="status" aria-live="polite" data-toast></div>

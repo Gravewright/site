@@ -25,9 +25,16 @@ A release traz doze tipos de mapas procedurais, recursos opcionais, entradas ext
 
 O vídeo novo mostra o Map Builder real da 0.4.0: masmorra, entrada, luzes, Objeto Inteligente, água na floresta e desfazer/refazer. Há legendas e transcrições nos dois idiomas. As imagens antigas preservam sua versão e procedência em [mídias](assets/demo/README.md).
 
-## Novidades da 0.3.3
+## Guias atuais e recursos preservados
 
-Baixe a [release 0.3.3 publicada](https://github.com/Gravewright/gravewright/releases/tag/v0.3.3), seu [ZIP portátil](https://github.com/Gravewright/gravewright/releases/download/v0.3.3/Gravewright-0.3.3-django.zip) e o [checksum SHA-256](https://github.com/Gravewright/gravewright/releases/download/v0.3.3/Gravewright-0.3.3-django.zip.sha256). Consulte [atualização e recuperação](docs/pt-BR/upgrading.html) para as três migrações desde a 0.3.2 e o caso das instalações que informam a antiga numeração incorreta 3.0.1.
+A página inicial oferece botões diretos para **Windows**, **macOS Apple Silicon**,
+**macOS Intel**, **Linux** e **Código-fonte**, tanto no início quanto na seção de
+instalação. Os ZIPs nativos contêm a aplicação completa e o launcher gráfico
+correspondente. O ZIP de código-fonte contém os instaladores de terminal e também
+é usado pelo atualizador gerenciado. A página da release fornece os checksums de
+todos os pacotes.
+
+A referência da 0.4.0 também cobre os fluxos introduzidos nas versões anteriores:
 
 - [Cenas](wiki/pt-BR/scenes.html): criação de mapas vazios com nome, cor, dimensões e opção de grid, além de ativação para todos ou para jogadores selecionados com bolinhas nas cores de identificação.
 - [Controles da mesa](wiki/pt-BR/tabletop.html): ponteiros na cor do ping de cada participante, opções de exibir ou compartilhar ponteiros, atalhos configuráveis e títulos nas medições locais.
@@ -36,11 +43,11 @@ Baixe a [release 0.3.3 publicada](https://github.com/Gravewright/gravewright/rel
 - [Objetos Inteligentes](wiki/pt-BR/smart-objects.html): comportamentos em imagens enviadas, áreas circulares de ativação e parâmetros de shaders com valores fixos ou variáveis tipadas. O [exemplo completo do nó de shader](docs/pt-BR/example-blueprint-nodes.html) exige a 0.3.3.
 - [Ensaio como jogador](docs/pt-BR/map-builder.html): teste movimento, visão, interação e eventos de área em um mapa separado. Os testes de comportamento revertem alterações sem modificar a cena real; não simulam regras de sistemas nem avançam temporizadores.
 
-A área `#release` da página inicial apresenta a versão atual e aponta para seus guias locais. Os fluxos de [gestão de campanha](docs/pt-BR/campaign-management.html), [mapas mentais](docs/pt-BR/mindmaps.html), [relógios](docs/pt-BR/clocks.html), [pistas](docs/pt-BR/clues.html), [diários](docs/pt-BR/journals.html), [PDF System](docs/pt-BR/pdf-system.html) e [Universal VTT vinculado](docs/pt-BR/universal-vtt.html), introduzidos na 0.3.2, continuam documentados. `manager-032`, `mindmap-032`, `journal-032`, `progress-032` e `pdf-032` identificam mídias preservadas da aplicação 0.3.2 em `content/media.json`; não são capturas dos controles novos da 0.3.3. A identidade de VTT universal e os exemplos opcionais de sistemas são preservados.
+A área `#release` da página inicial apresenta a versão atual e aponta para seus guias locais. Os fluxos de [gestão de campanha](docs/pt-BR/campaign-management.html), [mapas mentais](docs/pt-BR/mindmaps.html), [relógios](docs/pt-BR/clocks.html), [pistas](docs/pt-BR/clues.html), [diários](docs/pt-BR/journals.html), [PDF System](docs/pt-BR/pdf-system.html) e [Universal VTT vinculado](docs/pt-BR/universal-vtt.html), introduzidos na 0.3.2, continuam documentados. `manager-032`, `mindmap-032`, `journal-032`, `progress-032` e `pdf-032` identificam mídias preservadas da aplicação 0.3.2 em `content/media.json`; são capturas históricas, não imagens da interface 0.4.0. A identidade de VTT universal e os exemplos opcionais de sistemas são preservados.
 
 ## Destaque do Map Builder e mídias históricas
 
-A seção `#map-builder` aparece logo após a apresentação e é o destino do botão secundário e do primeiro item de navegação. Ela mostra a construção do mapa, as conexões entre nodes de Objetos Inteligentes e a geração de uma cena exclusiva do mestre. Atualizar a cena vinculada e ativá-la para os jogadores são ações separadas. Os links apontam para os guias de [Map Builder](https://github.com/Gravewright/gravewright/blob/main/docs/pt-BR/map-builder.md) e [Universal VTT](https://github.com/Gravewright/gravewright/blob/main/docs/pt-BR/universal-vtt.md).
+A seção `#map-builder` aparece logo após a apresentação e é o destino do botão secundário e do primeiro item de navegação. Ela mostra a construção do mapa, as conexões entre nodes de Objetos Inteligentes e a geração de uma cena exclusiva do mestre. Atualizar a cena vinculada e ativá-la para os jogadores são ações separadas. Os links apontam para os guias de [Map Builder](docs/pt-BR/map-builder.html) e [Universal VTT](docs/pt-BR/universal-vtt.html).
 
 As mídias preservadas mostram a aplicação 0.3.2 publicada, com campanhas fictícias descartáveis. `content/media.json` registra as dimensões reais, o idioma da interface, as legendas e o enquadramento de cada arquivo; o link abre a imagem completa. As capturas anteriores do Builder 0.3.0 e outras mídias históricas preservam seus arquivos e suas versões. Um novo download público não altera a procedência de uma imagem antiga.
 
@@ -52,7 +59,7 @@ O site inclui a wiki de produto em [`wiki/pt-BR/index.html`](wiki/pt-BR/index.ht
 
 Os procedimentos do produto ficam em `content/wiki.mjs`; os fluxos de IA, em `content/ai-guides.mjs`. `content/wiki-media.json` associa capturas reais da aplicação aos artigos relevantes, com legenda, texto alternativo, versão e procedência. As miniaturas abrem a imagem completa. As capturas podem usar a interface em inglês com legendas em português; as legendas identificam o idioma da interface. Imagens históricas mantêm a versão original. Leia a [procedência das capturas](assets/wiki/README.md) antes de substituí-las.
 
-O Markdown técnico completo é uma cópia versionada dos guias públicos do projeto, sem depender do GitHub durante a leitura. Escolha um checkout separado do host no commit publicado da `v0.4.0`, **2a18f707683b81029265c9538f910e6f0169bb8c**. Na raiz do site, confira esse checkout e sincronize seus guias confirmados no Git:
+O Markdown técnico completo é uma cópia versionada dos guias públicos do projeto, sem depender do GitHub durante a leitura. Escolha explicitamente um checkout do host na revisão documentada da 0.4.0, **65c046944adc290a13d8fad664024ec2ecc83e19**. Na raiz do site, confira esse checkout e sincronize seus guias confirmados no Git:
 
 ```sh
 git -C /caminho/para/gravewright rev-parse HEAD
@@ -64,7 +71,7 @@ A sincronização lê o HEAD confirmado no Git do checkout escolhido, sem incorp
 
 `content/reference/catalog.json` registra a revisão e a versão de origem. Os links de fonte apontam para essa revisão. `scripts/build-knowledge.mjs` renderiza a cópia com `scripts/markdown.mjs`, resolve links entre guias para os artigos locais e gera `knowledge-search.json`, o manifesto e o sitemap completo. Edite o Markdown no projeto principal primeiro, mantenha inglês e português alinhados e sincronize novamente. Revise os guias quando a versão pública mudar; a versão da cópia deve corresponder a `publicVersion`.
 
-A cópia da 0.4.0 contém **28 artigos de referência bilíngues (56 arquivos Markdown)** e cobre todos os guias públicos em inglês e português da lista permitida. Os procedimentos da wiki agora explicam ativação de módulos de compêndio, coleções de diários reutilizáveis, substituição de versão dos pacotes e retorno a versões anteriores, além dos fluxos existentes da mesa e do Builder. Propostas de direção de design ficam fora da referência pública; nenhum guia público estável foi omitido.
+A cópia da 0.4.0 contém **28 artigos de referência bilíngues (56 arquivos Markdown)** e cobre todos os guias públicos em inglês e português da lista permitida. Os 26 artigos bilíngues da wiki cobrem instalação gráfica, mapas procedurais, assistente do mestre com ComfyUI opcional, arte manual de portas, preparação de campanhas e ferramentas da mesa. Os nove guias de IA incluem um fluxo concreto de edição por MCP. Ativação de módulos de compêndio, coleções reutilizáveis, substituição de pacotes e retorno a versões anteriores continuam documentados. Propostas de direção de design ficam fora da referência pública; nenhum guia público estável foi omitido.
 
 Os bytes originais da cópia são preservados. Durante a renderização, `publicationCopy` alinha a redação histórica de empacotamento com a decisão atual do `AGENTS.md`: cada novo sistema de RPG é um único pacote instalável com interface, regras, recursos e traduções. Também atualiza a introdução anterior à publicação do Map Builder para descrever a revisão documentada. Revise essas adaptações editoriais explícitas ao sincronizar guias mais novos; assinaturas de APIs e avisos legais exatos são preservados.
 
@@ -94,7 +101,7 @@ O [mapa de capacidades de extensão](docs/pt-BR/tutorial-capability-map.html) in
 
 `content/tutorials.mjs` agrega os guias e pacotes autorais de `content/tutorial-*.mjs`. `scripts/build-examples.mjs` gera os projetos em `assets/tutorials/<project-id>/`, com o manifesto final na raiz de cada ZIP. O sistema completo combina fichas funcionais de ator/token, tipos originais de item/magia, iniciativa armazenada e três packs em um único sistema instalável. Idiomas são ativados globalmente e escolhidos por conta; módulos de navegador são ativados por campanha; apps Django exigem ativação explícita pelo dono. O guia de distribuição inclui assinador local e autoteste sintético; não cria chaves reais nem publica releases. Confira [licenças e procedência](THIRD_PARTY_NOTICES.md) antes de reutilizar um projeto.
 
-O snapshot dos contratos está versionado em `content/extension-contracts.json`, fixado no **Gravewright 0.4.0**, revisão **2a18f707683b81029265c9538f910e6f0169bb8c**. O SDK **1.0.0** e o contrato frontend **1.2.0** permanecem iguais. `npm run build` e o `npm test` normal usam fontes locais e esse snapshot; não procuram checkout pai do host, não buscam SDK remoto nem exigem repositório vizinho. Informar `GRAVEWRIGHT_SOURCE` ativa somente as verificações opcionais dependentes do host.
+O snapshot dos contratos está versionado em `content/extension-contracts.json`, fixado no **Gravewright 0.4.0**, revisão **65c046944adc290a13d8fad664024ec2ecc83e19**. O SDK **1.0.0** e o contrato frontend **1.2.0** permanecem iguais. `npm run build` e o `npm test` normal usam fontes locais e esse snapshot; não procuram checkout pai do host, não buscam SDK remoto nem exigem repositório vizinho. Informar `GRAVEWRIGHT_SOURCE` ativa somente as verificações opcionais dependentes do host.
 
 ### Atualizar explicitamente o snapshot dos contratos
 
@@ -102,14 +109,14 @@ Atualize esse snapshot ao mudar a revisão documentada do host ou seus contratos
 
 ```sh
 export GRAVEWRIGHT_SOURCE=/caminho/para/gravewright
-export GRAVEWRIGHT_REVISION=2a18f707683b81029265c9538f910e6f0169bb8c
+export GRAVEWRIGHT_REVISION=65c046944adc290a13d8fad664024ec2ecc83e19
 ```
 
 No PowerShell, defina as mesmas variáveis apenas no processo:
 
 ```powershell
 $env:GRAVEWRIGHT_SOURCE='C:/caminho/para/gravewright'
-$env:GRAVEWRIGHT_REVISION='2a18f707683b81029265c9538f910e6f0169bb8c'
+$env:GRAVEWRIGHT_REVISION='65c046944adc290a13d8fad664024ec2ecc83e19'
 ```
 
 Salve o JavaScript abaixo como `data/site-maintenance/update-extension-contracts.mjs` no checkout do host escolhido explicitamente, fora da pasta publicada do site. Troque explicitamente a revisão ao documentar outra release. Ele lê bytes confirmados no Git, evitando atribuir edições pendentes a um commit; grava somente o snapshot do site e não altera configuração global do Git:
@@ -221,9 +228,9 @@ git diff --check
 
 O `npm test` é definido pelo `package.json` deste site. `npm run check` e `npm run check:media` não geram os arquivos: execute o build antes ao validar alterações nos fontes. Confira os dois idiomas em telas de computador e celular; teste navegação, busca, downloads, imagens, avanço/legendas de vídeo e cópia de código. Essas verificações não comprovam integração nativa com o VTT nem publicação bem-sucedida.
 
-A verificação normal aceita placeholders; a completa exige todos os arquivos compartilhados e por idioma. As capturas atuais da 0.3.2 e a demonstração estão descritas em `content/media.json`, com nome final do vídeo, duração, faixas de legenda e transcrições. A demonstração universal anterior da 0.2.1 e a imagem do Builder 0.3.0 permanecem como fontes históricas. Os exemplos opcionais de ficha e compêndio DnD mantêm seus próprios rótulos de pacote e versão; eles não definem o suporte a regras do core. `durationSeconds` registra a duração real da edição final.
+A verificação normal aceita placeholders; a completa exige todos os arquivos compartilhados e por idioma. As capturas preservadas da 0.3.2 e a nova demonstração da 0.4.0 estão descritas em `content/media.json`, com nome final do vídeo, duração, faixas de legenda e transcrições. A demonstração universal anterior da 0.2.1 e a imagem do Builder 0.3.0 permanecem como fontes históricas. Os exemplos opcionais de ficha e compêndio DnD mantêm seus próprios rótulos de pacote e versão; eles não definem o suporte a regras do core. `durationSeconds` registra a duração real da edição final.
 
-As duas imagens do dragão foram preservadas: a capa ilustrada histórica do vídeo e a captura de mesa fornecida anteriormente (`assets/images/table-overview.webp`). A captura aparece em uma galeria secundária expansível, com miniatura visível, separada das capturas atuais da 0.3.2 e das mídias preservadas da 0.2.1. O compartilhamento de links usa a arte original do dragão com seus dizeres históricos; as capturas atuais da interface ficam na galeria. Nas próximas releases, atualize as demonstrações preservando o dragão como arte social. O mapa Moonfall Abbey e o retrato de Seraphina Vale foram gerados para a demonstração original e reutilizados no aplicativo. O PDF original de Seren Ashford permanece como fonte para o tutorial, em vez de aparecer na captura de ficha do site. Consulte as [fontes, prompts e hashes](assets/demo/README.md) e os [créditos das mídias](THIRD_PARTY_NOTICES.md). Depois de alterar os arquivos, confira reprodução, avanço do vídeo, legendas sincronizadas, textos alternativos e leitura no celular.
+As duas imagens do dragão foram preservadas: a capa ilustrada histórica do vídeo e a captura de mesa fornecida anteriormente (`assets/images/table-overview.webp`). A captura aparece em uma galeria secundária expansível, com miniatura visível, separada das capturas preservadas da 0.3.2 e das mídias preservadas da 0.2.1. O compartilhamento de links usa a arte original do dragão com seus dizeres históricos; as capturas atuais da interface ficam na galeria. Nas próximas releases, atualize as demonstrações preservando o dragão como arte social. O mapa Moonfall Abbey e o retrato de Seraphina Vale foram gerados para a demonstração original e reutilizados no aplicativo. O PDF original de Seren Ashford permanece como fonte para o tutorial, em vez de aparecer na captura de ficha do site. Consulte as [fontes, prompts e hashes](assets/demo/README.md) e os [créditos das mídias](THIRD_PARTY_NOTICES.md). Depois de alterar os arquivos, confira reprodução, avanço do vídeo, legendas sincronizadas, textos alternativos e leitura no celular.
 
 Licenciamento e atribuição do template estão em [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 

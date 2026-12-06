@@ -29,6 +29,8 @@
   <url><loc>https://gravewright.com/wiki/en/smart-objects.html</loc></url>
   <url><loc>https://gravewright.com/wiki/en/universal-vtt.html</loc></url>
   <url><loc>https://gravewright.com/wiki/en/backups-updates.html</loc></url>
+  <url><loc>https://gravewright.com/wiki/en/procedural-maps.html</loc></url>
+  <url><loc>https://gravewright.com/wiki/en/gm-assistant.html</loc></url>
   <url><loc>https://gravewright.com/docs/en/tutorial-index.html</loc></url>
   <url><loc>https://gravewright.com/docs/en/tutorial-first-module.html</loc></url>
   <url><loc>https://gravewright.com/docs/en/tutorial-capability-map.html</loc></url>
@@ -123,6 +125,7 @@
   <url><loc>https://gravewright.com/docs/en/ai-write-tests.html</loc></url>
   <url><loc>https://gravewright.com/docs/en/ai-translate-extension.html</loc></url>
   <url><loc>https://gravewright.com/docs/en/ai-contribute-core.html</loc></url>
+  <url><loc>https://gravewright.com/docs/en/ai-mcp-map.html</loc></url>
   <url><loc>https://gravewright.com/wiki/pt-BR/index.html</loc></url>
   <url><loc>https://gravewright.com/docs/pt-BR/index.html</loc></url>
   <url><loc>https://gravewright.com/docs/pt-BR/ai.html</loc></url>
@@ -150,6 +153,8 @@
   <url><loc>https://gravewright.com/wiki/pt-BR/smart-objects.html</loc></url>
   <url><loc>https://gravewright.com/wiki/pt-BR/universal-vtt.html</loc></url>
   <url><loc>https://gravewright.com/wiki/pt-BR/backups-updates.html</loc></url>
+  <url><loc>https://gravewright.com/wiki/pt-BR/procedural-maps.html</loc></url>
+  <url><loc>https://gravewright.com/wiki/pt-BR/gm-assistant.html</loc></url>
   <url><loc>https://gravewright.com/docs/pt-BR/tutorial-index.html</loc></url>
   <url><loc>https://gravewright.com/docs/pt-BR/tutorial-first-module.html</loc></url>
   <url><loc>https://gravewright.com/docs/pt-BR/tutorial-capability-map.html</loc></url>
@@ -244,4 +249,5 @@
   <url><loc>https://gravewright.com/docs/pt-BR/ai-write-tests.html</loc></url>
   <url><loc>https://gravewright.com/docs/pt-BR/ai-translate-extension.html</loc></url>
   <url><loc>https://gravewright.com/docs/pt-BR/ai-contribute-core.html</loc></url>
+  <url><loc>https://gravewright.com/docs/pt-BR/ai-mcp-map.html</loc></url>
 </urlset>

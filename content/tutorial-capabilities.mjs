@@ -101,6 +101,10 @@ Os quatro donos door/lever/torch/region, as conexões execution/data e os 49 nod
 
 O tutorial de [cenas](docs:tutorial-maps) mostra a API pública de camadas/objetos. Criar novos kinds ou portas do editor exige contribuição ao core e seus testes; a release 0.3.2 não promete uma API de plugin para registrar tipos arbitrários de nó.
 
+## Automação MCP na 0.4.0
+
+O [assistente MCP](docs:mcp) oferece ferramentas separadas para ler catálogos, validar/aplicar edições, testar Objetos Inteligentes e atualizar uma cena vinculada. Também usa workflows ComfyUI aprovados pelo operador. Isso não acrescenta métodos ao objeto api dos módulos nem permite registrar tipos de nó arbitrários. Para começar pela interface, veja [Assistente do mestre e ComfyUI](wiki:gm-assistant); para o gerador, veja [Mapas procedurais](wiki:procedural-maps). Preserve a revisão do projeto, a revisão da cena e os IDs de pedido de cada operação.
+
 ## Integrações de servidor e limites da release
 
 A [integração Django](docs:tutorial-server-integration) mostra Context.from_request, comandos públicos, rotas autenticadas/CSRF e sinais depois do commit. As fachadas Python api.actors/tokens/maps/journals/items/combat/cards/audio/compendiums/clocks/clues/mindmaps/resources/chat/dice/table/events têm assinaturas na [referência](docs:api#interface-python). O contexto carrega IDs, sem congelar permissões; cada serviço revalida acesso. Contas, administração, instalação e campanhas são adaptadores globais da aplicação, não métodos do api entregue a uma montagem: consulte [a referência de adaptadores](docs:api#adaptadores-de-conta-campanha-proprietario-e-modulos) para ferramentas do operador.
@@ -173,6 +177,10 @@ Domain events include actors.changed, tokens.changed, maps.changed, maps.layersC
 All four door/lever/torch/region owners, execution/data connections and 49 node.type values have [complete graphs, JSON and editor steps](docs:examples-blueprints). The [node catalog](docs:example-blueprint-nodes) explains targets, resources and effects. shaderControl requires host **0.3.3** and an existing shader; older recipes keep their stated minimum versions. Use native Test behavior/playtest before live application. These graphs are development documents, not a browser API for importing arbitrary JSON or a new manifest field.
 
 The [scene tutorial](docs:tutorial-maps) implements public layer/object operations. Adding new kinds or editor ports requires a core contribution and tests; 0.3.3 does not promise a plugin API for arbitrary node-type registration.
+
+## MCP automation in 0.4.0
+
+The [MCP assistant](docs:mcp) offers separate tools for reading catalogs, previewing/applying edits, testing Smart Objects and updating a linked scene. It also uses operator-approved ComfyUI workflows. This does not add methods to the module api object or enable registration of arbitrary node types. Start with [GM assistant and ComfyUI](wiki:gm-assistant) for the interface workflow and [Procedural maps](wiki:procedural-maps) for generation. Preserve the project revision, scene revision and operation request IDs.
 
 ## Server integrations and release boundaries
 

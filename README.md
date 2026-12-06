@@ -25,9 +25,15 @@ The release adds twelve procedural map types, optional features, exterior entran
 
 A new real 0.4.0 Map Builder video demonstrates dungeon generation, entrances and lights, Smart Object inspection, forest water coverage and undo/redo. Captions and transcripts are available in both languages. Retained screenshots keep their original version labels; see [media provenance](assets/demo/README.md).
 
-## What is new in 0.3.3
+## Current guides and retained features
 
-Download the published [0.3.3 release](https://github.com/Gravewright/gravewright/releases/tag/v0.3.3), its [portable ZIP](https://github.com/Gravewright/gravewright/releases/download/v0.3.3/Gravewright-0.3.3-django.zip) and [SHA-256 checksum](https://github.com/Gravewright/gravewright/releases/download/v0.3.3/Gravewright-0.3.3-django.zip.sha256). Review [upgrade and recovery](docs/en/upgrading.html) for the three migrations since 0.3.2 and the special case of installations reporting the earlier, incorrectly numbered 3.0.1 version.
+The homepage offers direct **Windows**, **macOS Apple Silicon**, **macOS Intel**,
+**Linux** and **Source code** download buttons in both the hero and installation
+section. Native ZIPs contain the full application and matching graphical launcher.
+The source ZIP contains the terminal installers and is also the managed updater
+artifact. The release page provides checksums for every package.
+
+The 0.4.0 reference also covers the workflows introduced in earlier releases:
 
 - [Scenes](wiki/en/scenes.html): create a blank map with a name, color, dimensions and grid choice, and activate scenes for everyone or selected players with identification-color dots.
 - [Tabletop controls](wiki/en/tabletop.html): share pointers in each participant's ping color, choose whether to display or share them, configure keyboard shortcuts and add titles to local measurements.
@@ -36,11 +42,11 @@ Download the published [0.3.3 release](https://github.com/Gravewright/gravewrigh
 - [Smart Objects](wiki/en/smart-objects.html): add behaviors to uploaded artwork, define circular activation areas and control shader parameters with fixed values or typed variables. The complete [shader node example](docs/en/example-blueprint-nodes.html) requires 0.3.3.
 - [Player rehearsal](docs/en/map-builder.html): test movement, vision, interaction and area events in a detached map. Behavior tests roll back changes without modifying the live scene; this does not simulate system-specific rules or advance timers.
 
-The home page’s `#release` area presents the current release and links to its local guides. The [campaign manager](docs/en/campaign-management.html), [mind maps](docs/en/mindmaps.html), [clocks](docs/en/clocks.html), [clues](docs/en/clues.html), [journals](docs/en/journals.html), [PDF System](docs/en/pdf-system.html) and linked [Universal VTT](docs/en/universal-vtt.html) workflows introduced in 0.3.2 remain documented. `manager-032`, `mindmap-032`, `journal-032`, `progress-032` and `pdf-032` identify retained 0.3.2 application media in `content/media.json`; they are not captures of the new 0.3.3 controls. The site keeps its universal VTT branding and its optional system examples.
+The home page’s `#release` area presents the current release and links to its local guides. The [campaign manager](docs/en/campaign-management.html), [mind maps](docs/en/mindmaps.html), [clocks](docs/en/clocks.html), [clues](docs/en/clues.html), [journals](docs/en/journals.html), [PDF System](docs/en/pdf-system.html) and linked [Universal VTT](docs/en/universal-vtt.html) workflows introduced in 0.3.2 remain documented. `manager-032`, `mindmap-032`, `journal-032`, `progress-032` and `pdf-032` identify retained 0.3.2 application media in `content/media.json`; they are historical captures, not images of the 0.4.0 interface. The site keeps its universal VTT branding and its optional system examples.
 
 ## Map Builder feature and historical media
 
-The `#map-builder` section appears immediately after the hero and is the target of its secondary action and the first navigation item. It presents building the map, connecting Smart Object nodes and generating a GM-only scene. Updating the linked scene and activating it for players are separate actions. Links lead to the [Map Builder](https://github.com/Gravewright/gravewright/blob/main/docs/en/map-builder.md) and [Universal VTT](https://github.com/Gravewright/gravewright/blob/main/docs/en/universal-vtt.md) guides.
+The `#map-builder` section appears immediately after the hero and is the target of its secondary action and the first navigation item. It presents building the map, connecting Smart Object nodes and generating a GM-only scene. Updating the linked scene and activating it for players are separate actions. Links lead to the [Map Builder](docs/en/map-builder.html) and [Universal VTT](docs/en/universal-vtt.html) guides.
 
 The retained feature media show the published 0.3.2 application using disposable fictional campaigns. `content/media.json` records each file’s actual dimensions, interface language, captions and framing; the image link opens its full size. Earlier 0.3.0 Builder captures and other historical media keep their original files and version labels. A new public download never changes the provenance of an old screenshot.
 
@@ -52,7 +58,7 @@ The site includes a product wiki at [`wiki/en/index.html`](wiki/en/index.html), 
 
 Product procedures live in `content/wiki.mjs`; AI workflows live in `content/ai-guides.mjs`. `content/wiki-media.json` maps real application screenshots to relevant articles, with captions, alternative text, version and provenance. Full-size images open from their thumbnails. Screenshots can use the English interface with Portuguese captions; their captions identify the interface language. Historical images retain their original version labels. Read [screenshot provenance](assets/wiki/README.md) before replacing them.
 
-The complete technical Markdown is a checked-in snapshot of the public project guides, rather than a runtime GitHub dependency. Select a separate host checkout at the released `v0.4.0` commit, **2a18f707683b81029265c9538f910e6f0169bb8c**. From the site root, verify that checkout and synchronize its committed guides:
+The complete technical Markdown is a checked-in snapshot of the public project guides, rather than a runtime GitHub dependency. Select an explicit host checkout at the documented 0.4.0 revision, **65c046944adc290a13d8fad664024ec2ecc83e19**. From the site root, verify that checkout and synchronize its committed guides:
 
 ```sh
 git -C /path/to/gravewright rev-parse HEAD
@@ -64,7 +70,7 @@ The sync command reads the selected checkout's committed HEAD, not pending edits
 
 `content/reference/catalog.json` records the source revision and version. Source links point to that revision. `scripts/build-knowledge.mjs` renders the snapshot with `scripts/markdown.mjs`, resolves documentation links to local articles, and generates `knowledge-search.json`, the knowledge manifest and the complete sitemap. Edit source Markdown in the main project first, keep English and Portuguese aligned, and sync again. Review copied guides whenever the public version changes; keep the snapshot version aligned with `publicVersion`.
 
-The 0.4.0 snapshot contains **28 bilingual reference articles (56 Markdown files)**, covering all published English and Portuguese guides in the allowlist. The wiki procedures now explain compendium-module activation, reusable journal collections, one-version package replacement and downgrade behavior, alongside the existing tabletop and Builder workflows. Design-direction proposals remain outside the public reference snapshot; no stable public guide is omitted.
+The 0.4.0 snapshot contains **28 bilingual reference articles (56 Markdown files)**, covering all published English and Portuguese guides in the allowlist. The 26 bilingual wiki articles cover graphical installation, procedural maps, the GM assistant with optional ComfyUI, manual door artwork, campaign preparation and tabletop tools. The nine AI guides include a concrete MCP editing workflow. Compendium-module activation, reusable journal collections, package replacement and downgrade behavior remain documented. Design-direction proposals remain outside the public reference snapshot; no stable public guide is omitted.
 
 The original snapshot bytes remain intact. During rendering, `publicationCopy` aligns historical module packaging wording with the current `AGENTS.md` decision: each new RPG system is one installable package containing its interface, rules, assets and translations. It also updates Map Builder's pre-publication introduction to describe the documented revision. Review these explicit editorial adaptations when syncing newer source guides; API signatures and exact legal notices are preserved.
 
@@ -94,22 +100,22 @@ The [extension capability map](docs/en/tutorial-capability-map.html) indexes **2
 
 `content/tutorials.mjs` aggregates the authored `content/tutorial-*.mjs` guides and packages. `scripts/build-examples.mjs` materializes the projects under `assets/tutorials/<project-id>/`, with the final manifest at each ZIP root. The complete system composes the existing working actor/token sheet with original item/spell types, stored initiative and three catalog packs in one system ZIP. Language packages activate globally and are selected per account; browser modules activate per campaign; Django packages require explicit owner activation. The distribution guide includes an offline signing helper and synthetic self-test; it does not generate production keys or publish releases. See [licenses and provenance](THIRD_PARTY_NOTICES.md) before reusing a project.
 
-The host contract snapshot is committed in `content/extension-contracts.json`, pinned to **Gravewright 0.4.0**, revision **2a18f707683b81029265c9538f910e6f0169bb8c**. SDK **1.0.0** and frontend contract **1.2.0** remain unchanged. `npm run build` and ordinary `npm test` consume local source and this snapshot; they do not discover a parent host checkout, fetch a remote SDK or require a neighboring repository. Providing `GRAVEWRIGHT_SOURCE` opts into host-dependent integration checks only.
+The host contract snapshot is committed in `content/extension-contracts.json`, pinned to **Gravewright 0.4.0**, revision **65c046944adc290a13d8fad664024ec2ecc83e19**. SDK **1.0.0** and frontend contract **1.2.0** remain unchanged. `npm run build` and ordinary `npm test` consume local source and this snapshot; they do not discover a parent host checkout, fetch a remote SDK or require a neighboring repository. Providing `GRAVEWRIGHT_SOURCE` opts into host-dependent integration checks only.
 
 ### Refresh the extension contract snapshot explicitly
 
-Refresh this snapshot when changing the documented host revision or its public contracts, not when changing copy or screenshots. Use a separate, explicitly selected host checkout at the intended released revision. Review its public API changes and preserve each example's declared host compatibility. In POSIX set:
+Refresh this snapshot when changing the documented host revision or its public contracts, not when changing copy or screenshots. Use a separate, explicitly selected host checkout at the intended documented revision. Documentation corrections may follow a release without changing its tag or binaries. Review its public API changes and preserve each example's declared host compatibility. In POSIX set:
 
 ```sh
 export GRAVEWRIGHT_SOURCE=/path/to/gravewright
-export GRAVEWRIGHT_REVISION=2a18f707683b81029265c9538f910e6f0169bb8c
+export GRAVEWRIGHT_REVISION=65c046944adc290a13d8fad664024ec2ecc83e19
 ```
 
 In PowerShell set the same process-local variables:
 
 ```powershell
 $env:GRAVEWRIGHT_SOURCE='C:/path/to/gravewright'
-$env:GRAVEWRIGHT_REVISION='2a18f707683b81029265c9538f910e6f0169bb8c'
+$env:GRAVEWRIGHT_REVISION='65c046944adc290a13d8fad664024ec2ecc83e19'
 ```
 
 Save the following JavaScript as `data/site-maintenance/update-extension-contracts.mjs` inside the explicitly selected host checkout, outside the published site directory. Replace the revision explicitly when documenting another release. It reads committed bytes rather than attributing pending host edits to a commit, writes only the site contract snapshot and does not change global Git configuration:

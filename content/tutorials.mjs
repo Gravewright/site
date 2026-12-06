@@ -38,6 +38,10 @@ Consulte o [mapa completo de capacidades](docs:tutorial-capability-map) para loc
 
 Comece pelo primeiro tutorial se ainda não instalou um módulo próprio. Os casos acima são pontos de entrada. O catálogo completo abaixo também ensina personagens, itens, cenas, tokens, combate, cartas, áudio, chat/dados, missões, tabelas de rolagem, arquivos, armazenamento, tradução, janelas e servidor. Cada página mostra arquivos necessários, o que mudar, instalação, ativação e resultado a conferir. Use campanha de desenvolvimento e conteúdo original.
 
+## Referência atual e versões dos exemplos
+
+A referência deste site acompanha o Gravewright **0.4.0**. Os ZIPs didáticos abaixo preservam a versão de host declarada no próprio tutorial; não foram renumerados para afirmar suporte novo sem teste. Na 0.4.0, instalar outra versão de um pacote substitui a versão instalada e move as mesas para ela, preservando dados e escolhas de montagem; confira [Sistemas e módulos](docs:modules). Para preparar o host atual, use o [launcher gráfico](docs:launcher). Para mapas procedurais e assistência MCP/ComfyUI, veja [Mapas procedurais](wiki:procedural-maps) e [Assistente do mestre](wiki:gm-assistant). Esses fluxos nativos não são novos campos de manifesto ou APIs de plugin.
+
 ## Todos os projetos e suas receitas
 
 ${catalog}
@@ -84,6 +88,10 @@ Use the [complete capability map](docs:tutorial-capability-map) to locate every 
 | Content shipped with my system | [How to include compendiums in a system](docs:tutorial-system-compendiums) | Install one ZIP with a system, JSON files and three original packs |
 
 Start with the first tutorial if you have never installed your own module. The table above supplies entry points. The full catalog below also covers actors, items, scenes, tokens, combat, cards, audio, chat/dice, quests, roll tables, files, persistence, translation, windows and server code. Every guide provides files, adaptation points, installation, activation and observable results. Use a development campaign and original content.
+
+## Current reference and example versions
+
+This site’s reference targets Gravewright **0.4.0**. The teaching ZIPs below retain the host version declared by their tutorial; they are not relabeled to imply untested new support. On 0.4.0, installing another package version replaces the installed one and moves tables to it while preserving data and mount choices; see [Systems and modules](docs:modules). Prepare a current host with the [graphical launcher](docs:launcher). For procedural maps and MCP/ComfyUI assistance, see [Procedural maps](wiki:procedural-maps) and [GM assistant](wiki:gm-assistant). These native workflows do not introduce new manifest fields or plugin APIs.
 
 ## Every project and its recipes
 
