@@ -52,7 +52,7 @@ The site includes a product wiki at [`wiki/en/index.html`](wiki/en/index.html), 
 
 Product procedures live in `content/wiki.mjs`; AI workflows live in `content/ai-guides.mjs`. `content/wiki-media.json` maps real application screenshots to relevant articles, with captions, alternative text, version and provenance. Full-size images open from their thumbnails. Screenshots can use the English interface with Portuguese captions; their captions identify the interface language. Historical images retain their original version labels. Read [screenshot provenance](assets/wiki/README.md) before replacing them.
 
-The complete technical Markdown is a checked-in snapshot of the public project guides, rather than a runtime GitHub dependency. Select a separate host checkout at the released `v0.4.0` commit, **7c099cda41b0cbcb388a5371af9611a18e795212**. From the site root, verify that checkout and synchronize its committed guides:
+The complete technical Markdown is a checked-in snapshot of the public project guides, rather than a runtime GitHub dependency. Select a separate host checkout at the released `v0.4.0` commit, **2a18f707683b81029265c9538f910e6f0169bb8c**. From the site root, verify that checkout and synchronize its committed guides:
 
 ```sh
 git -C /path/to/gravewright rev-parse HEAD
@@ -94,7 +94,7 @@ The [extension capability map](docs/en/tutorial-capability-map.html) indexes **2
 
 `content/tutorials.mjs` aggregates the authored `content/tutorial-*.mjs` guides and packages. `scripts/build-examples.mjs` materializes the projects under `assets/tutorials/<project-id>/`, with the final manifest at each ZIP root. The complete system composes the existing working actor/token sheet with original item/spell types, stored initiative and three catalog packs in one system ZIP. Language packages activate globally and are selected per account; browser modules activate per campaign; Django packages require explicit owner activation. The distribution guide includes an offline signing helper and synthetic self-test; it does not generate production keys or publish releases. See [licenses and provenance](THIRD_PARTY_NOTICES.md) before reusing a project.
 
-The host contract snapshot is committed in `content/extension-contracts.json`, pinned to **Gravewright 0.4.0**, revision **7c099cda41b0cbcb388a5371af9611a18e795212**. SDK **1.0.0** and frontend contract **1.2.0** remain unchanged. `npm run build` and ordinary `npm test` consume local source and this snapshot; they do not discover a parent host checkout, fetch a remote SDK or require a neighboring repository. Providing `GRAVEWRIGHT_SOURCE` opts into host-dependent integration checks only.
+The host contract snapshot is committed in `content/extension-contracts.json`, pinned to **Gravewright 0.4.0**, revision **2a18f707683b81029265c9538f910e6f0169bb8c**. SDK **1.0.0** and frontend contract **1.2.0** remain unchanged. `npm run build` and ordinary `npm test` consume local source and this snapshot; they do not discover a parent host checkout, fetch a remote SDK or require a neighboring repository. Providing `GRAVEWRIGHT_SOURCE` opts into host-dependent integration checks only.
 
 ### Refresh the extension contract snapshot explicitly
 
@@ -102,14 +102,14 @@ Refresh this snapshot when changing the documented host revision or its public c
 
 ```sh
 export GRAVEWRIGHT_SOURCE=/path/to/gravewright
-export GRAVEWRIGHT_REVISION=7c099cda41b0cbcb388a5371af9611a18e795212
+export GRAVEWRIGHT_REVISION=2a18f707683b81029265c9538f910e6f0169bb8c
 ```
 
 In PowerShell set the same process-local variables:
 
 ```powershell
 $env:GRAVEWRIGHT_SOURCE='C:/path/to/gravewright'
-$env:GRAVEWRIGHT_REVISION='7c099cda41b0cbcb388a5371af9611a18e795212'
+$env:GRAVEWRIGHT_REVISION='2a18f707683b81029265c9538f910e6f0169bb8c'
 ```
 
 Save the following JavaScript as `data/site-maintenance/update-extension-contracts.mjs` inside the explicitly selected host checkout, outside the published site directory. Replace the revision explicitly when documenting another release. It reads committed bytes rather than attributing pending host edits to a commit, writes only the site contract snapshot and does not change global Git configuration:

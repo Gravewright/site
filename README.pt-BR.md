@@ -52,7 +52,7 @@ O site inclui a wiki de produto em [`wiki/pt-BR/index.html`](wiki/pt-BR/index.ht
 
 Os procedimentos do produto ficam em `content/wiki.mjs`; os fluxos de IA, em `content/ai-guides.mjs`. `content/wiki-media.json` associa capturas reais da aplicação aos artigos relevantes, com legenda, texto alternativo, versão e procedência. As miniaturas abrem a imagem completa. As capturas podem usar a interface em inglês com legendas em português; as legendas identificam o idioma da interface. Imagens históricas mantêm a versão original. Leia a [procedência das capturas](assets/wiki/README.md) antes de substituí-las.
 
-O Markdown técnico completo é uma cópia versionada dos guias públicos do projeto, sem depender do GitHub durante a leitura. Escolha um checkout separado do host no commit publicado da `v0.4.0`, **7c099cda41b0cbcb388a5371af9611a18e795212**. Na raiz do site, confira esse checkout e sincronize seus guias confirmados no Git:
+O Markdown técnico completo é uma cópia versionada dos guias públicos do projeto, sem depender do GitHub durante a leitura. Escolha um checkout separado do host no commit publicado da `v0.4.0`, **2a18f707683b81029265c9538f910e6f0169bb8c**. Na raiz do site, confira esse checkout e sincronize seus guias confirmados no Git:
 
 ```sh
 git -C /caminho/para/gravewright rev-parse HEAD
@@ -94,7 +94,7 @@ O [mapa de capacidades de extensão](docs/pt-BR/tutorial-capability-map.html) in
 
 `content/tutorials.mjs` agrega os guias e pacotes autorais de `content/tutorial-*.mjs`. `scripts/build-examples.mjs` gera os projetos em `assets/tutorials/<project-id>/`, com o manifesto final na raiz de cada ZIP. O sistema completo combina fichas funcionais de ator/token, tipos originais de item/magia, iniciativa armazenada e três packs em um único sistema instalável. Idiomas são ativados globalmente e escolhidos por conta; módulos de navegador são ativados por campanha; apps Django exigem ativação explícita pelo dono. O guia de distribuição inclui assinador local e autoteste sintético; não cria chaves reais nem publica releases. Confira [licenças e procedência](THIRD_PARTY_NOTICES.md) antes de reutilizar um projeto.
 
-O snapshot dos contratos está versionado em `content/extension-contracts.json`, fixado no **Gravewright 0.4.0**, revisão **7c099cda41b0cbcb388a5371af9611a18e795212**. O SDK **1.0.0** e o contrato frontend **1.2.0** permanecem iguais. `npm run build` e o `npm test` normal usam fontes locais e esse snapshot; não procuram checkout pai do host, não buscam SDK remoto nem exigem repositório vizinho. Informar `GRAVEWRIGHT_SOURCE` ativa somente as verificações opcionais dependentes do host.
+O snapshot dos contratos está versionado em `content/extension-contracts.json`, fixado no **Gravewright 0.4.0**, revisão **2a18f707683b81029265c9538f910e6f0169bb8c**. O SDK **1.0.0** e o contrato frontend **1.2.0** permanecem iguais. `npm run build` e o `npm test` normal usam fontes locais e esse snapshot; não procuram checkout pai do host, não buscam SDK remoto nem exigem repositório vizinho. Informar `GRAVEWRIGHT_SOURCE` ativa somente as verificações opcionais dependentes do host.
 
 ### Atualizar explicitamente o snapshot dos contratos
 
@@ -102,14 +102,14 @@ Atualize esse snapshot ao mudar a revisão documentada do host ou seus contratos
 
 ```sh
 export GRAVEWRIGHT_SOURCE=/caminho/para/gravewright
-export GRAVEWRIGHT_REVISION=7c099cda41b0cbcb388a5371af9611a18e795212
+export GRAVEWRIGHT_REVISION=2a18f707683b81029265c9538f910e6f0169bb8c
 ```
 
 No PowerShell, defina as mesmas variáveis apenas no processo:
 
 ```powershell
 $env:GRAVEWRIGHT_SOURCE='C:/caminho/para/gravewright'
-$env:GRAVEWRIGHT_REVISION='7c099cda41b0cbcb388a5371af9611a18e795212'
+$env:GRAVEWRIGHT_REVISION='2a18f707683b81029265c9538f910e6f0169bb8c'
 ```
 
 Salve o JavaScript abaixo como `data/site-maintenance/update-extension-contracts.mjs` no checkout do host escolhido explicitamente, fora da pasta publicada do site. Troque explicitamente a revisão ao documentar outra release. Ele lê bytes confirmados no Git, evitando atribuir edições pendentes a um commit; grava somente o snapshot do site e não altera configuração global do Git:
