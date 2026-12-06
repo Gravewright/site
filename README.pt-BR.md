@@ -27,9 +27,9 @@ O vídeo novo mostra o Map Builder real da 0.4.0: masmorra, entrada, luzes, Obje
 
 ## Guias atuais e recursos preservados
 
-A página inicial oferece botões diretos para **Windows**, **macOS Apple Silicon**,
-**macOS Intel**, **Linux** e **Código-fonte**, tanto no início quanto na seção de
-instalação. Os ZIPs nativos contêm a aplicação completa e o launcher gráfico
+A página inicial organiza os downloads em quatro blocos: **Windows**, **macOS**,
+**Linux** e **Código-fonte**, tanto no início quanto na seção de instalação.
+O bloco do macOS oferece botões separados para **Apple Silicon** e **Intel**. Os ZIPs nativos contêm a aplicação completa e o launcher gráfico
 correspondente. O ZIP de código-fonte contém os instaladores de terminal e também
 é usado pelo atualizador gerenciado. A página da release fornece os checksums de
 todos os pacotes.
@@ -47,9 +47,11 @@ A área `#release` da página inicial apresenta a versão atual e aponta para se
 
 ## Destaque do Map Builder e mídias históricas
 
-A seção `#map-builder` aparece logo após a apresentação e é o destino do botão secundário e do primeiro item de navegação. Ela mostra a construção do mapa, as conexões entre nodes de Objetos Inteligentes e a geração de uma cena exclusiva do mestre. Atualizar a cena vinculada e ativá-la para os jogadores são ações separadas. Os links apontam para os guias de [Map Builder](docs/pt-BR/map-builder.html) e [Universal VTT](docs/pt-BR/universal-vtt.html).
+A captura atual da mesa aparece logo após a apresentação. A seção `#map-builder` vem em seguida e é o destino do botão secundário e do primeiro item de navegação. Ela mostra a construção do mapa, as conexões entre nodes de Objetos Inteligentes e a geração de uma cena exclusiva do mestre. Atualizar a cena vinculada e ativá-la para os jogadores são ações separadas. Os links apontam para os guias de [Map Builder](docs/pt-BR/map-builder.html) e [Universal VTT](docs/pt-BR/universal-vtt.html).
 
-As mídias preservadas mostram a aplicação 0.3.2 publicada, com campanhas fictícias descartáveis. `content/media.json` registra as dimensões reais, o idioma da interface, as legendas e o enquadramento de cada arquivo; o link abre a imagem completa. As capturas anteriores do Builder 0.3.0 e outras mídias históricas preservam seus arquivos e suas versões. Um novo download público não altera a procedência de uma imagem antiga.
+As capturas de destaque da mesa, do Map Builder e do painel de campanhas mostram a interface 0.4.0, com campanhas fictícias descartáveis. As capturas anteriores da 0.3.2 ficam em um arquivo visual recolhido e identificado como histórico. `content/media.json` registra as dimensões reais, o idioma da interface, as legendas e o enquadramento de cada arquivo; o link abre a imagem completa. As capturas anteriores do Builder 0.3.0 e outras mídias históricas preservam seus arquivos e suas versões. Um novo download público não altera a procedência de uma imagem antiga.
+
+O build inclui hashes de conteúdo nas URLs de CSS e JavaScript em todas as páginas. Assim, quem retorna ao site recebe os estilos e scripts correspondentes ao HTML publicado.
 
 A alternativa de código-fonte é um único ZIP para os três sistemas: `Install Windows.bat`, `Install Linux.sh` e `Install macOS.command`. Os três guias de Runner vêm de `runnerGuides` nos textos por idioma.
 
@@ -228,7 +230,7 @@ git diff --check
 
 O `npm test` é definido pelo `package.json` deste site. `npm run check` e `npm run check:media` não geram os arquivos: execute o build antes ao validar alterações nos fontes. Confira os dois idiomas em telas de computador e celular; teste navegação, busca, downloads, imagens, avanço/legendas de vídeo e cópia de código. Essas verificações não comprovam integração nativa com o VTT nem publicação bem-sucedida.
 
-A verificação normal aceita placeholders; a completa exige todos os arquivos compartilhados e por idioma. As capturas preservadas da 0.3.2 e a nova demonstração da 0.4.0 estão descritas em `content/media.json`, com nome final do vídeo, duração, faixas de legenda e transcrições. A demonstração universal anterior da 0.2.1 e a imagem do Builder 0.3.0 permanecem como fontes históricas. Os exemplos opcionais de ficha e compêndio DnD mantêm seus próprios rótulos de pacote e versão; eles não definem o suporte a regras do core. `durationSeconds` registra a duração real da edição final.
+A verificação normal aceita placeholders; a completa exige todos os arquivos compartilhados e por idioma. As capturas atuais da 0.4.0, as históricas e a demonstração da 0.4.0 estão descritas em `content/media.json`, com nome final do vídeo, duração, faixas de legenda e transcrições. A demonstração universal anterior da 0.2.1 e a imagem do Builder 0.3.0 permanecem como fontes históricas. Os exemplos opcionais de ficha e compêndio DnD mantêm seus próprios rótulos de pacote e versão; eles não definem o suporte a regras do core. `durationSeconds` registra a duração real da edição final.
 
 As duas imagens do dragão foram preservadas: a capa ilustrada histórica do vídeo e a captura de mesa fornecida anteriormente (`assets/images/table-overview.webp`). A captura aparece em uma galeria secundária expansível, com miniatura visível, separada das capturas preservadas da 0.3.2 e das mídias preservadas da 0.2.1. O compartilhamento de links usa a arte original do dragão com seus dizeres históricos; as capturas atuais da interface ficam na galeria. Nas próximas releases, atualize as demonstrações preservando o dragão como arte social. O mapa Moonfall Abbey e o retrato de Seraphina Vale foram gerados para a demonstração original e reutilizados no aplicativo. O PDF original de Seren Ashford permanece como fonte para o tutorial, em vez de aparecer na captura de ficha do site. Consulte as [fontes, prompts e hashes](assets/demo/README.md) e os [créditos das mídias](THIRD_PARTY_NOTICES.md). Depois de alterar os arquivos, confira reprodução, avanço do vídeo, legendas sincronizadas, textos alternativos e leitura no celular.
 

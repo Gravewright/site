@@ -1,5 +1,40 @@
 # Demo media sources / Fontes das mídias de demonstração
 
+## Current 0.4.0 interface / Interface atual da 0.4.0
+
+The featured tabletop, Smart Object editor and campaign dashboard have fresh
+**1920 × 1080** screenshots in English and Brazilian Portuguese, captured on
+6 December 2026 from core `65c046944adc290a13d8fad664024ec2ecc83e19` with
+Chromium 151.0.7922.34. The tabletop shows the current labeled dock: Chat,
+Actors, Combat and Panels. The Builder shows a real door interaction connected
+to the Lantern Watch clock and Trail to the archive clue over a procedural
+map. The dashboard shows three fictional campaigns.
+
+These six `table-overview-040`, `map-builder-nodes-040` and
+`campaign-dashboard-040` WebP files (including `.pt-BR` variants) replace the
+featured 0.3.2 captures. They are lossless encodings of actual browser
+screenshots; decoded pixels were checked against the source PNGs. Native
+controls were used to pan the map and fit the graph. No CSS, DOM text, dock or
+other UI was replaced. The original approved Moonfall artwork is unchanged.
+A new disposable database/media/modules fixture was built with the current
+host; operator configuration, campaigns and installed packages were not used.
+The fixture's synthetic translation adapter activates the host catalogs via
+the normal package mechanism, without claiming a published Translator version.
+The isolated server was stopped after capture. See the [capture metadata,
+source-art hashes and validation](scripts/media-040-current-ui-provenance.json).
+
+A mesa, o editor de Objetos Inteligentes e o painel de campanhas agora têm
+capturas reais da **0.4.0**, em inglês e português brasileiro, a 1920 × 1080.
+O dock atual mostra Chat, Personagens, Combat e Painéis. O grafo conecta uma
+porta a um relógio e uma pista da campanha; o painel mostra três campanhas
+fictícias. Os seis arquivos WebP preservam os pixels dos prints originais.
+A interface não foi remontada nem alterada; só foram usados controles nativos.
+As artes Moonfall autorizadas permanecem intactas. O banco, as mídias, o módulo
+sintético de tradução e os caches eram isolados, sem dados reais. O servidor
+foi encerrado. As capturas antigas permanecem arquivadas com sua procedência.
+
+## 0.4.0 video / Vídeo da 0.4.0
+
 The main video now shows **Gravewright 0.4.0**: a continuous 54.64-second real
 Map Builder recording, captured on 6 December 2026 with Chromium 151.0.7922.34
 at 1920 × 1080. It demonstrates a dungeon with south entrance/stairs and lights,

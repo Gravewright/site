@@ -1,5 +1,6 @@
 // Generate complete HTML in both languages; no client-side translation or build dependencies.
 import { readFile, writeFile, access } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { resolve, dirname } from 'node:path';
 import { locales, project, release, download, commands, publicVersion, dndProject, dndRelease, swadeProject, swadeName, swadeVersion, swadeRelease, platformDownloads } from '../content/site.mjs';
@@ -17,7 +18,22 @@ const link = (url, text, cls = '') => `<a${cls ? ` class="${cls}"` : ''} href="$
 const heading = (label, title) => `<div class="section-heading"><p class="section-label">${escape(label)}</p><h2>${escape(title)}</h2></div>`;
 const cards = (items, cls = '') => `<div class="focus-grid ${cls}">${items.map(([title, copy]) => `<article><h3>${escape(title)}</h3><p>${escape(copy)}</p></article>`).join('')}</div>`;
 const steps = (items) => `<ol class="focus-grid beginner-grid setup-steps">${items.map(([title, copy], i) => `<li><span class="step-number">0${i + 1}</span><h3>${escape(title)}</h3><p>${escape(copy)}</p></li>`).join('')}</ol>`;
-const downloads = locale => `<div class="platform-downloads" role="group" aria-label="${locale === 'en' ? 'Download for your platform' : 'Baixar para sua plataforma'}">${platformDownloads.map(([label, url]) => link(url, (label === 'Source code' && locale === 'pt' ? 'Código-fonte' : label) + ' ↓', 'button button-secondary')).join('')}</div>`;
+function downloads(locale) {
+  const pt = locale === 'pt';
+  const icons = {
+    windows: '<path d="M3 4h8v7H3zm10 0h8v7h-8zM3 13h8v7H3zm10 0h8v7h-8z"/>',
+    mac: '<rect x="5" y="3" width="14" height="13" rx="2"/><path d="M2 20h20l-3-4H5z"/>',
+    linux: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3m6 0h4"/>',
+    source: '<path d="m8 6-6 6 6 6m8-12 6 6-6 6M14 3l-4 18"/>',
+  };
+  const groups = [
+    ['windows', 'Windows', pt ? 'Aplicativo para Windows x64' : 'Windows x64 application', [[0, 'Windows x64']]],
+    ['mac', 'macOS', pt ? 'Escolha o processador do Mac' : 'Choose your Mac processor', [[1, 'Apple Silicon'], [2, 'Intel']]],
+    ['linux', 'Linux', 'AppImage · x86_64', [[3, 'Linux x64']]],
+    ['source', pt ? 'Código-fonte' : 'Source code', pt ? 'ZIP com instaladores de terminal' : 'ZIP with terminal installers', [[4, pt ? 'Código-fonte' : 'Source code']]],
+  ];
+  return `<div class="platform-downloads" role="group" aria-label="${pt ? 'Downloads por plataforma' : 'Platform downloads'}">${groups.map(([id, title, detail, entries]) => `<article class="download-card"><div class="download-card-heading"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${icons[id]}</svg><h3>${escape(title)}</h3></div><p>${escape(detail)}</p><div class="download-card-actions">${entries.map(([index, label]) => `<a class="download-link" href="${escape(platformDownloads[index][1])}" aria-label="${escape((pt ? 'Baixar ' : 'Download ') + (id === 'mac' ? 'macOS · ' : '') + label)}"><span>${escape(label)}</span><span aria-hidden="true">↓</span></a>`).join('')}</div></article>`).join('')}</div>`;
+}
 
 async function figure(id, locale, hero = false) {
   const item = media.find(item => item.id === id);
@@ -91,20 +107,19 @@ for (const [locale, t] of Object.entries(locales)) {
   <section class="hero shell" id="top">
     <div class="hero-copy"><p class="eyebrow">${t.eyebrow}</p><div class="hero-brand"><span class="hero-icon">${logo}</span><h1>Gravewright</h1></div>
       <p class="hero-lead">${t.lead}</p><p class="hero-meta">${t.intro}</p>
-      ${downloads(locale)}
       <div class="hero-actions">${link('#map-builder', t.explore + ' →', 'text-link')}</div>
       <p class="download-hint">${t.downloadHint}</p><div class="quick-links">${link(release, t.notes + ' ↗')}${link(wiki, locale === 'en' ? 'Product wiki →' : 'Wiki do produto →')}${link(docs, locale === 'en' ? 'Developer docs →' : 'Docs para devs →')}</div>
       ${link('#extensions', t.systemHint, 'system-teaser')}
     </div>
-    <aside class="hero-panel" aria-label="${t.panelAria}"><div class="panel-topline"><span>${t.panelLabel}</span><span class="status"><i></i> Alpha</span></div>
-      <div class="platform-list">${t.pillars.map(([title, copy], i) => `<article><span>0${i+1}</span><div><h2>${title}</h2><p>${copy}</p></div></article>`).join('')}</div>
+    <aside class="hero-panel download-panel" id="downloads" aria-labelledby="downloads-title"><div class="download-panel-heading"><div><p class="section-label">Gravewright ${publicVersion} · Alpha</p><h2 id="downloads-title">${locale === 'pt' ? 'Escolha sua plataforma.' : 'Choose your platform.'}</h2></div><span class="download-free">${locale === 'pt' ? 'Grátis' : 'Free'}</span></div>
+      ${downloads(locale)}<p class="download-panel-note">${locale === 'pt' ? 'Os pacotes para desktop incluem o launcher e o VTT. Extraia a pasta completa para começar.' : 'Desktop packages include the launcher and VTT. Extract the complete folder to get started.'}</p>
     </aside>
   </section>
+  <div class="media-showcase shell current-tabletop">${await figure('table', locale, true)}</div>
   <section class="section shell builder-feature" id="map-builder">${heading(t.builderLabel, t.builderTitle)}
     <div class="section-copy"><p>${escape(t.builderCopy)}</p><div class="quick-links">${link(doc('map-builder'), t.builderGuide + ' ↗')}${link(doc('universal-vtt'), t.builderImportGuide + ' ↗')}</div></div>
     ${await figure('builder', locale)}${cards(t.builderSteps, 'beginner-grid')}
   </section>
-  <div class="media-showcase shell">${await figure('table', locale, true)}</div>
   <section class="knowledge-entry shell" id="knowledge" aria-label="${locale === 'en' ? 'Wiki and documentation' : 'Wiki e documentação'}"><div class="kb-cards">
     <a class="kb-card" href="${wiki}"><span class="kb-card-label">01 / ${locale === 'en' ? 'For your group' : 'Para o seu grupo'} ↗</span><h3>${locale === 'en' ? 'Learn the tabletop.' : 'Conheça a mesa.'}</h3><p>${locale === 'en' ? 'Installation, campaigns, maps and running a session. Step-by-step product guides with real screenshots.' : 'Instalação, campanhas, mapas e condução de sessões. Guias de produto com passo a passo e capturas reais.'}</p></a>
     <a class="kb-card" href="${docs}"><span class="kb-card-label">02 / ${locale === 'en' ? 'For developers' : 'Para desenvolvedores'} ↗</span><h3>${locale === 'en' ? 'Build on Gravewright.' : 'Crie para o Gravewright.'}</h3><p>${locale === 'en' ? 'Architecture, development setup, APIs, SDK, tests and distribution. The project reference, directly on the site.' : 'Arquitetura, ambiente de desenvolvimento, APIs, SDK, testes e distribuição. A referência do projeto dentro do site.'}</p></a>
@@ -119,7 +134,8 @@ for (const [locale, t] of Object.entries(locales)) {
   </section>
   <section class="section shell" id="release">${heading(t.releaseLabel, t.releaseTitle)}<div class="section-copy"><p>${t.releaseCopy}</p>${link(release, t.notes + ' ↗', 'text-link')}</div>${await figure('procedural-040', locale)}${cards(t.releaseFeatures, 'release-feature-grid')}
     <div class="quick-links release-guides">${t.releaseGuides.map(([label, page]) => link(doc(page), label + ' ↗')).join('')}</div>
-    <div class="release-media" role="group" aria-label="${escape(t.releaseMediaTitle)}">${(await Promise.all(['campaign', 'manager-032', 'mindmap-032', 'journal-032', 'progress-032', 'pdf-032'].filter(id => media.some(item => item.id === id)).map(id => figure(id, locale)))).join('')}</div>
+    ${await figure('campaign', locale)}
+    <details class="historical-media"><summary>${locale === 'pt' ? 'Arquivo visual · Interface de versões anteriores' : 'Visual archive · Earlier interface captures'}</summary><p>${locale === 'pt' ? 'Estas capturas da 0.3.2 documentam a evolução das ferramentas. A interface atual aparece nas imagens e no vídeo da 0.4.0 acima.' : 'These 0.3.2 captures document how the tools evolved. The current interface appears in the 0.4.0 images and video above.'}</p><div class="release-media">${(await Promise.all(['manager-032', 'mindmap-032', 'journal-032', 'progress-032', 'pdf-032'].filter(id => media.some(item => item.id === id)).map(id => figure(id, locale)))).join('')}</div></details>
   </section>
   <section class="section shell" id="install">${heading(t.installLabel, t.installTitle)}<div class="section-copy"><p>${t.installCopy}</p><p class="requirements-line">${t.requirement}</p></div>
     ${downloads(locale)}${steps(t.steps)}<div class="install-actions">${link(release, t.notes + ' ↗', 'button button-secondary')}<div class="runner-guides"><span>${escape(t.runnerGuide)}</span><div class="quick-links">${t.runnerGuides.map(([name, page]) => link(doc(page.replace(/\.md$/, '')), name + ' ↗')).join('')}</div></div></div>
@@ -166,3 +182,12 @@ for (const [locale, t] of Object.entries(locales)) {
 }
 await buildExamples(root);
 await buildKnowledge(root);
+
+// Content hashes give returning browsers a new URL when local CSS or JS changes.
+const versionedAssets = new Map(await Promise.all(['styles.css', 'knowledge.css', 'script.js', 'knowledge.js'].map(async path => [path, createHash('sha256').update(await readFile(resolve(root, path))).digest('hex').slice(0, 12)])));
+const manifest = JSON.parse(await readFile(resolve(root, 'content/knowledge-manifest.json'), 'utf8'));
+for (const path of ['index.html', 'pt-br.html', ...manifest.pages.map(page => page.path)]) {
+  const html = await readFile(resolve(root, path), 'utf8');
+  const versioned = html.replace(/((?:href|src)="(?:\.\.\/)*)(styles\.css|knowledge\.css|script\.js|knowledge\.js)"/g, (_, prefix, asset) => `${prefix}${asset}?v=${versionedAssets.get(asset)}"`);
+  await writeFile(resolve(root, path), versioned);
+}

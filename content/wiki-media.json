@@ -1,45 +1,45 @@
 [
   {
     "id": "campaigns",
-    "file": "assets/images/campaign-dashboard-032.webp",
+    "file": "assets/images/campaign-dashboard-040.webp",
     "width": 1920,
     "height": 1080,
     "alt": {
-      "en": "The real Gravewright 0.3.2 campaign dashboard displays Moonfall Vigil, The Wild Paths and Beyond the Mists with the original approved artwork. English interface.",
-      "pt": "O painel real de campanhas do Gravewright 0.3.2 exibe Moonfall Vigil, The Wild Paths e Beyond the Mists com as artes originais autorizadas. Interface em inglês."
+      "en": "The real Gravewright 0.4.0 campaign dashboard shows Moonfall Vigil, The Wild Paths and Beyond the Mists with original approved artwork. English interface.",
+      "pt": "O painel real de campanhas do Gravewright 0.4.0 mostra Moonfall Vigil, The Wild Paths e Beyond the Mists com a arte original autorizada. Interface em inglês."
     },
     "caption": {
-      "en": "The real Gravewright 0.3.2 campaign dashboard displays Moonfall Vigil, The Wild Paths and Beyond the Mists with the original approved artwork. English interface.",
-      "pt": "O painel real de campanhas do Gravewright 0.3.2 exibe Moonfall Vigil, The Wild Paths e Beyond the Mists com as artes originais autorizadas. Interface em inglês."
+      "en": "The real Gravewright 0.4.0 campaign dashboard shows Moonfall Vigil, The Wild Paths and Beyond the Mists with original approved artwork. English interface.",
+      "pt": "O painel real de campanhas do Gravewright 0.4.0 mostra Moonfall Vigil, The Wild Paths e Beyond the Mists com a arte original autorizada. Interface em inglês."
     },
     "articleSlugs": [
       "getting-started",
       "campaigns",
       "installation"
     ],
-    "version": "0.3.2",
-    "origin": "Real published Gravewright 0.3.2 interface; isolated fictional campaign; no UI composition."
+    "version": "0.4.0",
+    "origin": "Real Gravewright 0.4.0 interface from core 65c0469; isolated fictional campaign; native controls and lossless screenshot."
   },
   {
     "id": "tabletop",
-    "file": "assets/images/table-overview-032.webp",
+    "file": "assets/images/table-overview-040.webp",
     "width": 1920,
     "height": 1080,
     "alt": {
-      "en": "Gravewright 0.3.2 shows the original Moonfall Abbey map, three character tokens, transparent clock and clue indicators, Edit Scene and the new lower-dock shortcuts. English interface.",
-      "pt": "O Gravewright 0.3.2 mostra o mapa original Moonfall Abbey, três tokens de personagens, indicadores transparentes de relógio e pista, Editar Cena e os novos atalhos no dock inferior. Interface em inglês."
+      "en": "Gravewright 0.4.0 shows Moonfall Abbey, three character tokens, clock and clue indicators, and the current lower dock with Chat, Actors, Combat and Panels. English interface.",
+      "pt": "O Gravewright 0.4.0 mostra Moonfall Abbey, três tokens, indicadores de relógio e pista e o dock inferior atual com Chat, Personagens, Combat e Painéis. Interface em inglês."
     },
     "caption": {
-      "en": "Gravewright 0.3.2 shows the original Moonfall Abbey map, three character tokens, transparent clock and clue indicators, Edit Scene and the new lower-dock shortcuts. English interface.",
-      "pt": "O Gravewright 0.3.2 mostra o mapa original Moonfall Abbey, três tokens de personagens, indicadores transparentes de relógio e pista, Editar Cena e os novos atalhos no dock inferior. Interface em inglês."
+      "en": "Gravewright 0.4.0 shows Moonfall Abbey, three character tokens, clock and clue indicators, and the current lower dock with Chat, Actors, Combat and Panels. English interface.",
+      "pt": "O Gravewright 0.4.0 mostra Moonfall Abbey, três tokens, indicadores de relógio e pista e o dock inferior atual com Chat, Personagens, Combat e Painéis. Interface em inglês."
     },
     "articleSlugs": [
       "tabletop",
       "tokens",
       "universal-vtt"
     ],
-    "version": "0.3.2",
-    "origin": "Real published Gravewright 0.3.2 interface; isolated fictional campaign; no UI composition."
+    "version": "0.4.0",
+    "origin": "Real Gravewright 0.4.0 interface from core 65c0469; isolated fictional campaign; native controls and lossless screenshot."
   },
   {
     "id": "scenes",
@@ -250,42 +250,42 @@
   },
   {
     "id": "map-builder",
-    "file": "assets/images/map-builder-nodes-032.webp",
+    "file": "assets/images/map-builder-nodes-040.webp",
     "width": 1920,
     "height": 1080,
     "alt": {
-      "en": "A real Gravewright 0.3.2 Smart Object graph connects a gate interaction to Control clock, Control clue and Open mind map, at native 100% zoom. English interface.",
-      "pt": "Um grafo real de Objeto Inteligente do Gravewright 0.3.2 liga a interação no portão a Controlar relógio, Controlar pista e Abrir mapa mental, a 100% de zoom nativo. Interface em inglês."
+      "en": "The real Gravewright 0.4.0 Smart Object editor connects a door interaction to a campaign clock and clue, over a procedural dungeon with lights. English interface.",
+      "pt": "O editor real de Objeto Inteligente do Gravewright 0.4.0 conecta a interação de uma porta a um relógio e uma pista da campanha, sobre uma masmorra procedural com luzes. Interface em inglês."
     },
     "caption": {
-      "en": "A real Gravewright 0.3.2 Smart Object graph connects a gate interaction to Control clock, Control clue and Open mind map, at native 100% zoom. English interface.",
-      "pt": "Um grafo real de Objeto Inteligente do Gravewright 0.3.2 liga a interação no portão a Controlar relógio, Controlar pista e Abrir mapa mental, a 100% de zoom nativo. Interface em inglês."
+      "en": "The real Gravewright 0.4.0 Smart Object editor connects a door interaction to a campaign clock and clue, over a procedural dungeon with lights. English interface.",
+      "pt": "O editor real de Objeto Inteligente do Gravewright 0.4.0 conecta a interação de uma porta a um relógio e uma pista da campanha, sobre uma masmorra procedural com luzes. Interface em inglês."
     },
     "articleSlugs": [
       "map-builder"
     ],
-    "version": "0.3.2",
-    "origin": "Real published Gravewright 0.3.2 interface; isolated fictional campaign; no UI composition."
+    "version": "0.4.0",
+    "origin": "Real Gravewright 0.4.0 interface from core 65c0469; isolated fictional campaign; native controls and lossless screenshot."
   },
   {
     "id": "blueprints",
-    "file": "assets/images/map-builder-nodes-032.webp",
+    "file": "assets/images/map-builder-nodes-040.webp",
     "width": 1920,
     "height": 1080,
     "alt": {
-      "en": "A real Gravewright 0.3.2 Smart Object graph connects a gate interaction to Control clock, Control clue and Open mind map, at native 100% zoom. English interface.",
-      "pt": "Um grafo real de Objeto Inteligente do Gravewright 0.3.2 liga a interação no portão a Controlar relógio, Controlar pista e Abrir mapa mental, a 100% de zoom nativo. Interface em inglês."
+      "en": "The real Gravewright 0.4.0 Smart Object editor connects a door interaction to a campaign clock and clue, over a procedural dungeon with lights. English interface.",
+      "pt": "O editor real de Objeto Inteligente do Gravewright 0.4.0 conecta a interação de uma porta a um relógio e uma pista da campanha, sobre uma masmorra procedural com luzes. Interface em inglês."
     },
     "caption": {
-      "en": "A real Gravewright 0.3.2 Smart Object graph connects a gate interaction to Control clock, Control clue and Open mind map, at native 100% zoom. English interface.",
-      "pt": "Um grafo real de Objeto Inteligente do Gravewright 0.3.2 liga a interação no portão a Controlar relógio, Controlar pista e Abrir mapa mental, a 100% de zoom nativo. Interface em inglês."
+      "en": "The real Gravewright 0.4.0 Smart Object editor connects a door interaction to a campaign clock and clue, over a procedural dungeon with lights. English interface.",
+      "pt": "O editor real de Objeto Inteligente do Gravewright 0.4.0 conecta a interação de uma porta a um relógio e uma pista da campanha, sobre uma masmorra procedural com luzes. Interface em inglês."
     },
     "articleSlugs": [
       "smart-objects",
       "ai-map-blueprint"
     ],
-    "version": "0.3.2",
-    "origin": "Real published Gravewright 0.3.2 interface; isolated fictional campaign; no UI composition."
+    "version": "0.4.0",
+    "origin": "Real Gravewright 0.4.0 interface from core 65c0469; isolated fictional campaign; native controls and lossless screenshot."
   },
   {
     "id": "playtest",

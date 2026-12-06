@@ -158,7 +158,7 @@ for (const [name, { html, ids }] of pages) {
   for (const [, attr, target] of html.matchAll(/\b(href|src|poster)="([^"]+)"/g)) {
     if (/^(https?:|mailto:)/.test(target)) continue;
     const [rawPath, hash] = target.split('#');
-    const path=rawPath ? posix.normalize(posix.join(posix.dirname(name), decodeURI(rawPath))) : '';
+    const path=rawPath ? posix.normalize(posix.join(posix.dirname(name), decodeURI(rawPath.split('?')[0]))) : '';
     if (path) assert(await exists(path), `${name}: missing ${attr} ${path}`);
     if (hash) assert((path ? pages.get(path)?.ids : ids)?.includes(decodeURIComponent(hash)), `${name}: missing anchor ${target}`);
     links++;

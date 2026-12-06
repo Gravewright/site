@@ -12,27 +12,27 @@ Todos os caminhos abaixo são relativos à raiz deste repositório. Esta lista d
 
 ## Objetos Inteligentes conectados à campanha
 
-- Arquivo padrão / alternativa: `assets/images/map-builder-nodes-032.webp`
-- Arquivo por idioma (English): `assets/images/map-builder-nodes-032.webp`
-- Arquivo por idioma (Português (Brasil)): `assets/images/map-builder-nodes-032.pt-BR.webp`
+- Arquivo padrão / alternativa: `assets/images/map-builder-nodes-040.webp`
+- Arquivo por idioma (English): `assets/images/map-builder-nodes-040.webp`
+- Arquivo por idioma (Português (Brasil)): `assets/images/map-builder-nodes-040.pt-BR.webp`
 - Dimensões: **1920 × 1080**
-- Descrição / alt em inglês: A real Gravewright 0.3.2 Smart Object graph connects a gate interaction to Control clock, Control clue and Open mind map, at native 100% zoom.
-- Descrição / alt em português: Um grafo real de Objeto Inteligente do Gravewright 0.3.2 liga a interação no portão a Controlar relógio, Controlar pista e Abrir mapa mental, a 100% de zoom nativo.
+- Descrição / alt em inglês: The real Gravewright 0.4.0 Smart Object editor connects a door interaction to a campaign clock and clue, over a procedural dungeon with lights.
+- Descrição / alt em português: O editor real de Objeto Inteligente do Gravewright 0.4.0 conecta a interação de uma porta a um relógio e uma pista da campanha, sobre uma masmorra procedural com luzes.
 
 
-Gravewright 0.3.2 publicado, capturado em inglês e português brasileiro numa campanha fictícia isolada com as artes originais autorizadas do site. Pixels preservados sem perdas; procedência em assets/demo/README.md.
+Interface real do Gravewright 0.4.0 capturada do core 65c0469 em campanha fictícia isolada com a arte original autorizada. Controles nativos, capturas em inglês e português brasileiro, pixels sem perdas; procedência em assets/demo/README.md.
 
-## Moonfall Abbey · Sua mesa na 0.3.2
+## Moonfall Abbey · Sua mesa na 0.4.0
 
-- Arquivo padrão / alternativa: `assets/images/table-overview-032.webp`
-- Arquivo por idioma (English): `assets/images/table-overview-032.webp`
-- Arquivo por idioma (Português (Brasil)): `assets/images/table-overview-032.pt-BR.webp`
+- Arquivo padrão / alternativa: `assets/images/table-overview-040.webp`
+- Arquivo por idioma (English): `assets/images/table-overview-040.webp`
+- Arquivo por idioma (Português (Brasil)): `assets/images/table-overview-040.pt-BR.webp`
 - Dimensões: **1920 × 1080**
-- Descrição / alt em inglês: Gravewright 0.3.2 shows the original Moonfall Abbey map, three character tokens, transparent clock and clue indicators, Edit Scene and the new lower-dock shortcuts.
-- Descrição / alt em português: O Gravewright 0.3.2 mostra o mapa original Moonfall Abbey, três tokens de personagens, indicadores transparentes de relógio e pista, Editar Cena e os novos atalhos no dock inferior.
+- Descrição / alt em inglês: Gravewright 0.4.0 shows Moonfall Abbey, three character tokens, clock and clue indicators, and the current lower dock with Chat, Actors, Combat and Panels.
+- Descrição / alt em português: O Gravewright 0.4.0 mostra Moonfall Abbey, três tokens, indicadores de relógio e pista e o dock inferior atual com Chat, Personagens, Combat e Painéis.
 
 
-Gravewright 0.3.2 publicado, capturado em inglês e português brasileiro numa campanha fictícia isolada com as artes originais autorizadas do site. Pixels preservados sem perdas; procedência em assets/demo/README.md.
+Interface real do Gravewright 0.4.0 capturada do core 65c0469 em campanha fictícia isolada com a arte original autorizada. Controles nativos, capturas em inglês e português brasileiro, pixels sem perdas; procedência em assets/demo/README.md.
 
 ## Gravewright 0.4.0 · Mapas procedurais em ação
 
@@ -66,17 +66,17 @@ O vídeo usa `aria-label` e um título visível, pois `<video>` não aceita `alt
 
 Native character window captured from the signed DnD 5e SRD 0.1.0 system in published VTT 0.2.1. Portuguese interface uses Translator 0.1.2.
 
-## Suas campanhas, reunidas · 0.3.2
+## Suas campanhas, reunidas · 0.4.0
 
-- Arquivo padrão / alternativa: `assets/images/campaign-dashboard-032.webp`
-- Arquivo por idioma (English): `assets/images/campaign-dashboard-032.webp`
-- Arquivo por idioma (Português (Brasil)): `assets/images/campaign-dashboard-032.pt-BR.webp`
+- Arquivo padrão / alternativa: `assets/images/campaign-dashboard-040.webp`
+- Arquivo por idioma (English): `assets/images/campaign-dashboard-040.webp`
+- Arquivo por idioma (Português (Brasil)): `assets/images/campaign-dashboard-040.pt-BR.webp`
 - Dimensões: **1920 × 1080**
-- Descrição / alt em inglês: The real Gravewright 0.3.2 campaign dashboard displays Moonfall Vigil, The Wild Paths and Beyond the Mists with the original approved artwork.
-- Descrição / alt em português: O painel real de campanhas do Gravewright 0.3.2 exibe Moonfall Vigil, The Wild Paths e Beyond the Mists com as artes originais autorizadas.
+- Descrição / alt em inglês: The real Gravewright 0.4.0 campaign dashboard shows Moonfall Vigil, The Wild Paths and Beyond the Mists with original approved artwork.
+- Descrição / alt em português: O painel real de campanhas do Gravewright 0.4.0 mostra Moonfall Vigil, The Wild Paths e Beyond the Mists com a arte original autorizada.
 
 
-Gravewright 0.3.2 publicado, capturado em inglês e português brasileiro numa campanha fictícia isolada com as artes originais autorizadas do site. Pixels preservados sem perdas; procedência em assets/demo/README.md.
+Interface real do Gravewright 0.4.0 capturada do core 65c0469 em campanha fictícia isolada com a arte original autorizada. Controles nativos, capturas em inglês e português brasileiro, pixels sem perdas; procedência em assets/demo/README.md.
 
 ## Histórico 0.2.1 · Exemplo de sistema opcional · Compêndio DnD 5e SRD
 
@@ -98,7 +98,7 @@ Real native compendium and system sheet. SRD entries remain in English; interfac
 - Descrição / alt em português: Captura preservada da mesa do Gravewright com uma masmorra de lava, um grande token de dragão e um grupo de aventureiros.
 
 
-Original dragon tabletop image preserved unchanged at the user’s request. Historical interface; the new product captures and recording show published Gravewright 0.3.2.
+Original dragon tabletop image preserved unchanged at the user’s request. Historical interface; current product captures and the new recording show Gravewright 0.4.0.
 
 ## Prepare a campanha antes de entrar na mesa
 

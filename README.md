@@ -27,9 +27,9 @@ A new real 0.4.0 Map Builder video demonstrates dungeon generation, entrances an
 
 ## Current guides and retained features
 
-The homepage offers direct **Windows**, **macOS Apple Silicon**, **macOS Intel**,
-**Linux** and **Source code** download buttons in both the hero and installation
-section. Native ZIPs contain the full application and matching graphical launcher.
+The homepage groups downloads into four cards: **Windows**, **macOS**,
+**Linux** and **Source code**, in both the hero and installation section.
+The macOS card has separate **Apple Silicon** and **Intel** buttons. Native ZIPs contain the full application and matching graphical launcher.
 The source ZIP contains the terminal installers and is also the managed updater
 artifact. The release page provides checksums for every package.
 
@@ -46,9 +46,11 @@ The home page’s `#release` area presents the current release and links to its 
 
 ## Map Builder feature and historical media
 
-The `#map-builder` section appears immediately after the hero and is the target of its secondary action and the first navigation item. It presents building the map, connecting Smart Object nodes and generating a GM-only scene. Updating the linked scene and activating it for players are separate actions. Links lead to the [Map Builder](docs/en/map-builder.html) and [Universal VTT](docs/en/universal-vtt.html) guides.
+The current tabletop capture appears immediately after the hero. The `#map-builder` section follows it and is the target of its secondary action and the first navigation item. It presents building the map, connecting Smart Object nodes and generating a GM-only scene. Updating the linked scene and activating it for players are separate actions. Links lead to the [Map Builder](docs/en/map-builder.html) and [Universal VTT](docs/en/universal-vtt.html) guides.
 
-The retained feature media show the published 0.3.2 application using disposable fictional campaigns. `content/media.json` records each file’s actual dimensions, interface language, captions and framing; the image link opens its full size. Earlier 0.3.0 Builder captures and other historical media keep their original files and version labels. A new public download never changes the provenance of an old screenshot.
+The featured tabletop, Map Builder and dashboard captures show the 0.4.0 interface using disposable fictional campaigns. Older 0.3.2 feature captures are grouped in a collapsed visual archive with an explicit historical label. `content/media.json` records each file’s actual dimensions, interface language, captions and framing; the image link opens its full size. Earlier 0.3.0 Builder captures and other historical media keep their original files and version labels. A new public download never changes the provenance of an old screenshot.
+
+The build fingerprints CSS and JavaScript URLs from their content hashes on every page, so returning visitors receive the styles and scripts matching the published HTML.
 
 The source-only alternative is one ZIP for all three platforms: `Install Windows.bat`, `Install Linux.sh` and `Install macOS.command`. The three Runner guide links come from `runnerGuides` in the locale content.
 
@@ -227,9 +229,9 @@ git diff --check
 
 `npm test` is defined by this site's `package.json`. `npm run check` and `npm run check:media` do not rebuild: run the build first when validating changed sources. Preview both languages at desktop and mobile widths; check navigation, search, downloads, images, video seeking/captions and code-copy controls. These checks do not establish native VTT integration or a successful public deployment.
 
-The normal check accepts placeholders; the strict check requires every shared and localized asset. Current 0.3.2 captures and the walkthrough are described in `content/media.json`, including the video’s final filename, duration, caption tracks and transcripts. The earlier 0.2.1 universal walkthrough and 0.3.0 Builder image remain historical sources. Optional DnD sheet and compendium examples retain their own package/version labels; they do not define the core’s rules support. `durationSeconds` records the final edit’s actual duration.
+The normal check accepts placeholders; the strict check requires every shared and localized asset. Current 0.4.0 captures, historical captures and the walkthrough are described in `content/media.json`, including the video’s final filename, duration, caption tracks and transcripts. The earlier 0.2.1 universal walkthrough and 0.3.0 Builder image remain historical sources. Optional DnD sheet and compendium examples retain their own package/version labels; they do not define the core’s rules support. `durationSeconds` records the final edit’s actual duration.
 
-Both dragon images are retained: the historical illustrated video poster and the earlier supplied tabletop capture (`assets/images/table-overview.webp`). The latter appears in a secondary expandable gallery, with a visible thumbnail, and is distinct from the current 0.3.2 captures and retained 0.2.1 media. Link sharing uses the original dragon artwork with its historical lettering; current interface screenshots belong in the gallery. Future releases should refresh the demonstrations while preserving the dragon as the social artwork. The Moonfall Abbey map and Seraphina Vale portrait were generated for the original demonstration and reused in the application. The original Seren Ashford PDF remains a tutorial source, rather than the website's character-sheet screenshot. See [demo sources, prompts and hashes](assets/demo/README.md) and [media credits](THIRD_PARTY_NOTICES.md). Review playback, seeking, synchronized captions, alt text and mobile readability in a browser after changing media.
+Both dragon images are retained: the historical illustrated video poster and the earlier supplied tabletop capture (`assets/images/table-overview.webp`). The latter appears in a secondary expandable gallery, with a visible thumbnail, and is distinct from the current 0.4.0 captures and retained 0.2.1 media. Link sharing uses the original dragon artwork with its historical lettering; current interface screenshots belong in the gallery. Future releases should refresh the demonstrations while preserving the dragon as the social artwork. The Moonfall Abbey map and Seraphina Vale portrait were generated for the original demonstration and reused in the application. The original Seren Ashford PDF remains a tutorial source, rather than the website's character-sheet screenshot. See [demo sources, prompts and hashes](assets/demo/README.md) and [media credits](THIRD_PARTY_NOTICES.md). Review playback, seeking, synchronized captions, alt text and mobile readability in a browser after changing media.
 
 Licensing and template attribution are in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 

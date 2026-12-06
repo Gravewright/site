@@ -1,0 +1,111 @@
+{
+  "hostVersion": "0.4.0",
+  "hostCommit": "65c046944adc290a13d8fad664024ec2ecc83e19",
+  "capturedAt": "2026-12-06T23:50:50.798546+00:00",
+  "browser": "Chromium 151.0.7922.34 (headless shell)",
+  "viewport": {
+    "width": 1920,
+    "height": 1080,
+    "deviceScaleFactor": 1
+  },
+  "locales": [
+    "en",
+    "pt-BR"
+  ],
+  "presentation": "Unmodified application UI. Native clicks, keyboard, middle-button map panning and graph fitting only. No injected styles, replaced DOM, composed screenshots or modified artwork. Map Builder shows a saved real door interaction linked to clock and clue actions.",
+  "assets": [
+    {
+      "file": "assets/images/table-overview-040.webp",
+      "locale": "en",
+      "width": 1920,
+      "height": 1080,
+      "sha256": "2465859c51bd8c1ef3cf66f9ac9076797e96660d46e94fa21af79d3fb9ef3578",
+      "sourcePngSha256": "8826b28dcdd0feccb468fe96d9165293df54a560e38d77a8d041aff4718934cb",
+      "encoding": "lossless WebP; decoded pixels verified identical"
+    },
+    {
+      "file": "assets/images/table-overview-040.pt-BR.webp",
+      "locale": "pt-BR",
+      "width": 1920,
+      "height": 1080,
+      "sha256": "53ec1ff92f58a5dba19ea0675bb0261955a255625da8d9cd5d27f2e19b7571d6",
+      "sourcePngSha256": "67c0cfc1f4a885ba8f92152b49d382af63a710cea020a3a35680d3eb94ae815b",
+      "encoding": "lossless WebP; decoded pixels verified identical"
+    },
+    {
+      "file": "assets/images/map-builder-nodes-040.webp",
+      "locale": "en",
+      "width": 1920,
+      "height": 1080,
+      "sha256": "5f8eb720b006d9c0aba53a2d3b4e38deb6bdaef2ee08655969a5405d10dad32c",
+      "sourcePngSha256": "53191e82812875f4006784c316959f6c9038aa72600225edd1735aa89d97da7f",
+      "encoding": "lossless WebP; decoded pixels verified identical"
+    },
+    {
+      "file": "assets/images/map-builder-nodes-040.pt-BR.webp",
+      "locale": "pt-BR",
+      "width": 1920,
+      "height": 1080,
+      "sha256": "1418274b9891fae7662f77512a2ac4b4f3e4c007295a1000e5db9fe34a5d0d9a",
+      "sourcePngSha256": "839b5d37185a512b72b25ba94207ee6c74c74f8bf44b88ffaa62d82047374df7",
+      "encoding": "lossless WebP; decoded pixels verified identical"
+    },
+    {
+      "file": "assets/images/campaign-dashboard-040.webp",
+      "locale": "en",
+      "width": 1920,
+      "height": 1080,
+      "sha256": "420275c3891ac2db8d15ddd9022f42641b222eaf66e395cee23b9eb15343797b",
+      "sourcePngSha256": "71557ef13ed978d7e76cbe1256d83ef0c43219e7ca4efab363f6d5e0d53b2a93",
+      "encoding": "lossless WebP; decoded pixels verified identical"
+    },
+    {
+      "file": "assets/images/campaign-dashboard-040.pt-BR.webp",
+      "locale": "pt-BR",
+      "width": 1920,
+      "height": 1080,
+      "sha256": "e6e967ce0a17264c17f10183af4d284c5294e960ffa7ea1d1af94c5f4c61c71f",
+      "sourcePngSha256": "e4cce001439325cb40eea4375459475bb50b3e636ac00db05937c76e5cb78882",
+      "encoding": "lossless WebP; decoded pixels verified identical"
+    }
+  ],
+  "sourceArtwork": [
+    {
+      "file": "assets/demo/moonfall-abbey-map.png",
+      "sha256": "8b9a78f02772e4214605bbec66f946b48f09cb23a80973d1e910744bfb23ce24"
+    },
+    {
+      "file": "assets/demo/seraphina-vale.png",
+      "sha256": "2a0dc382b5a87913ba9655f687821400869c285787d82e3b29c0b60d48633a52"
+    },
+    {
+      "file": "assets/demo/bram-ironwood.png",
+      "sha256": "de160cca6c99ba9b857c84ea199b5eed2ea467351a2b5fe6996eb4a1d01e7b82"
+    },
+    {
+      "file": "assets/demo/abbey-sentinel.png",
+      "sha256": "e2599199d82a43a537f5c5dd7567d288978803cc5684307f73499090d4ca79cd"
+    }
+  ],
+  "translationAdapter": {
+    "id": "gravewright.translator",
+    "fixtureVersion": "0.1.0",
+    "publishedPackage": false,
+    "purpose": "Disposable adapter activates the current host locale catalogs via the standard package mechanism; not a published Translator installation."
+  },
+  "isolation": "Fresh disposable SQLite/media/modules/tools/cache inside installation; tests/e2e/map_builder.py fixture extended with original approved Moonfall art and fictional campaign records. Dotenv disabled; no operator campaigns or installed packages accessed.",
+  "validation": {
+    "tableAndDashboard": {
+      "errors": [],
+      "failed": [],
+      "browser": "151.0.7922.34"
+    },
+    "builder": {
+      "errors": [],
+      "browser": "151.0.7922.34"
+    },
+    "losslessWebpPixelEquality": true,
+    "visualReview": "Both languages: current labeled dock, centered Moonfall map with tokens and HUD; readable connected Smart Object nodes; three campaign cards. Fonts and images loaded before capture."
+  },
+  "licensing": "Original screenshot contributions and authored demo writing follow GPL-3.0-only. Host UI: GPL-3.0-only with Gravewright Independent Module Permission. Source art and third-party notices remain as documented in assets/demo/README.md."
+}
