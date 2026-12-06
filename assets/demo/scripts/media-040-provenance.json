@@ -1,0 +1,113 @@
+{
+  "version": "0.4.0",
+  "revision": "779b6d0e47ac08f0e0c8989b0586c2173fefbce4",
+  "capturedAt": "2026-12-06",
+  "browser": "151.0.7922.34",
+  "viewport": [
+    1920,
+    1080
+  ],
+  "video": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_name": "h264",
+        "width": 1920,
+        "height": 1080,
+        "r_frame_rate": "25/1"
+      }
+    ],
+    "format": {
+      "duration": "54.640000",
+      "size": "4108452"
+    }
+  },
+  "capture": {
+    "marks": [
+      {
+        "time": 0.43,
+        "scene": "Map Builder"
+      },
+      {
+        "time": 3.58,
+        "scene": "Exterior entrance and room lights"
+      },
+      {
+        "time": 8.61,
+        "scene": "Optional materials"
+      },
+      {
+        "time": 12.71,
+        "scene": "Dungeon preview"
+      },
+      {
+        "time": 18.42,
+        "scene": "Apply dungeon"
+      },
+      {
+        "time": 22.81,
+        "scene": "Smart Object editor"
+      },
+      {
+        "time": 28.56,
+        "scene": "Water coverage and bridges"
+      },
+      {
+        "time": 35.06,
+        "scene": "Forest preview"
+      },
+      {
+        "time": 40.92,
+        "scene": "Apply forest"
+      },
+      {
+        "time": 45.42,
+        "scene": "Undo returns the dungeon"
+      },
+      {
+        "time": 49.93,
+        "scene": "Redo returns the forest"
+      }
+    ],
+    "browser": "151.0.7922.34",
+    "pageErrors": [],
+    "viewport": [
+      1920,
+      1080
+    ]
+  },
+  "source": "tests/e2e/map_builder_blueprints.py isolated fixture and normal browser controls",
+  "processing": "Continuous Playwright WebM transcoded to H.264 yuv420p CRF22, no trimming, no audio. PNG screenshots encoded lossless WebP and decoded bytes compared. No modified UI.",
+  "files": {
+    "assets/videos/gravewright-040-showcase.pt-BR.txt": {
+      "bytes": 810,
+      "sha256": "6756f76eb2e4aabb72ad5e0569ae2625b10020d6ee281a2257c3f74b1639d979"
+    },
+    "assets/videos/gravewright-040-showcase.mp4": {
+      "bytes": 4108452,
+      "sha256": "34a38f418e7a169418aabd4650efeabe928801df1bc11a95bbf90a8bad3fa972"
+    },
+    "assets/videos/gravewright-040-showcase.en.vtt": {
+      "bytes": 955,
+      "sha256": "c0f4bb47478ed9ee9ea9c6b43fe3a63623ac134d85bfdb85098f5a5b3c3636f5"
+    },
+    "assets/videos/gravewright-040-showcase.pt-BR.vtt": {
+      "bytes": 1009,
+      "sha256": "85c069bb936d5f50fe40756e7174cf487f062c106a1594551e338272eb7daa69"
+    },
+    "assets/videos/gravewright-040-showcase.en.txt": {
+      "bytes": 734,
+      "sha256": "8cc72fd900067c1d4522abcf24bf264ecf2e0bba5dfefdb6a67d2c7788cb22f2"
+    },
+    "assets/images/map-builder-poster-040.webp": {
+      "bytes": 328708,
+      "sha256": "f85ced74df5439d8dc36be091860491117de3283e34cf7611f96f42ee42b7b54"
+    },
+    "assets/images/map-builder-forest-040.webp": {
+      "bytes": 381432,
+      "sha256": "4573b5584e9fbdb82c05cc7e0e5e74e735aad9969668ff7ac3e3c1dc5467312a"
+    }
+  },
+  "encodingRevision": "cdfcff805ecdcc4601810b2c13c52e5aaddc92d8"
+}

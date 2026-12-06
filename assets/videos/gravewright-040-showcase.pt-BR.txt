@@ -1,0 +1,23 @@
+Gravewright 0.4.0 — gravação real do Map Builder. Interface em inglês; vídeo silencioso, sem narração nem música. Dados fictícios de Moonfall Workshop.
+
+Um projeto novo no Map Builder do Gravewright 0.4.0.
+
+Escolha entrada ao sul, escadas e luzes para a masmorra.
+
+Só o piso básico é obrigatório; os demais recursos são opcionais.
+
+Visualize oito salas conectadas antes de alterar o projeto.
+
+Aplique a masmorra gerada numa alteração que pode ser desfeita.
+
+Inspecione uma porta no editor nativo de Objetos Inteligentes.
+
+Nesta floresta, solicite 25% de água com margens, profundidade e pontes.
+
+Visualize o terreno e confira a cobertura de água informada.
+
+Aplique a floresta ao mesmo projeto.
+
+Desfazer restaura a masmorra.
+
+Refazer traz a floresta de volta. O projeto continua editável.

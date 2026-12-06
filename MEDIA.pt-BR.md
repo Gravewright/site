@@ -4,7 +4,7 @@
 
 [English](MEDIA.md) · [Português (Brasil)](MEDIA.pt-BR.md)
 
-Todos os caminhos abaixo são relativos à raiz deste repositório. Esta lista deriva de `content/media.json` e acompanha o Gravewright **0.3.10 Alpha**. Dimensões, idiomas e duração devem corresponder aos arquivos finais.
+Todos os caminhos abaixo são relativos à raiz deste repositório. Esta lista deriva de `content/media.json` e acompanha o Gravewright **0.4.0 Alpha**. Dimensões, idiomas e duração devem corresponder aos arquivos finais.
 
 **Para substituir:** copie os arquivos com os nomes exatos, execute `npm run build` e atualize a página. Não é necessário editar HTML. O build mostra a mídia quando o arquivo existe e mantém o placeholder enquanto estiver ausente. Para trocar nomes ou textos alternativos, edite `content/media.json` e gere novamente.
 
@@ -34,22 +34,22 @@ Gravewright 0.3.2 publicado, capturado em inglês e português brasileiro numa c
 
 Gravewright 0.3.2 publicado, capturado em inglês e português brasileiro numa campanha fictícia isolada com as artes originais autorizadas do site. Pixels preservados sem perdas; procedência em assets/demo/README.md.
 
-## Gravewright 0.3.2 · Da campanha à mesa
+## Gravewright 0.4.0 · Mapas procedurais em ação
 
-- Arquivo padrão / alternativa: `assets/videos/gravewright-032-showcase.mp4`
+- Arquivo padrão / alternativa: `assets/videos/gravewright-040-showcase.mp4`
 - Dimensões: **1920 × 1080**
-- Descrição / alt em inglês: A silent real-interface tour of Gravewright 0.3.2: tabletop dock, campaign manager, clocks and clues, mind maps, journal references and chapters, mapped PDF fields and Smart Object nodes. English interface with English and Portuguese captions.
-- Descrição / alt em português: Um passeio silencioso pela interface real do Gravewright 0.3.2: dock da mesa, gestor de campanha, relógios e pistas, mapas mentais, referências e capítulos dos diários, campos PDF mapeados e nodes de Objetos Inteligentes. Interface em inglês com legendas em inglês e português.
-- Duração da edição final: **68.5 s**
+- Descrição / alt em inglês: Real 0.4.0 Map Builder: a dungeon with exterior stairs and lights, a door Smart Object editor, forest water coverage and undo/redo. English interface with English and Portuguese captions.
+- Descrição / alt em português: Map Builder real da 0.4.0: masmorra com escadas exteriores e luzes, editor de porta inteligente, água na floresta e desfazer/refazer. Interface em inglês com legendas em inglês e português.
+- Duração da edição final: **54.64 s**
 
 
-Real published VTT 0.3.2 recording, English interface, isolated fictional Moonfall campaign. Silent footage with no music or narration. Original approved map and portraits preserved. The first second of browser startup is trimmed; the real UI is neither replaced nor composited.
+Real 0.4.0 interface recorded from commit 779b6d0 with isolated synthetic data, no operator configuration or private assets. Silent continuous recording, transcoded to H.264; no UI replacement or restyling. See assets/demo/scripts/media-040-provenance.json.
 
-- Capa do vídeo: `assets/images/table-overview-032.webp`
-- Legendas em inglês: `assets/videos/gravewright-032-showcase.en.vtt`
-- Legendas em português: `assets/videos/gravewright-032-showcase.pt-BR.vtt`
-- Transcrição em inglês: `assets/videos/gravewright-032-showcase.en.txt`
-- Transcrição em português: `assets/videos/gravewright-032-showcase.pt-BR.txt`
+- Capa do vídeo: `assets/images/map-builder-poster-040.webp`
+- Legendas em inglês: `assets/videos/gravewright-040-showcase.en.vtt`
+- Legendas em português: `assets/videos/gravewright-040-showcase.pt-BR.vtt`
+- Transcrição em inglês: `assets/videos/gravewright-040-showcase.en.txt`
+- Transcrição em português: `assets/videos/gravewright-040-showcase.pt-BR.txt`
 
 
 O vídeo usa `aria-label` e um título visível, pois `<video>` não aceita `alt` como uma imagem. Use a descrição acima para orientar a transcrição. A capa é exibida pelo player e compartilha o contexto acessível dele.
@@ -159,6 +159,16 @@ Gravewright 0.3.2 publicado, capturado em inglês e português brasileiro numa c
 
 
 Gravewright 0.3.2 publicado, capturado em inglês e português brasileiro numa campanha fictícia isolada com as artes originais autorizadas do site. Pixels preservados sem perdas; procedência em assets/demo/README.md.
+
+## Novo na 0.4.0 · Prévia de floresta procedural
+
+- Arquivo padrão / alternativa: `assets/images/map-builder-forest-040.webp`
+- Dimensões: **1920 × 1080**
+- Descrição / alt em inglês: The real 0.4.0 Map Builder previews a forest with water, banks, bridges and lights before applying it.
+- Descrição / alt em português: O Map Builder real da 0.4.0 mostra a prévia de floresta com água, margens, pontes e luzes antes de aplicar.
+
+
+Interface real em inglês, projeto fictício Moonfall Workshop. Captura sem perdas da nova gravação da 0.4.0.
 
 ## Formatos e acessibilidade
 

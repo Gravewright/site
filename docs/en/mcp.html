@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="en" class="no-js"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>MCP assistant and ComfyUI | Gravewright</title><meta name="description" content="Configure map editing, Smart Objects and optional image generation."><meta name="theme-color" content="#0b0d10"><link rel="canonical" href="https://gravewright.com/docs/en/mcp.html"><link rel="alternate" hreflang="en" href="https://gravewright.com/docs/en/mcp.html"><link rel="alternate" hreflang="pt-BR" href="https://gravewright.com/docs/pt-BR/mcp.html"><link rel="alternate" hreflang="x-default" href="https://gravewright.com/docs/en/mcp.html"><meta property="og:type" content="article"><meta property="og:title" content="MCP assistant and ComfyUI | Gravewright"><meta property="og:description" content="Configure map editing, Smart Objects and optional image generation."><meta property="og:url" content="https://gravewright.com/docs/en/mcp.html"><meta property="og:image" content="https://gravewright.com/assets/images/gravewright-share-dragon.jpg"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="../../assets/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../styles.css"><link rel="stylesheet" href="../../knowledge.css"><script src="../../script.js" defer></script><script src="../../knowledge.js" defer></script><script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"MCP assistant and ComfyUI","description":"Configure map editing, Smart Objects and optional image generation.","inLanguage":"en","url":"https://gravewright.com/docs/en/mcp.html","isPartOf":{"@type":"WebSite","name":"Gravewright","url":"https://gravewright.com"}}</script></head>
+<body class="knowledge-page" data-copy-label="Copy" data-copied-label="Copied" data-selected-label="Selected" data-copied-message="Copied to clipboard." data-selected-message="Text selected. Use your keyboard to copy."><a class="skip-link" href="#main-content">Skip to content</a><header class="site-header" data-header><div class="shell header-inner"><a class="brand" href="../../index.html"><span class="brand-icon"><img src="../../assets/icon.svg" width="34" height="34" alt=""></span><span>Gravewright</span></a><button class="menu-toggle" type="button" aria-controls="main-nav" aria-expanded="false" data-menu-toggle><span></span><span></span><span class="sr-only">Menu</span></button><nav class="main-nav" id="main-nav" data-nav aria-label="Main navigation"><a href="../../wiki/en/index.html">Product wiki</a><a href="index.html" aria-current="page">Developer docs</a><a href="ai.html">Build with AI</a><a class="language-link" data-language href="../pt-BR/mcp.html" lang="pt-BR" hreflang="pt-BR">Português</a><a href="https://github.com/Gravewright/gravewright" class="nav-button">GitHub ↗</a></nav></div></header>
+<div class="kb-shell"><aside class="kb-sidebar"><div class="kb-search" data-search data-index="../../knowledge-search.json" data-locale="en" data-results-label="results" data-empty-label="No matches. Try another term or browse the topics below." data-loading-label="Searching…" data-error-label="Search is unavailable. Browse the navigation below."><label for="knowledge-search">Search the wiki and docs</label><div class="kb-search-control"><span aria-hidden="true">⌕</span><input id="knowledge-search" type="search" placeholder="Try “tokens”, “API” or “AI”…" autocomplete="off" aria-controls="search-results"><button type="button" data-search-clear aria-label="Clear search" hidden>×</button></div><p class="kb-search-status" role="status" aria-live="polite"></p><ol id="search-results" class="kb-search-results" hidden></ol><noscript><p>You can browse every guide below without JavaScript. Search requires JavaScript.</p></noscript></div><details class="kb-topic-menu" open><summary>Browse topics</summary><nav aria-label="Browse topics"><a href="index.html" class="kb-all-topics">All topics</a><div class="kb-nav-group"><p>Implementation tutorials</p><ul><li><a href="tutorial-index.html">Learn to build modules and systems</a></li><li><a href="tutorial-first-module.html">Create, install and update your first module</a></li><li><a href="tutorial-capability-map.html">All extension capabilities and where to implement them</a></li><li><a href="tutorial-complete-system.html">How to create a complete original system package</a></li><li><a href="tutorial-journal-module.html">How to create a journal module</a></li><li><a href="tutorial-create-journal.html">Create a journal from a module, from scratch</a></li><li><a href="tutorial-sheet-module.html">How to create a module that acts on a sheet</a></li><li><a href="tutorial-system-sheet.html">How to build and replace a complete system sheet</a></li><li><a href="tutorial-compendium-module.html">How to create a compendium module</a></li><li><a href="tutorial-system-compendiums.html">How to include compendiums in a system</a></li><li><a href="tutorial-maps.html">How to create a scene tools module</a></li><li><a href="tutorial-tokens.html">How to create a token tools module</a></li><li><a href="tutorial-combat.html">How to create a combat tools module</a></li><li><a href="tutorial-items.html">How to build item and inventory tools</a></li><li><a href="tutorial-cards.html">How to build deck and card tools</a></li><li><a href="tutorial-audio.html">How to build scene audio and soundtrack tools</a></li><li><a href="tutorial-chat-dice.html">How to build chat, dice and ready-check tools</a></li><li><a href="tutorial-quests.html">How to create quest automation and quest-board actions</a></li><li><a href="tutorial-roll-tables.html">How to create, draw and reset weighted roll tables</a></li><li><a href="tutorial-journal-management.html">How to create, organize and share journal documents</a></li><li><a href="tutorial-actors.html">Build an actor-directory module</a></li><li><a href="tutorial-storage.html">Persist module settings safely</a></li><li><a href="tutorial-assets.html">Upload and use module and campaign files</a></li><li><a href="tutorial-localization-events.html">Translate a module and react to changes</a></li><li><a href="tutorial-sdk-operations.html">Maintain a module using the original host.call SDK</a></li><li><a href="tutorial-customize-ui.html">Build Customize forms and native module windows</a></li><li><a href="tutorial-server-integration.html">Create a trusted Django integration and server hooks</a></li><li><a href="tutorial-language-package.html">How to create and activate an installation language package</a></li><li><a href="tutorial-publish-module.html">How to version, sign and distribute a module</a></li></ul></div><div class="kb-nav-group"><p>Examples by kind</p><ul><li><a href="examples-index.html">Complete examples by kind</a></li><li><a href="example-package-browser.html">Browser module: a campaign summary</a></li><li><a href="example-package-system.html">System package: an editable character sheet</a></li><li><a href="example-package-language.html">Language package: Portuguese and Spanish catalogs</a></li><li><a href="example-package-django.html">Django package: an owner-only server endpoint</a></li><li><a href="example-surface-actor-directory.html">actor.directory: Readable actor counter</a></li><li><a href="example-surface-actor-sheet.html">actor.sheet: Actor sheet revision inspector</a></li><li><a href="example-surface-token-sheet.html">token.sheet: Linked or independent token inspector</a></li><li><a href="example-surface-item-directory.html">item.directory: Item counts by type</a></li><li><a href="example-surface-item-sheet.html">item.sheet: Item data inspector</a></li><li><a href="example-surface-scene-directory.html">scene.directory: Scene broadcast status</a></li><li><a href="example-surface-scene-controls.html">scene.controls: Scene information control</a></li><li><a href="example-surface-scene-overlay.html">scene.overlay: Scene center marker</a></li><li><a href="example-surface-chat-log.html">chat.log: Visible chat statistics</a></li><li><a href="example-surface-combat-tracker.html">combat.tracker: Current turn summary</a></li><li><a href="example-surface-journal-sheet.html">journal.sheet: Journal outline</a></li><li><a href="example-surface-preferences.html">preferences: Persistent personal density preference</a></li><li><a href="example-surface-table-interface.html">table.interface: Authorized document search</a></li><li><a href="examples-search-kinds.html">Search: all 7 kinds and the empty filter</a></li><li><a href="examples-actor-image-kinds.html">Actor images: portrait and token</a></li><li><a href="examples-compendium-entry-kinds.html">Compendium entries: all five kinds</a></li><li><a href="examples-compendium-pack-kinds.html">Compendium packs: 3 installed and 7 local types</a></li><li><a href="examples-blueprints.html">Blueprint examples for every object kind</a></li><li><a href="example-blueprint-door.html">Blueprint kind door: open, close and preserve a lock</a></li><li><a href="example-blueprint-lever.html">Blueprint kind lever: a two-state switch and an Empty Object</a></li><li><a href="example-blueprint-torch.html">Blueprint kind torch: turn the mechanism and set the flame</a></li><li><a href="example-blueprint-region.html">Blueprint kind region: a pressure plate with first/last occupancy</a></li><li><a href="example-blueprint-connections.html">Connection kinds: execution and data, a complete graph</a></li><li><a href="example-blueprint-nodes.html">All 49 Blueprint node types, with complete examples</a></li></ul></div><div class="kb-nav-group"><p>Project reference</p><ul><li><a href="launcher.html">Graphical launcher</a></li><li><a href="mcp.html" aria-current="page">MCP assistant and ComfyUI</a></li><li><a href="getting-started.html">Getting started</a></li><li><a href="architecture.html">Architecture</a></li><li><a href="code-map.html">Code map</a></li><li><a href="development.html">Development</a></li><li><a href="api.html">Public API reference</a></li><li><a href="modules.html">Systems and modules</a></li><li><a href="frontend.html">Frontend architecture</a></li><li><a href="testing.html">Testing</a></li><li><a href="configuration.html">Configuration</a></li><li><a href="deployment.html">Deployment</a></li><li><a href="windows-runner.html">Windows installer and Runner</a></li><li><a href="linux-runner.html">Linux installer and Runner</a></li><li><a href="macos-runner.html">macOS installer and Runner</a></li><li><a href="map-builder.html">Map Builder reference</a></li><li><a href="universal-vtt.html">Universal VTT import and export</a></li><li><a href="user-guide.html">Application workflow reference</a></li><li><a href="campaign-management.html">Campaign management</a></li><li><a href="journals.html">Journals and resource links</a></li><li><a href="clocks.html">Progress clocks</a></li><li><a href="clues.html">Staged clues</a></li><li><a href="mindmaps.html">Mind maps</a></li><li><a href="pdf-system.html">PDF System</a></li><li><a href="upgrading.html">Upgrade and recovery</a></li><li><a href="ethical-module-porting.html">Ethical module porting</a></li><li><a href="contributing.html">Contributing</a></li><li><a href="licensing.html">Licensing</a></li></ul></div><div class="kb-nav-group"><p>How to use AI</p><ul><li><a href="ai-create-system.html">How to use AI to create an RPG system</a></li><li><a href="ai-create-module.html">How to use AI to create a browser module</a></li><li><a href="ai-server-integration.html">How to use AI for a Python integration</a></li><li><a href="ai-map-blueprint.html">How to use AI to plan a Smart Object</a></li><li><a href="ai-debug-bug.html">How to use AI to investigate a bug</a></li><li><a href="ai-write-tests.html">How to use AI to write useful tests</a></li><li><a href="ai-translate-extension.html">How to use AI to translate an extension</a></li><li><a href="ai-contribute-core.html">How to use AI to contribute to the core</a></li></ul></div></nav></details></aside><main id="main-content" class="kb-main"><div class="kb-breadcrumb"><a href="../../index.html">Home</a><span aria-hidden="true">/</span><a href="index.html">Developer docs</a><span aria-hidden="true">/</span><span>MCP assistant and ComfyUI</span></div><article><header class="kb-article-header"><span class="kb-eyebrow">Project reference <span aria-hidden="true">/</span> 18 min read</span><h1>MCP assistant and ComfyUI</h1><p class="kb-lead">Configure map editing, Smart Objects and optional image generation.</p></header><div class="kb-prose"><p><a href="index.html">Documentation</a> · <a href="../pt-BR/mcp.html">Português</a> · <a href="configuration.html">Configuration</a></p>
+<p>Gravewright can expose campaign tools to AI applications through the
+<a href="https://modelcontextprotocol.io/">Model Context Protocol</a> (MCP). A campaign GM
+connects an application such as Claude Code or Codex with a personal token and
+asks it, in plain language, to prepare content: for example, &quot;create a quest
+called The Drowned Bell, given by the mayor, with 300 gold as a reward&quot;. The
+application calls Gravewright&#39;s tools, and the result appears on the table for
+everyone connected, as if the GM had made the change.</p>
+<p>Gravewright does not include or call an AI model. The application you connect
+brings the model and its billing, whether through a subscription to that
+application or an API key configured in it. The endpoint is off by default.</p>
+<h2 id="assistant-in-the-table">Assistant in the table</h2>
+<p>The simplest way to use these tools needs no terminal and no token. On the computer
+that runs Gravewright, install the <a href="https://code.claude.com/docs">Claude Code</a> or
+<a href="https://developers.openai.com/codex">Codex</a> command-line tool and sign in to it
+once with your own subscription or API key. Then set in <code>.env</code> and restart:</p>
+<div class="code-block"><div class="code-toolbar"><span>ini</span><button type="button" data-copy="code-1">Copy</button></div><pre><code data-code="code-1" class="language-ini">GRAVEWRIGHT_ASSISTANT_CLI=claude,codex   # or only one of them</code></pre></div>
+<p>The campaign GM gets a <strong>GM assistant</strong> button in the dock (shortcut <code>Ctrl+I</code>,
+which can be changed in the shortcut settings). It opens a chat where the GM types
+a request. Gravewright runs the CLI on the server computer with a temporary token
+for that campaign, passed in an environment variable, and the CLI changes the
+campaign only through the tools below. The token is revoked as soon as the request
+ends. The conversation continues across requests until the GM chooses <strong>New
+conversation</strong>. Players never see the button, and the route refuses anyone who is
+not the campaign&#39;s GM.</p>
+<p>A list under the composer picks the CLI and model: each CLI&#39;s own default, Claude&#39;s
+<code>opus</code>, <code>sonnet</code>, <code>haiku</code> and <code>fable</code> aliases, and the models Codex lists for your
+login (read from <code>codex debug models</code> and refreshed every ten minutes). Changing
+the model keeps the conversation; changing the CLI starts a new one, because one
+CLI cannot resume the other&#39;s session. The choice is remembered per GM and
+campaign.</p>
+<p>Each reply lists what that request created or changed, with <strong>Open</strong> for journals,
+quests and NPCs. <strong>Undo this request</strong> (click twice to confirm) reverses them,
+newest first: created journals and quests go to the journal trash, where they can
+be restored; created folders, clocks, clues and NPCs are deleted; quests added to a
+board are removed from it; edited journals and quests return to the version saved
+before the edit, unless someone changed them afterwards, in which case that item
+is skipped and named in the result.</p>
+<ul><li><p>The CLI uses its own login and settings from your user account, as it does in a
+terminal. Install it on the server&#39;s PATH or in <code>~/.local/bin</code>, where the
+server looks for it.</p></li><li><p>Claude Code runs with its built-in tools turned off and only this server&#39;s MCP
+tools loaded. Codex runs with a read-only sandbox and no approval prompts; it is
+told to use only these tools. Each run, including resumed conversations, sets
+<code>mcp_servers.gravewright.default_tools_approval_mode=&quot;approve&quot;</code> for the
+campaign-scoped connection. This authorizes requested edits without granting
+shell write access or changing the user&#39;s global Codex configuration. Without
+this separate MCP policy, write tools require a prompt that non-interactive
+runs cannot display. See the <a href="https://learn.chatgpt.com/docs/extend/mcp">Codex MCP configuration</a>.</p></li><li><p>The CLI&#39;s working folder is <code>data/runner/assistant/</code> inside the installation.</p></li><li><p>One request runs at a time per GM and campaign; it is stopped after
+<code>GRAVEWRIGHT_ASSISTANT_TIMEOUT_SECONDS</code> (600 by default), keeping the changes it
+already made.</p></li><li><p>The GM must run Gravewright on a computer where the CLI is installed, normally
+the Runner on their own machine.</p></li></ul>
+<p>Configuring the assistant also turns on the endpoint below for clients on the same
+computer; <code>GRAVEWRIGHT_MCP_ENABLED</code> is only needed to connect other applications.</p>
+<h2 id="enable-the-endpoint">Enable the endpoint</h2>
+<p>Set these values in the installation&#39;s <code>.env</code> and restart Gravewright:</p>
+<div class="code-block"><div class="code-toolbar"><span>ini</span><button type="button" data-copy="code-2">Copy</button></div><pre><code data-code="code-2" class="language-ini">GRAVEWRIGHT_MCP_ENABLED=true
+GRAVEWRIGHT_MCP_ALLOW_REMOTE=false</code></pre></div>
+<p>The endpoint is <code>http://127.0.0.1:&lt;GRAVEWRIGHT_PORT&gt;/mcp</code> (port 3000 unless you
+changed it); <code>localhost</code> works too. With <code>GRAVEWRIGHT_MCP_ALLOW_REMOTE=false</code>,
+only applications on the same computer can connect, which is the normal setup
+when the GM runs the Runner.</p>
+<h2 id="create-a-token">Create a token</h2>
+<p>Tokens are created from a terminal in the installation folder. Configure
+<a href="upgrading.html#local-tool-storage">local tool storage</a> in that terminal first. If
+<code>uv</code> is not on your PATH, use the copy the installer placed under <code>data/runner/uv/</code>.</p>
+<div class="code-block"><div class="code-toolbar"><span>bash</span><button type="button" data-copy="code-3">Copy</button></div><pre><code data-code="code-3" class="language-bash">uv run --locked --no-dev python manage.py mcp_token create --campaign &quot;Campaign name&quot; --name &quot;Claude Code&quot;</code></pre></div>
+<p><code>--campaign</code> accepts the campaign&#39;s exact name or its ID, the UUID in the game
+address <code>/game/&lt;id&gt;</code>. The command prints the token once; copy it immediately.
+Other options:</p>
+<div class="table-wrap"><table><thead><tr><th scope="col" style="text-align:left">Command</th><th scope="col" style="text-align:left">Effect</th></tr></thead><tbody><tr><td style="text-align:left"><code>mcp_token create ... --days 30</code></td><td style="text-align:left">Expiry from 1 to 365 days (default 90)</td></tr><tr><td style="text-align:left"><code>mcp_token create ... --user gm@example.com</code></td><td style="text-align:left">Chooses the GM when the campaign has several</td></tr><tr><td style="text-align:left"><code>mcp_token list [--campaign ...]</code></td><td style="text-align:left">Shows prefix, state, campaign, GM, expiry and last use, never the token</td></tr><tr><td style="text-align:left"><code>mcp_token revoke &lt;prefix or id&gt;</code></td><td style="text-align:left">Stops a token immediately</td></tr></tbody></table></div>
+<p>A token is bound to one GM and one campaign. Every request checks that the user
+is still an active GM of that campaign, so removing or demoting the GM disables
+the token at once. Treat it like a password: anyone holding it can change that
+campaign as its GM. Only a keyed digest is stored, so changing
+<code>DJANGO_SECRET_KEY</code> invalidates every token, as it does streamer links. Tokens are
+not included in campaign exports, snapshots or clones.</p>
+<h2 id="connect-an-application">Connect an application</h2>
+<p>Claude Code:</p>
+<div class="code-block"><div class="code-toolbar"><span>bash</span><button type="button" data-copy="code-4">Copy</button></div><pre><code data-code="code-4" class="language-bash">claude mcp add --transport http gravewright http://127.0.0.1:3000/mcp \
+  --header &quot;Authorization: Bearer &lt;token&gt;&quot;</code></pre></div>
+<p>Codex (<code>~/.codex/config.toml</code>), with the token in the <code>GRAVEWRIGHT_MCP_TOKEN</code>
+environment variable of the terminal or application that starts Codex:</p>
+<div class="code-block"><div class="code-toolbar"><span>toml</span><button type="button" data-copy="code-5">Copy</button></div><pre><code data-code="code-5" class="language-toml">[mcp_servers.gravewright]
+url = &quot;http://127.0.0.1:3000/mcp&quot;
+bearer_token_env_var = &quot;GRAVEWRIGHT_MCP_TOKEN&quot;</code></pre></div>
+<p>Check your client&#39;s MCP documentation if these keys differ in your version.</p>
+<p>Clients that only start local programs (stdio servers) can use the bridge in
+<a href="https://github.com/Gravewright/gravewright/blob/7c099cda41b0cbcb388a5371af9611a18e795212/scripts/mcp_stdio.py"><code>scripts/mcp_stdio.py</code></a>. It needs any Python 3.10 or
+newer and no extra packages, forwards each message to the running server and
+writes no files:</p>
+<div class="code-block"><div class="code-toolbar"><span>json</span><button type="button" data-copy="code-6">Copy</button></div><pre><code data-code="code-6" class="language-json">{
+  &quot;mcpServers&quot;: {
+    &quot;gravewright&quot;: {
+      &quot;command&quot;: &quot;python3&quot;,
+      &quot;args&quot;: [&quot;/path/to/gravewright/scripts/mcp_stdio.py&quot;, &quot;--url&quot;, &quot;http://127.0.0.1:3000/mcp&quot;],
+      &quot;env&quot;: {&quot;GRAVEWRIGHT_MCP_TOKEN&quot;: &quot;&lt;token&gt;&quot;}
+    }
+  }
+}</code></pre></div>
+<p>On Windows, use <code>py</code> as the command and a Windows path to the script. Gravewright
+must be running: the bridge never runs tools itself, which is what lets connected
+players see the changes immediately.</p>
+<h2 id="tools">Tools</h2>
+<div class="table-wrap"><table><thead><tr><th scope="col" style="text-align:left">Tool</th><th scope="col" style="text-align:left">What it does</th></tr></thead><tbody><tr><td style="text-align:left"><code>campaign_overview</code></td><td style="text-align:left">Campaign name, description and system, the GM&#39;s interface language, journal folders and up to 100 quests</td></tr><tr><td style="text-align:left"><code>search_documents</code></td><td style="text-align:left">Searches actors, items, journals, quests, boards, scenes and compendiums the GM can see; requires <code>COMMAND_PALETTE_ENABLED=true</code></td></tr><tr><td style="text-align:left"><code>read_quest</code></td><td style="text-align:left">One quest with its GM notes and secrets, objectives, rewards and version</td></tr><tr><td style="text-align:left"><code>create_quest</code></td><td style="text-align:left">Creates a complete quest in one step: summary, description, location, quest giver, status, tags, objectives, rewards, GM notes and secrets</td></tr><tr><td style="text-align:left"><code>update_quest</code></td><td style="text-align:left">Changes only the given fields of a quest, after checking the version the application read</td></tr><tr><td style="text-align:left"><code>read_journal</code></td><td style="text-align:left">One journal (diary): cover text, text pages with their IDs, GM notes, secrets and version</td></tr><tr><td style="text-align:left"><code>create_journal</code></td><td style="text-align:left">Creates a journal with cover text, text pages (each public or GM-only), GM notes and secrets</td></tr><tr><td style="text-align:left"><code>update_journal</code></td><td style="text-align:left">Changes a journal&#39;s title, cover text, notes or secrets, edits text pages by ID and appends pages; it never deletes pages</td></tr><tr><td style="text-align:left"><code>create_folder</code></td><td style="text-align:left">Creates a journal folder, optionally inside another</td></tr><tr><td style="text-align:left"><code>create_clock</code></td><td style="text-align:left">Creates a progress clock visible only to the GM</td></tr><tr><td style="text-align:left"><code>create_clue</code></td><td style="text-align:left">Creates an undiscovered clue; players see it only after the GM advances or reveals it</td></tr><tr><td style="text-align:left"><code>create_npc</code></td><td style="text-align:left">Creates an actor with the campaign system&#39;s default sheet and no player access; <code>campaign_overview</code> lists the actor types</td></tr><tr><td style="text-align:left"><code>add_quest_to_board</code></td><td style="text-align:left">Adds a quest to a quest board; if players can see the board it refuses until the GM confirms in the conversation</td></tr></tbody></table></div>
+<p>Everything these tools create starts private to the GM. New quests and journals
+stay private until the GM shares them in Gravewright.
+Objectives and rewards default to visible for players once the quest is shared;
+the application can mark any of them as GM-only. The server asks applications to
+write content in the GM&#39;s interface language unless told otherwise.</p>
+<p>Descriptions, GM notes and secrets are written as plain text. A blank line starts a
+paragraph; <code>#</code>, <code>##</code> and <code>###</code> start headings; <code>- </code> and <code>1. </code> start list items;
+<code>**bold**</code> and <code>*italic*</code> are kept. Replacing one of these fields from text drops
+images and document links in that field; <code>read_quest</code> lists the fields that
+contain them.</p>
+<p>Journal writes go through the same journal commands as the browser. Before
+<code>update_quest</code> changes a quest, the version it replaces is saved in the journal
+history, where the GM can restore it from campaign management. A change based on
+an outdated version is refused with a conflict; the application must read the
+quest again. Each write accepts an optional <code>requestId</code>: repeating a write with the
+same ID after a lost response returns the original result instead of applying it
+twice. A quest is created and filled in one transaction, so a rejected request
+does not leave an empty quest behind.</p>
+<h2 id="map-authoring-and-smart-objects">Map authoring and Smart Objects</h2>
+<p>The same MCP connection can edit saved Map Builder projects. In the Builder,
+open <strong>Builder menu → GM assistant</strong> when the assistant CLI is configured. Each
+request first saves the current draft and attaches the project revision and
+selected element IDs. The server resolves those IDs; an old selection from a
+previous conversation is not treated as the current selection. Editing is paused
+in that tab during the request, then the project refreshes using the normal
+conflict-aware synchronization. <strong>Open</strong> in a map change selects its affected
+elements. <strong>Undo this request</strong> reverses its map edits newest first.</p>
+<p>External MCP clients can discover projects with <code>list_map_resources</code> and supply
+the project ID explicitly. They do not automatically know a browser&#39;s selection.
+An open Builder refreshes external edits on return/focus; a conflicting draft is
+preserved and must be reconciled before saving.</p>
+<div class="table-wrap"><table><thead><tr><th scope="col" style="text-align:left">Tool</th><th scope="col" style="text-align:left">Purpose</th></tr></thead><tbody><tr><td style="text-align:left"><code>import_map_image</code></td><td style="text-align:left">Receive real image bytes from a capable client in bounded, retryable chunks and create a library asset</td></tr><tr><td style="text-align:left"><code>cancel_map_image_import</code></td><td style="text-align:left">Discard an unfinished image transfer owned by this GM</td></tr><tr><td style="text-align:left"><code>list_map_resources</code></td><td style="text-align:left">Paginated projects, images, templates, saved object bundles, actors, sounds, handouts, users, clocks, clues and mindmaps</td></tr><tr><td style="text-align:left"><code>read_map_context</code></td><td style="text-align:left">Project revision, dimensions, layers, procedural rooms and element summaries; <code>elementId</code> reads one full element</td></tr><tr><td style="text-align:left"><code>map_behavior_capabilities</code></td><td style="text-align:left">Native events, states, node fields, typed ports, limits, editable properties and a valid graph example</td></tr><tr><td style="text-align:left"><code>read_map_catalog</code></td><td style="text-align:left">Native light, particle and shader presets; GLSL contract; built-in Smart Objects with bindings and parameters; saved object bundles</td></tr><tr><td style="text-align:left"><code>read_behavior_template</code></td><td style="text-align:left">A campaign template with its bindings and parameters</td></tr><tr><td style="text-align:left"><code>preview_map_asset</code></td><td style="text-align:left">A thumbnail up to 384 × 384 pixels as MCP image content; vision requires support in the connected client</td></tr><tr><td style="text-align:left"><code>preview_map_changes</code></td><td style="text-align:left">Validate a proposed batch and return affected elements and a <code>previewHash</code>, without saving</td></tr><tr><td style="text-align:left"><code>test_map_behavior</code></td><td style="text-align:left">Rehearse saved or proposed behavior using the real engine in a temporary scene that is rolled back</td></tr><tr><td style="text-align:left"><code>apply_map_changes</code></td><td style="text-align:left">Save the exact preview using its version, hash and unique request ID</td></tr><tr><td style="text-align:left"><code>update_map_scene</code></td><td style="text-align:left">Explicitly update the project&#39;s linked scene using both project and scene revisions; preserve manual content and reject conflicts</td></tr><tr><td style="text-align:left"><code>undo_map_change</code></td><td style="text-align:left">Undo one edit by its <code>editId</code>; later manual changes are preserved by refusing a conflicting undo</td></tr></tbody></table></div>
+<p>A batch contains up to 100 <code>properties</code>, <code>template</code>, <code>preset</code>, <code>asset</code>, <code>createElement</code> or <code>createDecoration</code> operations.
+Properties merge into the selected element; a supplied blueprint replaces that
+element&#39;s definition, so the assistant must read and retain unrelated events.
+Ordinary decorations can receive a lever configuration before their behavior.
+Templates resolve native typed bindings. Assets can be replaced by exact ID or
+by a project family, retaining geometry, element IDs and behavior references.
+Choosing an image clears a floor&#39;s solid color while retaining opacity, and turns
+on artwork for a collision-only wall or door. Context summaries include solid
+paint and artwork visibility so clients can distinguish terrain from invisible
+boundaries. A no-op application is rejected instead of recorded as an edit.</p>
+<p><code>createDecoration</code> places an existing campaign image on a visible, unlocked
+layer, including in projects with no objects yet. Supply a new <code>id</code>, <code>assetId</code>,
+<code>layerId</code>, <code>x</code>, <code>y</code>, <code>width</code> and <code>height</code> in grid cells; <code>name</code> and <code>rotation</code> are
+optional. The native validator checks image roles, ownership, geometry and limits.
+Preview, retry and undo cover new objects together with other edits in the batch.
+These tools accept library images and images imported from capable clients.
+State-specific images are configured in the blueprint. An image already assigned
+another role in that project is rejected. Locked layers must be unlocked in the
+Builder first. Moving an element out of a locked layer is also refused.</p>
+<p><code>createElement</code> takes <code>kind</code> (floors, walls, doors, decorations, lights, particles,
+shaders or regions) and an <code>element</code> payload. Read <code>map_behavior_capabilities</code>
+for editable fields and minimal examples; add a new UUID <code>id</code> and an existing
+visible, unlocked <code>layerId</code>. Coordinates use grid cells. Properties also support
+native geometry, materials, lighting, effect settings and shader source.</p>
+<p>For a catalog Smart Object, create a decoration then apply <code>preset</code> with its
+<code>elementId</code>, <code>presetId</code>, <code>bindings</code> and optional <code>parameters</code> in the same batch.
+<code>read_map_catalog</code> with <code>kind: smartObjects</code> lists the 14 built-in models;
+<code>catalogId</code> returns their definitions. Read required bindings before applying.
+Switches with an optional door expose <code>withoutDoor</code>; omit the door binding to use
+that definition and its parameters.
+For custom nodes, provide <code>lever: {state: &quot;off&quot;}</code> and a connected <code>blueprint</code>;
+an invisible controller uses <code>empty: true</code> and no image. Native torch components
+and region behaviors are also supported. Newly created nodes can reference other
+elements in the same batch, including lights and shaders. Rehearse before saving;
+reports include changes to effect parameters. Saved object bundles are read with
+<code>kind: objectPresets</code>; copies need new element IDs and remapped internal references.</p>
+<p>Shaders accept native preset URIs or new raw GLSL following the returned contract.
+Shader source authoring does not require image generation. The browser performs
+GPU compilation; server preview validates native payloads, not shader compilation.
+The catalog is generated from the existing browser implementations with
+<code>node scripts/generate_assistant_catalog.mjs</code>; use <code>--check</code> to verify parity.</p>
+<h3 id="images-produced-by-the-connected-client">Images produced by the connected client</h3>
+<p>When the client has an image-generation tool and the GM asks for new artwork,
+it may generate that image and import the actual output through <code>import_map_image</code>.
+The MCP server can also delegate to configured ComfyUI (below), but does not bundle models or configure a paid provider. The
+CLI adapters do not add image-generation tools to clients that lack them.
+If generation or file transfer is unavailable, the assistant must say so.</p>
+<p><code>map_behavior_capabilities.mapAuthoring.imageGuidelines</code> describes artwork for
+each surface. Native doors fit the entire image to opening length × thickness,
+then rotate it along the door segment. Generate an orthographic overhead strip,
+horizontal from hinge to latch, with a matching width/height ratio (a 1-cell
+opening and 0.2-cell thickness need 5:1 artwork). A frontal door illustration
+will be flattened; resizing or rotating it cannot fix its perspective. Preview
+the actual asset before applying it and replace unsuitable art without changing
+the opening, collision geometry or behavior. These are assistant instructions,
+not automatic visual validation or conversion of existing images.</p>
+<p>Uploads accept PNG, JPEG, WebP and TIFF up to 25 MiB and 40 million pixels. The
+shared native decoder normalizes them to PNG, preserving transparency. Each
+transfer uses a new <code>uploadId</code>, image <code>name</code>, <code>totalBytes</code> and lowercase <code>sha256</code>
+of the entire original file. Send base64 in exactly 147456-byte decoded chunks,
+except the shorter final chunk, using byte <code>offset</code> zero and then <code>nextOffset</code>.
+Metadata is unchanged throughout; retrying identical chunks never duplicates an
+asset. Only <code>complete: true</code> returns a usable <code>assetId</code>. Apply that ID through
+the usual material or object preview/apply operations. The 256 KiB MCP message
+limit is unchanged. No server file path or remote image URL is accepted.</p>
+<p>For clients with local execution, <code>scripts/mcp_import_image.py</code> streams the file
+without putting its base64 into the model conversation. It reads only the named
+output file and uses <code>GRAVEWRIGHT_MCP_TOKEN</code>; <code>GRAVEWRIGHT_MCP_URL</code> or <code>--url</code>
+selects the endpoint. Example, with credentials already in the environment:</p>
+<div class="code-block"><div class="code-toolbar"><span>sh</span><button type="button" data-copy="code-7">Copy</button></div><pre><code data-code="code-7" class="language-sh">python scripts/mcp_import_image.py --upload-id &lt;new-UUID&gt; /path/to/generated-tree.png</code></pre></div>
+<p>Reuse the UUID only to retry the same transfer. The CLI adapter supplies this
+helper&#39;s absolute command to Codex and Claude; execution still depends on the
+client&#39;s available tools. Do not expose credentials or read unrelated files.</p>
+<p>Staged chunks are private database rows scoped to the campaign and GM. At most
+four unfinished transfers may exist per campaign; the next transfer removes
+unfinished rows older than 24 hours. <code>cancel_map_image_import</code> discards an
+unfinished transfer immediately. Successful imports remove the staged binary
+chunks and retain a retry receipt. Imported images remain in the library when
+map placements are undone; remove unused images through the library controls.
+Migration <code>0004_image_uploads</code> creates these private staging tables.</p>
+<h3 id="generate-through-comfyui">Generate through ComfyUI</h3>
+<p>The existing Gravewright MCP connection exposes ComfyUI to both CLI adapters and
+external clients; no second connector is required. ComfyUI must be running with
+the models and nodes required by an operator-approved workflow. Gravewright uses
+its <a href="https://docs.comfy.org/development/comfyui-server/comms_routes">HTTP API</a>.</p>
+<ol><li><p>Set <code>GRAVEWRIGHT_COMFYUI_URL=http://127.0.0.1:8188</code> in <code>.env</code>, using the address
+reachable <strong>from the VTT server</strong>. Empty disables generation. This adapter
+uses the ComfyUI server API without authentication, redirects or inherited
+HTTP proxies; it is not a Comfy Cloud API adapter.</p></li><li><p>Create <code>data/comfyui/workflows/</code> inside the installation. Copy
+<a href="https://github.com/Gravewright/gravewright/blob/7c099cda41b0cbcb388a5371af9611a18e795212/docs/examples/comfyui-basic.json.example"><code>comfyui-basic.json.example</code></a> there as
+<code>basic.json</code>, replacing the checkpoint filename with a model compatible with
+the example&#39;s native nodes. It does not install models, remove backgrounds
+or guarantee seamless textures.</p></li><li><p>For a custom workflow, use ComfyUI&#39;s <strong>Export (API)</strong>. Put that graph in the
+profile&#39;s <code>workflow</code> field. Map <code>inputs</code> as <code>[&quot;node ID&quot;, &quot;input name&quot;]</code>:
+<code>prompt</code> is required; <code>negativePrompt</code>, <code>width</code>, <code>height</code> and <code>seed</code> are optional.
+List nodes whose image outputs can be imported in <code>outputNodes</code>. Profile
+filenames allow letters, digits, underscores and hyphens. The assistant can
+only use these operator-managed profiles, not arbitrary graphs, paths or URLs.</p></li><li><p>Restart the Runner to load the URL and apply migration <code>0005_comfy_image_jobs</code>.
+Profiles are reread per submission. <code>GRAVEWRIGHT_COMFYUI_WORKFLOWS</code> overrides
+their directory; relative paths resolve against the installation root.</p></li><li><p>Ask the assistant to check workflows, generate one suitable image, inspect
+and apply it. For doors, use the overhead artwork contract above. Transparent
+objects need a workflow producing real alpha; seamless surfaces need a
+workflow designed for tiling.</p></li></ol>
+<div class="table-wrap"><table><thead><tr><th scope="col" style="text-align:left">Tool</th><th scope="col" style="text-align:left">Result</th></tr></thead><tbody><tr><td style="text-align:left"><code>list_comfyui_workflows</code></td><td style="text-align:left">Connection readiness, approved profiles, parameters and configuration issues</td></tr><tr><td style="text-align:left"><code>start_comfyui_image</code></td><td style="text-align:left">Submit once with a new <code>requestId</code>; return a durable <code>jobId</code> immediately</td></tr><tr><td style="text-align:left"><code>get_comfyui_job</code></td><td style="text-align:left">Refresh queue/history status; completed jobs report <code>imageCount</code></td></tr><tr><td style="text-align:left"><code>list_comfyui_jobs</code></td><td style="text-align:left">Recover this GM&#39;s campaign jobs after a timeout or new conversation</td></tr><tr><td style="text-align:left"><code>import_comfyui_image</code></td><td style="text-align:left">Download one output into the native library and return <code>assetId</code>; retries reuse the asset</td></tr></tbody></table></div>
+<p>Jobs belong to one campaign and GM. Only mapped parameters are exposed. Dimensions
+are 64–2048 pixels in multiples of eight; seed is a 32-bit unsigned integer.
+Limits are eight recent unfinished jobs per campaign, sixteen images per job,
+25 MiB and 40 million pixels per imported image. The server checks file references
+and decodes images before importing them.</p>
+<p>Generation runs in ComfyUI independently of the chat timeout. The assistant checks
+at most once every five seconds and may report a pending job for a later turn.
+There is no percentage stream or automatic background import: ask it to continue
+to check saved jobs. Closing the chat, undoing map edits or restarting Gravewright
+does not cancel ComfyUI. Manage cancellation in ComfyUI; the integration never
+interrupts other users&#39; jobs. A lost submission response returns <code>unknown</code>; a
+crash can leave <code>submitting</code>. ComfyUI may already have accepted either request,
+so the same ID is never resubmitted. Inspect ComfyUI before explicitly starting
+a replacement. Clearing its history/output files prevents retrieval of results
+not yet imported.</p>
+<p>Import does not place artwork or publish a scene. Placement uses the existing
+preview/apply tools; <code>update_map_scene</code> still requires a request from the GM.
+Imported images remain in the library after undo.</p>
+<p>For example: “Connect this lever to the exit door and test it”, “Use the stone
+family for these walls”, or “Use these two images for the chest&#39;s off/on states”.
+The tools enforce campaign ownership and native document validation. A rejected
+batch leaves no partial edit. Retrying with the same request ID returns the
+original result; a changed version or preview requires a new read and preview.
+Map undo records belong to the issuing GM and campaign, including external MCP
+requests, and are separate from the browser&#39;s local undo history.</p>
+<p>Rehearsals deliver no sounds, messages, token movement or realtime effects to
+players. Reports include predicted changes and trace pages; each call is a new
+rehearsal. Delays and timers do not advance time, and tests run with GM authority,
+not a player&#39;s permissions. RPG damage and conditions remain system-package work.
+<strong>Applying changes saves the project; it does not update the live scene.</strong> When
+the GM asks to update the scene, the assistant can call <code>update_map_scene</code> with
+<code>projectId</code>, <code>expectedVersion</code>, <code>expectedSceneId</code>, <code>expectedSceneVersion</code> and a new
+<code>requestId</code>. Read <code>sceneId</code>, <code>sceneVersion</code> and <code>canUpdateScene</code> from fresh map
+context first. Publication uses the native <strong>Update scene</strong> service, preserves
+manual content and refuses stale revisions or conflicting native geometry.
+Retry the exact request ID after a lost response; never replace expected versions
+to force a write. The tool does not generate a replacement scene or switch scenes.
+For a project without a linked scene, use <strong>Generate scene</strong> in the Builder.
+Scene updates appear in the chat history but are not reversed by chat/project undo.
+Restore the project and explicitly update the scene again to publish that restoration.</p>
+<p>Implementation: <code>assistant/map_tools.py</code> exposes the tools;
+<code>maps/assistant_editing.py</code> prepares bounded native changes. Existing Builder
+services own validation, transactions and receipts. No new AI provider,
+credentials or separate automation engine is introduced.</p>
+<h2 id="security">Security</h2>
+<ul><li><p>Only bearer tokens are accepted. The browser session cookie never authorizes
+this endpoint, and it is exempt from CSRF only for that reason.</p></li><li><p>Requests with an <code>Origin</code> header are refused unless the origin is a loopback page
+or the VTT page at the same address and scheme as the request, which prevents
+DNS rebinding from web pages.</p></li><li><p>By default, both the client address and the requested host must be loopback.
+Clients behind a proxy or a tunnel count as remote.
+<code>GRAVEWRIGHT_MCP_ALLOW_REMOTE=true</code> admits them, and only over HTTPS. The
+endpoint has no OAuth support, so applications that require OAuth, such as web
+connectors, cannot use it.</p></li><li><p>Tool results include text written by players, such as quest titles or notes.
+The server instructs applications to treat it as data, but an application can
+still be misled by it. Keep your application&#39;s confirmation prompts on for tools
+marked as changing data.</p></li><li><p>The server logs each tool call&#39;s name, campaign and outcome code at INFO level
+under <code>gravewright.assistant.tools</code>, never its arguments or content.</p></li></ul>
+<h2 id="protocol">Protocol</h2>
+<p>The endpoint implements the Streamable HTTP transport with single JSON responses.
+It serves clients that open with <code>initialize</code> (protocol revisions 2025-03-26 to
+2025-11-25) and clients of revision 2026-07-28, which call <code>server/discover</code> and
+send their version in every request. It has no sessions, event streams,
+resources, prompts or notifications, and it limits each message to 256 KiB. The
+implementation lives in <a href="https://github.com/Gravewright/gravewright/blob/7c099cda41b0cbcb388a5371af9611a18e795212/gravewright/assistant"><code>gravewright/assistant/</code></a>:
+<code>tools.py</code> defines the tools, <code>protocol.py</code> the messages and <code>views.py</code> the HTTP
+checks.</p></div></article><nav class="kb-pagination" aria-label="Continue reading"><a href="launcher.html"><span>Previous ←</span><strong>Graphical launcher</strong></a><a href="getting-started.html"><span>Next →</span><strong>Getting started</strong></a></nav><aside class="kb-ai-callout"><span class="kb-eyebrow">Build with AI</span><h2>How to use AI for this task</h2><p>Give the assistant the relevant files, a concrete goal and the validation steps. These guides include prompts you can adapt.</p><div class="kb-ai-links"><a href="ai-debug-bug.html">How to use AI to investigate a bug</a><a href="ai-contribute-core.html">How to use AI to contribute to the core</a><a href="ai.html">Explore all AI guides →</a></div></aside><div class="kb-sources"><p>Source in the project</p><a href="https://github.com/Gravewright/gravewright/blob/7c099cda41b0cbcb388a5371af9611a18e795212/docs/en/mcp.md">docs/en/mcp.md</a><a href="https://github.com/Gravewright/gravewright/blob/7c099cda41b0cbcb388a5371af9611a18e795212/docs/pt-BR/mcp.md">docs/pt-BR/mcp.md</a></div><footer class="kb-page-footer"><p>Based on Gravewright <strong>0.4.0</strong> · <a href="https://github.com/Gravewright/gravewright/commit/7c099cda41b0cbcb388a5371af9611a18e795212">7c099cd</a></p><a href="#main-content">Back to top ↑</a></footer></main><aside class="kb-toc"><nav aria-label="On this page"><p>On this page</p><ul><li><a href="#assistant-in-the-table">Assistant in the table</a></li><li><a href="#enable-the-endpoint">Enable the endpoint</a></li><li><a href="#create-a-token">Create a token</a></li><li><a href="#connect-an-application">Connect an application</a></li><li><a href="#tools">Tools</a></li><li><a href="#map-authoring-and-smart-objects">Map authoring and Smart Objects</a></li><li><a href="#security">Security</a></li><li><a href="#protocol">Protocol</a></li></ul></nav><div class="kb-reference-version"><span>Reference version</span><strong>0.4.0</strong><span>Developer docs</span></div></aside></div><div class="toast" role="status" aria-live="polite" data-toast></div></body></html>

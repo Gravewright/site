@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="pt-BR" class="no-js"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Assistente MCP e ComfyUI | Gravewright</title><meta name="description" content="Configure edição de mapas, Objetos Inteligentes e geração opcional de imagens."><meta name="theme-color" content="#0b0d10"><link rel="canonical" href="https://gravewright.com/docs/pt-BR/mcp.html"><link rel="alternate" hreflang="en" href="https://gravewright.com/docs/en/mcp.html"><link rel="alternate" hreflang="pt-BR" href="https://gravewright.com/docs/pt-BR/mcp.html"><link rel="alternate" hreflang="x-default" href="https://gravewright.com/docs/en/mcp.html"><meta property="og:type" content="article"><meta property="og:title" content="Assistente MCP e ComfyUI | Gravewright"><meta property="og:description" content="Configure edição de mapas, Objetos Inteligentes e geração opcional de imagens."><meta property="og:url" content="https://gravewright.com/docs/pt-BR/mcp.html"><meta property="og:image" content="https://gravewright.com/assets/images/gravewright-share-dragon.jpg"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="../../assets/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../styles.css"><link rel="stylesheet" href="../../knowledge.css"><script src="../../script.js" defer></script><script src="../../knowledge.js" defer></script><script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Assistente MCP e ComfyUI","description":"Configure edição de mapas, Objetos Inteligentes e geração opcional de imagens.","inLanguage":"pt-BR","url":"https://gravewright.com/docs/pt-BR/mcp.html","isPartOf":{"@type":"WebSite","name":"Gravewright","url":"https://gravewright.com"}}</script></head>
+<body class="knowledge-page" data-copy-label="Copiar" data-copied-label="Copiado" data-selected-label="Selecionado" data-copied-message="Copiado para a área de transferência." data-selected-message="Texto selecionado. Use o teclado para copiar."><a class="skip-link" href="#main-content">Pular para o conteúdo</a><header class="site-header" data-header><div class="shell header-inner"><a class="brand" href="../../pt-br.html"><span class="brand-icon"><img src="../../assets/icon.svg" width="34" height="34" alt=""></span><span>Gravewright</span></a><button class="menu-toggle" type="button" aria-controls="main-nav" aria-expanded="false" data-menu-toggle><span></span><span></span><span class="sr-only">Menu</span></button><nav class="main-nav" id="main-nav" data-nav aria-label="Navegação principal"><a href="../../wiki/pt-BR/index.html">Wiki do produto</a><a href="index.html" aria-current="page">Docs para devs</a><a href="ai.html">Desenvolva com IA</a><a class="language-link" data-language href="../en/mcp.html" lang="en" hreflang="en">English</a><a href="https://github.com/Gravewright/gravewright" class="nav-button">GitHub ↗</a></nav></div></header>
+<div class="kb-shell"><aside class="kb-sidebar"><div class="kb-search" data-search data-index="../../knowledge-search.json" data-locale="pt" data-results-label="resultados" data-empty-label="Nenhum resultado. Tente outro termo ou navegue pelos assuntos abaixo." data-loading-label="Buscando…" data-error-label="A busca está indisponível. Use a navegação abaixo."><label for="knowledge-search">Buscar na wiki e na documentação</label><div class="kb-search-control"><span aria-hidden="true">⌕</span><input id="knowledge-search" type="search" placeholder="Tente “tokens”, “API” ou “IA”…" autocomplete="off" aria-controls="search-results"><button type="button" data-search-clear aria-label="Limpar busca" hidden>×</button></div><p class="kb-search-status" role="status" aria-live="polite"></p><ol id="search-results" class="kb-search-results" hidden></ol><noscript><p>Todos os guias abaixo funcionam sem JavaScript. A busca precisa de JavaScript.</p></noscript></div><details class="kb-topic-menu" open><summary>Explorar assuntos</summary><nav aria-label="Explorar assuntos"><a href="index.html" class="kb-all-topics">Todos os assuntos</a><div class="kb-nav-group"><p>Tutoriais de implementação</p><ul><li><a href="tutorial-index.html">Aprenda a criar módulos e sistemas</a></li><li><a href="tutorial-first-module.html">Criar, instalar e atualizar seu primeiro módulo</a></li><li><a href="tutorial-capability-map.html">Todas as capacidades de extensão e onde implementá-las</a></li><li><a href="tutorial-complete-system.html">Como criar um pacote de sistema original completo</a></li><li><a href="tutorial-journal-module.html">Como criar um módulo de diário</a></li><li><a href="tutorial-create-journal.html">Como criar um diário do zero por um módulo</a></li><li><a href="tutorial-sheet-module.html">Como criar um módulo que atua na ficha</a></li><li><a href="tutorial-system-sheet.html">Como criar e substituir uma ficha completa de sistema</a></li><li><a href="tutorial-compendium-module.html">Como criar um módulo de compêndio</a></li><li><a href="tutorial-system-compendiums.html">Como incluir compêndios em um sistema</a></li><li><a href="tutorial-maps.html">Como criar um módulo de ferramentas de cena</a></li><li><a href="tutorial-tokens.html">Como criar um módulo de ferramentas de token</a></li><li><a href="tutorial-combat.html">Como criar um módulo de ferramentas de combate</a></li><li><a href="tutorial-items.html">Como criar ferramentas de itens e inventário</a></li><li><a href="tutorial-cards.html">Como criar ferramentas de cartas e baralhos</a></li><li><a href="tutorial-audio.html">Como criar ferramentas de áudio e trilha da cena</a></li><li><a href="tutorial-chat-dice.html">Como criar ferramentas de chat, dados e prontidão</a></li><li><a href="tutorial-quests.html">Como criar automações de missões e ações de quadro</a></li><li><a href="tutorial-roll-tables.html">Como criar, sortear e restaurar tabelas de rolagem</a></li><li><a href="tutorial-journal-management.html">Como criar, organizar e compartilhar documentos de diário</a></li><li><a href="tutorial-actors.html">Criar um módulo de personagens e pastas</a></li><li><a href="tutorial-storage.html">Salvar configurações e preferências do módulo</a></li><li><a href="tutorial-assets.html">Enviar e usar arquivos de módulos e campanhas</a></li><li><a href="tutorial-localization-events.html">Traduzir um módulo e reagir a eventos</a></li><li><a href="tutorial-sdk-operations.html">Manter módulo que usa o SDK original host.call</a></li><li><a href="tutorial-customize-ui.html">Criar formulários Customize e janelas nativas do módulo</a></li><li><a href="tutorial-server-integration.html">Criar integração Django confiável e hooks de servidor</a></li><li><a href="tutorial-language-package.html">Como criar e ativar um pacote de idioma da instalação</a></li><li><a href="tutorial-publish-module.html">Como versionar, assinar e distribuir um módulo</a></li></ul></div><div class="kb-nav-group"><p>Exemplos por kind</p><ul><li><a href="examples-index.html">Exemplos completos por kind</a></li><li><a href="example-package-browser.html">Módulo de navegador: resumo da campanha</a></li><li><a href="example-package-system.html">Pacote de sistema: ficha de personagem editável</a></li><li><a href="example-package-language.html">Pacote de idioma: catálogos em português e espanhol</a></li><li><a href="example-package-django.html">Pacote Django: endpoint exclusivo do proprietário</a></li><li><a href="example-surface-actor-directory.html">actor.directory: Contador de atores legíveis</a></li><li><a href="example-surface-actor-sheet.html">actor.sheet: Inspetor de revisão da ficha</a></li><li><a href="example-surface-token-sheet.html">token.sheet: Inspetor de token vinculado ou independente</a></li><li><a href="example-surface-item-directory.html">item.directory: Contagem de itens por tipo</a></li><li><a href="example-surface-item-sheet.html">item.sheet: Inspetor de dados do item</a></li><li><a href="example-surface-scene-directory.html">scene.directory: Estado de transmissão das cenas</a></li><li><a href="example-surface-scene-controls.html">scene.controls: Controle de informações da cena</a></li><li><a href="example-surface-scene-overlay.html">scene.overlay: Marcador do centro da cena</a></li><li><a href="example-surface-chat-log.html">chat.log: Estatísticas do chat visível</a></li><li><a href="example-surface-combat-tracker.html">combat.tracker: Resumo do turno atual</a></li><li><a href="example-surface-journal-sheet.html">journal.sheet: Estrutura do diário</a></li><li><a href="example-surface-preferences.html">preferences: Preferência pessoal persistente de densidade</a></li><li><a href="example-surface-table-interface.html">table.interface: Busca de documentos autorizados</a></li><li><a href="examples-search-kinds.html">Busca: os 7 kinds e o filtro vazio</a></li><li><a href="examples-actor-image-kinds.html">Imagens de ator: portrait e token</a></li><li><a href="examples-compendium-entry-kinds.html">Entradas de compêndio: os cinco kinds</a></li><li><a href="examples-compendium-pack-kinds.html">Packs de compêndio: 3 tipos instalados e 7 locais</a></li><li><a href="examples-blueprints.html">Exemplos de Blueprint para cada kind de objeto</a></li><li><a href="example-blueprint-door.html">Blueprint kind door: abrir, fechar e preservar a trava</a></li><li><a href="example-blueprint-lever.html">Blueprint kind lever: interruptor de dois estados e Empty Object</a></li><li><a href="example-blueprint-torch.html">Blueprint kind torch: girar o mecanismo e controlar a chama</a></li><li><a href="example-blueprint-region.html">Blueprint kind region: placa de pressão com primeiro/último ocupante</a></li><li><a href="example-blueprint-connections.html">Kinds de conexão: execution e data, um grafo completo</a></li><li><a href="example-blueprint-nodes.html">Os 49 tipos de nó de Blueprint, com exemplos completos</a></li></ul></div><div class="kb-nav-group"><p>Referência do projeto</p><ul><li><a href="launcher.html">Launcher gráfico</a></li><li><a href="mcp.html" aria-current="page">Assistente MCP e ComfyUI</a></li><li><a href="getting-started.html">Primeiros passos</a></li><li><a href="architecture.html">Arquitetura</a></li><li><a href="code-map.html">Mapa do código</a></li><li><a href="development.html">Desenvolvimento</a></li><li><a href="api.html">Referência da API pública</a></li><li><a href="modules.html">Sistemas e módulos</a></li><li><a href="frontend.html">Arquitetura do frontend</a></li><li><a href="testing.html">Testes</a></li><li><a href="configuration.html">Configuração</a></li><li><a href="deployment.html">Implantação</a></li><li><a href="windows-runner.html">Instalador e Runner no Windows</a></li><li><a href="linux-runner.html">Instalador e Runner no Linux</a></li><li><a href="macos-runner.html">Instalador e Runner no macOS</a></li><li><a href="map-builder.html">Referência do Map Builder</a></li><li><a href="universal-vtt.html">Importação e exportação Universal VTT</a></li><li><a href="user-guide.html">Referência dos fluxos da aplicação</a></li><li><a href="campaign-management.html">Gestão de campanha</a></li><li><a href="journals.html">Diários e vínculos de recursos</a></li><li><a href="clocks.html">Relógios de progresso</a></li><li><a href="clues.html">Pistas por etapas</a></li><li><a href="mindmaps.html">Mapas mentais</a></li><li><a href="pdf-system.html">PDF System</a></li><li><a href="upgrading.html">Atualização e recuperação</a></li><li><a href="ethical-module-porting.html">Portabilidade ética de módulos</a></li><li><a href="contributing.html">Contribuição</a></li><li><a href="licensing.html">Licenciamento</a></li></ul></div><div class="kb-nav-group"><p>Como usar a IA</p><ul><li><a href="ai-create-system.html">Como usar a IA para criar um sistema de RPG</a></li><li><a href="ai-create-module.html">Como usar a IA para criar um módulo de interface</a></li><li><a href="ai-server-integration.html">Como usar a IA para criar uma integração Python</a></li><li><a href="ai-map-blueprint.html">Como usar a IA para planejar um Objeto Inteligente</a></li><li><a href="ai-debug-bug.html">Como usar a IA para investigar um bug</a></li><li><a href="ai-write-tests.html">Como usar a IA para escrever testes úteis</a></li><li><a href="ai-translate-extension.html">Como usar a IA para traduzir uma extensão</a></li><li><a href="ai-contribute-core.html">Como usar a IA para contribuir com o core</a></li></ul></div></nav></details></aside><main id="main-content" class="kb-main"><div class="kb-breadcrumb"><a href="../../pt-br.html">Início</a><span aria-hidden="true">/</span><a href="index.html">Docs para devs</a><span aria-hidden="true">/</span><span>Assistente MCP e ComfyUI</span></div><article><header class="kb-article-header"><span class="kb-eyebrow">Referência do projeto <span aria-hidden="true">/</span> 19 min de leitura</span><h1>Assistente MCP e ComfyUI</h1><p class="kb-lead">Configure edição de mapas, Objetos Inteligentes e geração opcional de imagens.</p></header><div class="kb-prose"><p><a href="index.html">Documentação</a> · <a href="../en/mcp.html">English</a> · <a href="configuration.html">Configuração</a></p>
+<p>O Gravewright pode oferecer ferramentas de campanha a aplicativos de IA pelo
+<a href="https://modelcontextprotocol.io/">Model Context Protocol</a> (MCP). O mestre de uma
+campanha conecta um aplicativo como o Claude Code ou o Codex com um token pessoal
+e pede, em linguagem comum, que ele prepare conteúdo: por exemplo, &quot;crie uma
+missão chamada O Sino Afogado, dada pelo prefeito, com 300 peças de ouro de
+recompensa&quot;. O aplicativo chama as ferramentas do Gravewright, e o resultado
+aparece na mesa para todos os conectados, como se o mestre tivesse feito a mudança.</p>
+<p>O Gravewright não inclui nem chama um modelo de IA. O aplicativo conectado traz o
+modelo e a cobrança, seja por uma assinatura desse aplicativo, seja por uma chave
+de API configurada nele. O endpoint vem desligado.</p>
+<h2 id="assistente-na-mesa">Assistente na mesa</h2>
+<p>O jeito mais simples de usar estas ferramentas dispensa terminal e token. No
+computador que roda o Gravewright, instale a ferramenta de linha de comando do
+<a href="https://code.claude.com/docs">Claude Code</a> ou do <a href="https://developers.openai.com/codex">Codex</a>
+e entre nela uma vez com a sua assinatura ou chave de API. Depois defina no <code>.env</code>
+e reinicie:</p>
+<div class="code-block"><div class="code-toolbar"><span>ini</span><button type="button" data-copy="code-1">Copiar</button></div><pre><code data-code="code-1" class="language-ini">GRAVEWRIGHT_ASSISTANT_CLI=claude,codex   # ou só um deles</code></pre></div>
+<p>O mestre da campanha ganha um botão <strong>Assistente do mestre</strong> no dock (atalho
+<code>Ctrl+I</code>, que pode ser trocado nas configurações de atalhos). Ele abre um chat em
+que o mestre escreve o pedido. O Gravewright roda a CLI no computador do servidor
+com um token temporário daquela campanha, passado numa variável de ambiente, e a
+CLI só altera a campanha pelas ferramentas abaixo. O token é revogado assim que o
+pedido termina. A conversa continua entre os pedidos até o mestre escolher <strong>Nova
+conversa</strong>. Jogadores nunca veem o botão, e a rota recusa quem não for mestre da
+campanha.</p>
+<p>Uma lista embaixo da caixa de texto escolhe a CLI e o modelo: o padrão de cada CLI,
+os apelidos <code>opus</code>, <code>sonnet</code>, <code>haiku</code> e <code>fable</code> do Claude, e os modelos que o Codex
+lista para o seu login (lidos de <code>codex debug models</code> e atualizados a cada dez
+minutos). Trocar o modelo mantém a conversa; trocar a CLI começa outra, porque uma
+CLI não consegue retomar a sessão da outra. A escolha fica guardada por mestre e
+campanha.</p>
+<p>Cada resposta lista o que aquele pedido criou ou alterou, com <strong>Abrir</strong> para
+diários, missões e NPCs. <strong>Desfazer este pedido</strong> (clique duas vezes para
+confirmar) reverte tudo, do mais novo ao mais antigo: diários e missões criados vão
+para a lixeira de diários, de onde podem ser restaurados; pastas, relógios, pistas
+e NPCs criados são apagados; missões colocadas num quadro saem dele; diários e
+missões editados voltam à versão salva antes da edição, a não ser que alguém os
+tenha alterado depois, caso em que aquele item é pulado e citado no resultado.</p>
+<ul><li><p>A CLI usa o próprio login e as próprias configurações da sua conta de usuário,
+como num terminal. Instale-a no PATH do servidor ou em <code>~/.local/bin</code>, onde o
+servidor a procura.</p></li><li><p>O Claude Code roda com as ferramentas próprias desligadas e só com as ferramentas
+MCP deste servidor. O Codex roda com sandbox somente leitura e sem pedidos de
+aprovação, orientado a usar só estas ferramentas. Cada execução, inclusive ao
+retomar uma conversa, define
+<code>mcp_servers.gravewright.default_tools_approval_mode=&quot;approve&quot;</code> para a conexão
+restrita à campanha. Isso autoriza as edições pedidas sem liberar gravações pelo
+shell nem alterar as configurações globais do Codex. Sem essa política separada
+do MCP, as ferramentas de gravação exigem uma pergunta que a execução não
+interativa não consegue exibir. Veja a <a href="https://learn.chatgpt.com/docs/extend/mcp">configuração MCP do Codex</a>.</p></li><li><p>A pasta de trabalho da CLI é <code>data/runner/assistant/</code>, dentro da instalação.</p></li><li><p>Roda um pedido por vez por mestre e campanha; ele é interrompido depois de
+<code>GRAVEWRIGHT_ASSISTANT_TIMEOUT_SECONDS</code> (600 por padrão), mantendo as mudanças já
+feitas.</p></li><li><p>O mestre precisa rodar o Gravewright num computador com a CLI instalada,
+normalmente o Runner na própria máquina.</p></li></ul>
+<p>Configurar o assistente também liga o endpoint abaixo para clientes do mesmo
+computador; <code>GRAVEWRIGHT_MCP_ENABLED</code> só é necessário para conectar outros
+aplicativos.</p>
+<h2 id="ligar-o-endpoint">Ligar o endpoint</h2>
+<p>Defina estes valores no <code>.env</code> da instalação e reinicie o Gravewright:</p>
+<div class="code-block"><div class="code-toolbar"><span>ini</span><button type="button" data-copy="code-2">Copiar</button></div><pre><code data-code="code-2" class="language-ini">GRAVEWRIGHT_MCP_ENABLED=true
+GRAVEWRIGHT_MCP_ALLOW_REMOTE=false</code></pre></div>
+<p>O endpoint é <code>http://127.0.0.1:&lt;GRAVEWRIGHT_PORT&gt;/mcp</code> (porta 3000, se você não a
+mudou); <code>localhost</code> também funciona. Com <code>GRAVEWRIGHT_MCP_ALLOW_REMOTE=false</code>, só
+aplicativos do mesmo computador podem se conectar, que é o uso normal quando o
+mestre roda o Runner.</p>
+<h2 id="criar-um-token">Criar um token</h2>
+<p>Os tokens são criados num terminal aberto na pasta da instalação. Antes, configure
+o <a href="upgrading.html#armazenamento-local-das-ferramentas">armazenamento local de ferramentas</a>
+nesse terminal. Se o <code>uv</code> não estiver no PATH, use a cópia que o instalador colocou
+em <code>data/runner/uv/</code>.</p>
+<div class="code-block"><div class="code-toolbar"><span>bash</span><button type="button" data-copy="code-3">Copiar</button></div><pre><code data-code="code-3" class="language-bash">uv run --locked --no-dev python manage.py mcp_token create --campaign &quot;Nome da campanha&quot; --name &quot;Claude Code&quot;</code></pre></div>
+<p><code>--campaign</code> aceita o nome exato da campanha ou o ID dela, o UUID no endereço do
+jogo <code>/game/&lt;id&gt;</code>. O comando mostra o token uma única vez; copie-o na hora. Outras
+opções:</p>
+<div class="table-wrap"><table><thead><tr><th scope="col" style="text-align:left">Comando</th><th scope="col" style="text-align:left">Efeito</th></tr></thead><tbody><tr><td style="text-align:left"><code>mcp_token create ... --days 30</code></td><td style="text-align:left">Validade de 1 a 365 dias (padrão 90)</td></tr><tr><td style="text-align:left"><code>mcp_token create ... --user mestre@example.com</code></td><td style="text-align:left">Escolhe o mestre quando a campanha tem vários</td></tr><tr><td style="text-align:left"><code>mcp_token list [--campaign ...]</code></td><td style="text-align:left">Mostra prefixo, estado, campanha, mestre, validade e último uso, nunca o token</td></tr><tr><td style="text-align:left"><code>mcp_token revoke &lt;prefixo ou id&gt;</code></td><td style="text-align:left">Desativa um token na hora</td></tr></tbody></table></div>
+<p>Cada token pertence a um mestre e a uma campanha. Toda requisição confere se o
+usuário ainda é mestre ativo daquela campanha, então remover ou rebaixar o mestre
+desativa o token na hora. Trate-o como uma senha: quem o tiver pode alterar aquela
+campanha como mestre. Só um resumo com chave fica salvo, então mudar o
+<code>DJANGO_SECRET_KEY</code> invalida todos os tokens, como acontece com os links de
+streamer. Os tokens não entram em exportações, snapshots nem cópias de campanha.</p>
+<h2 id="conectar-um-aplicativo">Conectar um aplicativo</h2>
+<p>Claude Code:</p>
+<div class="code-block"><div class="code-toolbar"><span>bash</span><button type="button" data-copy="code-4">Copiar</button></div><pre><code data-code="code-4" class="language-bash">claude mcp add --transport http gravewright http://127.0.0.1:3000/mcp \
+  --header &quot;Authorization: Bearer &lt;token&gt;&quot;</code></pre></div>
+<p>Codex (<code>~/.codex/config.toml</code>), com o token na variável de ambiente
+<code>GRAVEWRIGHT_MCP_TOKEN</code> do terminal ou aplicativo que inicia o Codex:</p>
+<div class="code-block"><div class="code-toolbar"><span>toml</span><button type="button" data-copy="code-5">Copiar</button></div><pre><code data-code="code-5" class="language-toml">[mcp_servers.gravewright]
+url = &quot;http://127.0.0.1:3000/mcp&quot;
+bearer_token_env_var = &quot;GRAVEWRIGHT_MCP_TOKEN&quot;</code></pre></div>
+<p>Confira a documentação de MCP do seu cliente se essas chaves forem diferentes na
+sua versão.</p>
+<p>Clientes que só iniciam programas locais (servidores stdio) podem usar a ponte em
+<a href="https://github.com/Gravewright/gravewright/blob/7c099cda41b0cbcb388a5371af9611a18e795212/scripts/mcp_stdio.py"><code>scripts/mcp_stdio.py</code></a>. Ela funciona com qualquer
+Python 3.10 ou mais novo, sem pacotes extras, repassa cada mensagem ao servidor em
+execução e não grava arquivos:</p>
+<div class="code-block"><div class="code-toolbar"><span>json</span><button type="button" data-copy="code-6">Copiar</button></div><pre><code data-code="code-6" class="language-json">{
+  &quot;mcpServers&quot;: {
+    &quot;gravewright&quot;: {
+      &quot;command&quot;: &quot;python3&quot;,
+      &quot;args&quot;: [&quot;/caminho/para/gravewright/scripts/mcp_stdio.py&quot;, &quot;--url&quot;, &quot;http://127.0.0.1:3000/mcp&quot;],
+      &quot;env&quot;: {&quot;GRAVEWRIGHT_MCP_TOKEN&quot;: &quot;&lt;token&gt;&quot;}
+    }
+  }
+}</code></pre></div>
+<p>No Windows, use <code>py</code> como comando e um caminho do Windows para o script. O
+Gravewright precisa estar rodando: a ponte nunca executa ferramentas sozinha, e é
+isso que permite aos jogadores conectados verem as mudanças na hora.</p>
+<h2 id="ferramentas">Ferramentas</h2>
+<div class="table-wrap"><table><thead><tr><th scope="col" style="text-align:left">Ferramenta</th><th scope="col" style="text-align:left">O que faz</th></tr></thead><tbody><tr><td style="text-align:left"><code>campaign_overview</code></td><td style="text-align:left">Nome, descrição e sistema da campanha, idioma da interface do mestre, pastas de diários e até 100 missões</td></tr><tr><td style="text-align:left"><code>search_documents</code></td><td style="text-align:left">Busca atores, itens, diários, missões, quadros, cenas e compêndios que o mestre vê; exige <code>COMMAND_PALETTE_ENABLED=true</code></td></tr><tr><td style="text-align:left"><code>read_quest</code></td><td style="text-align:left">Uma missão com notas e segredos do mestre, objetivos, recompensas e versão</td></tr><tr><td style="text-align:left"><code>create_quest</code></td><td style="text-align:left">Cria uma missão completa de uma vez: resumo, descrição, local, quem oferece, estado, tags, objetivos, recompensas, notas e segredos do mestre</td></tr><tr><td style="text-align:left"><code>update_quest</code></td><td style="text-align:left">Muda só os campos informados de uma missão, depois de conferir a versão que o aplicativo leu</td></tr><tr><td style="text-align:left"><code>read_journal</code></td><td style="text-align:left">Um diário: texto de capa, páginas de texto com seus IDs, notas, segredos e versão</td></tr><tr><td style="text-align:left"><code>create_journal</code></td><td style="text-align:left">Cria um diário com texto de capa, páginas de texto (cada uma pública ou só do mestre), notas e segredos</td></tr><tr><td style="text-align:left"><code>update_journal</code></td><td style="text-align:left">Muda título, texto de capa, notas ou segredos de um diário, edita páginas de texto pelo ID e acrescenta páginas; nunca apaga páginas</td></tr><tr><td style="text-align:left"><code>create_folder</code></td><td style="text-align:left">Cria uma pasta de diários, opcionalmente dentro de outra</td></tr><tr><td style="text-align:left"><code>create_clock</code></td><td style="text-align:left">Cria um relógio de progresso visível só para o mestre</td></tr><tr><td style="text-align:left"><code>create_clue</code></td><td style="text-align:left">Cria uma pista não descoberta; os jogadores só a veem depois que o mestre a avança ou revela</td></tr><tr><td style="text-align:left"><code>create_npc</code></td><td style="text-align:left">Cria um ator com a ficha padrão do sistema da campanha e sem acesso de jogadores; <code>campaign_overview</code> lista os tipos de ator</td></tr><tr><td style="text-align:left"><code>add_quest_to_board</code></td><td style="text-align:left">Coloca uma missão num quadro de missões; se os jogadores veem o quadro, recusa até o mestre confirmar na conversa</td></tr></tbody></table></div>
+<p>Tudo o que estas ferramentas criam começa privado para o mestre. Missões e
+diários novos ficam privados até o mestre compartilhá-los no Gravewright.
+Objetivos e recompensas ficam visíveis para os jogadores por padrão quando a missão
+é compartilhada; o aplicativo pode marcar qualquer um deles como só do mestre. O
+servidor pede aos aplicativos que escrevam no idioma da interface do mestre, salvo
+pedido em contrário.</p>
+<p>Descrição, notas e segredos do mestre são escritos como texto simples. Uma linha
+em branco começa um parágrafo; <code>#</code>, <code>##</code> e <code>###</code> começam títulos; <code>- </code> e <code>1. </code>
+começam itens de lista; <code>**negrito**</code> e <code>*itálico*</code> são mantidos. Substituir um
+desses campos a partir de texto remove imagens e links de documentos daquele campo;
+<code>read_quest</code> lista os campos que os têm.</p>
+<p>As escritas em diários passam pelos mesmos comandos que o navegador usa. Antes de
+<code>update_quest</code> mudar uma missão, a versão substituída é salva no histórico do
+diário, de onde o mestre pode restaurá-la na gestão da campanha. Uma mudança feita
+sobre uma versão desatualizada é recusada com um conflito; o aplicativo precisa ler
+a missão de novo. Cada escrita aceita um <code>requestId</code> opcional: repetir a escrita
+com o mesmo ID depois de uma resposta perdida devolve o resultado original em vez
+de aplicá-la duas vezes. A missão é criada e preenchida numa única transação, então
+um pedido recusado não deixa missão vazia para trás.</p>
+<h2 id="edicao-de-mapas-e-smart-objects">Edição de mapas e Smart Objects</h2>
+<p>A mesma conexão MCP pode editar projetos salvos do Map Builder. No Builder,
+abra <strong>Menu do Builder → Assistente do mestre</strong> quando a CLI do assistente estiver
+configurada. Cada pedido salva primeiro o rascunho atual e envia a revisão do
+projeto e os IDs dos elementos selecionados. O servidor resolve esses IDs; uma
+seleção de uma conversa anterior não é considerada a seleção atual. A edição
+fica pausada naquela aba durante o pedido e o projeto é atualizado pela
+sincronização existente, com proteção contra conflitos. <strong>Abrir</strong> numa mudança
+de mapa seleciona os elementos afetados. <strong>Desfazer este pedido</strong> reverte as
+edições do mapa da mais recente para a mais antiga.</p>
+<p>Clientes MCP externos podem descobrir projetos com <code>list_map_resources</code> e
+informar o ID explicitamente. Eles não recebem automaticamente a seleção do
+navegador. O Builder aberto atualiza edições externas ao retornar ou receber
+foco; um rascunho conflitante é preservado e precisa ser conciliado antes de salvar.</p>
+<div class="table-wrap"><table><thead><tr><th scope="col" style="text-align:left">Ferramenta</th><th scope="col" style="text-align:left">Finalidade</th></tr></thead><tbody><tr><td style="text-align:left"><code>import_map_image</code></td><td style="text-align:left">Recebe imagens reais de um cliente capaz em partes limitadas e repetíveis e cria um asset na biblioteca</td></tr><tr><td style="text-align:left"><code>cancel_map_image_import</code></td><td style="text-align:left">Descarta uma transferência incompleta pertencente a este mestre</td></tr><tr><td style="text-align:left"><code>list_map_resources</code></td><td style="text-align:left">Projetos, imagens, modelos, conjuntos de objetos salvos, atores, sons, documentos, usuários, relógios, pistas e mapas mentais, com paginação</td></tr><tr><td style="text-align:left"><code>read_map_context</code></td><td style="text-align:left">Revisão, dimensões, camadas, salas procedurais e resumos dos elementos; <code>elementId</code> lê um elemento completo</td></tr><tr><td style="text-align:left"><code>map_behavior_capabilities</code></td><td style="text-align:left">Eventos, estados, campos dos nós, conexões tipadas, limites, propriedades editáveis e exemplo válido de grafo</td></tr><tr><td style="text-align:left"><code>read_map_catalog</code></td><td style="text-align:left">Presets nativos de luzes, partículas e shaders; contrato GLSL; Smart Objects com vínculos e parâmetros; conjuntos de objetos salvos</td></tr><tr><td style="text-align:left"><code>read_behavior_template</code></td><td style="text-align:left">Um modelo da campanha com seus vínculos e parâmetros</td></tr><tr><td style="text-align:left"><code>preview_map_asset</code></td><td style="text-align:left">Miniatura de até 384 × 384 pixels como imagem MCP; análise visual depende do suporte do cliente conectado</td></tr><tr><td style="text-align:left"><code>preview_map_changes</code></td><td style="text-align:left">Valida um lote proposto e devolve elementos afetados e <code>previewHash</code>, sem salvar</td></tr><tr><td style="text-align:left"><code>test_map_behavior</code></td><td style="text-align:left">Ensaia o comportamento salvo ou proposto no motor real, numa cena temporária revertida ao terminar</td></tr><tr><td style="text-align:left"><code>apply_map_changes</code></td><td style="text-align:left">Salva a prévia exata usando sua revisão, hash e identificador único de pedido</td></tr><tr><td style="text-align:left"><code>update_map_scene</code></td><td style="text-align:left">Atualiza explicitamente a cena vinculada com as versões do projeto e da cena; preserva conteúdo manual e recusa conflitos</td></tr><tr><td style="text-align:left"><code>undo_map_change</code></td><td style="text-align:left">Desfaz uma edição pelo <code>editId</code>; recusa um desfazer conflitante para preservar mudanças manuais posteriores</td></tr></tbody></table></div>
+<p>Um lote contém até 100 operações <code>properties</code>, <code>template</code>, <code>preset</code>, <code>asset</code>, <code>createElement</code> ou <code>createDecoration</code>.
+Propriedades são incorporadas ao elemento escolhido; um blueprint fornecido
+substitui a definição daquele elemento, então o assistente deve ler e preservar
+eventos não relacionados. Objetos comuns podem receber uma configuração de
+alavanca antes do comportamento. Modelos resolvem os vínculos tipados nativos.
+Assets podem ser substituídos por ID ou por família do projeto, preservando
+geometria, IDs dos elementos e referências de comportamento.
+Escolher uma imagem remove a cor sólida do piso, mantendo sua opacidade, e ativa
+a aparência de paredes ou portas usadas apenas como barreiras. O contexto inclui
+pintura e visibilidade da aparência, distinguindo terrenos de barreiras invisíveis.
+Uma aplicação sem mudanças é recusada, em vez de registrada como edição.</p>
+<p><code>createDecoration</code> coloca uma imagem existente da campanha em uma camada visível
+e desbloqueada, inclusive em projetos ainda sem objetos. Informe um novo <code>id</code>,
+<code>assetId</code>, <code>layerId</code>, <code>x</code>, <code>y</code>, <code>width</code> e <code>height</code> em células da grade; <code>name</code> e
+<code>rotation</code> são opcionais. A validação nativa verifica tipo e origem da imagem,
+geometria e limites. Prévia, repetição e desfazer abrangem os novos objetos junto
+das outras edições do lote. Essas ferramentas aceitam imagens da biblioteca e
+imagens importadas de clientes capazes de produzi-las.</p>
+<p>Imagens por estado
+são configuradas no blueprint. Uma imagem já classificada com outro tipo naquele
+projeto é recusada. Camadas bloqueadas precisam ser desbloqueadas primeiro no
+Builder. Mover um elemento para fora de uma camada bloqueada também é recusado.</p>
+<p><code>createElement</code> recebe <code>kind</code> (floors, walls, doors, decorations, lights, particles,
+shaders ou regions) e os dados em <code>element</code>. Consulte <code>map_behavior_capabilities</code>
+para os campos editáveis e exemplos mínimos; acrescente um UUID novo em <code>id</code> e
+uma camada existente, visível e desbloqueada em <code>layerId</code>. As coordenadas usam
+células da grade. Propriedades também aceitam geometria, materiais, iluminação,
+configurações dos efeitos e código do shader.</p>
+<p>Para um Smart Object do catálogo, crie uma decoração e aplique <code>preset</code> com
+<code>elementId</code>, <code>presetId</code>, <code>bindings</code> e <code>parameters</code> opcionais no mesmo lote.
+<code>read_map_catalog</code> com <code>kind: smartObjects</code> lista os 14 modelos nativos;
+<code>catalogId</code> retorna suas definições. Consulte os vínculos exigidos antes de aplicar.
+Interruptores com porta opcional expõem <code>withoutDoor</code>; omita o vínculo da porta
+para usar essa definição e seus parâmetros.
+Para nodes próprios, forneça <code>lever: {state: &quot;off&quot;}</code> e um <code>blueprint</code> conectado;
+um controlador invisível usa <code>empty: true</code> e nenhuma imagem. Componentes de tochas
+e comportamentos de regiões também são aceitos. Nodes novos podem referenciar
+outros elementos do mesmo lote, inclusive luzes e shaders. Ensaie antes de salvar;
+o relatório inclui alterações nos parâmetros dos efeitos. Conjuntos salvos são
+lidos com <code>kind: objectPresets</code>; cópias precisam de novos IDs e referências internas
+remapeadas.</p>
+<p>Shaders aceitam URIs dos presets nativos ou GLSL novo conforme o contrato retornado.
+Criar código de shader não exige geração de imagens. A compilação na GPU ocorre
+no navegador; a prévia do servidor valida os dados nativos, não a compilação.
+O catálogo é gerado das implementações existentes do navegador com
+<code>node scripts/generate_assistant_catalog.mjs</code>; use <code>--check</code> para verificar a paridade.</p>
+<h3 id="imagens-produzidas-pelo-cliente-conectado">Imagens produzidas pelo cliente conectado</h3>
+<p>Quando o cliente dispõe de uma ferramenta de geração de imagens e o mestre pede
+arte nova, ele pode gerar a imagem e importar o arquivo real com <code>import_map_image</code>.
+O servidor MCP também pode delegar ao ComfyUI configurado, mas não inclui modelos nem configura um provedor pago. Os adaptadores
+CLI não acrescentam ferramentas de geração a clientes que não as possuem. Se a
+geração ou transferência estiver indisponível, o assistente deve informar isso.</p>
+<p><code>map_behavior_capabilities.mapAuthoring.imageGuidelines</code> descreve a arte para
+cada superfície. Portas nativas ajustam a imagem inteira ao comprimento da
+abertura × espessura e depois a giram ao longo do segmento. Gere uma faixa
+ortográfica vista de cima, horizontal da dobradiça ao trinco, com a proporção
+correspondente (abertura de 1 célula e espessura de 0,2 célula pedem arte 5:1).
+Uma ilustração frontal será achatada; redimensionar ou girar não corrige sua
+perspectiva. Confira o asset antes de aplicar e substitua arte inadequada sem
+alterar a abertura, colisões ou comportamento. São instruções ao assistente,
+não uma validação visual automática nem conversão de imagens existentes.</p>
+<p>A importação aceita PNG, JPEG, WebP e TIFF de até 25 MiB e 40 milhões de pixels.
+O decodificador nativo compartilhado converte para PNG, mantendo a transparência.
+Cada transferência usa um novo <code>uploadId</code>, <code>name</code>, <code>totalBytes</code> e <code>sha256</code> em
+minúsculas do arquivo original inteiro. Envie base64 em partes de exatamente
+147456 bytes decodificados, exceto a última, menor. Comece com <code>offset</code> zero e
+continue com <code>nextOffset</code>. Os metadados permanecem iguais; repetir partes idênticas
+não duplica o asset. Somente <code>complete: true</code> devolve um <code>assetId</code> utilizável.
+Aplique esse ID pelas operações normais de material ou objeto com prévia e
+gravação. O limite de 256 KiB por mensagem MCP permanece igual. A ferramenta não
+aceita caminhos do servidor nem URLs remotas de imagens.</p>
+<p>Para clientes com execução local, <code>scripts/mcp_import_image.py</code> transfere o arquivo
+sem colocar seu base64 na conversa do modelo. Ele lê apenas o arquivo indicado e
+usa <code>GRAVEWRIGHT_MCP_TOKEN</code>; <code>GRAVEWRIGHT_MCP_URL</code> ou <code>--url</code> define o endpoint.
+Exemplo, com credenciais já no ambiente:</p>
+<div class="code-block"><div class="code-toolbar"><span>sh</span><button type="button" data-copy="code-7">Copiar</button></div><pre><code data-code="code-7" class="language-sh">python scripts/mcp_import_image.py --upload-id &lt;novo-UUID&gt; /caminho/arvore-gerada.png</code></pre></div>
+<p>Reutilize o UUID apenas para repetir a mesma transferência. O adaptador CLI fornece
+o comando absoluto desse utilitário ao Codex e Claude; a execução continua
+dependendo das ferramentas disponíveis no cliente. Não exponha credenciais nem
+leia arquivos não relacionados.</p>
+<p>As partes ficam em registros privados do banco, isolados por campanha e mestre.
+Há no máximo quatro transferências incompletas por campanha; a próxima transferência
+remove registros incompletos com mais de 24 horas. <code>cancel_map_image_import</code>
+descarta uma transferência incompleta imediatamente. Ao concluir, as partes
+binárias são removidas e um recibo permite repetir o envio. Desfazer a colocação no
+mapa mantém a imagem na biblioteca; remova imagens sem uso pelos controles da
+biblioteca. A migração <code>0004_image_uploads</code> cria essas tabelas privadas.</p>
+<h3 id="gerar-pelo-comfyui">Gerar pelo ComfyUI</h3>
+<p>A conexão MCP existente do Gravewright oferece ComfyUI aos dois adaptadores CLI
+e a clientes externos; não é necessário um segundo conector. O ComfyUI deve
+estar rodando com os modelos e nodes exigidos por um workflow autorizado pelo
+operador. O Gravewright usa sua <a href="https://docs.comfy.org/development/comfyui-server/comms_routes">API HTTP</a>.</p>
+<ol><li><p>Defina <code>GRAVEWRIGHT_COMFYUI_URL=http://127.0.0.1:8188</code> no <code>.env</code>, usando o
+endereço acessível <strong>pelo servidor do VTT</strong>. Vazio desativa a geração. Este
+adaptador usa a API do servidor ComfyUI sem autenticação, redirecionamentos
+ou proxies HTTP herdados; não é um adaptador da API Comfy Cloud.</p></li><li><p>Crie <code>data/comfyui/workflows/</code> dentro da instalação. Copie
+<a href="https://github.com/Gravewright/gravewright/blob/7c099cda41b0cbcb388a5371af9611a18e795212/docs/examples/comfyui-basic.json.example"><code>comfyui-basic.json.example</code></a> para lá
+como <code>basic.json</code>, substituindo o nome do checkpoint por um modelo compatível
+com os nodes nativos do exemplo. Ele não instala modelos, remove fundos ou
+garante texturas sem emendas.</p></li><li><p>Para um workflow próprio, use <strong>Export (API)</strong> no ComfyUI. Coloque esse grafo
+no campo <code>workflow</code> do perfil. Mapeie <code>inputs</code> como <code>[&quot;ID do node&quot;, &quot;nome da entrada&quot;]</code>:
+<code>prompt</code> é obrigatório; <code>negativePrompt</code>, <code>width</code>, <code>height</code> e <code>seed</code> são opcionais.
+Liste em <code>outputNodes</code> os nodes cujas imagens podem ser importadas. Os nomes
+dos arquivos de perfil aceitam letras, números, sublinhados e hífens. O
+assistente só executa esses perfis geridos pelo operador, não grafos, caminhos
+ou URLs arbitrários.</p></li><li><p>Reinicie o Runner para carregar o endereço e aplicar <code>0005_comfy_image_jobs</code>.
+Os perfis são relidos a cada envio. <code>GRAVEWRIGHT_COMFYUI_WORKFLOWS</code> altera sua
+pasta; caminhos relativos partem da raiz da instalação.</p></li><li><p>Peça ao assistente para conferir os workflows, gerar uma imagem adequada,
+inspecionar e aplicar. Para portas, siga o contrato de vista superior acima.
+Objetos transparentes precisam de um workflow que produza alpha real;
+superfícies sem emendas precisam de um workflow próprio para repetição.</p></li></ol>
+<div class="table-wrap"><table><thead><tr><th scope="col" style="text-align:left">Ferramenta</th><th scope="col" style="text-align:left">Resultado</th></tr></thead><tbody><tr><td style="text-align:left"><code>list_comfyui_workflows</code></td><td style="text-align:left">Estado da conexão, perfis autorizados, parâmetros e problemas de configuração</td></tr><tr><td style="text-align:left"><code>start_comfyui_image</code></td><td style="text-align:left">Envia uma vez com novo <code>requestId</code> e devolve imediatamente um <code>jobId</code> persistente</td></tr><tr><td style="text-align:left"><code>get_comfyui_job</code></td><td style="text-align:left">Atualiza o estado pela fila/histórico; trabalhos concluídos informam <code>imageCount</code></td></tr><tr><td style="text-align:left"><code>list_comfyui_jobs</code></td><td style="text-align:left">Recupera os trabalhos deste mestre e campanha após timeout ou nova conversa</td></tr><tr><td style="text-align:left"><code>import_comfyui_image</code></td><td style="text-align:left">Baixa uma saída para a biblioteca nativa e retorna <code>assetId</code>; repetir reutiliza o asset</td></tr></tbody></table></div>
+<p>Cada trabalho pertence a uma campanha e mestre. Só parâmetros mapeados são
+expostos. Dimensões aceitam 64–2048 pixels em múltiplos de oito; seed é um inteiro
+de 32 bits sem sinal. Os limites são oito trabalhos recentes não concluídos por
+campanha, dezesseis imagens por trabalho, 25 MiB e 40 milhões de pixels por imagem
+importada. O servidor verifica referências de arquivos e decodifica as imagens.</p>
+<p>A geração roda no ComfyUI independentemente do timeout do chat. O assistente
+consulta no máximo uma vez a cada cinco segundos e pode informar que o trabalho
+ficou pendente para outro pedido. Não há porcentagem em tempo real nem importação
+automática em segundo plano: peça para continuar e consultar os trabalhos salvos.
+Fechar o chat, desfazer o mapa ou reiniciar o Gravewright não cancela o ComfyUI.
+Gerencie cancelamentos no ComfyUI; a integração não interrompe trabalhos de outros
+usuários. Uma resposta de envio perdida retorna <code>unknown</code>; uma queda pode deixar
+<code>submitting</code>. O ComfyUI pode já ter aceitado ambos, portanto o mesmo ID nunca é
+reenviado. Confira o ComfyUI antes de iniciar explicitamente uma substituição.
+Apagar seu histórico/arquivos impede recuperar resultados ainda não importados.</p>
+<p>Importar não posiciona a arte nem publica a cena. O posicionamento usa as
+ferramentas existentes de prévia/aplicação; <code>update_map_scene</code> continua dependendo
+do pedido do mestre. Imagens importadas permanecem na biblioteca após desfazer.</p>
+<p>Exemplos: “Conecte esta alavanca à porta de saída e teste”, “Use a família de
+pedra nestas paredes” ou “Use estas duas imagens nos estados desligado/ligado do
+baú”. As ferramentas verificam a campanha e usam a validação nativa do documento.
+Um lote recusado não deixa edição parcial. Repetir o mesmo identificador de
+pedido devolve o resultado original; revisão ou prévia alterada exige nova leitura
+e prévia. Os registros de desfazer pertencem ao mestre e à campanha que fizeram
+o pedido, inclusive por clientes externos, e são separados do histórico local do
+navegador.</p>
+<p>Ensaios não entregam sons, mensagens, movimento de tokens nem efeitos em tempo
+real aos jogadores. Os relatórios incluem mudanças previstas e páginas de passos;
+cada chamada é um novo ensaio. Delay e Temporizador não avançam o tempo, e o teste
+usa a autoridade do mestre, sem simular as permissões de um jogador. Dano e
+condições de RPG continuam sob responsabilidade do pacote de sistema.
+<strong>Aplicar mudanças salva o projeto; não atualiza a cena em jogo.</strong> Quando o mestre
+pede para atualizar a cena, o assistente pode usar <code>update_map_scene</code> com
+<code>projectId</code>, <code>expectedVersion</code>, <code>expectedSceneId</code>, <code>expectedSceneVersion</code> e um novo
+<code>requestId</code>. Leia <code>sceneId</code>, <code>sceneVersion</code> e <code>canUpdateScene</code> do contexto atualizado
+do mapa. A publicação usa o serviço nativo de <strong>Atualizar cena</strong>, preserva conteúdo
+manual e recusa versões antigas ou conflitos na geometria nativa. Após perda de
+resposta, repita o mesmo pedido e identificador; não substitua versões para forçar
+a gravação. A ferramenta não cria uma cena substituta nem troca a cena ativa.
+Para um projeto ainda sem cena vinculada, use <strong>Gerar cena</strong> no Builder.
+Atualizações da cena aparecem no histórico, mas não são revertidas pelo desfazer
+do chat/projeto. Restaure o projeto e peça explicitamente uma nova atualização da
+cena para publicar essa restauração.</p>
+<p>Implementação: <code>assistant/map_tools.py</code> expõe as ferramentas;
+<code>maps/assistant_editing.py</code> prepara mudanças nativas delimitadas. Os serviços
+existentes do Builder cuidam da validação, transações e recibos. Não há novo
+provedor de IA, credenciais ou motor de automação separado.</p>
+<h2 id="seguranca">Segurança</h2>
+<ul><li><p>Só tokens Bearer são aceitos. O cookie de sessão do navegador nunca autoriza este
+endpoint, e é só por isso que ele fica fora da proteção CSRF.</p></li><li><p>Requisições com cabeçalho <code>Origin</code> são recusadas, a menos que a origem seja uma
+página de loopback ou a página do VTT no mesmo endereço e esquema da requisição,
+o que impede DNS rebinding a partir de páginas web.</p></li><li><p>Por padrão, tanto o endereço do cliente quanto o host pedido precisam ser de
+loopback. Clientes atrás de um proxy ou de um túnel contam como remotos. <code>GRAVEWRIGHT_MCP_ALLOW_REMOTE=true</code> os aceita, e só por HTTPS. O
+endpoint não suporta OAuth, então aplicativos que exigem OAuth, como conectores
+web, não conseguem usá-lo.</p></li><li><p>Os resultados das ferramentas incluem texto escrito por jogadores, como títulos
+ou notas de missões. O servidor orienta os aplicativos a tratá-lo como dado, mas
+um aplicativo ainda pode ser enganado por ele. Mantenha ligadas as confirmações do
+seu aplicativo para ferramentas marcadas como alteradoras.</p></li><li><p>O servidor registra o nome, a campanha e o código de resultado de cada chamada no
+nível INFO, em <code>gravewright.assistant.tools</code>, nunca os argumentos ou o conteúdo.</p></li></ul>
+<h2 id="protocolo">Protocolo</h2>
+<p>O endpoint implementa o transporte Streamable HTTP com respostas JSON únicas. Ele
+atende clientes que abrem com <code>initialize</code> (revisões 2025-03-26 a 2025-11-25) e
+clientes da revisão 2026-07-28, que chamam <code>server/discover</code> e mandam a versão em
+toda requisição. Não há sessões, streams de eventos, recursos, prompts nem
+notificações, e cada mensagem tem limite de 256 KiB. A implementação fica em
+<a href="https://github.com/Gravewright/gravewright/blob/7c099cda41b0cbcb388a5371af9611a18e795212/gravewright/assistant"><code>gravewright/assistant/</code></a>: <code>tools.py</code> define as
+ferramentas, <code>protocol.py</code> as mensagens e <code>views.py</code> as verificações HTTP.</p></div></article><nav class="kb-pagination" aria-label="Continue a leitura"><a href="launcher.html"><span>Anterior ←</span><strong>Launcher gráfico</strong></a><a href="getting-started.html"><span>Próximo →</span><strong>Primeiros passos</strong></a></nav><aside class="kb-ai-callout"><span class="kb-eyebrow">Desenvolva com IA</span><h2>Como usar a IA para esta tarefa</h2><p>Forneça os arquivos relevantes, um objetivo concreto e os passos de validação. Estes guias trazem prompts adaptáveis.</p><div class="kb-ai-links"><a href="ai-debug-bug.html">Como usar a IA para investigar um bug</a><a href="ai-contribute-core.html">Como usar a IA para contribuir com o core</a><a href="ai.html">Ver todos os guias de IA →</a></div></aside><div class="kb-sources"><p>Fonte no projeto</p><a href="https://github.com/Gravewright/gravewright/blob/7c099cda41b0cbcb388a5371af9611a18e795212/docs/en/mcp.md">docs/en/mcp.md</a><a href="https://github.com/Gravewright/gravewright/blob/7c099cda41b0cbcb388a5371af9611a18e795212/docs/pt-BR/mcp.md">docs/pt-BR/mcp.md</a></div><footer class="kb-page-footer"><p>Baseado no Gravewright <strong>0.4.0</strong> · <a href="https://github.com/Gravewright/gravewright/commit/7c099cda41b0cbcb388a5371af9611a18e795212">7c099cd</a></p><a href="#main-content">Voltar ao topo ↑</a></footer></main><aside class="kb-toc"><nav aria-label="Nesta página"><p>Nesta página</p><ul><li><a href="#assistente-na-mesa">Assistente na mesa</a></li><li><a href="#ligar-o-endpoint">Ligar o endpoint</a></li><li><a href="#criar-um-token">Criar um token</a></li><li><a href="#conectar-um-aplicativo">Conectar um aplicativo</a></li><li><a href="#ferramentas">Ferramentas</a></li><li><a href="#edicao-de-mapas-e-smart-objects">Edição de mapas e Smart Objects</a></li><li><a href="#seguranca">Segurança</a></li><li><a href="#protocolo">Protocolo</a></li></ul></nav><div class="kb-reference-version"><span>Versão de referência</span><strong>0.4.0</strong><span>Docs para devs</span></div></aside></div><div class="toast" role="status" aria-live="polite" data-toast></div></body></html>

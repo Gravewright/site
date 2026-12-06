@@ -1,0 +1,23 @@
+Gravewright 0.4.0 — real Map Builder recording. English interface; silent video, no narration or music. Fictional Moonfall Workshop data.
+
+A fresh Map Builder project in Gravewright 0.4.0.
+
+Choose a south entrance, stairs and lights for the dungeon.
+
+Only the base floor is required; other features are optional.
+
+Preview eight connected rooms before changing the project.
+
+Apply the generated dungeon as one undoable change.
+
+Inspect a door in the native Smart Object editor.
+
+For this forest, request 25% water with banks, depth and bridges.
+
+Preview the terrain and check the reported water coverage.
+
+Apply the forest to the same project.
+
+Undo restores the dungeon.
+
+Redo brings the forest back. Your project remains editable.

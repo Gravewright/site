@@ -48,28 +48,28 @@
   {
     "id": "session",
     "type": "video",
-    "file": "assets/videos/gravewright-032-showcase.mp4",
-    "poster": "assets/images/table-overview-032.webp",
+    "file": "assets/videos/gravewright-040-showcase.mp4",
+    "poster": "assets/images/map-builder-poster-040.webp",
     "width": 1920,
     "height": 1080,
-    "durationSeconds": 68.5,
+    "durationSeconds": 54.64,
     "title": {
-      "en": "Gravewright 0.3.2 · Campaign to tabletop",
-      "pt": "Gravewright 0.3.2 · Da campanha à mesa"
+      "en": "Gravewright 0.4.0 · Procedural maps in action",
+      "pt": "Gravewright 0.4.0 · Mapas procedurais em ação"
     },
     "alt": {
-      "en": "A silent real-interface tour of Gravewright 0.3.2: tabletop dock, campaign manager, clocks and clues, mind maps, journal references and chapters, mapped PDF fields and Smart Object nodes. English interface with English and Portuguese captions.",
-      "pt": "Um passeio silencioso pela interface real do Gravewright 0.3.2: dock da mesa, gestor de campanha, relógios e pistas, mapas mentais, referências e capítulos dos diários, campos PDF mapeados e nodes de Objetos Inteligentes. Interface em inglês com legendas em inglês e português."
+      "en": "Real 0.4.0 Map Builder: a dungeon with exterior stairs and lights, a door Smart Object editor, forest water coverage and undo/redo. English interface with English and Portuguese captions.",
+      "pt": "Map Builder real da 0.4.0: masmorra com escadas exteriores e luzes, editor de porta inteligente, água na floresta e desfazer/refazer. Interface em inglês com legendas em inglês e português."
     },
     "captions": {
-      "en": "assets/videos/gravewright-032-showcase.en.vtt",
-      "pt": "assets/videos/gravewright-032-showcase.pt-BR.vtt"
+      "en": "assets/videos/gravewright-040-showcase.en.vtt",
+      "pt": "assets/videos/gravewright-040-showcase.pt-BR.vtt"
     },
     "transcripts": {
-      "en": "assets/videos/gravewright-032-showcase.en.txt",
-      "pt": "assets/videos/gravewright-032-showcase.pt-BR.txt"
+      "en": "assets/videos/gravewright-040-showcase.en.txt",
+      "pt": "assets/videos/gravewright-040-showcase.pt-BR.txt"
     },
-    "brief": "Real published VTT 0.3.2 recording, English interface, isolated fictional Moonfall campaign. Silent footage with no music or narration. Original approved map and portraits preserved. The first second of browser startup is trimmed; the real UI is neither replaced nor composited."
+    "brief": "Real 0.4.0 interface recorded from commit 779b6d0 with isolated synthetic data, no operator configuration or private assets. Silent continuous recording, transcoded to H.264; no UI replacement or restyling. See assets/demo/scripts/media-040-provenance.json."
   },
   {
     "id": "sheet",
@@ -263,6 +263,25 @@
     "brief": {
       "en": "Real published Gravewright 0.3.2, captured in English and Brazilian Portuguese using an isolated fictional campaign and the site’s original approved artwork. Lossless screenshot pixels; provenance in assets/demo/README.md.",
       "pt": "Gravewright 0.3.2 publicado, capturado em inglês e português brasileiro numa campanha fictícia isolada com as artes originais autorizadas do site. Pixels preservados sem perdas; procedência em assets/demo/README.md."
+    }
+  },
+  {
+    "id": "procedural-040",
+    "type": "image",
+    "file": "assets/images/map-builder-forest-040.webp",
+    "width": 1920,
+    "height": 1080,
+    "title": {
+      "en": "New in 0.4.0 · Preview a procedural forest",
+      "pt": "Novo na 0.4.0 · Prévia de floresta procedural"
+    },
+    "alt": {
+      "en": "The real 0.4.0 Map Builder previews a forest with water, banks, bridges and lights before applying it.",
+      "pt": "O Map Builder real da 0.4.0 mostra a prévia de floresta com água, margens, pontes e luzes antes de aplicar."
+    },
+    "brief": {
+      "en": "Real English interface, fictional Moonfall Workshop project. Lossless screenshot from the new 0.4.0 recording.",
+      "pt": "Interface real em inglês, projeto fictício Moonfall Workshop. Captura sem perdas da nova gravação da 0.4.0."
     }
   }
 ]

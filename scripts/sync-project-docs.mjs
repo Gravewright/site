@@ -8,6 +8,8 @@ import { execFileSync } from 'node:child_process';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const guides = [
+  ['launcher', 'Graphical launcher', 'Launcher gráfico', 'Portable graphical installation, start, stop and repair.', 'Instalação gráfica portátil, início, encerramento e reparo.'],
+  ['mcp', 'MCP assistant and ComfyUI', 'Assistente MCP e ComfyUI', 'Configure map editing, Smart Objects and optional image generation.', 'Configure edição de mapas, Objetos Inteligentes e geração opcional de imagens.'],
   ['getting-started', 'Getting started', 'Primeiros passos', 'Installation, prerequisites, first launch and source checkout setup.', 'Instalação, pré-requisitos, primeira execução e preparação do código-fonte.'],
   ['architecture', 'Architecture', 'Arquitetura', 'Runtime boundaries, domain services, permissions and persistence.', 'Camadas de execução, serviços de domínio, permissões e persistência.'],
   ['code-map', 'Code map', 'Mapa do código', 'Find the files and domain responsible for each application workflow.', 'Encontre os arquivos e o domínio responsáveis por cada fluxo da aplicação.'],

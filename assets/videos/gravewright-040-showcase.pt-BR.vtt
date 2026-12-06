@@ -1,0 +1,45 @@
+WEBVTT
+
+1
+00:00:00.430 --> 00:00:03.530
+Um projeto novo no Map Builder do Gravewright 0.4.0.
+
+2
+00:00:03.580 --> 00:00:08.559
+Escolha entrada ao sul, escadas e luzes para a masmorra.
+
+3
+00:00:08.610 --> 00:00:12.660
+Só o piso básico é obrigatório; os demais recursos são opcionais.
+
+4
+00:00:12.710 --> 00:00:18.370
+Visualize oito salas conectadas antes de alterar o projeto.
+
+5
+00:00:18.420 --> 00:00:22.759
+Aplique a masmorra gerada numa alteração que pode ser desfeita.
+
+6
+00:00:22.810 --> 00:00:28.509
+Inspecione uma porta no editor nativo de Objetos Inteligentes.
+
+7
+00:00:28.560 --> 00:00:35.010
+Nesta floresta, solicite 25% de água com margens, profundidade e pontes.
+
+8
+00:00:35.060 --> 00:00:40.870
+Visualize o terreno e confira a cobertura de água informada.
+
+9
+00:00:40.920 --> 00:00:45.370
+Aplique a floresta ao mesmo projeto.
+
+10
+00:00:45.420 --> 00:00:49.880
+Desfazer restaura a masmorra.
+
+11
+00:00:49.930 --> 00:00:54.590
+Refazer traz a floresta de volta. O projeto continua editável.

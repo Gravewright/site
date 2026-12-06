@@ -1,14 +1,14 @@
 <!doctype html>
 <html lang="pt-BR" class="no-js"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Referência do Map Builder | Gravewright</title><meta name="description" content="Fluxos do Builder, Smart Objects, automação, limites suportados e contratos de desenvolvimento."><meta name="theme-color" content="#0b0d10"><link rel="canonical" href="https://gravewright.com/docs/pt-BR/map-builder.html"><link rel="alternate" hreflang="en" href="https://gravewright.com/docs/en/map-builder.html"><link rel="alternate" hreflang="pt-BR" href="https://gravewright.com/docs/pt-BR/map-builder.html"><link rel="alternate" hreflang="x-default" href="https://gravewright.com/docs/en/map-builder.html"><meta property="og:type" content="article"><meta property="og:title" content="Referência do Map Builder | Gravewright"><meta property="og:description" content="Fluxos do Builder, Smart Objects, automação, limites suportados e contratos de desenvolvimento."><meta property="og:url" content="https://gravewright.com/docs/pt-BR/map-builder.html"><meta property="og:image" content="https://gravewright.com/assets/images/gravewright-share-dragon.jpg"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="../../assets/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../styles.css"><link rel="stylesheet" href="../../knowledge.css"><script src="../../script.js" defer></script><script src="../../knowledge.js" defer></script><script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Referência do Map Builder","description":"Fluxos do Builder, Smart Objects, automação, limites suportados e contratos de desenvolvimento.","inLanguage":"pt-BR","url":"https://gravewright.com/docs/pt-BR/map-builder.html","isPartOf":{"@type":"WebSite","name":"Gravewright","url":"https://gravewright.com"}}</script></head>
 <body class="knowledge-page" data-copy-label="Copiar" data-copied-label="Copiado" data-selected-label="Selecionado" data-copied-message="Copiado para a área de transferência." data-selected-message="Texto selecionado. Use o teclado para copiar."><a class="skip-link" href="#main-content">Pular para o conteúdo</a><header class="site-header" data-header><div class="shell header-inner"><a class="brand" href="../../pt-br.html"><span class="brand-icon"><img src="../../assets/icon.svg" width="34" height="34" alt=""></span><span>Gravewright</span></a><button class="menu-toggle" type="button" aria-controls="main-nav" aria-expanded="false" data-menu-toggle><span></span><span></span><span class="sr-only">Menu</span></button><nav class="main-nav" id="main-nav" data-nav aria-label="Navegação principal"><a href="../../wiki/pt-BR/index.html">Wiki do produto</a><a href="index.html" aria-current="page">Docs para devs</a><a href="ai.html">Desenvolva com IA</a><a class="language-link" data-language href="../en/map-builder.html" lang="en" hreflang="en">English</a><a href="https://github.com/Gravewright/gravewright" class="nav-button">GitHub ↗</a></nav></div></header>
-<div class="kb-shell"><aside class="kb-sidebar"><div class="kb-search" data-search data-index="../../knowledge-search.json" data-locale="pt" data-results-label="resultados" data-empty-label="Nenhum resultado. Tente outro termo ou navegue pelos assuntos abaixo." data-loading-label="Buscando…" data-error-label="A busca está indisponível. Use a navegação abaixo."><label for="knowledge-search">Buscar na wiki e na documentação</label><div class="kb-search-control"><span aria-hidden="true">⌕</span><input id="knowledge-search" type="search" placeholder="Tente “tokens”, “API” ou “IA”…" autocomplete="off" aria-controls="search-results"><button type="button" data-search-clear aria-label="Limpar busca" hidden>×</button></div><p class="kb-search-status" role="status" aria-live="polite"></p><ol id="search-results" class="kb-search-results" hidden></ol><noscript><p>Todos os guias abaixo funcionam sem JavaScript. A busca precisa de JavaScript.</p></noscript></div><details class="kb-topic-menu" open><summary>Explorar assuntos</summary><nav aria-label="Explorar assuntos"><a href="index.html" class="kb-all-topics">Todos os assuntos</a><div class="kb-nav-group"><p>Tutoriais de implementação</p><ul><li><a href="tutorial-index.html">Aprenda a criar módulos e sistemas</a></li><li><a href="tutorial-first-module.html">Criar, instalar e atualizar seu primeiro módulo</a></li><li><a href="tutorial-capability-map.html">Todas as capacidades de extensão e onde implementá-las</a></li><li><a href="tutorial-complete-system.html">Como criar um pacote de sistema original completo</a></li><li><a href="tutorial-journal-module.html">Como criar um módulo de diário</a></li><li><a href="tutorial-create-journal.html">Como criar um diário do zero por um módulo</a></li><li><a href="tutorial-sheet-module.html">Como criar um módulo que atua na ficha</a></li><li><a href="tutorial-system-sheet.html">Como criar e substituir uma ficha completa de sistema</a></li><li><a href="tutorial-compendium-module.html">Como criar um módulo de compêndio</a></li><li><a href="tutorial-system-compendiums.html">Como incluir compêndios em um sistema</a></li><li><a href="tutorial-maps.html">Como criar um módulo de ferramentas de cena</a></li><li><a href="tutorial-tokens.html">Como criar um módulo de ferramentas de token</a></li><li><a href="tutorial-combat.html">Como criar um módulo de ferramentas de combate</a></li><li><a href="tutorial-items.html">Como criar ferramentas de itens e inventário</a></li><li><a href="tutorial-cards.html">Como criar ferramentas de cartas e baralhos</a></li><li><a href="tutorial-audio.html">Como criar ferramentas de áudio e trilha da cena</a></li><li><a href="tutorial-chat-dice.html">Como criar ferramentas de chat, dados e prontidão</a></li><li><a href="tutorial-quests.html">Como criar automações de missões e ações de quadro</a></li><li><a href="tutorial-roll-tables.html">Como criar, sortear e restaurar tabelas de rolagem</a></li><li><a href="tutorial-journal-management.html">Como criar, organizar e compartilhar documentos de diário</a></li><li><a href="tutorial-actors.html">Criar um módulo de personagens e pastas</a></li><li><a href="tutorial-storage.html">Salvar configurações e preferências do módulo</a></li><li><a href="tutorial-assets.html">Enviar e usar arquivos de módulos e campanhas</a></li><li><a href="tutorial-localization-events.html">Traduzir um módulo e reagir a eventos</a></li><li><a href="tutorial-sdk-operations.html">Manter módulo que usa o SDK original host.call</a></li><li><a href="tutorial-customize-ui.html">Criar formulários Customize e janelas nativas do módulo</a></li><li><a href="tutorial-server-integration.html">Criar integração Django confiável e hooks de servidor</a></li><li><a href="tutorial-language-package.html">Como criar e ativar um pacote de idioma da instalação</a></li><li><a href="tutorial-publish-module.html">Como versionar, assinar e distribuir um módulo</a></li></ul></div><div class="kb-nav-group"><p>Exemplos por kind</p><ul><li><a href="examples-index.html">Exemplos completos por kind</a></li><li><a href="example-package-browser.html">Módulo de navegador: resumo da campanha</a></li><li><a href="example-package-system.html">Pacote de sistema: ficha de personagem editável</a></li><li><a href="example-package-language.html">Pacote de idioma: catálogos em português e espanhol</a></li><li><a href="example-package-django.html">Pacote Django: endpoint exclusivo do proprietário</a></li><li><a href="example-surface-actor-directory.html">actor.directory: Contador de atores legíveis</a></li><li><a href="example-surface-actor-sheet.html">actor.sheet: Inspetor de revisão da ficha</a></li><li><a href="example-surface-token-sheet.html">token.sheet: Inspetor de token vinculado ou independente</a></li><li><a href="example-surface-item-directory.html">item.directory: Contagem de itens por tipo</a></li><li><a href="example-surface-item-sheet.html">item.sheet: Inspetor de dados do item</a></li><li><a href="example-surface-scene-directory.html">scene.directory: Estado de transmissão das cenas</a></li><li><a href="example-surface-scene-controls.html">scene.controls: Controle de informações da cena</a></li><li><a href="example-surface-scene-overlay.html">scene.overlay: Marcador do centro da cena</a></li><li><a href="example-surface-chat-log.html">chat.log: Estatísticas do chat visível</a></li><li><a href="example-surface-combat-tracker.html">combat.tracker: Resumo do turno atual</a></li><li><a href="example-surface-journal-sheet.html">journal.sheet: Estrutura do diário</a></li><li><a href="example-surface-preferences.html">preferences: Preferência pessoal persistente de densidade</a></li><li><a href="example-surface-table-interface.html">table.interface: Busca de documentos autorizados</a></li><li><a href="examples-search-kinds.html">Busca: os 7 kinds e o filtro vazio</a></li><li><a href="examples-actor-image-kinds.html">Imagens de ator: portrait e token</a></li><li><a href="examples-compendium-entry-kinds.html">Entradas de compêndio: os cinco kinds</a></li><li><a href="examples-compendium-pack-kinds.html">Packs de compêndio: 3 tipos instalados e 7 locais</a></li><li><a href="examples-blueprints.html">Exemplos de Blueprint para cada kind de objeto</a></li><li><a href="example-blueprint-door.html">Blueprint kind door: abrir, fechar e preservar a trava</a></li><li><a href="example-blueprint-lever.html">Blueprint kind lever: interruptor de dois estados e Empty Object</a></li><li><a href="example-blueprint-torch.html">Blueprint kind torch: girar o mecanismo e controlar a chama</a></li><li><a href="example-blueprint-region.html">Blueprint kind region: placa de pressão com primeiro/último ocupante</a></li><li><a href="example-blueprint-connections.html">Kinds de conexão: execution e data, um grafo completo</a></li><li><a href="example-blueprint-nodes.html">Os 49 tipos de nó de Blueprint, com exemplos completos</a></li></ul></div><div class="kb-nav-group"><p>Referência do projeto</p><ul><li><a href="getting-started.html">Primeiros passos</a></li><li><a href="architecture.html">Arquitetura</a></li><li><a href="code-map.html">Mapa do código</a></li><li><a href="development.html">Desenvolvimento</a></li><li><a href="api.html">Referência da API pública</a></li><li><a href="modules.html">Sistemas e módulos</a></li><li><a href="frontend.html">Arquitetura do frontend</a></li><li><a href="testing.html">Testes</a></li><li><a href="configuration.html">Configuração</a></li><li><a href="deployment.html">Implantação</a></li><li><a href="windows-runner.html">Instalador e Runner no Windows</a></li><li><a href="linux-runner.html">Instalador e Runner no Linux</a></li><li><a href="macos-runner.html">Instalador e Runner no macOS</a></li><li><a href="map-builder.html" aria-current="page">Referência do Map Builder</a></li><li><a href="universal-vtt.html">Importação e exportação Universal VTT</a></li><li><a href="user-guide.html">Referência dos fluxos da aplicação</a></li><li><a href="campaign-management.html">Gestão de campanha</a></li><li><a href="journals.html">Diários e vínculos de recursos</a></li><li><a href="clocks.html">Relógios de progresso</a></li><li><a href="clues.html">Pistas por etapas</a></li><li><a href="mindmaps.html">Mapas mentais</a></li><li><a href="pdf-system.html">PDF System</a></li><li><a href="upgrading.html">Atualização e recuperação</a></li><li><a href="ethical-module-porting.html">Portabilidade ética de módulos</a></li><li><a href="contributing.html">Contribuição</a></li><li><a href="licensing.html">Licenciamento</a></li></ul></div><div class="kb-nav-group"><p>Como usar a IA</p><ul><li><a href="ai-create-system.html">Como usar a IA para criar um sistema de RPG</a></li><li><a href="ai-create-module.html">Como usar a IA para criar um módulo de interface</a></li><li><a href="ai-server-integration.html">Como usar a IA para criar uma integração Python</a></li><li><a href="ai-map-blueprint.html">Como usar a IA para planejar um Objeto Inteligente</a></li><li><a href="ai-debug-bug.html">Como usar a IA para investigar um bug</a></li><li><a href="ai-write-tests.html">Como usar a IA para escrever testes úteis</a></li><li><a href="ai-translate-extension.html">Como usar a IA para traduzir uma extensão</a></li><li><a href="ai-contribute-core.html">Como usar a IA para contribuir com o core</a></li></ul></div></nav></details></aside><main id="main-content" class="kb-main"><div class="kb-breadcrumb"><a href="../../pt-br.html">Início</a><span aria-hidden="true">/</span><a href="index.html">Docs para devs</a><span aria-hidden="true">/</span><span>Referência do Map Builder</span></div><article><header class="kb-article-header"><span class="kb-eyebrow">Referência do projeto <span aria-hidden="true">/</span> 107 min de leitura</span><h1>Referência do Map Builder</h1><p class="kb-lead">Fluxos do Builder, Smart Objects, automação, limites suportados e contratos de desenvolvimento.</p></header><aside class="kb-example-callout"><p class="kb-eyebrow">Exemplos para este contrato</p><ul><li><a href="examples-blueprints.html">Exemplos de Blueprint para cada kind de objeto</a></li><li><a href="example-blueprint-door.html">Blueprint kind door: abrir, fechar e preservar a trava</a></li><li><a href="example-blueprint-lever.html">Blueprint kind lever: interruptor de dois estados e Empty Object</a></li><li><a href="example-blueprint-torch.html">Blueprint kind torch: girar o mecanismo e controlar a chama</a></li></ul><a href="examples-index.html">Ver todos os exemplos por kind →</a></aside><figure class="kb-screenshot"><a href="../../assets/images/map-builder-nodes-032.webp" aria-label="Abrir captura completa: Um grafo real de Objeto Inteligente do Gravewright 0.3.2 liga a interação no portão a Controlar relógio, Controlar pista e Abrir mapa mental, a 100% de zoom nativo. Interface em inglês."><img src="../../assets/images/map-builder-nodes-032.webp" width="1920" height="1080" alt="Um grafo real de Objeto Inteligente do Gravewright 0.3.2 liga a interação no portão a Controlar relógio, Controlar pista e Abrir mapa mental, a 100% de zoom nativo. Interface em inglês." loading="lazy" decoding="async"></a><figcaption>Um grafo real de Objeto Inteligente do Gravewright 0.3.2 liga a interação no portão a Controlar relógio, Controlar pista e Abrir mapa mental, a 100% de zoom nativo. Interface em inglês. · Abrir captura completa ↗</figcaption></figure><div class="kb-prose"><p><a href="index.html">Documentação</a> · <a href="../en/map-builder.html">English</a> · <a href="universal-vtt.html">Universal VTT</a> · <a href="frontend.html">Frontend</a></p>
+<div class="kb-shell"><aside class="kb-sidebar"><div class="kb-search" data-search data-index="../../knowledge-search.json" data-locale="pt" data-results-label="resultados" data-empty-label="Nenhum resultado. Tente outro termo ou navegue pelos assuntos abaixo." data-loading-label="Buscando…" data-error-label="A busca está indisponível. Use a navegação abaixo."><label for="knowledge-search">Buscar na wiki e na documentação</label><div class="kb-search-control"><span aria-hidden="true">⌕</span><input id="knowledge-search" type="search" placeholder="Tente “tokens”, “API” ou “IA”…" autocomplete="off" aria-controls="search-results"><button type="button" data-search-clear aria-label="Limpar busca" hidden>×</button></div><p class="kb-search-status" role="status" aria-live="polite"></p><ol id="search-results" class="kb-search-results" hidden></ol><noscript><p>Todos os guias abaixo funcionam sem JavaScript. A busca precisa de JavaScript.</p></noscript></div><details class="kb-topic-menu" open><summary>Explorar assuntos</summary><nav aria-label="Explorar assuntos"><a href="index.html" class="kb-all-topics">Todos os assuntos</a><div class="kb-nav-group"><p>Tutoriais de implementação</p><ul><li><a href="tutorial-index.html">Aprenda a criar módulos e sistemas</a></li><li><a href="tutorial-first-module.html">Criar, instalar e atualizar seu primeiro módulo</a></li><li><a href="tutorial-capability-map.html">Todas as capacidades de extensão e onde implementá-las</a></li><li><a href="tutorial-complete-system.html">Como criar um pacote de sistema original completo</a></li><li><a href="tutorial-journal-module.html">Como criar um módulo de diário</a></li><li><a href="tutorial-create-journal.html">Como criar um diário do zero por um módulo</a></li><li><a href="tutorial-sheet-module.html">Como criar um módulo que atua na ficha</a></li><li><a href="tutorial-system-sheet.html">Como criar e substituir uma ficha completa de sistema</a></li><li><a href="tutorial-compendium-module.html">Como criar um módulo de compêndio</a></li><li><a href="tutorial-system-compendiums.html">Como incluir compêndios em um sistema</a></li><li><a href="tutorial-maps.html">Como criar um módulo de ferramentas de cena</a></li><li><a href="tutorial-tokens.html">Como criar um módulo de ferramentas de token</a></li><li><a href="tutorial-combat.html">Como criar um módulo de ferramentas de combate</a></li><li><a href="tutorial-items.html">Como criar ferramentas de itens e inventário</a></li><li><a href="tutorial-cards.html">Como criar ferramentas de cartas e baralhos</a></li><li><a href="tutorial-audio.html">Como criar ferramentas de áudio e trilha da cena</a></li><li><a href="tutorial-chat-dice.html">Como criar ferramentas de chat, dados e prontidão</a></li><li><a href="tutorial-quests.html">Como criar automações de missões e ações de quadro</a></li><li><a href="tutorial-roll-tables.html">Como criar, sortear e restaurar tabelas de rolagem</a></li><li><a href="tutorial-journal-management.html">Como criar, organizar e compartilhar documentos de diário</a></li><li><a href="tutorial-actors.html">Criar um módulo de personagens e pastas</a></li><li><a href="tutorial-storage.html">Salvar configurações e preferências do módulo</a></li><li><a href="tutorial-assets.html">Enviar e usar arquivos de módulos e campanhas</a></li><li><a href="tutorial-localization-events.html">Traduzir um módulo e reagir a eventos</a></li><li><a href="tutorial-sdk-operations.html">Manter módulo que usa o SDK original host.call</a></li><li><a href="tutorial-customize-ui.html">Criar formulários Customize e janelas nativas do módulo</a></li><li><a href="tutorial-server-integration.html">Criar integração Django confiável e hooks de servidor</a></li><li><a href="tutorial-language-package.html">Como criar e ativar um pacote de idioma da instalação</a></li><li><a href="tutorial-publish-module.html">Como versionar, assinar e distribuir um módulo</a></li></ul></div><div class="kb-nav-group"><p>Exemplos por kind</p><ul><li><a href="examples-index.html">Exemplos completos por kind</a></li><li><a href="example-package-browser.html">Módulo de navegador: resumo da campanha</a></li><li><a href="example-package-system.html">Pacote de sistema: ficha de personagem editável</a></li><li><a href="example-package-language.html">Pacote de idioma: catálogos em português e espanhol</a></li><li><a href="example-package-django.html">Pacote Django: endpoint exclusivo do proprietário</a></li><li><a href="example-surface-actor-directory.html">actor.directory: Contador de atores legíveis</a></li><li><a href="example-surface-actor-sheet.html">actor.sheet: Inspetor de revisão da ficha</a></li><li><a href="example-surface-token-sheet.html">token.sheet: Inspetor de token vinculado ou independente</a></li><li><a href="example-surface-item-directory.html">item.directory: Contagem de itens por tipo</a></li><li><a href="example-surface-item-sheet.html">item.sheet: Inspetor de dados do item</a></li><li><a href="example-surface-scene-directory.html">scene.directory: Estado de transmissão das cenas</a></li><li><a href="example-surface-scene-controls.html">scene.controls: Controle de informações da cena</a></li><li><a href="example-surface-scene-overlay.html">scene.overlay: Marcador do centro da cena</a></li><li><a href="example-surface-chat-log.html">chat.log: Estatísticas do chat visível</a></li><li><a href="example-surface-combat-tracker.html">combat.tracker: Resumo do turno atual</a></li><li><a href="example-surface-journal-sheet.html">journal.sheet: Estrutura do diário</a></li><li><a href="example-surface-preferences.html">preferences: Preferência pessoal persistente de densidade</a></li><li><a href="example-surface-table-interface.html">table.interface: Busca de documentos autorizados</a></li><li><a href="examples-search-kinds.html">Busca: os 7 kinds e o filtro vazio</a></li><li><a href="examples-actor-image-kinds.html">Imagens de ator: portrait e token</a></li><li><a href="examples-compendium-entry-kinds.html">Entradas de compêndio: os cinco kinds</a></li><li><a href="examples-compendium-pack-kinds.html">Packs de compêndio: 3 tipos instalados e 7 locais</a></li><li><a href="examples-blueprints.html">Exemplos de Blueprint para cada kind de objeto</a></li><li><a href="example-blueprint-door.html">Blueprint kind door: abrir, fechar e preservar a trava</a></li><li><a href="example-blueprint-lever.html">Blueprint kind lever: interruptor de dois estados e Empty Object</a></li><li><a href="example-blueprint-torch.html">Blueprint kind torch: girar o mecanismo e controlar a chama</a></li><li><a href="example-blueprint-region.html">Blueprint kind region: placa de pressão com primeiro/último ocupante</a></li><li><a href="example-blueprint-connections.html">Kinds de conexão: execution e data, um grafo completo</a></li><li><a href="example-blueprint-nodes.html">Os 49 tipos de nó de Blueprint, com exemplos completos</a></li></ul></div><div class="kb-nav-group"><p>Referência do projeto</p><ul><li><a href="launcher.html">Launcher gráfico</a></li><li><a href="mcp.html">Assistente MCP e ComfyUI</a></li><li><a href="getting-started.html">Primeiros passos</a></li><li><a href="architecture.html">Arquitetura</a></li><li><a href="code-map.html">Mapa do código</a></li><li><a href="development.html">Desenvolvimento</a></li><li><a href="api.html">Referência da API pública</a></li><li><a href="modules.html">Sistemas e módulos</a></li><li><a href="frontend.html">Arquitetura do frontend</a></li><li><a href="testing.html">Testes</a></li><li><a href="configuration.html">Configuração</a></li><li><a href="deployment.html">Implantação</a></li><li><a href="windows-runner.html">Instalador e Runner no Windows</a></li><li><a href="linux-runner.html">Instalador e Runner no Linux</a></li><li><a href="macos-runner.html">Instalador e Runner no macOS</a></li><li><a href="map-builder.html" aria-current="page">Referência do Map Builder</a></li><li><a href="universal-vtt.html">Importação e exportação Universal VTT</a></li><li><a href="user-guide.html">Referência dos fluxos da aplicação</a></li><li><a href="campaign-management.html">Gestão de campanha</a></li><li><a href="journals.html">Diários e vínculos de recursos</a></li><li><a href="clocks.html">Relógios de progresso</a></li><li><a href="clues.html">Pistas por etapas</a></li><li><a href="mindmaps.html">Mapas mentais</a></li><li><a href="pdf-system.html">PDF System</a></li><li><a href="upgrading.html">Atualização e recuperação</a></li><li><a href="ethical-module-porting.html">Portabilidade ética de módulos</a></li><li><a href="contributing.html">Contribuição</a></li><li><a href="licensing.html">Licenciamento</a></li></ul></div><div class="kb-nav-group"><p>Como usar a IA</p><ul><li><a href="ai-create-system.html">Como usar a IA para criar um sistema de RPG</a></li><li><a href="ai-create-module.html">Como usar a IA para criar um módulo de interface</a></li><li><a href="ai-server-integration.html">Como usar a IA para criar uma integração Python</a></li><li><a href="ai-map-blueprint.html">Como usar a IA para planejar um Objeto Inteligente</a></li><li><a href="ai-debug-bug.html">Como usar a IA para investigar um bug</a></li><li><a href="ai-write-tests.html">Como usar a IA para escrever testes úteis</a></li><li><a href="ai-translate-extension.html">Como usar a IA para traduzir uma extensão</a></li><li><a href="ai-contribute-core.html">Como usar a IA para contribuir com o core</a></li></ul></div></nav></details></aside><main id="main-content" class="kb-main"><div class="kb-breadcrumb"><a href="../../pt-br.html">Início</a><span aria-hidden="true">/</span><a href="index.html">Docs para devs</a><span aria-hidden="true">/</span><span>Referência do Map Builder</span></div><article><header class="kb-article-header"><span class="kb-eyebrow">Referência do projeto <span aria-hidden="true">/</span> 119 min de leitura</span><h1>Referência do Map Builder</h1><p class="kb-lead">Fluxos do Builder, Smart Objects, automação, limites suportados e contratos de desenvolvimento.</p></header><aside class="kb-example-callout"><p class="kb-eyebrow">Exemplos para este contrato</p><ul><li><a href="examples-blueprints.html">Exemplos de Blueprint para cada kind de objeto</a></li><li><a href="example-blueprint-door.html">Blueprint kind door: abrir, fechar e preservar a trava</a></li><li><a href="example-blueprint-lever.html">Blueprint kind lever: interruptor de dois estados e Empty Object</a></li><li><a href="example-blueprint-torch.html">Blueprint kind torch: girar o mecanismo e controlar a chama</a></li></ul><a href="examples-index.html">Ver todos os exemplos por kind →</a></aside><figure class="kb-screenshot"><a href="../../assets/images/map-builder-nodes-032.webp" aria-label="Abrir captura completa: Um grafo real de Objeto Inteligente do Gravewright 0.3.2 liga a interação no portão a Controlar relógio, Controlar pista e Abrir mapa mental, a 100% de zoom nativo. Interface em inglês."><img src="../../assets/images/map-builder-nodes-032.webp" width="1920" height="1080" alt="Um grafo real de Objeto Inteligente do Gravewright 0.3.2 liga a interação no portão a Controlar relógio, Controlar pista e Abrir mapa mental, a 100% de zoom nativo. Interface em inglês." loading="lazy" decoding="async"></a><figcaption>Um grafo real de Objeto Inteligente do Gravewright 0.3.2 liga a interação no portão a Controlar relógio, Controlar pista e Abrir mapa mental, a 100% de zoom nativo. Interface em inglês. · Abrir captura completa ↗</figcaption></figure><div class="kb-prose"><p><a href="index.html">Documentação</a> · <a href="../en/map-builder.html">English</a> · <a href="universal-vtt.html">Universal VTT</a> · <a href="frontend.html">Frontend</a></p>
 <p>O Map Builder é a área do mestre da campanha para projetos de mapa editáveis.
 Desenhe com materiais ou importe uma imagem pronta, acrescente paredes, portas,
 objetos, luzes e efeitos nativos e depois gere ou atualize uma cena. O projeto
 continua editável separadamente da cena usada na mesa.</p>
 <p>Este guia descreve a implementação do Map Builder na revisão documentada
-da <strong>0.3.10</strong>. Veja as <a href="https://github.com/Gravewright/gravewright/blob/e6bc40247a50d1ed90f0ec130bf04ade54ee12e1/docs/releases/0.3.10.md">notas da release</a>. A
-<a href="https://github.com/Gravewright/gravewright/blob/e6bc40247a50d1ed90f0ec130bf04ade54ee12e1/docs/pt-BR/smart-objects-direction.md">direção dos Objetos Inteligentes</a> distingue as
+da <strong>0.4.0</strong>. Veja as <a href="https://github.com/Gravewright/gravewright/blob/7c099cda41b0cbcb388a5371af9611a18e795212/docs/releases/0.4.0.md">notas da release</a>. A
+<a href="https://github.com/Gravewright/gravewright/blob/7c099cda41b0cbcb388a5371af9611a18e795212/docs/pt-BR/smart-objects-direction.md">direção dos Objetos Inteligentes</a> distingue as
 capacidades implementadas das propostas.</p>
 <h2 id="encontre-o-fluxo-adequado">Encontre o fluxo adequado</h2>
 <div class="table-wrap"><table><thead><tr><th scope="col" style="text-align:left">Seu ponto de partida</th><th scope="col" style="text-align:left">Onde consultar</th></tr></thead><tbody><tr><td style="text-align:left">Construir uma sala nova</td><td style="text-align:left"><a href="#construir-a-primeira-sala">Construir a primeira sala</a></td></tr><tr><td style="text-align:left">Escolher entre tiles, pintura suave e imagem de mapa</td><td style="text-align:left"><a href="#escolher-como-comecar">Escolher como começar</a></td></tr><tr><td style="text-align:left">Organizar imagens, famílias e coleções</td><td style="text-align:left"><a href="#construir-mapas-maiores">Construir mapas maiores</a></td></tr><tr><td style="text-align:left">Organizar ou selecionar objetos do projeto</td><td style="text-align:left"><a href="#selecao-e-camadas-do-projeto">Seleção e camadas do projeto</a></td></tr><tr><td style="text-align:left">Recuperar um salvamento com falha ou conflito</td><td style="text-align:left"><a href="#salvamento-automatico">Salvamento automático</a>, depois <a href="#solucao-de-problemas">Solução de problemas</a></td></tr><tr><td style="text-align:left">Aplicar edições à mesma cena do jogo</td><td style="text-align:left"><a href="#atualizar-uma-cena-gerada">Atualizar uma cena gerada</a></td></tr><tr><td style="text-align:left">Adicionar alavanca, tocha, região ou comportamento temporizado</td><td style="text-align:left"><a href="#referencia-de-objetos-inteligentes">Referência de Objetos Inteligentes</a></td></tr><tr><td style="text-align:left">Importar/exportar um arquivo Universal VTT</td><td style="text-align:left"><a href="universal-vtt.html">Intercâmbio Universal VTT</a></td></tr><tr><td style="text-align:left">Integrar documentos do projeto ou operações HTTP</td><td style="text-align:left"><a href="#referencia-para-desenvolvimento">Referência para desenvolvimento</a></td></tr></tbody></table></div>
@@ -17,7 +17,7 @@ capacidades implementadas das propostas.</p>
 selecionada acompanha o projeto e a primeira cena gerada. Somente um mestre atual
 da campanha pode abrir ou gerenciar projetos do Builder; jogadores e streamers
 não podem editá-los. Abrir o editor não muda a transmissão dos jogadores.</p>
-<p>Para retomar, use <strong>Painéis → Projetos</strong> ou clique com o botão direito em uma
+<p>Para retomar, abra a seta ao lado do nome do mapa (<strong>Projetos salvos</strong>) ou clique com o botão direito em uma
 cena vinculada a um projeto e escolha <strong>Editar com MapBuilder</strong>. Ela tem o ícone
 de mapa vermelho no diretório do mestre. <strong>Editar com MapBuilder</strong> também funciona
 em cenas comuns de imagem e Universal VTT: a primeira abertura cria um projeto
@@ -47,7 +47,7 @@ células da área de trabalho do Builder.</p>
 <h3 id="projeto-previa-e-cena-do-jogo">Projeto, prévia e cena do jogo</h3>
 <div class="table-wrap"><table><thead><tr><th scope="col" style="text-align:left">Ação</th><th scope="col" style="text-align:left">Resultado</th><th scope="col" style="text-align:left">Efeito na cena do jogo</th></tr></thead><tbody><tr><td style="text-align:left">Editar, Desfazer/Refazer, salvamento automático ou <strong>Ctrl+S</strong></td><td style="text-align:left">Salvar o projeto editável</td><td style="text-align:left">Exige <strong>Gerar cena</strong> ou <strong>Atualizar cena</strong> para aplicar à mesa</td></tr><tr><td style="text-align:left"><strong>Prévia</strong></td><td style="text-align:left">Inspecionar a imagem com todas as camadas do projeto</td><td style="text-align:left">Não grava na cena; a edição pausa</td></tr><tr><td style="text-align:left"><strong>Simular</strong> no editor de Objeto Inteligente</td><td style="text-align:left">Acompanhar um grafo local</td><td style="text-align:left">Não executa efeitos no jogo</td></tr><tr><td style="text-align:left"><strong>Testar comportamento</strong></td><td style="text-align:left">Ensaiar pelo servidor e relatar alterações previstas</td><td style="text-align:left">O ensaio é revertido</td></tr><tr><td style="text-align:left"><strong>Gerar cena</strong></td><td style="text-align:left">Criar a primeira cena nativa do projeto, reservada ao mestre</td><td style="text-align:left">Abre para o mestre; preserva a transmissão anterior dos jogadores</td></tr><tr><td style="text-align:left"><strong>Atualizar cena</strong></td><td style="text-align:left">Aplicar o projeto à cena vinculada</td><td style="text-align:left">Clientes que veem essa cena recebem a atualização confirmada</td></tr><tr><td style="text-align:left"><strong>Ativar para jogadores</strong> no menu da cena</td><td style="text-align:left">Tornar a cena visível e transmiti-la</td><td style="text-align:left">Jogadores conectados passam a vê-la</td></tr></tbody></table></div>
 <h2 id="ferramentas-do-builder">Ferramentas do Builder</h2>
-<p>Abra <strong>Ferramentas do Builder</strong> no cabeçalho. Selecione objetos com Shift-clique
+<p>Abra <strong>☰ → Ferramentas do Builder</strong> no cabeçalho. Selecione objetos com Shift-clique
 ou um retângulo de seleção antes de usar as ações da seleção.</p>
 <ul><li><p><strong>Agrupar seleção em uma camada</strong> cria uma camada nomeada e move a seleção para
 ela. Use as camadas do projeto para ocultar, bloquear, selecionar ou mover o grupo.</p></li><li><p><strong>Alinhar e distribuir</strong> alinha bordas ou centros e distribui três ou mais objetos
@@ -73,22 +73,29 @@ são enviados aos jogadores. O ensaio é genérico e não simula regras de um si
 <h2 id="construir-a-primeira-sala">Construir a primeira sala</h2>
 <ol><li><p>Como mestre da campanha, escolha <strong>Nova cena → Map Builder</strong>. A pasta de cenas
 escolhida acompanha o projeto. Entrar não altera a cena atual nem a transmissão
-dos jogadores.</p></li><li><p>Informe o nome do mapa diretamente no cabeçalho. Abra
-<strong>Painéis → Configurações → Configuração do mapa</strong> para escolher dimensões,
+dos jogadores.</p></li><li><p>Informe o nome do mapa diretamente no cabeçalho. Abra <strong>☰ → Configuração do
+mapa</strong>, ou o tamanho do mapa na barra de status, para escolher dimensões,
 tamanho da célula e fundo.
-Volte a <strong>Camadas</strong> para renomear a <strong>Camada 1</strong> ou adicionar outra camada nomeada.</p></li><li><p>Comece com o chão sólido, parede simples e porta nativa padrão, ou escolha
-<strong>Importar</strong> na <strong>Biblioteca</strong> inferior para usar suas imagens. Na modal de importação, escolha
+Use a aba <strong>Camadas</strong> para renomear a <strong>Camada 1</strong> ou adicionar outra camada nomeada.</p></li><li><p>Comece com o chão sólido, parede simples e porta nativa padrão, ou escolha
+<strong>Importar assets</strong> no fim da aba <strong>Biblioteca</strong> para usar suas imagens. Na modal de importação, escolha
 os arquivos de imagem e seu tipo: <strong>Chão</strong>, <strong>Parede</strong>, <strong>Porta</strong> ou <strong>Objeto</strong>.
 Opcionalmente, associe as imagens a uma família de assets existente ou crie uma
-nova. Selecione uma imagem ou família na biblioteca para usar seu pincel.</p></li><li><p>Abra <strong>Painéis → Ferramentas</strong>. Com <strong>Chão</strong>, escolha pincel livre, retângulo,
-círculo ou polígono e pinte o chão. Trace paredes e portas arrastando entre os pontos
+nova. Selecione uma imagem ou família na biblioteca para usar seu pincel.
+Para portas, use arte horizontal vista diretamente de cima. A importação e
+a edição do asset mostram a imagem original e um exemplo de porta 5:1 (o
+primeiro PNG/JPEG/WebP selecionado ao importar vários arquivos). Ao selecionar
+uma porta no mapa, <strong>Aparência</strong> mostra sua proporção real entre abertura e
+espessura e a prévia ajustada. Uma ilustração frontal fica achatada; substitua
+a arte em vez de alterar a abertura para compensar. Prévias não alteram arquivos.</p></li><li><p>Escolha <strong>Pintar</strong> no trilho à esquerda ou a categoria <strong>Chão</strong> na biblioteca.
+Na barra de opções da ferramenta, escolha pincel livre, retângulo, círculo ou
+polígono em <strong>Pincel</strong> e pinte o chão. Trace paredes e portas arrastando entre os pontos
 de início e fim. A porta é um segmento independente e não exige uma parede.
-Sobrepor uma parede na mesma direção substitui esse trecho.</p></li><li><p>Use <strong>Selecionar</strong> para mover objetos e abra <strong>Painéis → Seleção</strong> para editar
-suas propriedades. Pressione <strong>E</strong> para apagar objetos. Paredes e portas são movidas
+Sobrepor uma parede na mesma direção substitui esse trecho.</p></li><li><p>Use <strong>Selecionar</strong> para mover objetos e a aba <strong>Seleção</strong>, que aparece enquanto
+há algo selecionado, para editar suas propriedades. Pressione <strong>E</strong> para apagar objetos. Paredes e portas são movidas
 e excluídas independentemente. Desfazer/refazer recupera edições, inclusive objetos
 removidos. Segure Espaço e arraste para mover a câmera; a roda muda o zoom e
 <strong>0</strong> enquadra o mapa.</p></li><li><p>As alterações são salvas automaticamente; o cabeçalho mostra seu estado.
-<strong>Painéis → Projetos</strong> lista os projetos salvos para reabri-los.
+<strong>Projetos salvos</strong>, ao lado do nome do mapa, lista os projetos para reabri-los.
 <strong>Novo projeto</strong> aguarda as mudanças pendentes antes de iniciar um projeto vazio.</p></li><li><p>Escolha <strong>Gerar cena</strong>. O builder salva o projeto, renderiza a imagem, usa o
 fluxo nativo de fatiamento e cria uma nova cena reservada ao mestre nessa pasta.
 O mestre abre essa cena; os jogadores continuam na transmissão anterior. No
@@ -104,22 +111,39 @@ o vínculo com o projeto. Imagens importadas e cenas
 sem projeto vinculado mantêm os controles normais. O vínculo com o projeto fica
 visível somente para o mestre.</p>
 <h3 id="controles-da-area-de-trabalho">Controles da área de trabalho</h3>
-<p>O canvas ocupa o espaço abaixo do cabeçalho, com uma <strong>Biblioteca</strong> horizontal na
-parte inferior. <strong>Painéis → Ferramentas</strong> reúne ferramentas de desenho, material
-ativo, opções de pincel, camada ativa e encaixe na grade. Entre o nome editável
-do mapa e o histórico, o cabeçalho oferece <strong>Selecionar</strong>, <strong>Pintar</strong>, tamanho do
-pincel e <strong>Apagar</strong>. Em seguida ficam <strong>Desfazer</strong>, <strong>Refazer</strong>, estado do
-salvamento, <strong>Prévia</strong> e geração de cena. Controles de visualização e dimensões
-em células ficam abaixo do canvas.</p>
+<p>O cabeçalho reúne a marca Gravewright, o nome editável do mapa com a lista
+<strong>Projetos salvos</strong>, o estado do salvamento, <strong>Prévia</strong>, <strong>Gerar cena</strong> (ou
+<strong>Atualizar cena</strong> numa cena vinculada) e o menu <strong>☰</strong>. O menu contém <strong>Voltar
+ao jogo</strong>, <strong>Testar comportamento</strong>, <strong>Ferramentas do Builder</strong>, <strong>Rede da cena</strong>,
+<strong>Configuração do mapa</strong> e <strong>Revisão da cena</strong>.</p>
+<p>Abaixo do cabeçalho, a barra de opções da ferramenta mostra o modo de edição do
+mapa (<strong>Tiles</strong> ou <strong>Pintura</strong>), a ferramenta ativa e suas opções, como
+<strong>Pincel</strong>, <strong>Tamanho</strong>, <strong>Encaixar na grade</strong>, material, camada ativa e
+configurações de luz, seguidas de <strong>Desfazer</strong> e <strong>Refazer</strong>. Quando as opções
+excedem a largura, a barra rola na horizontal. O botão <strong>?</strong> explica os atalhos
+do pincel.</p>
+<p>O trilho à esquerda reúne <strong>Selecionar (V)</strong>, <strong>Pintar (F)</strong>, <strong>Apagar (E)</strong>,
+<strong>Preenchimento (G)</strong>, <strong>Mover vista (H)</strong>, <strong>Zoom (Z)</strong> e <strong>Seleção retangular
+(M)</strong>. O canvas fica entre o trilho e o painel lateral; a barra de status abaixo
+dele mostra o tamanho do mapa em células (que abre a <strong>Configuração do mapa</strong>),
+a contagem de objetos, o zoom e <strong>Enquadrar mapa</strong>. O painel lateral tem as abas
+<strong>Biblioteca</strong> e <strong>Camadas</strong>, além de <strong>Seleção</strong> enquanto há algo selecionado.
+<strong>Configuração do mapa</strong> e <strong>Revisão da cena</strong> abrem no mesmo painel com um botão
+de fechar. Em telas de até 900 px de largura o painel lateral passa para baixo do
+canvas, e sua seta o recolhe até as abas.</p>
 <p><strong>Selecionar (V)</strong> permite Shift-clique e arrastar uma caixa de seleção para
-vários objetos. <strong>Pintar (F)</strong> retorna ao pincel livre de chão na operação de
-pintura, usando o material atual e selecionando <strong>Chão</strong> na biblioteca. Seu tamanho
-fica sincronizado com <strong>Ferramentas</strong>: em Tiles, 1–20 células com encaixe na
-grade ou 0,05–20 sem encaixe; Pintura sempre usa 0,05–20 células.
-<strong>[ / ]</strong> também ajusta o tamanho. O campo de tamanho fica disponível para o
-pincel livre de chão, inclusive sua borracha por área. <strong>Apagar (E)</strong> exclui um
-objeto inteiro ao clicar; use <strong>Apagar chão</strong>, em <strong>Ferramentas</strong>, para apagar
-apenas parte do chão.
+vários objetos. <strong>Seleção retangular (M)</strong> sempre arrasta uma caixa de seleção,
+mesmo começando sobre um objeto, para nada se mover por engano. <strong>Pintar (F)</strong>
+retorna ao pincel livre de chão na operação de pintura, usando o material atual
+e abrindo <strong>Chão</strong> na biblioteca. <strong>Preenchimento (G)</strong> arma a mesma ferramenta
+de chão no modo de preenchimento; não fica disponível em Pintura. <strong>Zoom (Z)</strong>
+aproxima em torno do ponto clicado; Alt+clique, Shift+clique ou o botão direito
+afastam. O <strong>Tamanho</strong> do pincel vai de 1–20 células em Tiles com encaixe na
+grade ou 0,05–20 sem encaixe; Pintura sempre usa 0,05–20 células. <strong>[ / ]</strong>
+também ajusta o tamanho. O campo de tamanho fica disponível para o pincel livre
+de chão, inclusive sua borracha por área. <strong>Apagar (E)</strong> exclui um objeto
+inteiro ao clicar; use <strong>Operação → Apagar chão</strong>, na barra de opções, para
+apagar apenas parte do chão.
 Os controles de edição pausam na Prévia ou durante uma operação que exige
 acesso exclusivo. O salvamento automático em segundo plano permite continuar
 editando.</p>
@@ -131,31 +155,32 @@ Funciona em Tiles e Pintura, inclusive na borracha por área; altera apenas a
 preferência do pincel, sem editar o mapa ou criar uma etapa de desfazer.</p>
 <p>O campo de nome no cabeçalho aplica e salva nomes válidos após uma breve pausa
 na digitação. <strong>Enter</strong> ou <strong>Escape</strong> devolve o foco ao canvas; desfazer reverte
-uma alteração de nome aceita. O campo fica sincronizado com <strong>Configurações</strong>.
-Os botões de histórico no cabeçalho usam <strong>Ctrl+Z</strong> para desfazer e <strong>Ctrl+Shift+Z</strong>
+uma alteração de nome aceita. O campo fica sincronizado com a <strong>Configuração do
+mapa</strong>. Os botões de histórico usam <strong>Ctrl+Z</strong> para desfazer e <strong>Ctrl+Shift+Z</strong>
 ou <strong>Ctrl+Y</strong> para refazer.</p>
-<h3 id="biblioteca-e-barra-de-ferramentas">Biblioteca e barra de ferramentas</h3>
-<p>A barra da biblioteca oferece busca, <strong>Importar</strong>, categorias por tipo e acesso
-direto a <strong>Selecionar</strong>, <strong>Apagar</strong>, <strong>Mover vista</strong>, <strong>Objeto vazio</strong> e <strong>Região</strong>.
-Os pincéis de chão, parede, porta, objeto e luz ficam na mesma faixa; <strong>Efeitos</strong>
-mantém o seletor <strong>Partículas/Shaders</strong>. Esses atalhos fecham o painel auxiliar e
-devolvem o foco ao mapa. Em telas menores a faixa tem rolagem horizontal própria,
-inclusive pelo foco do teclado, sem mudar de posição ao trocar categorias.
-Busca, filtros, categorias e seta de recolher mantêm suas posições ao trocar
-para luzes ou efeitos; o espaço da importação permanece reservado quando ela
-fica oculta. Filtros sem resultados mostram uma mensagem. Os checkboxes usam o
-mesmo controle nativo compacto em configurações, camadas e propriedades, com
-ativação pelo rótulo e pela tecla Espaço.
-Sua seta recolhe os cards, mantendo a barra acessível. Ao entrar, <strong>Chão</strong> aparece
-destacado e a galeria mostra apenas imagens classificadas como Chão neste projeto. Clicar em
-<strong>Chão</strong>, <strong>Parede</strong>, <strong>Porta</strong> ou <strong>Objeto</strong> filtra a galeria e ativa a ferramenta
-correspondente. Escolher um preset de luz ou efeito nativo ativa sua ferramenta
-de posicionamento. O seletor de material em <strong>Ferramentas</strong> acompanha o pincel
-ativo e inclui sua aparência padrão.</p>
+<h3 id="biblioteca">Biblioteca</h3>
+<p>A aba <strong>Biblioteca</strong> oferece busca, o filtro <strong>Coleção</strong>, as categorias de
+assets <strong>Chão</strong>, <strong>Paredes</strong>, <strong>Portas</strong>, <strong>Objetos</strong>, <strong>Luzes</strong>, <strong>Efeitos</strong> e
+<strong>Região</strong>, e no fim <strong>Importar assets</strong> com as <strong>Configurações da biblioteca</strong>
+(a engrenagem). As categorias começam recolhidas com a mensagem <em>Selecione uma
+categoria para ver os assets</em>. Abrir uma categoria mostra seus cards logo abaixo
+do cabeçalho dela e arma a ferramenta correspondente; clicar na categoria aberta
+a recolhe sem trocar a ferramenta. Só uma categoria fica aberta por vez.
+<strong>Objetos</strong> inclui o <strong>Objeto vazio</strong>; <strong>Efeitos</strong> transforma o filtro no seletor
+<strong>Partículas/Shaders</strong>; <strong>Região</strong> arma a ferramenta de região. A categoria do
+pincel ativo fica marcada.</p>
+<p>Busca, filtro, categorias e botão de importar mantêm suas posições ao trocar de
+categoria, inclusive para luzes e efeitos nativos. Filtros sem resultados
+mostram uma mensagem. Os checkboxes usam o mesmo controle nativo compacto em
+configurações, camadas e propriedades, com ativação pelo rótulo e pela tecla
+Espaço. Ao entrar, cada categoria oferece apenas as imagens classificadas para
+ela neste projeto. Escolher um preset de luz ou efeito nativo ativa sua
+ferramenta de posicionamento. O seletor de material na barra de opções
+acompanha o pincel ativo e inclui sua aparência padrão.</p>
 <h3 id="selecao-e-camadas-do-projeto">Seleção e camadas do projeto</h3>
-<p><strong>Painéis</strong>, no canto superior direito do mapa, abre um painel auxiliar com as abas
-<strong>Ferramentas</strong>, <strong>Camadas</strong>, <strong>Seleção</strong>, <strong>Configurações</strong>, <strong>Projetos</strong> e <strong>Revisão</strong>. Fechar o painel
-mantém a biblioteca visível. Selecionar ou pintar não abre o painel automaticamente.
+<p>A aba <strong>Seleção</strong> do painel lateral aparece enquanto há algo selecionado e
+continua aberta, com um estado vazio, se a seleção for limpa enquanto ela está
+ativa. Selecionar ou pintar não troca de aba automaticamente.
 As propriedades dos objetos ficam em <strong>Seleção</strong> e no menu de botão direito do
 objeto. Selecione um objeto e pressione <strong>Shift+F10</strong> ou a tecla de menu de
 contexto para abrir o mesmo menu. Em telas de toque, use <strong>Opções do objeto</strong>
@@ -191,25 +216,23 @@ existente. Dois cliques numa porta do
 mapa abrem seu editor de comportamento na
 modal <strong>Objeto Inteligente</strong>. <strong>Revisão</strong>
 mostra o resumo do projeto e a ação de gerar cena.</p>
-<p>O cabeçalho do painel mantém o nome do mapa visível. As seis abas identificadas
-ficam disponíveis em duas linhas, inclusive em telas estreitas, e cada aba guarda
-sua própria posição de rolagem. Use as setas para trocar de aba, <strong>Home/End</strong>
-para ir à primeira/última, e <strong>Escape</strong> fora de um campo de texto para fechar o
-painel. Fechar devolve o foco ao controle que o abriu e preserva a seleção;
-clicar na aba atual a mantém aberta.</p>
-<p><strong>Ferramentas</strong> coloca material atual, camada ativa e configurações do pincel
-antes da paleta compacta de ferramentas. Dureza e intensidade da Pintura aparecem
-juntas; a ajuda expansível reúne instruções e atalhos do pincel. <strong>Seleção</strong>
-oferece <strong>Selecionar no mapa</strong> quando não há objetos selecionados. <strong>Projetos</strong>
-mantém nomes longos legíveis, e <strong>Revisão</strong> agrupa mapa e contagem de objetos
-antes das ações da cena. Abrir painéis e navegar entre eles não altera o mapa.</p>
+<p>Cada aba guarda sua própria posição de rolagem. Use as setas para trocar de aba
+e <strong>Home/End</strong> para ir à primeira/última. <strong>Configuração do mapa</strong> e <strong>Revisão da
+cena</strong> mostram seu título e o nome atual do mapa acima do conteúdo; o botão de
+fechar ou <strong>Escape</strong> fora de um campo de texto volta à aba anterior e devolve o
+foco ao controle que os abriu.</p>
+<p>A barra de opções mostra dureza e intensidade da Pintura juntas; o botão <strong>?</strong>
+reúne instruções e atalhos do pincel. <strong>Seleção</strong> oferece <strong>Selecionar no mapa</strong>
+quando não há objetos selecionados. <strong>Projetos salvos</strong> mantém nomes longos
+legíveis, e <strong>Revisão da cena</strong> agrupa mapa e contagem de objetos antes das ações
+da cena. Abrir painéis e navegar entre eles não altera o mapa.</p>
 <p><strong>Seleção</strong> coloca as propriedades editáveis antes das miniaturas de materiais
 para mudar a aparência do objeto selecionado. <strong>Camadas</strong> organiza camadas nomeadas
 do projeto: crie, renomeie,
 reordene, oculte ou bloqueie camadas e escolha a camada ativa para novos objetos.
 Mova os objetos selecionados entre camadas em <strong>Seleção</strong> ou com <strong>Mover para cá</strong>
 na camada de destino. A lista mostra primeiro a camada superior, com contagens
-e estados de ativa, oculta e bloqueada. <strong>Pintar em</strong>, em <strong>Ferramentas</strong>, troca a
+e estados de ativa, oculta e bloqueada. <strong>Pintar em</strong>, na barra de opções, troca a
 camada ativa. <strong>Selecionar</strong> seleciona os objetos editáveis de uma
 camada; <strong>Isolar</strong> a exibe sozinha temporariamente, incluindo luzes e efeitos
 nativos. <strong>Mostrar todas</strong> encerra o isolamento e mostra todas as camadas;
@@ -241,13 +264,164 @@ mover a vista, ajustar o zoom, salvar e gerar cena continuam disponíveis.
 A prévia mostra temporariamente todas as camadas, inclusive as ocultas no
 editor. <strong>Voltar à edição</strong> restaura a visibilidade anterior e retoma a edição.</p>
 <h2 id="escolher-como-comecar">Escolher como começar</h2>
-<div class="table-wrap"><table><thead><tr><th scope="col" style="text-align:left">Método</th><th scope="col" style="text-align:left">Quando usar</th><th scope="col" style="text-align:left">O que permanece editável</th></tr></thead><tbody><tr><td style="text-align:left"><strong>Tiles</strong></td><td style="text-align:left">Salas em grade, materiais repetidos, formas precisas ou contornos definidos sem encaixe</td><td style="text-align:left">Imagens/formas concretas do chão, paredes e demais objetos do projeto</td></tr><tr><td style="text-align:left"><strong>Pintura</strong></td><td style="text-align:left">Transições suaves de terreno e mistura gradual de materiais</td><td style="text-align:left">Traços e suas máscaras, com os mesmos objetos e camadas do projeto</td></tr><tr><td style="text-align:left"><strong>Importar mapa pronto</strong></td><td style="text-align:left">PNG/JPEG/WebP/TIFF finalizado para traçar ou decorar</td><td style="text-align:left">Uma imagem de fundo e os objetos colocados sobre ela</td></tr><tr><td style="text-align:left"><strong>Importar Universal VTT</strong></td><td style="text-align:left"><code>.uvtt</code>, <code>.dd2vtt</code> ou <code>.df2vtt</code> com grade/paredes/portas/luzes</td><td style="text-align:left">Uma cena nova vinculada a um projeto do Builder, com imagem de fundo e objetos compatíveis editáveis</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th scope="col" style="text-align:left">Método</th><th scope="col" style="text-align:left">Quando usar</th><th scope="col" style="text-align:left">O que permanece editável</th></tr></thead><tbody><tr><td style="text-align:left"><strong>Tiles</strong></td><td style="text-align:left">Salas em grade, materiais repetidos, formas precisas ou contornos definidos sem encaixe</td><td style="text-align:left">Imagens/formas concretas do chão, paredes e demais objetos do projeto</td></tr><tr><td style="text-align:left"><strong>Pintura</strong></td><td style="text-align:left">Transições suaves de terreno e mistura gradual de materiais</td><td style="text-align:left">Traços e suas máscaras, com os mesmos objetos e camadas do projeto</td></tr><tr><td style="text-align:left"><strong>Importar mapa pronto</strong></td><td style="text-align:left">PNG/JPEG/WebP/TIFF finalizado para traçar ou decorar</td><td style="text-align:left">Uma imagem de fundo e os objetos colocados sobre ela</td></tr><tr><td style="text-align:left"><strong>Importar Universal VTT</strong></td><td style="text-align:left"><code>.uvtt</code>, <code>.dd2vtt</code> ou <code>.df2vtt</code> com grade/paredes/portas/luzes</td><td style="text-align:left">Uma cena nova vinculada a um projeto do Builder, com imagem de fundo e objetos compatíveis editáveis</td></tr><tr><td style="text-align:left"><strong>Masmorras Procedurais</strong></td><td style="text-align:left">Uma masmorra, caverna, construção, cidade, floresta ou mapa-múndi completo gerado a partir de poucas opções</td><td style="text-align:left">Pisos, paredes, portas, luzes e regiões de mecanismo comuns em camadas nomeadas</td></tr></tbody></table></div>
 <p>Tiles e Pintura são modos do mesmo projeto; alterná-los preserva o trabalho
 existente. Um fundo de mapa pronto pode acompanhar qualquer um deles. Para
 formatos aceitos, avisos e limites de intercâmbio, siga o
 <a href="universal-vtt.html">guia do Universal VTT</a>.</p>
+<h2 id="masmorras-procedurais">Masmorras Procedurais</h2>
+<p><strong>Masmorras Procedurais</strong>, no cabeçalho, gera um mapa completo dentro do projeto
+atual. Só o mestre da campanha pode usar. O gerador grava conteúdo comum do
+projeto, então tudo o que ele cria pode ser editado, salvo, virar cena e ser
+atualizado como um trabalho feito à mão.</p>
+<ol><li><p>Escolha o <strong>Tipo de mapa</strong> e a <strong>Variante</strong> nas duas listas do topo. O quadro
+abaixo delas descreve o tipo, a variante e os algoritmos que o tipo usa:</p>
+<div class="table-wrap"><table><thead><tr><th scope="col" style="text-align:left">Tipo</th><th scope="col" style="text-align:left">Resultado</th><th scope="col" style="text-align:left">Algoritmos</th></tr></thead><tbody><tr><td style="text-align:left"><strong>Masmorra</strong></td><td style="text-align:left">Salas de tamanhos variados ligadas por corredores; colunas nos grandes salões</td><td style="text-align:left">Triangulação de Delaunay, árvore geradora mínima, A*</td></tr><tr><td style="text-align:left"><strong>Caverna</strong></td><td style="text-align:left">Cavernas e grutas irregulares ligadas por túneis sinuosos, pilares de rocha, poças e pedras</td><td style="text-align:left">Autômatos celulares, flood fill</td></tr><tr><td style="text-align:left"><strong>Híbrida</strong></td><td style="text-align:left">Salas retangulares ligadas por passagens toscas de caverna</td><td style="text-align:left">BSP, autômatos celulares, A*</td></tr><tr><td style="text-align:left"><strong>Castelo</strong></td><td style="text-align:left">Campos, fosso, muralha grossa, torres nos cantos, portaria, pátio com poço, salões da torre de menagem (grande salão, sala do trono) e construções anexas (quartel, estábulos, ferraria…)</td><td style="text-align:left">BSP, gramática de formas</td></tr><tr><td style="text-align:left"><strong>Templo</strong></td><td style="text-align:left">Pórtico, nártex, nave com colunatas, pares de capelas com estátuas, santuário com altar, sacristias e tesouraria</td><td style="text-align:left">Gramática de grafos, BSP</td></tr><tr><td style="text-align:left"><strong>Catacumbas</strong></td><td style="text-align:left">Câmaras funerárias com sarcófagos, galerias em trechos retos, galerias laterais e nichos</td><td style="text-align:left">Caminhada aleatória com remoção de ciclos, árvore geradora mínima</td></tr><tr><td style="text-align:left"><strong>Labirinto</strong></td><td style="text-align:left">Um labirinto com uma praça com fonte no centro, um portão na borda sul e praças com estátuas</td><td style="text-align:left">Prim aleatório ou Kruskal aleatório</td></tr><tr><td style="text-align:left"><strong>Ruínas</strong></td><td style="text-align:left">Construções arruinadas em terreno aberto: paredes com brechas, pisos desabados, entulho, colunas, pedras, arbustos e árvores</td><td style="text-align:left">Wave Function Collapse, ruído</td></tr><tr><td style="text-align:left"><strong>Floresta</strong></td><td style="text-align:left">Clareiras ligadas por trilhas, colinas com encostas, riachos, matagais, árvores, arbustos e pedras</td><td style="text-align:left">Ruído simplex, amostragem por disco de Poisson</td></tr><tr><td style="text-align:left"><strong>Cidade</strong></td><td style="text-align:left">Ruas, praças com fontes, quintais com árvores e edifícios nomeados pelo ofício (taverna, ferraria, sede da guilda…)</td><td style="text-align:left">Bairros de Voronoi, ruas por L-system, lotes por gramática de formas</td></tr><tr><td style="text-align:left"><strong>Mapa-múndi</strong></td><td style="text-align:left">Continentes, praias, biomas por altitude, umidade e latitude, rios, águas rasas e províncias com capitais</td><td style="text-align:left">Ruído fractal, Voronoi, erosão hidráulica</td></tr><tr><td style="text-align:left"><strong>Masmorra com enigmas</strong></td><td style="text-align:left">Portas trancadas, placas de pressão, armadilhas, portas secretas e atalhos</td><td style="text-align:left">Gramática de grafos, resolvedor de restrições</td></tr></tbody></table></div>
+<p>Todo tipo tem variantes que mudam a paleta, as luzes, os líquidos e os
+parâmetros do algoritmo; a primeira é a padrão:</p>
+<div class="table-wrap"><table><thead><tr><th scope="col" style="text-align:left">Tipo</th><th scope="col" style="text-align:left">Variantes</th></tr></thead><tbody><tr><td style="text-align:left">Masmorra</td><td style="text-align:left">Clássica · Prisão (celas pequenas, corredores retos) · Esgotos (canais de esgoto e cisternas)</td></tr><tr><td style="text-align:left">Caverna</td><td style="text-align:left">Natural · Vulcânica (poças de lava que brilham) · Gelo (câmaras maiores, poças congeladas, cristais) · Fúngica (cogumelos luminosos)</td></tr><tr><td style="text-align:left">Híbrida</td><td style="text-align:left">Covil de monstros · Mina abandonada (túneis mais estreitos e retos) · Inundada (água em todas as passagens)</td></tr><tr><td style="text-align:left">Castelo</td><td style="text-align:left">Fortaleza de pedra · Castelo de inverno (neve, fosso congelado) · Cidadela do deserto (areia, sem fosso)</td></tr><tr><td style="text-align:left">Templo</td><td style="text-align:left">Catedral · Templo do sol · Santuário das sombras (luz arcana violeta) · Templo na selva (musgo)</td></tr><tr><td style="text-align:left">Catacumbas</td><td style="text-align:left">Ossuário · Tumbas reais (câmaras maiores, velas) · Criptas inundadas (poças)</td></tr><tr><td style="text-align:left">Labirinto</td><td style="text-align:left">Labirinto de pedra · Labirinto de cerca-viva (cercas grossas sobre grama) · Labirinto de gelo</td></tr><tr><td style="text-align:left">Ruínas</td><td style="text-align:left">Tomadas pelo mato · Deserto (areia) · Pântano (água turva)</td></tr><tr><td style="text-align:left">Floresta</td><td style="text-align:left">Temperada · Outono · Inverno (neve e pinheiros) · Selva (copas densas, mais rios)</td></tr><tr><td style="text-align:left">Cidade</td><td style="text-align:left">Medieval · Deserto · Porto (porto com cais) · Inverno</td></tr><tr><td style="text-align:left">Mapa-múndi</td><td style="text-align:left">Continente · Arquipélago (mar mais alto) · Congelado (calotas de gelo) · Árido (desertos)</td></tr><tr><td style="text-align:left">Masmorra com enigmas</td><td style="text-align:left">Cofre · Mecanismo de relojoaria (até quatro trancas) · Arcana (todo ciclo opcional é secreto) · Desafio mortal (o dobro de armadilhas)</td></tr></tbody></table></div></li><li><p>Defina largura e altura em células (o tamanho de célula do projeto é mantido),
+o número de <strong>Salas</strong> (2–32) e de <strong>Conexões extras</strong> (0–8). Conexões extras
+criam ciclos entre as salas, para os jogadores não precisarem sempre voltar
+pelo mesmo caminho; num labirinto, abrem mais ciclos. O significado de sala
+segue o tipo: clareiras numa floresta, os maiores edifícios numa cidade e
+províncias num mapa-múndi. Um castelo precisa de pelo menos 5 salas e 24 × 22
+células; um templo precisa de pelo menos 4 salas. Opções que um tipo não usa
+ficam desativadas, e uma dica abaixo da descrição explica o tipo escolhido.</p></li><li><p>O labirinto também oferece <strong>Algoritmo do labirinto</strong>: Prim aleatório cresce
+o labirinto a partir de um ponto e cria muitos becos curtos; Kruskal aleatório
+une paredes aleatórias por todo o mapa e cria corredores mais longos e
+uniformes.</p></li><li><p>Escolha <strong>Portas entre as salas</strong>, <strong>Armadilhas que mostram uma mensagem e
+pedem uma rolagem</strong> e a <strong>Iluminação</strong>: sem luzes, escura, algumas salas iluminadas ou
+todas as salas iluminadas. Cavernas, labirintos, ruínas, florestas e
+mapas-múndi têm passagens abertas, sem portas; florestas, cidades e
+mapas-múndi não têm armadilhas; um mapa-múndi não tem luzes. Poças de lava e
+braseiros, postes, velas e cristais ou cogumelos luminosos colocados se
+iluminam mesmo num mapa escuro. <strong>Sem luzes</strong> desativa também essas luzes.</p></li><li><p>A <strong>Semente</strong> decide o resultado: a mesma semente com as mesmas opções sempre
+gera o mesmo mapa. O botão de dado sorteia uma semente nova.</p></li><li><p><strong>Materiais</strong> lista os campos do tipo e da variante escolhidos, em dois
+grupos. <strong>Superfícies</strong> são chão, paredes e portas e as áreas que o mapa pinta
+(terreno, trilhas, água, telhados, biomas…). <strong>Objetos</strong> são coisas colocadas,
+diferentes em cada tipo: árvores, arbustos, pedras, encostas, troncos caídos,
+tocos, flores, cogumelos, juncos e cristais ao ar livre e nas cavernas;
+colunas, altares, estátuas, bancos de igreja, velas e braseiros em templos e
+salões; túmulos, caixões, ossos e teias de aranha no subsolo; barris,
+caixotes, baús, mesas, carroças, fardos de feno, barracas de feira, bancos,
+postes de luz e fontes em masmorras, castelos e cidades; placas de pressão
+nos enigmas; povoados, vilarejos, picos de montanha, símbolos de floresta e
+navios nos mapas-múndi. Uma variante renomeia os campos que muda (a água de
+uma caverna vulcânica é <strong>Lava</strong>) e mostra só os campos que usa (os navios de
+um porto, as carroças de uma mina).</p>
+<p>Somente o piso básico é obrigatório: <strong>Chão</strong> em interiores e <strong>Terreno</strong> em
+florestas, ruínas, cidades e mapas-múndi. Todas as demais superfícies e objetos
+têm uma caixa de seleção, incluindo paredes, portas, água do porto, telhados,
+cobertura do solo e biomas. <strong>Somente piso básico</strong> desmarca esses elementos
+e desativa luzes, armadilhas e mecanismos de enigmas. Retirar paredes também
+remove suas barreiras de movimento. Superfícies
+começam marcadas e usam as cores do próprio tipo por padrão. <strong>Objetos começam
+desmarcados e só são desenhados a partir de uma arte</strong>: marque um e escolha</p>
+<ul><li><p>uma <strong>família de assets</strong> do projeto: cada objeto usa outra imagem da
+família, então uma família de árvores dá uma floresta variada;</p></li><li><p>uma <strong>imagem</strong> já classificada para o tipo daquele campo no projeto;</p></li><li><p><strong>Outras imagens da biblioteca</strong> da campanha que este projeto ainda não
+classificou; ao gerar, elas são classificadas para o campo como numa
+importação; ou</p></li><li><p><strong>Enviar imagem</strong>, que importa uma imagem nova ali mesmo e marca o campo.</p></li></ul>
+<p>Sem arte nenhum objeto é desenhado e o mapa fica com o layout básico; o
+formulário pede uma arte quando um objeto está marcado sem ela. Os objetos
+mantêm as proporções da imagem e nunca se empilham na mesma célula. Braseiros,
+postes de luz e velas trazem a própria luz. Pedras, colunas, fontes, altares,
+estátuas e túmulos também recebem um contorno que impede o movimento (colunas
+também bloqueiam a visão) sem pintar linha de parede, e nunca são colocados
+onde poderiam cortar um caminho. Imagens de encosta devem mostrar o lado baixo
+embaixo: cada encosta é girada para o lado da descida, ao longo da borda do
+terreno alto.</p></li><li><p>Escolha <strong>Gerar prévia</strong>. O mapa aparece na área de trabalho com a edição
+pausada, como os jogadores veriam. A barra acima do mapa oferece <strong>Aplicar</strong>,
+<strong>Gerar outra</strong> (mesmas opções, semente nova), <strong>Configurações</strong> (reabre o
+formulário com os valores atuais) e <strong>Descartar</strong>. Uma prévia não grava nada.</p></li></ol>
+<p><strong>Aplicar</strong> substitui o conteúdo do projeto pelo mapa gerado em uma única etapa:
+<strong>Desfazer</strong> restaura o mapa anterior. Quando o projeto já tem conteúdo, o
+formulário avisa antes de gerar. O nome do projeto e a biblioteca de imagens são
+mantidos; uma imagem de mapa pronto no fundo é substituída pelo mapa gerado. Um
+mapa-múndi usa o mar como fundo do mapa.</p>
+<p>O resultado tem as camadas <strong>Pisos</strong>, <strong>Paredes e portas</strong>, <strong>Objetos</strong> quando
+coloca objetos com imagens, <strong>Luzes</strong> quando iluminado e <strong>Mecanismos</strong> quando
+tem armadilhas ou placas. As salas recebem o
+nome da sua função (<strong>Portaria</strong>, <strong>Nave</strong>, <strong>Torre 2</strong>, <strong>Clareira 3</strong>,
+<strong>Província 1</strong>) ou <strong>Entrada</strong>, <strong>Objetivo</strong> e <strong>Sala 1</strong>…. Áreas pintadas como
+<strong>Matagal</strong>, <strong>Ruas</strong> ou <strong>Montanhas</strong> também são pisos nomeados. Paredes de
+caverna, costas, matagais, clareiras, trilhas, poças e biomas são contornos
+arredondados, não degraus da grade. Matagais bloqueiam visão e luz, mas não o
+movimento, com uma borda que não pinta linha de parede; fronteiras de províncias
+são linhas finas que não bloqueiam nada. Mapas abertos (florestas, ruínas,
+cidades, castelos) usam a cor do terreno como fundo do mapa, a menos que o campo
+<strong>Terreno</strong> tenha uma imagem. O projeto
+registra como foi gerado (tipo, semente, salas e a qual sala pertence cada
+elemento), para que ferramentas futuras possam explicá-lo e ampliá-lo; apagar um
+elemento gerado só o remove desse registro.</p>
+<h3 id="entradas-externas-e-cobertura-de-agua">Entradas externas e cobertura de água</h3>
+<p><strong>Entrada externa</strong> abre a parede externa de um mapa fechado: escolha Automática,
+Norte, Sul, Leste ou Oeste. <strong>Acesso da entrada</strong> estende um caminho, uma
+escadaria ou uma ponte da abertura até essa borda. A rota evita paredes
+existentes e preserva as salas e portas. O acesso usa pisos editáveis, com
+detalhes de degraus ou tábuas nas escadarias e pontes.
+Sem entrada adicional preserva os portões existentes. A prévia informa o lado
+escolhido. Em enigmas, a abertura fica ligada à sala de entrada para preservar a
+sequência de fechaduras; se o lado pedido não comportar uma abertura, escolha
+Automática ou outra semente. O controle fica desativado ao excluir as paredes.</p>
+<p>Nas variantes com água (incluindo gelo, lava e esgoto), <strong>Cobertura de água (%)</strong>
+aceita porcentagens inteiras de 0 a 100 do mapa inteiro. Deixe em branco para usar
+a distribuição habitual da variante. Zero remove o líquido e seu brilho. As
+margens são arredondadas e a área dos polígonos é medida novamente; a seleção
+de células compensa o arredondamento. A prévia informa a cobertura efetiva,
+com precisão de aproximadamente uma célula de área.
+Mapas fechados inundam apenas o piso disponível; cidades preservam os interiores
+dos edifícios. Quando a área solicitada não cabe, a prévia informa a cobertura
+disponível. Florestas, ruínas e terrenos de castelos podem chegar a 100%.
+Mapas-múndi ajustam o nível do mar; metas explícitas omitem rios adicionais
+para preservar a área solicitada. Com 100%, o mapa-múndi
+contém somente oceano; coberturas muito altas podem deixar menos províncias.
+Desmarcar a água também retira o mar e regenera um mundo seco. O terreno básico
+continua visível quando os biomas opcionais são excluídos.</p>
+<p>As opções permanecem ao trocar de tipo e reabrir uma prévia. A receita gerada
+registra as escolhas; mapas salvos anteriormente não são regenerados de forma
+automática.</p>
+<p><strong>Margens e praias</strong> e <strong>Mostrar águas rasas e profundas</strong> controlam separadamente
+as superfícies coloridas de margem e profundidade. <strong>Manter caminhos secos entre
+as salas</strong> reserva rotas conectadas pelas passagens existentes e pode reduzir a
+área máxima de água. <strong>Travessias da água</strong> acrescenta pontes ou passagens rasas
+nas rotas entre salas, preferindo travessias curtas. Pontes cobrem a água sem
+retirá-la da porcentagem; passagens rasas continuam molhadas. A profundidade e
+as travessias não acrescentam penalidades de movimento de um sistema de RPG.
+Rotas entre salas e travessias ficam desativadas em mapas-múndi. A prévia informa
+a quantidade de travessias e a preservação de caminhos secos. As superfícies
+continuam editáveis e as opções são mantidas ao salvar e recarregar o projeto.</p>
+<p>A versão 4 do gerador preserva os fluxos aleatórios anteriores do layout.</p>
+<h3 id="mecanismos">Mecanismos</h3>
+<p>Mecanismos são regiões de presença comuns com um grafo de comportamento, então
+podem ser editados no editor de comportamentos como qualquer região criada à mão:</p>
+<ul><li><p>Uma <strong>armadilha</strong> mostra uma mensagem ao jogador que pisou nela e pede a esse
+jogador uma rolagem de <code>1d20</code>; o mestre decide o que o resultado significa. Ela
+rearma depois de 30 segundos.</p></li><li><p>Uma <strong>placa de pressão</strong> abre uma porta trancada, uma única vez, e avisa o
+jogador que a acionou. Jogadores não conseguem abrir portas trancadas à mão.</p></li><li><p>Um <strong>atalho</strong> é uma porta trancada que abre por uma placa do lado de lá, para
+os jogadores voltarem rápido sem conseguir pular etapas.</p></li><li><p><strong>Portas secretas</strong> começam não descobertas e só escondem ciclos opcionais.</p></li></ul>
+<p>Uma <strong>Masmorra com enigmas</strong> oferece portas, armadilhas e <strong>Fechaduras e placas
+de pressão do enigma</strong> opcionais. Desativar portas, paredes ou mecanismos remove
+as fechaduras e suas regiões associadas. O material da placa controla apenas sua
+arte; a opção de mecanismos controla seu comportamento. Com mecanismos ativos, as salas formam um
+grafo que uma gramática de grafos reescreve: portas no caminho até o objetivo
+viram trancas, ciclos que pulariam uma tranca viram atalhos e metade dos ciclos
+restantes vira porta secreta. Depois um resolvedor de restrições coloca a placa
+de pressão de cada tranca numa sala que os jogadores alcançam antes dela,
+preferindo becos sem saída. O resumo da prévia lista a solução passo a passo
+(qual placa abre qual porta).</p>
+<p>Opções que não funcionam são informadas em vez de produzir um mapa parcial:
+salas demais para o tamanho do mapa, um mapa acima do limite de pixels da imagem
+ou um tipo que precisa de mais salas. Mapas grandes primeiro abrem mão de
+detalhes opcionais (árvores, arbustos, nichos, entulho, encostas, águas rasas)
+até caberem nos limites de objetos e de pintura do Builder; só um mapa que ainda
+assim não cabe é recusado. Todo mapa
+gerado é verificado antes de ser oferecido: com todas as portas abertas, um token
+consegue andar da entrada até cada sala. Um enigma também é percorrido com as
+trancas fechadas: o objetivo precisa ficar fora de alcance até as placas serem
+usadas e ficar alcançável depois delas, usando só as placas encontradas pelo
+caminho.</p>
 <h2 id="tiles-e-pintura">Tiles e Pintura</h2>
-<p>O seletor de modo no cabeçalho alterna entre <strong>Tiles</strong> e <strong>Pintura</strong> no mesmo
+<p>O seletor de modo no início da barra de opções alterna entre <strong>Tiles</strong> e <strong>Pintura</strong> no mesmo
 projeto. Projetos novos começam em Tiles. Mudar de modo preserva chão, paredes,
 portas, objetos nativos, camadas e câmera; a mudança ocupa um passo de desfazer
 e fica salva no projeto.</p>
@@ -259,28 +433,28 @@ projeto, camadas e histórico. Paredes, portas, objetos, luzes/efeitos nativos,
 prévia e geração de cenas continuam disponíveis nessa área de trabalho.</p>
 <p>Projetos novos começam com uma <strong>Camada 1</strong> vazia e renomeável. Ela pode misturar
 chão, paredes, portas, objetos e efeitos nativos; nenhuma camada é reservada a um
-tipo de objeto. Abra <strong>Painéis → Camadas</strong> para renomeá-la ou adicionar suas próprias
+tipo de objeto. Abra a aba <strong>Camadas</strong> para renomeá-la ou adicionar suas próprias
 camadas nomeadas. Importar assets, salvar e gerar um mapa vazio apenas com seu
 fundo continuam disponíveis. Projetos existentes mantêm suas camadas originais.</p>
 <h2 id="pintura-de-terreno">Pintura de terreno</h2>
-<p>Escolha <strong>Pintura</strong> no cabeçalho e selecione uma imagem ou família de chão na
+<p>Escolha <strong>Pintura</strong> na barra de opções e selecione uma imagem ou família de chão na
 biblioteca. Arraste no mapa para misturar esse material ao chão existente com
 um pincel circular contínuo. A pintura de terreno usa posições fracionárias,
 independentemente do encaixe usado em Tiles; a visibilidade da grade continua
 sendo sua escolha. Voltar a Tiles restaura seus controles de encaixe sem
 converter os traços existentes.</p>
-<p>O campo de tamanho no cabeçalho e <strong>Painéis → Ferramentas</strong> compartilham o
+<p>O campo <strong>Tamanho</strong> na barra de opções define o
 diâmetro do pincel, de 0,05 a 20 células. <strong>Dureza da borda (%)</strong> controla o
 centro sólido e a suavidade da borda externa. <strong>Intensidade do pincel (%)</strong>
 controla quanto cada carimbo acrescenta material. Segurar o ponteiro pressionado
 e parado continua acumulando material; passar pela área novamente aprofunda a
 mistura. As texturas preservam sua escala e orientação no mapa enquanto
 materiais diferentes se misturam.</p>
-<p>Em <strong>Ferramentas</strong>, escolha <strong>Operação → Apagar chão</strong> para uma borracha suave
+<p>Na barra de opções, escolha <strong>Operação → Apagar chão</strong> para uma borracha suave
 por área com o mesmo tamanho, dureza e intensidade. Ela apaga pisos anteriores
 da camada ativa, revelando camadas inferiores ou o fundo; outras camadas,
 paredes, portas e objetos nativos são preservados. Pintura adicionada depois
-não é afetada pela borracha anterior. <strong>Apagar (E)</strong> no cabeçalho continua
+não é afetada pela borracha anterior. <strong>Apagar (E)</strong> no trilho continua
 excluindo um objeto inteiro.</p>
 <p>Cada gesto concluído ocupa uma etapa de desfazer. <strong>Escape</strong> cancela o traço
 ativo, inclusive a pintura acumulada com o ponteiro parado. Camadas bloqueadas
@@ -288,8 +462,8 @@ ou ocultas não podem ser pintadas. A Prévia pausa a edição; salvar/reabrir,
 gerar e atualizar a cena vinculada preservam as máscaras suaves e as texturas
 misturadas.</p>
 <h2 id="importar-um-mapa-pronto">Importar um mapa pronto</h2>
-<p>Escolha <strong>Biblioteca → Importar → Importar mapa pronto</strong>, ou use a mesma ação em
-<strong>Painéis → Configurações</strong> ou <strong>Projetos</strong>. Envie uma imagem PNG, JPEG, WebP ou TIFF
+<p>Escolha <strong>Biblioteca → Importar assets → Importar mapa pronto</strong>, ou use a mesma ação em
+<strong>Configuração do mapa</strong> ou <strong>Projetos salvos</strong>. Envie uma imagem PNG, JPEG, WebP ou TIFF
 (até 25 MB), ou escolha uma imagem já existente nesta campanha. Defina largura e
 altura em células e tamanho da célula. Um projeto vazio sugere uma grade dentro
 dos limites a partir das dimensões da imagem; confira esses valores com a grade
@@ -313,13 +487,12 @@ coleção. O tipo, a família e a coleção escolhidos valem para todos os arqui
 desse envio. Luzes não usam assets de imagem e ficam fora desse fluxo de importação.</p>
 <p>Cada categoria mostra apenas as imagens deste projeto com o tipo selecionado.
 Imagens da campanha sem tipo no projeto continuam disponíveis em <strong>Imagens sem
-tipo</strong>, em <strong>Painéis → Ferramentas → Material</strong>. Selecione uma ali para atribuir
+tipo</strong>, no <strong>Material</strong> da barra de opções. Selecione uma ali para atribuir
 o tipo da ferramenta ativa; seu card passa a aparecer na categoria correspondente.
 Essa classificação não altera a imagem da campanha nem seu uso em outro projeto.</p>
 <p>Use o filtro <strong>Coleção</strong> da biblioteca para mostrar uma coleção ou <strong>Todas as coleções</strong>.
-Abra <strong>Configurações da biblioteca</strong>, abaixo dos cards, para editar o nome, a
-coleção e o tipo da imagem selecionada neste projeto. Role
-dentro da biblioteca para alcançar esses controles; ela mantém a altura configurada.
+Abra <strong>Configurações da biblioteca</strong> (a engrenagem ao lado de <strong>Importar assets</strong>) para editar o nome, a
+coleção e o tipo da imagem selecionada neste projeto.
 Coleções são nomes opcionais de até 80 caracteres, com espaços das bordas removidos.
 O card de uma família aparece quando ao menos um membro pertence à coleção
 selecionada; escolher a família continua pintando com todos os seus membros.</p>
@@ -348,7 +521,7 @@ continuamente, centralizados nele, com tamanhos fracionários a partir de
 0,05 célula. Os traços conectam as posições sem deixar espaços. Uma guia mostra
 a área real. Use os botões de tamanho ou <strong>[ / ]</strong> para diminuir/aumentar o pincel.</p></li><li><p><strong>Retângulo:</strong> arraste entre cantos opostos para preencher uma área retangular.</p></li><li><p><strong>Círculo:</strong> pressione no centro e arraste para definir o raio.</p></li><li><p><strong>Polígono:</strong> clique em pelo menos três vértices e pressione <strong>Enter</strong> ou dê dois
 cliques para concluir. <strong>Concluir</strong> e <strong>Cancelar</strong> oferecem as mesmas ações na
-aba <strong>Ferramentas</strong>. Pressione <strong>Escape</strong> para cancelar a forma inacabada.</p></li><li><p><strong>Preenchimento (G):</strong> substitui células conectadas com o mesmo material e
+barra de opções. Pressione <strong>Escape</strong> para cancelar a forma inacabada.</p></li><li><p><strong>Preenchimento (G):</strong> substitui células conectadas com o mesmo material e
 rotação na camada ativa. Variações da mesma família de chão contam como o mesmo
 material; espaços vazios formam sua própria região. A conexão usa as quatro
 células vizinhas.
@@ -367,7 +540,7 @@ Ao recortar retângulos antigos por células, uma operação que deixaria fragme
 menor que seu mínimo de 0,05 célula é rejeitada sem alterá-lo.
 Use <strong>Conta-gotas (I)</strong> ou <strong>Alt-clique</strong> num chão da camada ativa para
 reutilizar sua imagem específica e a rotação da textura. A captura retorna ao
-pincel de pintura. <strong>Apagar (E)</strong>, em <strong>Ferramentas</strong>, exclui um objeto inteiro ao
+pincel de pintura. <strong>Apagar (E)</strong>, no trilho, exclui um objeto inteiro ao
 clicar; <strong>Mover (H)</strong> desloca a vista.</p>
 <p>A pintura com encaixe preenche células da grade. Ao pintar material novo ou
 diferente, uma família sorteia um membro para cada célula e salva a referência
@@ -391,11 +564,11 @@ O projeto mantém o limite combinado de 2.000
 objetos. Se um traço ou forma ultrapassaria esse limite, a operação inteira é
 rejeitada sem mudar o mapa.</p>
 <h3 id="luzes-efeitos-e-janelas-de-edicao-nativas">Luzes, efeitos e janelas de edição nativas</h3>
-<p><strong>Painéis → Ferramentas</strong> controla o tamanho do carimbo de chão, a espessura
+<p>A barra de opções controla o tamanho do carimbo de chão, a espessura
 de paredes/portas, a orientação da textura do chão e as dimensões/rotação de objetos
 conforme a ferramenta ativa. Seu seletor de material também escolhe uma família,
 uma imagem da biblioteca ou a aparência padrão. <strong>Encaixar na grade</strong> ativa ou
-desativa o encaixe. <strong>Objeto</strong>, em <strong>Ferramentas</strong>, posiciona uma
+desativa o encaixe. O pincel de <strong>Objetos</strong> posiciona uma
 imagem dentro da caixa configurada, preservando sua proporção. <strong>Luzes</strong> na
 biblioteca oferece os presets <strong>Constante</strong>, <strong>Tocha</strong> e <strong>Pulso</strong> do VTT.
 Escolha um e clique no mapa para posicionar uma luz nativa. A Seleção expõe raios
@@ -494,8 +667,7 @@ centro da seleção. A escolha acompanha desfazer/refazer, salvamento automátic
 duplicação e atualizações da cena gerada, e também controla a rotação de uma
 porta individual com a ferramenta Selecionar do jogo.</p>
 <h2 id="objetos-vazios">Objetos vazios</h2>
-<p>Escolha <strong>Biblioteca → Objetos → Objeto vazio</strong>, ou <strong>Painéis → Ferramentas → Objeto
-vazio</strong>, e clique ou arraste para colocar um objeto sem imagem. Em Seleção, edite
+<p>Escolha <strong>Biblioteca → Objetos → Objeto vazio</strong> e clique ou arraste para colocar um objeto sem imagem. Em Seleção, edite
 nome, tamanho, rotação e camada. Selecionar, mover, duplicar e selecionar vários
 funcionam como nos demais objetos.</p>
 <p>Dê dois cliques para editar os mesmos nós, estados, sinais e ações de Objeto
@@ -565,7 +737,7 @@ ao projeto vinculado pelas revisões existentes, sem acionar seu mecanismo.</p>
 <p>Guarde o projeto para editar o mapa depois. <strong>Gerar cena</strong> cria a primeira cena;
 depois disso o botão principal do cabeçalho passa a ser <strong>Atualizar cena</strong>.
 Reabrir o projeto pelo diretório de cenas do jogo atualiza essa mesma cena, sem
-criar outra. O botão do cabeçalho e <strong>Painéis → Revisão → Atualizar cena</strong>
+criar outra. O botão do cabeçalho e <strong>☰ → Revisão da cena → Atualizar cena</strong>
 substituem o fundo fatiado e os recursos gerados por este
 projeto na cena vinculada. Tokens, imagens, luzes, partículas, shaders, desenhos, névoa e outros
 conteúdos inseridos manualmente permanecem no lugar. Nome, pasta, visibilidade,
@@ -632,7 +804,7 @@ explícitas. Um grafo vazio não alterna o estado implicitamente. A configuraç�
 do grafo salva automaticamente; a execução no jogo é uma ação separada.</p>
 <div class="table-wrap"><table><thead><tr><th scope="col" style="text-align:left">Objetivo</th><th scope="col" style="text-align:left">Referência</th></tr></thead><tbody><tr><td style="text-align:left">Criar uma alavanca ou tocha vinculada</td><td style="text-align:left"><a href="#alavancas">Alavancas</a>, <a href="#tochas-compostas">Tochas compostas</a></td></tr><tr><td style="text-align:left">Disparar ações quando tokens entram/saem</td><td style="text-align:left"><a href="#regioes-e-placas-de-pressao">Regiões e placas de pressão</a>, <a href="#objetos-vazios">Objetos vazios</a></td></tr><tr><td style="text-align:left">Compartilhar condições ou coordenar objetos</td><td style="text-align:left"><a href="#condicoes-compostas">Condições compostas</a>, <a href="#variaveis-e-sinais-nomeados">Variáveis e sinais nomeados</a></td></tr><tr><td style="text-align:left">Esperar, contar ou limitar repetições</td><td style="text-align:left"><a href="#controles-de-execucao-persistentes">Controles persistentes</a>, <a href="#delay-persistente">Delay</a>, <a href="#temporizador-persistente">Temporizador</a></td></tr><tr><td style="text-align:left">Reutilizar ou inspecionar comportamento</td><td style="text-align:left"><a href="#modelos-reutilizaveis-de-comportamento">Modelos</a>, <a href="#rede-da-cena">Rede da cena</a>, <a href="#testar-comportamento-pelo-servidor">Ensaio no servidor</a></td></tr><tr><td style="text-align:left">Mudar uma superfície, apresentar mensagem ou mover o token responsável</td><td style="text-align:left"><a href="#superficies-dinamicas">Superfícies dinâmicas</a>, <a href="#mensagens-diarios-e-foco-da-camera">Mensagens/diários</a>, <a href="#teleporte-na-mesma-cena">Teleporte</a></td></tr></tbody></table></div>
 <p>A referência abaixo cobre o editor compartilhado de nós e os tipos de elemento
-suportados. A <a href="https://github.com/Gravewright/gravewright/blob/e6bc40247a50d1ed90f0ec130bf04ade54ee12e1/docs/pt-BR/smart-objects-direction.md">direção de desenvolvimento</a> registra
+suportados. A <a href="https://github.com/Gravewright/gravewright/blob/7c099cda41b0cbcb388a5371af9611a18e795212/docs/pt-BR/smart-objects-direction.md">direção de desenvolvimento</a> registra
 propostas; não é uma lista de controles adicionais disponíveis neste código.</p>
 <h2 id="portas-como-objetos-inteligentes">Portas como Objetos Inteligentes</h2>
 <p>Cada elemento possui seu próprio blueprint. Portas, alavancas, tochas e regiões
@@ -1265,7 +1437,7 @@ podem lê-las por <code>GET /api/maps/&lt;scene_id&gt;/automation</code> ou rece
 <code>maps.automation</code> pelo socket; jogadores e streamers não recebem nenhum dos dois.</p>
 <h3 id="alavancas">Alavancas</h3>
 <p>Posicione um <strong>Objeto</strong> com uma imagem classificada como <strong>Objeto</strong>, selecione-o
-e abra <strong>Painéis → Seleção</strong>. Escolha <strong>Comportamento → Alavanca</strong> e seu <strong>Estado
+e abra a aba <strong>Seleção</strong>. Escolha <strong>Comportamento → Alavanca</strong> e seu <strong>Estado
 inicial</strong>: <strong>Desativada</strong> ou <strong>Ativada</strong>. A imagem é obrigatória para essa alavanca
 com aparência; escolha <strong>Objeto vazio</strong> para um controlador sem imagem. Voltar o
 Comportamento para <strong>Nenhum</strong> remove o comportamento e seus grafos; desfazer no
@@ -1316,7 +1488,7 @@ parâmetro inalterado no Builder preserva seu valor em jogo; uma edição explí
 do parâmetro no Builder o substitui.</p>
 <h3 id="tochas-compostas">Tochas compostas</h3>
 <p>Coloque uma imagem de <strong>Objeto</strong>, selecione-a e escolha <strong>Comportamento → Tocha</strong>
-em <strong>Painéis → Seleção</strong>. O builder cria e vincula uma luz nativa; <strong>Componentes
+na aba <strong>Seleção</strong>. O builder cria e vincula uma luz nativa; <strong>Componentes
 da tocha</strong> permite acrescentar partículas e um shader. <strong>Editar</strong> abre a mesma
 janela do jogo para cada componente, mantendo a tocha selecionada. Os componentes
 pertencem à camada da imagem e cada um pertence a uma única tocha.</p>
@@ -1351,7 +1523,7 @@ arquivos de campanha preservam a composição. Atualizar a cena conserva mecanis
 e chama de jogo; mudanças manuais incompatíveis nos objetos nativos causam o
 conflito normal, sem sobrescrita silenciosa.</p>
 <h3 id="regioes-e-placas-de-pressao">Regiões e placas de pressão</h3>
-<p>Em <strong>Painéis → Ferramentas</strong>, escolha <strong>Região</strong> e arraste um retângulo sobre o
+<p>Abra <strong>Biblioteca → Região</strong> e arraste um retângulo sobre o
 mapa. Em <strong>Seleção</strong>, dê um nome, ajuste suas dimensões e camada, ative os
 gatilhos de presença ou limite a faixa de elevação. O retângulo é um guia do
 mestre; ele não aparece na imagem gerada, na prévia ou na projeção do jogador.</p>
@@ -1584,7 +1756,7 @@ desativar nós, e seu histórico de desfazer termina com a modal. O registro de
 automação guarda 50 execuções por cena para elementos com blueprint e executa
 diretamente a interação de portas, alavancas e tochas; eventos de região exigem
 comandos de token validados pelo servidor. Veja
-<a href="https://github.com/Gravewright/gravewright/blob/e6bc40247a50d1ed90f0ec130bf04ade54ee12e1/docs/pt-BR/smart-objects-direction.md#limitações-atuais-e-trabalho-pendente">Limitações atuais e trabalho pendente</a>
+<a href="https://github.com/Gravewright/gravewright/blob/7c099cda41b0cbcb388a5371af9611a18e795212/docs/pt-BR/smart-objects-direction.md#limitações-atuais-e-trabalho-pendente">Limitações atuais e trabalho pendente</a>
 para a lista completa e os próximos passos.</p>
 <h2 id="referencia-para-desenvolvimento">Referência para desenvolvimento</h2>
 <p>As seções seguintes descrevem documentos armazenados, projeções nativas,
@@ -1844,8 +2016,8 @@ Blueprints permitem até 32 nós e 64 conexões por grafo de evento, com no máx
 correspondente; ciclos, referências a nós inexistentes e conexões duplicadas são rejeitados. Transições de estado e
 ações executadas também têm limites no servidor.</p>
 <h3 id="plano-de-entregas">Plano de entregas</h3>
-<p>Consulte a <a href="https://github.com/Gravewright/gravewright/blob/e6bc40247a50d1ed90f0ec130bf04ade54ee12e1/docs/pt-BR/smart-objects-direction.md">direção dos Objetos Inteligentes</a> para
+<p>Consulte a <a href="https://github.com/Gravewright/gravewright/blob/7c099cda41b0cbcb388a5371af9611a18e795212/docs/pt-BR/smart-objects-direction.md">direção dos Objetos Inteligentes</a> para
 propostas de novos elementos, organização visual de nós, animação e transporte
 entre cenas/em grupo. Os comportamentos suportados e seus limites estão neste
 guia; planos futuros não alteram os contratos de projetos salvos, permissões
-ou pacotes de sistema.</p></div><details class="kb-more-screenshots"><summary>Mais capturas deste guia (1)</summary><figure class="kb-screenshot"><a href="../../assets/wiki/playtest-030.webp" aria-label="Abrir captura completa: O playtest seguro pré-visualiza um mecanismo de porta e relata as alterações previstas. Gravewright 0.3.0, interface em inglês."><img src="../../assets/wiki/playtest-030.webp" width="1440" height="900" alt="O playtest seguro pré-visualiza um mecanismo de porta e relata as alterações previstas. Gravewright 0.3.0, interface em inglês." loading="lazy" decoding="async"></a><figcaption>O playtest seguro pré-visualiza um mecanismo de porta e relata as alterações previstas. Gravewright 0.3.0, interface em inglês. · Abrir captura completa ↗</figcaption></figure></details></article><nav class="kb-pagination" aria-label="Continue a leitura"><a href="macos-runner.html"><span>Anterior ←</span><strong>Instalador e Runner no macOS</strong></a><a href="universal-vtt.html"><span>Próximo →</span><strong>Importação e exportação Universal VTT</strong></a></nav><aside class="kb-ai-callout"><span class="kb-eyebrow">Desenvolva com IA</span><h2>Como usar a IA para esta tarefa</h2><p>Forneça os arquivos relevantes, um objetivo concreto e os passos de validação. Estes guias trazem prompts adaptáveis.</p><div class="kb-ai-links"><a href="ai-map-blueprint.html">Como usar a IA para planejar um Objeto Inteligente</a><a href="ai.html">Ver todos os guias de IA →</a></div></aside><div class="kb-sources"><p>Fonte no projeto</p><a href="https://github.com/Gravewright/gravewright/blob/e6bc40247a50d1ed90f0ec130bf04ade54ee12e1/docs/en/map-builder.md">docs/en/map-builder.md</a><a href="https://github.com/Gravewright/gravewright/blob/e6bc40247a50d1ed90f0ec130bf04ade54ee12e1/docs/pt-BR/map-builder.md">docs/pt-BR/map-builder.md</a></div><footer class="kb-page-footer"><p>Baseado no Gravewright <strong>0.3.10</strong> · <a href="https://github.com/Gravewright/gravewright/commit/e6bc40247a50d1ed90f0ec130bf04ade54ee12e1">e6bc402</a></p><a href="#main-content">Voltar ao topo ↑</a></footer></main><aside class="kb-toc"><nav aria-label="Nesta página"><p>Nesta página</p><ul><li><a href="#encontre-o-fluxo-adequado">Encontre o fluxo adequado</a></li><li><a href="#acesso-do-mestre-e-pontos-de-entrada">Acesso do mestre e pontos de entrada</a></li><li><a href="#ferramentas-do-builder">Ferramentas do Builder</a></li><li><a href="#construir-a-primeira-sala">Construir a primeira sala</a></li><li><a href="#escolher-como-comecar">Escolher como começar</a></li><li><a href="#tiles-e-pintura">Tiles e Pintura</a></li><li><a href="#pintura-de-terreno">Pintura de terreno</a></li><li><a href="#importar-um-mapa-pronto">Importar um mapa pronto</a></li><li><a href="#construir-mapas-maiores">Construir mapas maiores</a></li><li><a href="#encontros-e-nos-de-parede">Encontros e nós de parede</a></li><li><a href="#rotacao-de-portas">Rotação de portas</a></li><li><a href="#objetos-vazios">Objetos vazios</a></li><li><a href="#salvamento-automatico">Salvamento automático</a></li><li><a href="#atualizar-uma-cena-gerada">Atualizar uma cena gerada</a></li><li><a href="#atalhos-de-teclado-e-ponteiro">Atalhos de teclado e ponteiro</a></li><li><a href="#limites-praticos">Limites práticos</a></li><li><a href="#solucao-de-problemas">Solução de problemas</a></li><li><a href="#referencia-de-objetos-inteligentes">Referência de Objetos Inteligentes</a></li><li><a href="#portas-como-objetos-inteligentes">Portas como Objetos Inteligentes</a></li><li><a href="#referencia-para-desenvolvimento">Referência para desenvolvimento</a></li></ul></nav><div class="kb-reference-version"><span>Versão de referência</span><strong>0.3.10</strong><span>Docs para devs</span></div></aside></div><div class="toast" role="status" aria-live="polite" data-toast></div></body></html>
+ou pacotes de sistema.</p></div><details class="kb-more-screenshots"><summary>Mais capturas deste guia (1)</summary><figure class="kb-screenshot"><a href="../../assets/wiki/playtest-030.webp" aria-label="Abrir captura completa: O playtest seguro pré-visualiza um mecanismo de porta e relata as alterações previstas. Gravewright 0.3.0, interface em inglês."><img src="../../assets/wiki/playtest-030.webp" width="1440" height="900" alt="O playtest seguro pré-visualiza um mecanismo de porta e relata as alterações previstas. Gravewright 0.3.0, interface em inglês." loading="lazy" decoding="async"></a><figcaption>O playtest seguro pré-visualiza um mecanismo de porta e relata as alterações previstas. Gravewright 0.3.0, interface em inglês. · Abrir captura completa ↗</figcaption></figure></details></article><nav class="kb-pagination" aria-label="Continue a leitura"><a href="macos-runner.html"><span>Anterior ←</span><strong>Instalador e Runner no macOS</strong></a><a href="universal-vtt.html"><span>Próximo →</span><strong>Importação e exportação Universal VTT</strong></a></nav><aside class="kb-ai-callout"><span class="kb-eyebrow">Desenvolva com IA</span><h2>Como usar a IA para esta tarefa</h2><p>Forneça os arquivos relevantes, um objetivo concreto e os passos de validação. Estes guias trazem prompts adaptáveis.</p><div class="kb-ai-links"><a href="ai-map-blueprint.html">Como usar a IA para planejar um Objeto Inteligente</a><a href="ai.html">Ver todos os guias de IA →</a></div></aside><div class="kb-sources"><p>Fonte no projeto</p><a href="https://github.com/Gravewright/gravewright/blob/7c099cda41b0cbcb388a5371af9611a18e795212/docs/en/map-builder.md">docs/en/map-builder.md</a><a href="https://github.com/Gravewright/gravewright/blob/7c099cda41b0cbcb388a5371af9611a18e795212/docs/pt-BR/map-builder.md">docs/pt-BR/map-builder.md</a></div><footer class="kb-page-footer"><p>Baseado no Gravewright <strong>0.4.0</strong> · <a href="https://github.com/Gravewright/gravewright/commit/7c099cda41b0cbcb388a5371af9611a18e795212">7c099cd</a></p><a href="#main-content">Voltar ao topo ↑</a></footer></main><aside class="kb-toc"><nav aria-label="Nesta página"><p>Nesta página</p><ul><li><a href="#encontre-o-fluxo-adequado">Encontre o fluxo adequado</a></li><li><a href="#acesso-do-mestre-e-pontos-de-entrada">Acesso do mestre e pontos de entrada</a></li><li><a href="#ferramentas-do-builder">Ferramentas do Builder</a></li><li><a href="#construir-a-primeira-sala">Construir a primeira sala</a></li><li><a href="#escolher-como-comecar">Escolher como começar</a></li><li><a href="#masmorras-procedurais">Masmorras Procedurais</a></li><li><a href="#tiles-e-pintura">Tiles e Pintura</a></li><li><a href="#pintura-de-terreno">Pintura de terreno</a></li><li><a href="#importar-um-mapa-pronto">Importar um mapa pronto</a></li><li><a href="#construir-mapas-maiores">Construir mapas maiores</a></li><li><a href="#encontros-e-nos-de-parede">Encontros e nós de parede</a></li><li><a href="#rotacao-de-portas">Rotação de portas</a></li><li><a href="#objetos-vazios">Objetos vazios</a></li><li><a href="#salvamento-automatico">Salvamento automático</a></li><li><a href="#atualizar-uma-cena-gerada">Atualizar uma cena gerada</a></li><li><a href="#atalhos-de-teclado-e-ponteiro">Atalhos de teclado e ponteiro</a></li><li><a href="#limites-praticos">Limites práticos</a></li><li><a href="#solucao-de-problemas">Solução de problemas</a></li><li><a href="#referencia-de-objetos-inteligentes">Referência de Objetos Inteligentes</a></li><li><a href="#portas-como-objetos-inteligentes">Portas como Objetos Inteligentes</a></li><li><a href="#referencia-para-desenvolvimento">Referência para desenvolvimento</a></li></ul></nav><div class="kb-reference-version"><span>Versão de referência</span><strong>0.4.0</strong><span>Docs para devs</span></div></aside></div><div class="toast" role="status" aria-live="polite" data-toast></div></body></html>

@@ -1,18 +1,35 @@
 # Demo media sources / Fontes das mídias de demonstração
 
-The current product screenshots and main video show published **Gravewright VTT
-0.3.2**. The 68.5-second silent recording covers the tabletop, campaign manager,
-progress, mind maps, journals, PDF mapping and Smart Object integrations. Main
-screenshots have real English and Brazilian Portuguese interface versions.
-See [the 0.3.2 capture record](#published-032-interface-captures-and-recording)
-and [asset hashes](scripts/media-032-provenance.json). Earlier media and original
-artwork remain below as historical records; their bytes are preserved.
+The main video now shows **Gravewright 0.4.0**: a continuous 54.64-second real
+Map Builder recording, captured on 6 December 2026 with Chromium 151.0.7922.34
+at 1920 × 1080. It demonstrates a dungeon with south entrance/stairs and lights,
+optional materials, native door Smart Object inspection, a forest with 25%
+requested water coverage, banks and bridges, and undo/redo. It uses a fresh
+synthetic Moonfall Workshop campaign and the normal interface controls.
+No operator `.env`, database, campaign or private assets were used.
 
-As capturas atuais e o vídeo principal mostram o **Gravewright VTT 0.3.2
-publicado**. A gravação silenciosa tem 68,5 segundos; os prints principais têm
-interfaces reais em inglês e português brasileiro. A procedência da 0.3.2 e os
-hashes estão nos links acima. As mídias anteriores e artes originais foram
-preservadas e permanecem identificadas abaixo como registros históricos.
+The English interface is accompanied by English and Brazilian Portuguese WebVTT
+captions and descriptive transcripts. There is no music, narration or audio
+track. The continuous browser recording was transcoded from WebM to H.264,
+without trimming, restyling or replacing the UI. New poster/forest screenshots
+use lossless WebP; decoded pixels were checked against their original PNGs.
+The disposable server was stopped. See [hashes and recording provenance](scripts/media-040-provenance.json).
+The source revision is recorded there; this new capture does not imply the MCP
+or ComfyUI services were configured or exercised in the video.
+
+O vídeo principal agora mostra o **Gravewright 0.4.0** real em 54,64 segundos:
+masmorra com entrada ao sul, escadas e luzes; materiais opcionais; inspeção de
+porta inteligente; floresta com solicitação de 25% de água, margens e pontes;
+e desfazer/refazer. A interface é inglesa, com legendas e transcrições nos dois
+idiomas, sem música nem narração. O vídeo contínuo foi recodificado para H.264;
+a interface não foi gerada, remontada nem alterada. Os novos prints preservam
+os pixels. A campanha é fictícia e isolada; nenhum dado real foi utilizado.
+MCP e ComfyUI não foram demonstrados nessa gravação. O servidor foi encerrado.
+
+The retained 0.3.2 screenshots and earlier videos keep their original versions,
+provenance and bytes. Original artwork and licensing records remain below.
+As capturas da 0.3.2 e vídeos anteriores mantêm versões, procedência e bytes
+originais; as artes e registros de licença foram preservados.
 
 ## Link-sharing artwork / Arte de compartilhamento
 

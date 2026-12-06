@@ -1,6 +1,6 @@
 {
-  "version": "0.3.10",
-  "sourceRevision": "e6bc40247a50d1ed90f0ec130bf04ade54ee12e1",
+  "version": "0.4.0",
+  "sourceRevision": "7c099cda41b0cbcb388a5371af9611a18e795212",
   "pages": [
     {
       "path": "wiki/en/index.html",
@@ -592,6 +592,20 @@
       "locale": "en",
       "area": "docs",
       "slug": "example-blueprint-nodes",
+      "images": 0
+    },
+    {
+      "path": "docs/en/launcher.html",
+      "locale": "en",
+      "area": "docs",
+      "slug": "launcher",
+      "images": 0
+    },
+    {
+      "path": "docs/en/mcp.html",
+      "locale": "en",
+      "area": "docs",
+      "slug": "mcp",
       "images": 0
     },
     {
@@ -1422,6 +1436,20 @@
       "locale": "pt",
       "area": "docs",
       "slug": "example-blueprint-nodes",
+      "images": 0
+    },
+    {
+      "path": "docs/pt-BR/launcher.html",
+      "locale": "pt",
+      "area": "docs",
+      "slug": "launcher",
+      "images": 0
+    },
+    {
+      "path": "docs/pt-BR/mcp.html",
+      "locale": "pt",
+      "area": "docs",
+      "slug": "mcp",
       "images": 0
     },
     {

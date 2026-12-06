@@ -1,0 +1,45 @@
+WEBVTT
+
+1
+00:00:00.430 --> 00:00:03.530
+A fresh Map Builder project in Gravewright 0.4.0.
+
+2
+00:00:03.580 --> 00:00:08.559
+Choose a south entrance, stairs and lights for the dungeon.
+
+3
+00:00:08.610 --> 00:00:12.660
+Only the base floor is required; other features are optional.
+
+4
+00:00:12.710 --> 00:00:18.370
+Preview eight connected rooms before changing the project.
+
+5
+00:00:18.420 --> 00:00:22.759
+Apply the generated dungeon as one undoable change.
+
+6
+00:00:22.810 --> 00:00:28.509
+Inspect a door in the native Smart Object editor.
+
+7
+00:00:28.560 --> 00:00:35.010
+For this forest, request 25% water with banks, depth and bridges.
+
+8
+00:00:35.060 --> 00:00:40.870
+Preview the terrain and check the reported water coverage.
+
+9
+00:00:40.920 --> 00:00:45.370
+Apply the forest to the same project.
+
+10
+00:00:45.420 --> 00:00:49.880
+Undo restores the dungeon.
+
+11
+00:00:49.930 --> 00:00:54.590
+Redo brings the forest back. Your project remains editable.
