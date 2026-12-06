@@ -17,7 +17,7 @@ const link = (url, text, cls = '') => `<a${cls ? ` class="${cls}"` : ''} href="$
 const heading = (label, title) => `<div class="section-heading"><p class="section-label">${escape(label)}</p><h2>${escape(title)}</h2></div>`;
 const cards = (items, cls = '') => `<div class="focus-grid ${cls}">${items.map(([title, copy]) => `<article><h3>${escape(title)}</h3><p>${escape(copy)}</p></article>`).join('')}</div>`;
 const steps = (items) => `<ol class="focus-grid beginner-grid setup-steps">${items.map(([title, copy], i) => `<li><span class="step-number">0${i + 1}</span><h3>${escape(title)}</h3><p>${escape(copy)}</p></li>`).join('')}</ol>`;
-const downloads = locale => `<div class="platform-downloads" role="group" aria-label="${locale === 'en' ? 'Download for your platform' : 'Baixar para sua plataforma'}">${platformDownloads.map(([label, url]) => link(url, (label === 'Source code' && locale === 'pt' ? 'Código-fonte' : label) + ' ↓', 'button button-secondary')).join('')}</div>`;
+const downloads = locale => `<div class="platform-downloads" role="group" aria-label="${locale === 'en' ? 'Download for your platform' : 'Baixar para sua plataforma'}">${platformDownloads.map(([label, url]) => link(url, (label === 'Source code' && locale === 'pt' ? 'Código-fonte' : label) + ' ↓', 'button button-secondary')).join('')}</div>`;
 
 async function figure(id, locale, hero = false) {
   const item = media.find(item => item.id === id);

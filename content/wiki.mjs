@@ -2054,7 +2054,7 @@ Applying an edit saves the **project**, not its live scene. When you want the li
 
 ## Check behavior and artwork
 
-Ask the assistant to use the native catalog first, bind real targets and test the graph. It may create custom nodes when the required behavior is supported. A behavior rehearsal predicts changes without delivering sounds/messages or movement to players; it uses GM authority, does not advance delays/timers and does not replace a real player permission test. Shader compilation still happens in the browser, so inspect the rendered effect too. RPG damage and rules belong to the system package.
+Ask the assistant to use the native catalog first, bind real targets and test the graph. It can compose custom graphs from supported node types. A behavior rehearsal predicts changes without delivering sounds/messages or movement to players; it uses GM authority, does not advance delays/timers and does not replace a real player permission test. Shader compilation still happens in the browser, so inspect the rendered effect too. RPG damage and rules belong to the system package.
 
 New images require a capable connected client or configured ComfyUI. A text reply saying an image was made is not a library asset: generation must return real bytes, import them and obtain an asset ID before placement. For doors, request top-down overhead artwork suitable for a thin segment, not a frontal door portrait. Transparent objects need actual alpha; tiling floors need a workflow designed for seamless surfaces. These requirements apply equally to manual imports.
 
@@ -2093,7 +2093,7 @@ Aplicar uma edição salva o **projeto**, não a cena ao vivo. Quando quiser alt
 
 ## Confira comportamento e arte
 
-Peça ao assistente para usar primeiro o catálogo nativo, vincular alvos reais e testar o grafo. Ele pode criar nodes próprios quando o comportamento necessário é suportado. O ensaio prevê alterações sem enviar sons/mensagens ou movimento a jogadores; usa autoridade de mestre, não avança atrasos/temporizadores e não substitui teste de permissão com jogador real. O shader ainda compila no navegador: confira também o efeito renderizado. Dano e regras de RPG pertencem ao pacote do sistema.
+Peça ao assistente para usar primeiro o catálogo nativo, vincular alvos reais e testar o grafo. Ele pode compor grafos próprios com os tipos de nós suportados. O ensaio prevê alterações sem enviar sons/mensagens ou movimento a jogadores; usa autoridade de mestre, não avança atrasos/temporizadores e não substitui teste de permissão com jogador real. O shader ainda compila no navegador: confira também o efeito renderizado. Dano e regras de RPG pertencem ao pacote do sistema.
 
 Imagens novas exigem cliente conectado capaz de gerá-las ou ComfyUI configurado. Dizer na resposta que uma imagem foi criada não cria um asset: é necessário gerar bytes reais, importar e obter um ID antes de posicionar. Para portas, peça arte vista de cima adequada a um segmento fino, não retrato frontal de porta. Objetos transparentes precisam de alpha real; pisos repetidos precisam de workflow próprio para textura sem emendas. Isso também vale para importações manuais.
 
