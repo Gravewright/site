@@ -41,16 +41,26 @@ async def run(browser_path):
     Thread(target=server.serve_forever,daemon=True).start()
     origin = f'http://127.0.0.1:{server.server_port}'
     errors, external = [], []
+    def observe(context):
+        context.on('request',lambda request: external.append(request.url) if urlparse(request.url).scheme in ('http','https') and not request.url.startswith(origin+'/') else None)
+        def observe_page(page):
+            page.on('pageerror',lambda error:errors.append(str(error)))
+            def console(message):
+                # Chromium reports invalid GPU draws as warnings, not page errors.
+                if message.type == 'error' or 'GL_INVALID_' in message.text or 'WebGL: too many errors' in message.text:
+                    errors.append(message.text)
+                    print('BROWSER',message.text[:400],flush=True)
+            page.on('console',console)
+        context.on('page',observe_page)
+        for page in context.pages: observe_page(page)
     async with async_playwright() as p:
         with tempfile.TemporaryDirectory(dir=OUTPUT) as profile:
             options = dict(executable_path=browser_path,headless=True,
                 args=['--no-sandbox','--enable-unsafe-swiftshader'],viewport={'width':1440,'height':1000})
             context = await p.chromium.launch_persistent_context(profile,**options)
-            context.on('request',lambda request: external.append(request.url) if urlparse(request.url).scheme in ('http','https') and not request.url.startswith(origin+'/') else None)
+            observe(context)
             page = context.pages[0]
             await page.add_init_script("window.observedMessages=[];window.addEventListener('message',e=>{if(e.data?.type==='socket')observedMessages.push(e.data.event);});")
-            page.on('pageerror',lambda error:errors.append(str(error)))
-            page.on('console',lambda message:print('BROWSER',message.text[:400],flush=True) if message.type=='error' else None)
             frame = await boot(page,origin)
             campaign = await frame.locator('#table-workspace').get_attribute('data-table-id')
             print('Native campaign opened:',campaign,flush=True)
@@ -109,6 +119,7 @@ async def run(browser_path):
             await context.close()
             # A new browser process with the same profile must restore SQLite.
             context = await p.chromium.launch_persistent_context(profile,**options)
+            observe(context)
             print('Restored tabs:',[p.url for p in context.pages],flush=True)
             page = context.pages[0]
             for extra in context.pages[1:]: await extra.close()
@@ -140,6 +151,7 @@ async def run(browser_path):
             # Another visitor has an independent database, secret and campaign.
             with tempfile.TemporaryDirectory(dir=OUTPUT) as other_profile:
                 context=await p.chromium.launch_persistent_context(other_profile,**options)
+                observe(context)
                 page=context.pages[0]
                 frame=await boot(page,origin,'?lang=pt-BR')
                 assert await frame.locator('#table-workspace').get_attribute('data-table-id') != campaign

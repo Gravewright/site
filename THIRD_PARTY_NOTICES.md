@@ -116,6 +116,11 @@ license and existing exceptions/notices, at the revision in
 `play/host-provenance.json`. Its source and notices are included in `play/host.zip`;
 static assets retain upstream headers. No private installation data is bundled.
 
+The PixiJS 8.20.1 build includes a zero-count draw compatibility correction.
+The native build-source patch is retained in `scripts/browser-patches/`, with
+its checksum and original/rebuilt file hashes in `play/host-provenance.json`.
+The existing PixiJS MIT notice remains in the bundle and vendor licenses.
+
 Pyodide 314.0.8 is distributed under MPL-2.0 (`play/runtime/LICENSE.pyodide.txt`);
 CPython 3.14.2 retains its PSF and bundled-component terms
 (`play/runtime/LICENSE.python.txt`). The compiled runtime and Emscripten wheels

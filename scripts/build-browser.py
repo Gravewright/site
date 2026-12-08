@@ -8,9 +8,11 @@ import hashlib
 import importlib.metadata as metadata
 import io
 import json
+import os
 from pathlib import Path, PurePosixPath
 import subprocess
 import runpy
+import tempfile
 from urllib.request import urlopen
 from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 
@@ -30,7 +32,43 @@ def put(archive, name, data):
     archive.writestr(info, data)
 
 
-def build(host):
+def patched_source(source, host, node):
+    """Apply reviewed native build-source patches, never edit minified assets."""
+    patches = LOCK['host'].get('patches', [])
+    if not patches:
+        return source, []
+    scratch = ROOT/'test-results'
+    scratch.mkdir(exist_ok=True)
+    with tempfile.TemporaryDirectory(prefix='browser-build-', dir=scratch) as directory:
+        staging = Path(directory)
+        with ZipFile(io.BytesIO(source)) as incoming:
+            incoming.extractall(staging)
+            original = {name: incoming.read(name) for name in incoming.namelist() if not name.endswith('/')}
+        for patch in patches:
+            content = (ROOT/patch['file']).read_bytes()
+            if digest(content) != patch['sha256']:
+                raise RuntimeError('Native patch checksum mismatch: '+patch['file'])
+            subprocess.run(['git', 'apply', '-'], input=content, cwd=staging, check=True,
+                           env={**os.environ, 'GIT_CEILING_DIRECTORIES':str(scratch)})
+        frontend = Path('gravewright/maps/frontend')
+        expected = json.loads((staging/frontend/'package.json').read_text())
+        for package, version in {**expected['dependencies'], **expected['devDependencies']}.items():
+            installed = json.loads((host/frontend/'node_modules'/package/'package.json').read_text())
+            if installed['version'] != version:
+                raise RuntimeError(f'Install the locked frontend dependency {package} {version} in the host checkout.')
+        subprocess.run([node, str(staging/'gravewright/maps/scripts/build.cjs'), str(host/frontend)],
+                       cwd=staging/frontend, check=True)
+        output, changes = io.BytesIO(), []
+        with ZipFile(output, 'w') as archive:
+            for name, before in original.items():
+                after = (staging/name).read_bytes()
+                put(archive, name, after)
+                if after != before:
+                    changes.append({'file':name, 'original_sha256':digest(before), 'sha256':digest(after)})
+        return output.getvalue(), changes
+
+
+def build(host, node):
     for name, version in LOCK['dependencies'].items():
         if metadata.version(name) != version:
             raise RuntimeError(f'{name} must be {version}; run with the pinned host environment.')
@@ -40,7 +78,8 @@ def build(host):
     roots = ['config','gravewright','api','scripts','manage.py','pyproject.toml',
              'LICENSE','LICENSE-EXCEPTION','THIRD_PARTY_NOTICES.md','LICENSES']
     source = subprocess.check_output(['git','-C',str(host),'archive','--format=zip',revision,*roots])
-    manifest = {**LOCK['host'], 'files':[], 'dependencies':LOCK['dependencies']}
+    source, changes = patched_source(source, host, node)
+    manifest = {**LOCK['host'], 'patched_files':changes, 'files':[], 'dependencies':LOCK['dependencies']}
     with ZipFile(io.BytesIO(source)) as incoming, ZipFile(OUTPUT/'host.zip','w') as archive:
         for name in sorted(incoming.namelist()):
             path = PurePosixPath(name)
@@ -73,10 +112,12 @@ def build(host):
     (OUTPUT/'host-provenance.json').write_text(json.dumps(manifest,indent=2)+'\n')
     pdf = runpy.run_path(str(ROOT/'assets/demo/scripts/moonfall-record-032.py'))['original_pdf']()
     (OUTPUT/'moonfall-record.pdf').write_bytes(pdf)
-    print(f'Built original host {revision}: {len(manifest["files"])} source files; native static assets copied byte-for-byte.')
+    print(f'Built original host {revision}: {len(manifest["files"])} source files; {len(changes)} files changed by recorded native compatibility patches.')
 
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--host',type=Path,required=True)
-    build(parser.parse_args().host.resolve())
+    parser.add_argument('--node',default='node',help='Node executable for the locked native frontend build')
+    args = parser.parse_args()
+    build(args.host.resolve(), args.node)

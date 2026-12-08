@@ -18,7 +18,8 @@ or a remote Python server.
 `gravewright-browser-sw.js` routes the native interface's HTTP requests through
 message ports to that worker. `native-transport.js` adapts its WebSocket transport
 to the same local Channels consumer. No real network socket is opened for the
-campaign. Native static files are copied byte-for-byte; the rendered host page
+campaign. Native static files are copied byte-for-byte except for the recorded
+Pixi compatibility rebuild described below; the rendered host page
 receives only a transport bootstrap script. The service worker identifies the
 VTT frames so that ordinary product pages continue to work normally. Frame
 routing survives service-worker suspension. External requests from the VTT
@@ -75,8 +76,17 @@ All downloaded runtime files have pinned SHA-256 checksums. Included dependency
 licenses remain in their distributions; runtime licenses are under
 `play/runtime/`. `play/host-provenance.json` records source and archive hashes.
 
+The pinned host's Pixi renderer treats an explicit zero draw count as a missing
+count, which can draw beyond the index buffer during animated lighting.
+`scripts/browser-patches/pixi-zero-count.patch` fixes the native build source
+to preserve zero counts for indexed, non-indexed and instanced draws. The builder
+applies this checksummed patch in a temporary checkout and runs the original
+frontend build with the host's locked Pixi/esbuild dependencies. It records both
+original and patched hashes in `host-provenance.json`. No campaign data or seed
+changes are needed; reloading updates the renderer while keeping local saves.
+
 ```sh
-/path/to/host/.venv/bin/python scripts/build-browser.py --host /path/to/host
+/path/to/host/.venv/bin/python scripts/build-browser.py --host /path/to/host --node /path/to/node
 npm test
 /path/to/python-with-playwright scripts/test-browser.py --browser /path/to/chromium
 ```
@@ -85,7 +95,9 @@ The browser test starts a **static file server**, opens the native interface,
 uses real actions and restarts the browser with the same profile to verify
 persistence. Its server request log distinguishes application-file downloads
 from local virtual HTTP requests: campaign commands must never reach the static
-server. Test profiles and artifacts stay under ignored `test-results/`.
+server. WebGL invalid-operation warnings fail the test in every browser context,
+including after restart and for a separate visitor. Test profiles and artifacts
+stay under ignored `test-results/`.
 
 Generated `play/host.zip`, `play/dependencies.zip`, `play/runtime/` and
 `play/static/` are public application artifacts, not user data. GitHub Pages must

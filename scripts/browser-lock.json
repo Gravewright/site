@@ -1,7 +1,13 @@
 {
   "host": {
     "repository": "https://github.com/Gravewright/gravewright",
-    "revision": "65c046944adc290a13d8fad664024ec2ecc83e19"
+    "revision": "65c046944adc290a13d8fad664024ec2ecc83e19",
+    "patches": [
+      {
+        "file": "scripts/browser-patches/pixi-zero-count.patch",
+        "sha256": "b7432b039e07baf772205ddab4e235c2090ebd51fafecc536c13fbd0abedf09c"
+      }
+    ]
   },
   "python": "3.14.2",
   "pyodide": "314.0.8",

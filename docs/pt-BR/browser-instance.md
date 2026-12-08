@@ -17,7 +17,8 @@ JavaScript nem um servidor Python remoto.
 `gravewright-browser-sw.js` encaminha as requisições HTTP da interface original
 por portas de mensagens ao worker. `native-transport.js` adapta o transporte
 WebSocket ao mesmo consumer local. Não é aberta conexão de rede para a campanha.
-Os arquivos estáticos nativos são copiados sem alterações; a página renderizada
+Os arquivos estáticos nativos são copiados sem alterações, exceto pela recompilação
+de compatibilidade do Pixi registrada abaixo; a página renderizada
 recebe apenas o script que conecta esse transporte. O service worker identifica
 os frames da mesa e preserva o funcionamento normal do site. O roteamento
 sobrevive à suspensão do service worker. Requisições externas da mesa são
@@ -73,8 +74,17 @@ banco, mídias ou extensões instaladas. Downloads do runtime têm SHA-256 fixad
 Licenças permanecem nas distribuições e em `play/runtime/`.
 `play/host-provenance.json` registra hashes do código e dos arquivos compactados.
 
+O renderer Pixi do host fixado interpreta uma contagem explícita de zero como
+contagem ausente, podendo desenhar além do buffer de índices durante a iluminação
+animada. `scripts/browser-patches/pixi-zero-count.patch` corrige o fonte do build
+nativo para preservar zero em desenhos indexados, não indexados e instanciados.
+O builder aplica esse patch com checksum em uma cópia temporária e executa o
+build original com as dependências Pixi/esbuild travadas do host. Os hashes
+originais e corrigidos ficam em `host-provenance.json`. A correção não modifica
+dados nem a campanha inicial; recarregar atualiza o renderer e mantém os saves.
+
 ```sh
-/caminho/host/.venv/bin/python scripts/build-browser.py --host /caminho/host
+/caminho/host/.venv/bin/python scripts/build-browser.py --host /caminho/host --node /caminho/node
 npm test
 /caminho/python-com-playwright scripts/test-browser.py --browser /caminho/chromium
 ```
@@ -82,8 +92,9 @@ npm test
 O teste abre um **servidor de arquivos estáticos**, usa a interface original e
 reinicia o navegador com o mesmo perfil para verificar a persistência. O log do
 servidor separa downloads do programa de requisições HTTP virtuais locais:
-comandos da campanha nunca devem chegar ao servidor. Perfis e resultados dos
-testes ficam em `test-results/`, ignorado pelo Git.
+comandos da campanha nunca devem chegar ao servidor. Avisos de operação inválida
+do WebGL reprovam o teste em todos os contextos, inclusive após reiniciar e com
+outro visitante. Perfis e resultados ficam em `test-results/`, ignorado pelo Git.
 
 `play/host.zip`, `play/dependencies.zip`, `play/runtime/` e `play/static/` são
 artefatos públicos do programa, sem dados de usuários. O GitHub Pages precisa

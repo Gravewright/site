@@ -1,6 +1,24 @@
 {
   "repository": "https://github.com/Gravewright/gravewright",
   "revision": "65c046944adc290a13d8fad664024ec2ecc83e19",
+  "patches": [
+    {
+      "file": "scripts/browser-patches/pixi-zero-count.patch",
+      "sha256": "b7432b039e07baf772205ddab4e235c2090ebd51fafecc536c13fbd0abedf09c"
+    }
+  ],
+  "patched_files": [
+    {
+      "file": "gravewright/maps/scripts/build.cjs",
+      "original_sha256": "87446f7171ea5c5bd6a2aa1a7fcdd48e29a75e66562da8bc857c4a74a28e54ff",
+      "sha256": "3166adf44bd1a487e4533423329deb416c5012eeea164b715dbbf899d3d9e509"
+    },
+    {
+      "file": "gravewright/maps/static/gravewright_maps/vendor/pixi.js",
+      "original_sha256": "aca0651cca15a208b2b7c3c986757b578847179ef5acc33d24686473c71d667e",
+      "sha256": "a7c38f6b07c48c130e41f23236602f50964d5eb2f4b10ce05fcbfe09cd9362ae"
+    }
+  ],
   "files": [
     {
       "file": "LICENSE",
@@ -2620,7 +2638,7 @@
     },
     {
       "file": "gravewright/maps/scripts/build.cjs",
-      "sha256": "87446f7171ea5c5bd6a2aa1a7fcdd48e29a75e66562da8bc857c4a74a28e54ff"
+      "sha256": "3166adf44bd1a487e4533423329deb416c5012eeea164b715dbbf899d3d9e509"
     },
     {
       "file": "gravewright/maps/scripts/build.test.cjs",
@@ -3332,7 +3350,7 @@
     },
     {
       "file": "gravewright/maps/static/gravewright_maps/vendor/pixi.js",
-      "sha256": "aca0651cca15a208b2b7c3c986757b578847179ef5acc33d24686473c71d667e"
+      "sha256": "a7c38f6b07c48c130e41f23236602f50964d5eb2f4b10ce05fcbfe09cd9362ae"
     },
     {
       "file": "gravewright/maps/static/gravewright_maps/vendor/visibility-worker.js",
@@ -23839,7 +23857,7 @@
     "packaging": "26.3"
   },
   "archives": {
-    "host.zip": "7f2f5b4ac2d96ded03f77e532a49cd2942c92956b1164ecef21459c79c8e9e9f",
+    "host.zip": "0252b015097327632b994d1a85db5a8f5ebe7028d3667f043343a9ef8d72b384",
     "dependencies.zip": "c8480ace76aa5eaee25363ffb933896ac64123745b5d0061ff8a8cb359bb086f"
   }
 }
