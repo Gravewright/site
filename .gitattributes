@@ -6,3 +6,9 @@
 *.mp4 binary
 *.jpg binary
 *.zip binary
+*.wasm binary
+*.whl binary
+
+play/static/** linguist-vendored
+play/runtime/** linguist-vendored
+play/host-provenance.json linguist-generated

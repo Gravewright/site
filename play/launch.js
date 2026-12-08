@@ -1,0 +1,95 @@
+const pending = new Map();
+const socketWindows = new Map();
+const frame = document.querySelector('#vtt');
+const portuguese=new URL(location.href).searchParams.get('lang')==='pt-BR';
+const progress=portuguese ? {
+  runtime:'Preparando sua mesa…',tools:'Carregando as ferramentas…',
+  application:'Carregando o Gravewright…',campaign:'Abrindo sua campanha local…',
+} : {
+  runtime:'Preparing your tabletop…',tools:'Loading tabletop tools…',
+  application:'Loading Gravewright…',campaign:'Opening your local campaign…',
+};
+document.documentElement.lang=portuguese?'pt-BR':'en';
+document.querySelector('#privacy').textContent=portuguese
+  ? 'Só você nesta mesa. A campanha fica salva neste navegador, sem enviar seus dados para o site.'
+  : 'This table is yours alone. Your campaign stays in this browser, without sending your data to the website.';
+let worker;
+function fail(error) {
+  document.querySelector('#boot').hidden = false;
+  document.querySelector('#error').hidden = false;
+  document.querySelector('#error').textContent = String(error);
+}
+function rpc(type, payload, socket) {
+  return new Promise((resolve, reject) => {
+    const id = crypto.randomUUID();
+    const timer = setTimeout(() => {pending.delete(id); reject(new Error('Local Python request timed out.'));},120000);
+    pending.set(id, {resolve,reject,timer});
+    worker.postMessage({id,type,payload,socket});
+  });
+}
+async function start() {
+  if (!navigator.serviceWorker || !navigator.locks) throw new Error('This browser needs Service Workers, Web Locks and IndexedDB. Open this site over HTTPS.');
+  const controller = new AbortController();
+  const lockTimeout = setTimeout(()=>controller.abort(),2000);
+  await navigator.locks.request('gravewright-local-instance', {signal:controller.signal}, async () => {
+    clearTimeout(lockTimeout);
+    const workerURL=new URL('./worker.js',import.meta.url);
+    workerURL.searchParams.set('lang',new URL(location.href).searchParams.get('lang') || 'en');
+    worker = new Worker(workerURL, {type:'module'});
+    worker.onerror = event => fail(event.message);
+    worker.onmessage = async ({data}) => {
+      try {
+        if (data.type === 'progress') document.querySelector('#status').textContent = progress[data.text] || data.text;
+        else if (data.type === 'fatal') fail(data.error);
+        else if (data.type === 'socket') {
+          socketWindows.get(data.socket)?.postMessage(data,location.origin);
+          if(data.event.type==='websocket.close') socketWindows.delete(data.socket);
+        }
+        else if (data.type === 'ready') {
+          const registration = await navigator.serviceWorker.register('/gravewright-browser-sw.js',{scope:'/'});
+          await navigator.serviceWorker.ready;
+          const channel = new MessageChannel();
+          channel.port1.onmessage = ({data:binding}) => {
+            channel.port1.close();
+            frame.src = '/play/vtt' + (data.info.campaign ? '/game/' + data.info.campaign : '/inside') + '?__browser=' + encodeURIComponent(binding.owner);
+            frame.hidden = false;
+            document.querySelector('#boot').hidden = true;
+          };
+          registration.active.postMessage({type:'bind'},[channel.port2]);
+        } else if (data.id) {
+          const entry = pending.get(data.id);
+          if (entry) {
+            pending.delete(data.id); clearTimeout(entry.timer);
+            data.error ? entry.reject(new Error(data.error)) : entry.resolve(data.result);
+          }
+        }
+      } catch (error) { fail(error); }
+    };
+    // Hold the lock for the worker lifetime. Separate memory images must never
+    // overwrite the same SQLite database in IndexedDB from different tabs.
+    await new Promise(resolve => window.addEventListener('pagehide', () => {
+      worker.terminate();
+      for (const entry of pending.values()) {clearTimeout(entry.timer); entry.reject(new Error('Instance closed.'));}
+      pending.clear(); resolve();
+    }, {once:true}));
+  }).catch(error=>{
+    clearTimeout(lockTimeout);
+    if(error.name==='AbortError') throw new Error('Your local Gravewright instance is already open in another tab. Close that tab and reload here to resume it.');
+    throw error;
+  });
+}
+navigator.serviceWorker?.addEventListener('message', async event => {
+  if (event.data?.type !== 'http' || !event.ports[0]) return;
+  try { event.ports[0].postMessage({result:await rpc('http',event.data.payload)}); }
+  catch (error) { event.ports[0].postMessage({error:String(error)}); }
+});
+window.addEventListener('message', event => {
+  if (event.origin !== location.origin) return;
+  if(event.source !== frame.contentWindow && event.source?.opener !== frame.contentWindow) return;
+  if (['open','send','close'].includes(event.data?.type)) {
+    if(event.data.type==='open') socketWindows.set(event.data.socket,event.source);
+    rpc(event.data.type,event.data.payload,event.data.socket).catch(fail);
+  }
+});
+window.addEventListener('pageshow', event => {if (event.persisted) location.reload();});
+start().catch(fail);

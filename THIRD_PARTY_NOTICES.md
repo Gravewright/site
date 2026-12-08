@@ -108,3 +108,25 @@ As novas capturas e o trecho do aplicativo no vídeo mostram o **Gravewright VTT
 O mapa Moonfall Abbey e os retratos de Seraphina Vale, Bram Ironwood e Abbey Sentinel foram gerados originalmente para esta demonstração, com uma chamada cada, sem imagens de referência, e inseridos no aplicativo real. Representam lugares e personagens fictícios originais; Bram e o Sentinel usam os retratos quadrados como avatares reais dos tokens, cujos contornos são renderizados pelo aplicativo. Foram preservadas tanto a capa ilustrada do dragão quanto a captura de mesa anterior, além da versão JPEG da capa para compartilhamento. O PDF de Seren Ashford permanece como fonte de tutorial. Prompts, procedência e hashes estão no [README das mídias](assets/demo/README.md). As ilustrações originais foram criadas sem artes da Wizards of the Coast ou do Foundry; as capturas mostram a interface do Gravewright, e os recursos de terceiros nelas retratados mantêm suas próprias licenças.
 
 A trilha **“Volatile Reaction”, de Kevin MacLeod (incompetech.com)**, usa **CC BY 4.0**. O excerto existente foi reutilizado, repetido conforme necessário e ajustado em volume, com entradas e saídas graduais. Os créditos aparecem no encerramento e nas transcrições em ambos os idiomas. A capa do vídeo é o PNG ilustrado do dragão. A licença da música não substitui as licenças do aplicativo ou do conteúdo SRD mostrado.
+
+## Browser instance runtime
+
+The browser distribution bundles the original Gravewright host, under its GPL
+license and existing exceptions/notices, at the revision in
+`play/host-provenance.json`. Its source and notices are included in `play/host.zip`;
+static assets retain upstream headers. No private installation data is bundled.
+
+Pyodide 314.0.8 is distributed under MPL-2.0 (`play/runtime/LICENSE.pyodide.txt`);
+CPython 3.14.2 retains its PSF and bundled-component terms
+(`play/runtime/LICENSE.python.txt`). The compiled runtime and Emscripten wheels
+come from the pinned Pyodide distribution. Their filenames, origins and SHA-256
+hashes are recorded in `scripts/browser-lock.json`. Wheels retain their upstream
+licenses, including Pillow, cryptography, cffi, pycparser, six, MarkupSafe and
+rpds-py. Pure-Python dependencies in `play/dependencies.zip` retain their dist-info
+license files. The builder and dependency versions are available in `scripts/`.
+Moonfall uses only the original artwork and PDF documented in
+`assets/demo/README.md`.
+
+The official Translator 0.1.4 package is bundled unchanged under MIT, with
+`LICENSE.txt` inside `play/packages/translator-0.1.4.zip`. Its release URL and
+SHA-256 are recorded in `scripts/browser-lock.json`.

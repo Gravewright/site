@@ -1,0 +1,189 @@
+/* gw-window — a floating panel over the board.
+ *
+ * Draggable by its titlebar, resizable, minimisable, detachable. The gold
+ * hairline and the glow say "this is on top of the table"; the grip says
+ * "you can move me". */
+
+.gw-window {
+    position: absolute;
+    z-index: var(--z-modal);
+    width: var(--panel-width);
+    min-width: var(--panel-min-width);
+    min-height: var(--panel-min-height);
+    max-width: calc(100vw - var(--size-24));
+    max-height: calc(100vh - var(--size-24));
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: var(--size-1) solid var(--border-accent-strong);
+    border-radius: var(--radius-xl);
+    background: color-mix(in srgb, var(--surface) 94%, transparent);
+    box-shadow: var(--shadow-window), inset 0 var(--size-1) rgb(255 255 255 / 5%);
+    backdrop-filter: blur(var(--size-13)) saturate(125%);
+}
+
+.gw-window--minimized {
+    min-height: 0;
+    height: auto;
+    resize: none;
+}
+
+/* A panel window stands the height of the table, like a rail: its content is
+ * a list that scrolls, not a card that ends. */
+.gw-window--fill {
+    height: calc(100vh - var(--size-48));
+}
+
+.gw-window--minimized.gw-window--fill {
+    height: auto;
+}
+
+/* ---- Titlebar ---------------------------------------------------------- */
+
+.gw-window__titlebar {
+    min-height: var(--control-height-lg);
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    padding: var(--space-1) var(--space-2) var(--space-1) var(--space-3);
+    background:
+        linear-gradient(180deg, rgba(192, 154, 90, 0.05), rgba(192, 154, 90, 0)),
+        rgba(16, 19, 21, 0.78);
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+}
+
+.gw-window__titlebar:active {
+    cursor: grabbing;
+}
+
+.gw-window__grip {
+    display: none;
+}
+
+.gw-window__title {
+    flex: 1 1 auto;
+    overflow: hidden;
+    color: var(--text-muted);
+    font-size: var(--text-xs);
+    font-weight: var(--weight-black);
+    letter-spacing: var(--tracking-widest);
+    text-overflow: ellipsis;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+ /* The tab strip is a row of its own under the titlebar: sharing the bar with
+  * the window controls truncated the names of the panels at this width. */
+.gw-window__tabs {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: var(--space-half);
+    overflow-x: auto;
+    margin: var(--space-0) var(--space-2) var(--space-1);
+    padding: var(--space-half);
+    border: var(--size-1) solid var(--hairline);
+    border-radius: var(--radius-lg);
+    background: rgb(0 0 0 / 24%);
+    scrollbar-width: none;
+}
+
+.gw-window__tabs::-webkit-scrollbar {
+    display: none;
+}
+
+.gw-window__tab {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+    min-height: var(--control-height-xs);
+    border: var(--size-1) solid transparent;
+    flex: 1 0 auto;
+    justify-content: center;
+    border-radius: var(--radius-md);
+    padding: var(--space-0) var(--space-2);
+    background: transparent;
+    color: var(--text-faint);
+    font-size: var(--text-xs);
+    font-weight: var(--weight-black);
+    letter-spacing: var(--tracking-wide);
+    text-transform: uppercase;
+    white-space: nowrap;
+    cursor: pointer;
+    transition:
+        border-color var(--motion-fast) var(--ease),
+        background var(--motion-fast) var(--ease),
+        color var(--motion-fast) var(--ease);
+}
+
+.gw-window__tab:hover {
+    background: var(--accent-glow);
+    color: var(--accent-hover);
+}
+
+.gw-window__tab--active {
+    border-color: var(--border-accent);
+    background: color-mix(in srgb, var(--accent) 15%, var(--surface-raised));
+    box-shadow: 0 var(--size-1) var(--size-3) rgb(0 0 0 / 35%), inset 0 var(--size-1) rgb(255 255 255 / 5%);
+    color: var(--accent-hover);
+}
+
+.gw-window__controls {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: var(--space-1);
+}
+
+.gw-window__control {
+    width: var(--control-height-sm);
+    height: var(--control-height-sm);
+    display: grid;
+    place-items: center;
+    width: var(--control-height-sm);
+    height: var(--control-height-sm);
+    border: var(--size-1) solid var(--border);
+    border-radius: var(--radius-md);
+    padding: var(--space-0);
+    background: rgb(255 255 255 / 3%);
+    color: var(--text-muted);
+    font-size: var(--text-lg);
+    line-height: 0;
+    cursor: pointer;
+    transition:
+        border-color var(--motion-fast) var(--ease),
+        background var(--motion-fast) var(--ease),
+        color var(--motion-fast) var(--ease);
+}
+
+.gw-window__control:hover {
+    border-color: var(--border-accent-strong);
+    background: var(--accent-glow);
+    color: var(--accent-hover);
+}
+
+.gw-window__control--danger:hover {
+    border-color: var(--danger);
+    background: rgba(210, 121, 107, 0.14);
+    color: var(--danger-text);
+}
+
+/* ---- Body -------------------------------------------------------------- */
+
+.gw-window__body {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    gap: var(--space-2);
+    overflow: auto;
+    padding: var(--space-2);
+}
+
+.gw-window__body--flush {
+    gap: var(--space-0);
+    padding: var(--space-0);
+}

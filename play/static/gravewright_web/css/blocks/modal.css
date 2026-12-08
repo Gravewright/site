@@ -1,0 +1,138 @@
+/* gw-modal — a dialog over a blurred board.
+ *
+ * The header carries a small caps eyebrow above a serif title, and a close
+ * control on the right. The footer row right-aligns its actions with the
+ * affirmative one last. */
+
+.gw-modal {
+    position: fixed;
+    inset: 0;
+    z-index: var(--z-modal);
+    display: grid;
+    place-items: center;
+    padding: var(--space-6);
+    background: rgba(0, 0, 0, 0.72);
+    backdrop-filter: blur(var(--size-3));
+}
+
+.gw-modal__dialog {
+    width: min(var(--size-610) - var(--size-89), 100%); /* 610 - 89 = 521 */
+    max-height: calc(100vh - var(--size-48));
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: var(--size-1) solid var(--border-strong);
+    border-radius: var(--radius-md);
+    background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.03), transparent var(--size-233)),
+        var(--surface-raised);
+    box-shadow: var(--shadow-xl);
+}
+
+.gw-modal__dialog--narrow {
+    width: min(calc(var(--size-377) + var(--size-8)), 100%); /* 377 + 8 = 385 */
+}
+
+.gw-modal__dialog--wide {
+    width: min(calc(var(--size-610) + var(--size-144)), calc(100vw - var(--size-32))); /* 754 */
+}
+
+.gw-modal__header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--space-4);
+    border-bottom: var(--size-1) solid var(--hairline);
+    padding: var(--space-5);
+}
+
+.gw-modal__eyebrow {
+    margin: var(--space-0) var(--space-0) var(--space-1);
+    color: var(--accent);
+    font-size: var(--text-sm);
+    font-weight: var(--weight-black);
+    letter-spacing: var(--tracking-mega);
+    text-transform: uppercase;
+}
+
+.gw-modal__title {
+    margin: var(--space-0);
+    color: var(--text-bright);
+    font-family: var(--font-display);
+    font-size: var(--text-2xl);
+    font-weight: var(--weight-medium);
+    letter-spacing: var(--tracking-snug);
+    line-height: var(--leading-tight);
+}
+
+.gw-modal__close {
+    width: var(--control-height-sm);
+    height: var(--control-height-sm);
+    display: grid;
+    flex: 0 0 auto;
+    place-items: center;
+    border: var(--size-1) solid var(--border);
+    border-radius: var(--radius-md);
+    padding: var(--space-0);
+    background: rgba(22, 26, 29, 0.88);
+    color: var(--text-muted);
+    font-size: var(--text-lg);
+    line-height: 1;
+    cursor: pointer;
+    transition:
+        border-color var(--motion-fast) var(--ease),
+        color var(--motion-fast) var(--ease);
+}
+
+.gw-modal__close:hover {
+    border-color: var(--border-accent-strong);
+    color: var(--accent-hover);
+}
+
+.gw-modal__body {
+    display: grid;
+    gap: var(--space-4);
+    overflow-y: auto;
+    padding: var(--space-5);
+}
+
+.gw-modal__copy {
+    margin: var(--space-0);
+    color: var(--text-muted);
+    font-size: var(--text-md);
+    line-height: var(--leading-normal);
+}
+
+.gw-modal__footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: var(--space-2);
+    border-top: var(--size-1) solid var(--hairline);
+    padding: var(--space-4) var(--space-5);
+    background: var(--surface-sunken);
+}
+
+.gw-modal__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: var(--space-2);
+}
+
+.gw-modal__actions--split {
+    justify-content: space-between;
+}
+
+@media (max-width: 620px) {
+    .gw-modal {
+        padding: var(--space-3);
+    }
+
+    .gw-modal__actions .gw-button,
+    .gw-modal__footer .gw-button {
+        flex: 1 1 auto;
+    }
+}

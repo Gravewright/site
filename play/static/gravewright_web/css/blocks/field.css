@@ -1,0 +1,243 @@
+/* gw-field — a label, its control, and an optional line of help.
+ *
+ * The caps treatment goes on the label text, never on the <label> element: a
+ * label wraps its own control, and `text-transform`, `letter-spacing` and
+ * `font-weight` all inherit — put them on the label and the value the user
+ * types inherits them too. */
+
+.gw-field {
+    display: grid;
+    align-content: start;
+    gap: var(--space-1);
+    min-width: 0;
+}
+
+.gw-field__label {
+    color: var(--text-faint);
+    font-size: var(--text-md);
+    font-weight: var(--weight-bold);
+    letter-spacing: var(--tracking-caps);
+    text-transform: uppercase;
+}
+
+.gw-field__control,
+.gw-field input:not(:where([type="hidden"], [type="checkbox"], [type="radio"], [type="range"], [type="color"])),
+.gw-field select,
+.gw-field textarea {
+    width: 100%;
+    min-height: var(--control-height-md);
+    border: var(--border-hairline);
+    border-radius: var(--radius-sm);
+    padding: var(--space-0) var(--space-3);
+    background: var(--surface-field);
+    color: var(--text-bright);
+    /* Explicit, so a control can never pick up the label's caps styling. */
+    font-size: var(--text-md);
+    font-weight: var(--weight-regular);
+    letter-spacing: var(--tracking-none);
+    text-transform: none;
+    outline: none;
+    transition:
+        border-color var(--motion-fast) var(--ease),
+        box-shadow var(--motion-fast) var(--ease);
+}
+
+.gw-field textarea {
+    min-height: var(--size-89);
+    padding: var(--space-2);
+    line-height: var(--leading-normal);
+    resize: vertical;
+}
+
+.gw-field select:where(:not([multiple])):where(:not([size]), [size="0"], [size="1"]) {
+    appearance: none;
+    padding-right: var(--space-7);
+    background-image: linear-gradient(45deg, transparent 50%, var(--text-faint) 50%),
+        linear-gradient(135deg, var(--text-faint) 50%, transparent 50%);
+    background-position:
+        right var(--size-14) center,
+        right var(--size-9) center;
+    background-size: var(--size-5) var(--size-5), var(--size-5) var(--size-5);
+    background-repeat: no-repeat;
+}
+
+.gw-field input:not(:where([type="hidden"], [type="checkbox"], [type="radio"], [type="range"], [type="color"])):focus,
+.gw-field select:focus,
+.gw-field textarea:focus,
+.gw-field__control:focus {
+    border-color: var(--accent);
+    box-shadow: var(--ring-field), var(--ring-accent);
+}
+
+.gw-field :is(input, select, textarea):is([aria-invalid="true"], :user-invalid),
+.gw-field__control:is([aria-invalid="true"], :user-invalid) {
+    border-color: var(--danger);
+}
+
+.gw-field :is(input, select, textarea):is([aria-invalid="true"], :user-invalid):focus,
+.gw-field__control:is([aria-invalid="true"], :user-invalid):focus {
+    outline: var(--hairline-width-strong) solid var(--danger-border);
+    outline-offset: var(--size-2);
+}
+
+.gw-field input[type="range"] {
+    width: 100%;
+    min-height: var(--control-height-sm);
+    padding: var(--space-0);
+}
+
+.gw-field input[type="color"] {
+    height: var(--control-height-md);
+}
+
+/* Keep the autofill surface when the focus ring replaces the base shadow. */
+.gw-field input:is(:autofill, :-webkit-autofill) {
+    -webkit-text-fill-color: var(--text-bright);
+    caret-color: var(--text-bright);
+    box-shadow: inset 0 0 0 var(--size-987) var(--surface-field);
+}
+
+.gw-field input:is(:autofill, :-webkit-autofill):focus {
+    box-shadow: inset 0 0 0 var(--size-987) var(--surface-field),
+        var(--ring-field), var(--ring-accent);
+}
+
+.gw-field input::placeholder,
+.gw-field textarea::placeholder {
+    color: var(--text-faint);
+}
+
+/* Label and its aside on one line: "PASSWORD    forgot it?" */
+.gw-field__label-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-3);
+}
+
+.gw-field__help,
+.gw-field small {
+    color: var(--text-faint);
+    font-size: var(--text-md);
+    font-weight: var(--weight-regular);
+    letter-spacing: var(--tracking-none);
+    line-height: var(--leading-normal);
+    text-transform: none;
+}
+
+.gw-field--inline {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+}
+
+/* A file field renders the OS button unless it is told otherwise: a light
+ * grey bevel sitting on a dark dialog. */
+.gw-field input[type="file"] {
+    max-width: 100%;
+    padding: var(--space-2);
+    color: var(--text-muted);
+    font-size: var(--text-md);
+}
+
+.gw-field input[type="file"]::file-selector-button {
+    margin-right: var(--space-3);
+    border: var(--size-1) solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    padding: var(--space-2) var(--space-4);
+    background: var(--surface-raised);
+    color: var(--text);
+    font-family: inherit;
+    font-size: var(--text-xs);
+    font-weight: var(--weight-heavy);
+    letter-spacing: var(--tracking-wider);
+    text-transform: uppercase;
+    cursor: pointer;
+    transition:
+        border-color var(--motion-fast) var(--ease),
+        background var(--motion-fast) var(--ease),
+        color var(--motion-fast) var(--ease);
+}
+
+.gw-field input[type="file"]::file-selector-button:hover {
+    border-color: var(--border-accent-strong);
+    background: var(--accent-glow);
+    color: var(--accent-hover);
+}
+
+/* ---- gw-switch — the one toggle shape ---------------------------------- */
+
+.gw-switch {
+    position: relative;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: var(--space-3);
+    border: var(--size-1) solid var(--hairline);
+    border-radius: var(--radius-sm);
+    padding: var(--space-3) var(--space-4);
+    background: rgba(0, 0, 0, 0.14);
+    cursor: pointer;
+}
+
+.gw-switch__input {
+    position: absolute;
+    width: var(--size-1);
+    height: var(--size-1);
+    opacity: 0;
+}
+
+.gw-switch__control {
+    position: relative;
+    width: var(--size-38);
+    height: var(--size-22);
+    border: var(--size-1) solid var(--border-strong);
+    border-radius: var(--radius-pill);
+    background: var(--surface-field);
+    transition:
+        background var(--motion-fast) var(--ease),
+        border-color var(--motion-fast) var(--ease);
+}
+
+.gw-switch__control::after {
+    content: "";
+    position: absolute;
+    top: var(--size-3);
+    left: var(--size-3);
+    width: var(--size-14);
+    height: var(--size-14);
+    border-radius: var(--radius-circle);
+    background: var(--text-faint);
+    transition:
+        transform var(--motion-fast) var(--ease),
+        background var(--motion-fast) var(--ease);
+}
+
+.gw-switch__input:checked + .gw-switch__control {
+    border-color: var(--accent);
+    background: rgba(192, 154, 90, 0.22);
+}
+
+.gw-switch__input:checked + .gw-switch__control::after {
+    background: var(--accent-hover);
+    transform: translateX(var(--size-16));
+}
+
+.gw-switch__input:focus-visible + .gw-switch__control {
+    outline: var(--size-2) solid var(--focus-ring);
+    outline-offset: var(--size-3);
+}
+
+.gw-switch__text {
+    display: grid;
+    gap: var(--space-half);
+}
+
+.gw-switch__title {
+    color: var(--text);
+    font-size: var(--text-base);
+}
+
+.gw-switch__help {
+    color: var(--text-faint);
+    font-size: var(--text-xs);
+}

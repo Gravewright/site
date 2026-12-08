@@ -2,6 +2,8 @@
 
 [English](README.md) · [Português (Brasil)](README.pt-BR.md)
 
+The **Demo** button opens the original tabletop with a private Moonfall campaign stored entirely in the visitor’s browser. See [browser architecture and validation](docs/en/browser-instance.md).
+
 Product website for Gravewright, a **universal virtual tabletop**, with English (`index.html`) and Brazilian Portuguese (`pt-br.html`) pages. The public download is **0.4.0 Alpha**. It adds a graphical launcher, twelve procedural map types and optional MCP map editing with ComfyUI image generation. Campaign preparation, clocks, clues, mind maps, PDF mapping and Universal VTT workflows remain available from earlier releases. Groups choose compatible system packages or PDF sheets; game rules belong to the installed system. GitHub Pages serves the generated files at `gravewright.com`; no deployment workflow is included in this repository.
 
 | Available product | Release | Details |

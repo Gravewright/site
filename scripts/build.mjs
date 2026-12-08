@@ -107,7 +107,8 @@ for (const [locale, t] of Object.entries(locales)) {
   <section class="hero shell" id="top">
     <div class="hero-copy"><p class="eyebrow">${t.eyebrow}</p><div class="hero-brand"><span class="hero-icon">${logo}</span><h1>Gravewright</h1></div>
       <p class="hero-lead">${t.lead}</p><p class="hero-meta">${t.intro}</p>
-      <div class="hero-actions">${link('#map-builder', t.explore + ' →', 'text-link')}</div>
+      <div class="hero-actions">${link('play/' + (locale === 'pt' ? '?lang=pt-BR' : ''), 'Demo', 'button button-primary')}${link('#map-builder', t.explore + ' →', 'text-link')}</div>
+      <p class="download-hint">${locale === 'pt' ? 'Abra a mesa do Gravewright com a campanha Moonfall Vigil. Só você joga; seus dados ficam neste navegador. Sem conta ou instalação.' : 'Open the Gravewright tabletop with Moonfall Vigil. Play on your own; your data stays in this browser. No account or installation.'}</p>
       <p class="download-hint">${t.downloadHint}</p><div class="quick-links">${link(release, t.notes + ' ↗')}${link(wiki, locale === 'en' ? 'Product wiki →' : 'Wiki do produto →')}${link(docs, locale === 'en' ? 'Developer docs →' : 'Docs para devs →')}</div>
       ${link('#extensions', t.systemHint, 'system-teaser')}
     </div>

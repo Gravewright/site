@@ -1,0 +1,13 @@
+
+.directory-tree[data-v-gwtree] { min-width: 0; min-height: var(--size-13);
+}
+.directory-tree[data-v-gwtree] .gw-folder__header { min-height: var(--size-34); gap: var(--space-1);
+}
+.directory-tree[data-v-gwtree] .gw-folder__content { padding-left: var(--space-3);
+}
+.directory-tree[data-v-gwtree] .gw-folder__label { font-size: var(--text-md);
+}
+.directory-tree[data-v-gwtree] .gw-folder__grip { width: var(--size-13); color: var(--text-faint); flex-shrink: 0;
+}
+.directory-tree[data-v-gwtree] .gw-folder__actions button { display: inline-flex; padding: var(--space-1); background: transparent; border: 0; color: var(--text-muted); cursor: pointer;
+}
