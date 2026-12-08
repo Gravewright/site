@@ -25,6 +25,14 @@ VTT frames so that ordinary product pages continue to work normally. Frame
 routing survives service-worker suspension. External requests from the VTT
 frame are blocked, including by its content security policy.
 
+Static responses preserve the native `/static/` URL while reading their bytes
+from `/play/static/`. Relative imports must stay in the host import map's
+namespace so the actor panel and tabletop share one drag/drop module. Returning
+the fetched asset response directly changes its base URL and creates separate
+module instances, silently preventing actor placement. The same public asset
+mapping serves native module workers. The launcher waits for a new routing
+worker to activate before opening the tabletop.
+
 SQLite, uploaded media, package installations, configuration and the local secret
 are stored under `/host/data` in the worker's virtual filesystem, persisted by
 IDBFS to **IndexedDB in the visitor's browser profile**. Responses that report
@@ -92,6 +100,7 @@ existing visitor cannot keep using a cached host archive from an earlier build.
 /path/to/host/.venv/bin/python scripts/build-browser.py --host /path/to/host --node /path/to/node
 npm test
 /path/to/python-with-playwright scripts/test-browser.py --browser /path/to/chromium
+/path/to/python-with-playwright scripts/test-browser-tokens.py --browser /path/to/chromium
 ```
 
 The browser test starts a **static file server**, opens the native interface,
@@ -101,6 +110,11 @@ from local virtual HTTP requests: campaign commands must never reach the static
 server. WebGL invalid-operation warnings fail the test in every browser context,
 including after restart and for a separate visitor. Test profiles and artifacts
 stay under ignored `test-results/`.
+The token scenario uses actual pointer drags from Actors on Moonfall, a new
+empty map and a dungeon generated through Map Builder's procedural controls.
+It checks rendered token targets, persisted records and restoration in a new
+browser process. `--origin https://gravewright.com` repeats it on the deployed
+demo using a disposable browser profile; its campaign stays local.
 
 Generated `play/host.zip`, `play/dependencies.zip`, `play/runtime/` and
 `play/static/` are public application artifacts, not user data. GitHub Pages must

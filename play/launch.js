@@ -47,7 +47,20 @@ async function start() {
           if(data.event.type==='websocket.close') socketWindows.delete(data.socket);
         }
         else if (data.type === 'ready') {
-          const registration = await navigator.serviceWorker.register('/gravewright-browser-sw.js',{scope:'/'});
+          const registration = await navigator.serviceWorker.register('/gravewright-browser-sw.js',{scope:'/',updateViaCache:'none'});
+          const routing = registration.installing || registration.waiting || registration.active;
+          if (routing && routing.state !== 'activated') await new Promise((resolve,reject) => {
+            const finish = error => {
+              clearTimeout(timeout); routing.removeEventListener('statechange',check);
+              error ? reject(error) : resolve();
+            };
+            const check = () => {
+              if (routing.state === 'activated') finish();
+              else if (routing.state === 'redundant') finish(new Error('The browser routing update failed. Reload the demo.'));
+            };
+            const timeout = setTimeout(()=>finish(new Error('The browser routing update timed out. Reload the demo.')),30000);
+            routing.addEventListener('statechange',check); check();
+          });
           await navigator.serviceWorker.ready;
           const channel = new MessageChannel();
           channel.port1.onmessage = ({data:binding}) => {

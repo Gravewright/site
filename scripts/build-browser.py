@@ -112,7 +112,8 @@ def build(host, node):
     manifest['archives'] = {name:digest((OUTPUT/name).read_bytes()) for name in ('host.zip','dependencies.zip')}
     application_files = ['launch.js', 'worker.js', 'native-transport.js', *sorted(
         str(path.relative_to(OUTPUT)) for path in (OUTPUT/'python').glob('*.py'))]
-    build_id = digest(json.dumps({**manifest['archives'], **{
+    build_id = digest(json.dumps({**manifest['archives'],
+        'gravewright-browser-sw.js':digest((ROOT/'gravewright-browser-sw.js').read_bytes()), **{
         name:digest((OUTPUT/name).read_bytes()) for name in application_files
     }}, sort_keys=True).encode())[:16]
     index = OUTPUT/'index.html'

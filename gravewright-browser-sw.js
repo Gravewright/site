@@ -23,9 +23,24 @@ self.addEventListener('message', event => {
     event.ports[0].postMessage({owner:event.source.id});
   })());
 });
+async function nativeStatic(url) {
+  const response = await fetch(new URL('/play/static/' + url.pathname.slice(8) + url.search, url.origin));
+  // Preserve the requested /static/ URL as the module's base URL. Returning
+  // the fetched Response forwards /play/static/ instead, so relative imports
+  // bypass the host import map and create separate copies of shared modules
+  // (including the actor drag/drop state).
+  const headers = new Headers(response.headers);
+  headers.delete('content-encoding');
+  headers.delete('content-length');
+  return new Response(response.body, {status:response.status,statusText:response.statusText,headers});
+}
 self.addEventListener('fetch', event => {
   const url = new URL(event.request.url);
   event.respondWith((async () => {
+    // Native module workers also import these public application assets. They
+    // do not have a campaign owner, and must retain the same /static/ namespace.
+    if (url.origin === self.location.origin && url.pathname.startsWith('/static/')
+        && ['GET','HEAD'].includes(event.request.method)) return nativeStatic(url);
     const owner = await ownerOf(event, url);
     if (!owner) {
       // A missing/restarting client must never turn a private virtual request
@@ -46,9 +61,6 @@ self.addEventListener('fetch', event => {
       return new Response('Reopen /play/ to resume this local instance.', {status:503});
     }
     await remember(event.resultingClientId, owner);
-    if (url.pathname.startsWith('/static/')) {
-      return fetch(new URL('/play/static/' + url.pathname.slice(8) + url.search, url.origin));
-    }
     const launch = url.pathname.startsWith('/play/vtt/');
     if (url.pathname.startsWith('/play/') && !launch) return fetch(event.request);
     const bytes = new Uint8Array(await event.request.arrayBuffer());

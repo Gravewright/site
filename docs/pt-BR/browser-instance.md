@@ -24,6 +24,14 @@ os frames da mesa e preserva o funcionamento normal do site. O roteamento
 sobrevive à suspensão do service worker. Requisições externas da mesa são
 bloqueadas, inclusive pela política de segurança de conteúdo.
 
+As respostas estáticas preservam a URL nativa `/static/`, lendo os bytes de
+`/play/static/`. Imports relativos precisam permanecer no namespace do import
+map do host para que Personagens e mesa compartilhem o controle de arrastar.
+Devolver diretamente a resposta do arquivo baixado altera sua URL base e cria
+instâncias separadas, impedindo silenciosamente a colocação de personagens.
+Esse mapeamento público também atende aos module workers nativos. O launcher
+aguarda a ativação do novo worker de roteamento antes de abrir a mesa.
+
 Banco SQLite, mídias enviadas, pacotes instalados, configuração e segredo local
 ficam em `/host/data`, no sistema de arquivos virtual do worker. O IDBFS persiste
 isso no **IndexedDB do perfil do navegador do visitante**. Respostas que informam
@@ -91,6 +99,7 @@ reutilizar o host de um build anterior no cache.
 /caminho/host/.venv/bin/python scripts/build-browser.py --host /caminho/host --node /caminho/node
 npm test
 /caminho/python-com-playwright scripts/test-browser.py --browser /caminho/chromium
+/caminho/python-com-playwright scripts/test-browser-tokens.py --browser /caminho/chromium
 ```
 
 O teste abre um **servidor de arquivos estáticos**, usa a interface original e
@@ -99,6 +108,11 @@ servidor separa downloads do programa de requisições HTTP virtuais locais:
 comandos da campanha nunca devem chegar ao servidor. Avisos de operação inválida
 do WebGL reprovam o teste em todos os contextos, inclusive após reiniciar e com
 outro visitante. Perfis e resultados ficam em `test-results/`, ignorado pelo Git.
+O cenário de tokens arrasta personagens com o ponteiro para Moonfall, um mapa
+vazio novo e um dungeon gerado pelos controles procedurais do Construtor.
+Verifica os tokens renderizados, os registros persistidos e a restauração em
+outro processo do navegador. `--origin https://gravewright.com` repete o teste
+na demo publicada com um perfil descartável; a campanha continua local.
 
 `play/host.zip`, `play/dependencies.zip`, `play/runtime/` e `play/static/` são
 artefatos públicos do programa, sem dados de usuários. O GitHub Pages precisa
