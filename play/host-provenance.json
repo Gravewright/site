@@ -23859,5 +23859,6 @@
   "archives": {
     "host.zip": "0252b015097327632b994d1a85db5a8f5ebe7028d3667f043343a9ef8d72b384",
     "dependencies.zip": "c8480ace76aa5eaee25363ffb933896ac64123745b5d0061ff8a8cb359bb086f"
-  }
+  },
+  "browser_build": "501acc0b5db12bdd"
 }

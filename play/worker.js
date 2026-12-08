@@ -1,5 +1,13 @@
 import { loadPyodide } from './runtime/pyodide.mjs';
 
+// Keep application code and the native import-map hashes on the same build.
+// Only application downloads are versioned; /host/data stays visitor-owned.
+function applicationURL(path) {
+  const url=new URL(path,import.meta.url);
+  url.searchParams.set('v',new URL(import.meta.url).searchParams.get('v') || '');
+  return url;
+}
+
 let python;
 let syncing=Promise.resolve();
 let storageFailure;
@@ -27,12 +35,12 @@ async function boot() {
   await python.loadPackage(['pillow','cryptography','markupsafe','rpds-py']);
   report('application');
   for (const [name, target] of [['dependencies.zip','/deps'],['host.zip','/host']]) {
-    const response = await fetch(new URL(name,import.meta.url));
+    const response = await fetch(applicationURL(name));
     if (!response.ok) throw new Error(`${name}: ${response.status}`);
     python.unpackArchive(await response.arrayBuffer(),'zip',{extractDir:target});
   }
   for (const name of ['browser_settings','browser_host','moonfall_seed']) {
-    const response=await fetch(new URL(`python/${name}.py`,import.meta.url));
+    const response=await fetch(applicationURL(`python/${name}.py`));
     if(!response.ok) throw new Error(`${name}: ${response.status}`);
     python.FS.writeFile(`/host/${name}.py`,await response.text());
   }

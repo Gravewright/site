@@ -84,6 +84,9 @@ applies this checksummed patch in a temporary checkout and runs the original
 frontend build with the host's locked Pixi/esbuild dependencies. It records both
 original and patched hashes in `host-provenance.json`. No campaign data or seed
 changes are needed; reloading updates the renderer while keeping local saves.
+The build also fingerprints the launcher, worker, Python adapters and archives.
+The launcher passes that version to the worker's application downloads so an
+existing visitor cannot keep using a cached host archive from an earlier build.
 
 ```sh
 /path/to/host/.venv/bin/python scripts/build-browser.py --host /path/to/host --node /path/to/node

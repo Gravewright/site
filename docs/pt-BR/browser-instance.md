@@ -82,6 +82,10 @@ O builder aplica esse patch com checksum em uma cópia temporária e executa o
 build original com as dependências Pixi/esbuild travadas do host. Os hashes
 originais e corrigidos ficam em `host-provenance.json`. A correção não modifica
 dados nem a campanha inicial; recarregar atualiza o renderer e mantém os saves.
+O build também calcula uma versão a partir do launcher, worker, adaptadores
+Python e arquivos compactados. O launcher passa essa versão aos downloads do
+worker para que visitantes existentes recebam o pacote atualizado em vez de
+reutilizar o host de um build anterior no cache.
 
 ```sh
 /caminho/host/.venv/bin/python scripts/build-browser.py --host /caminho/host --node /caminho/node

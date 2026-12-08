@@ -9,6 +9,7 @@ import importlib.metadata as metadata
 import io
 import json
 import os
+import re
 from pathlib import Path, PurePosixPath
 import subprocess
 import runpy
@@ -109,6 +110,18 @@ def build(host, node):
             target.parent.mkdir(parents=True,exist_ok=True)
             target.write_bytes(data)
     manifest['archives'] = {name:digest((OUTPUT/name).read_bytes()) for name in ('host.zip','dependencies.zip')}
+    application_files = ['launch.js', 'worker.js', 'native-transport.js', *sorted(
+        str(path.relative_to(OUTPUT)) for path in (OUTPUT/'python').glob('*.py'))]
+    build_id = digest(json.dumps({**manifest['archives'], **{
+        name:digest((OUTPUT/name).read_bytes()) for name in application_files
+    }}, sort_keys=True).encode())[:16]
+    index = OUTPUT/'index.html'
+    html, replaced = re.subn(r'src="\./launch\.js(?:\?v=[a-f0-9]+)?"',
+                            f'src="./launch.js?v={build_id}"', index.read_text())
+    if replaced != 1:
+        raise RuntimeError('Expected one browser launcher script in play/index.html.')
+    index.write_text(html)
+    manifest['browser_build'] = build_id
     (OUTPUT/'host-provenance.json').write_text(json.dumps(manifest,indent=2)+'\n')
     pdf = runpy.run_path(str(ROOT/'assets/demo/scripts/moonfall-record-032.py'))['original_pdf']()
     (OUTPUT/'moonfall-record.pdf').write_bytes(pdf)

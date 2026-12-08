@@ -34,6 +34,7 @@ async function start() {
   await navigator.locks.request('gravewright-local-instance', {signal:controller.signal}, async () => {
     clearTimeout(lockTimeout);
     const workerURL=new URL('./worker.js',import.meta.url);
+    workerURL.searchParams.set('v',new URL(import.meta.url).searchParams.get('v') || '');
     workerURL.searchParams.set('lang',new URL(location.href).searchParams.get('lang') || 'en');
     worker = new Worker(workerURL, {type:'module'});
     worker.onerror = event => fail(event.message);
