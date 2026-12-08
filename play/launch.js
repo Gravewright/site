@@ -51,9 +51,15 @@ async function start() {
           const channel = new MessageChannel();
           channel.port1.onmessage = ({data:binding}) => {
             channel.port1.close();
+            // Native modules must finish loading before their controls can be
+            // used. Keep the frame laid out so the tabletop measures correctly.
+            frame.style.visibility = 'hidden';
+            frame.onload = () => {
+              frame.style.visibility = '';
+              document.querySelector('#boot').hidden = true;
+            };
             frame.src = '/play/vtt' + (data.info.campaign ? '/game/' + data.info.campaign : '/inside') + '?__browser=' + encodeURIComponent(binding.owner);
             frame.hidden = false;
-            document.querySelector('#boot').hidden = true;
           };
           registration.active.postMessage({type:'bind'},[channel.port2]);
         } else if (data.id) {
