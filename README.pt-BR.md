@@ -19,6 +19,11 @@ O [pacote de compatibilidade Savage Worlds](https://github.com/Gravewright/Savag
 
 DnD 5e SRD 0.2.2 inclui 2.535 itens e 647 monstros em 22 compêndios. O VTT 0.3.8 organiza o conteúdo por edição e oferece iniciativa em lote. A versão também corrige automações de armadura, pontos de vida e equipamentos. Instale a 0.2.2 em Sistemas e selecione-a nas Extensões da mesa. Compatível com os VTTs publicados 0.2.3 e 0.3.7 pelos fluxos existentes. Os compêndios continuam em inglês; importações para a biblioteca são exclusivas do mestre.
 
+No VTT 0.4.0, idiomas instalados ficam disponíveis fora das mesas imediatamente;
+o mestre ativa o Translator em Configurações → Extensões de cada mesa. Atualizações
+mantêm uma versão por ID e passam as mesas que usavam a antiga para a substituta.
+Instruções de instalação e validação em hosts antigos continuam específicas à versão.
+
 ## Direção editorial e contrato de interação
 
 A homepage usa a captura real de Moonfall, acesso à demonstração sem instalação,
@@ -162,7 +167,7 @@ O site inclui a wiki de produto em [`wiki/pt-BR/index.html`](wiki/pt-BR/index.ht
 
 Os procedimentos do produto ficam em `content/wiki.mjs`; os fluxos de IA, em `content/ai-guides.mjs`. `content/wiki-media.json` associa capturas reais da aplicação aos artigos relevantes, com legenda, texto alternativo, versão e procedência. As miniaturas abrem a imagem completa. As capturas podem usar a interface em inglês com legendas em português; as legendas identificam o idioma da interface. Imagens históricas mantêm a versão original. Leia a [procedência das capturas](assets/wiki/README.md) antes de substituí-las.
 
-O Markdown técnico completo é uma cópia versionada dos guias públicos do projeto, sem depender do GitHub durante a leitura. Escolha explicitamente um checkout do host na revisão documentada da 0.4.0, **65c046944adc290a13d8fad664024ec2ecc83e19**. Na raiz do site, confira esse checkout e sincronize seus guias confirmados no Git:
+O Markdown técnico completo é uma cópia versionada dos guias públicos do projeto, sem depender do GitHub durante a leitura. Escolha explicitamente um checkout do host na revisão documentada da 0.4.0, **e38769e663f2ed681bbf886b59c7bd8ed0d2deb9**. Na raiz do site, confira esse checkout e sincronize seus guias confirmados no Git:
 
 ```sh
 git -C /caminho/para/gravewright rev-parse HEAD
@@ -202,9 +207,9 @@ O [catálogo de implementação](docs/pt-BR/tutorial-index.html) acrescenta **29
 
 O [mapa de capacidades de extensão](docs/pt-BR/tutorial-capability-map.html) indexa **214 métodos públicos de domínio**, **17 operações do SDK original** e **13 superfícies de montagem**, além de helpers de ciclo de vida, eventos, recursos, armazenamento, modais e tradução. Ele aponta para projetos de implementação existentes quando disponíveis e para os guias canônicos da API e dos domínios nas capacidades introduzidas na 0.3.2; os 22 projetos anteriores não implementam todos os métodos novos. O Map Builder liga os **quatro kinds de Objeto Inteligente**, os dois kinds de conexão e os **49 tipos de nó**, incluindo o controle de shader da 0.3.3, aos seus grafos completos. Essas quantidades descrevem a cópia do contrato 0.4.0 e o catálogo autoral versionados, não resultados de testes nem suporte a combinações arbitrárias. O mapa distingue packs mutáveis da campanha, coleções de sistema instalado e catálogos locais do operador.
 
-`content/tutorials.mjs` agrega os guias e pacotes autorais de `content/tutorial-*.mjs`. `scripts/build-examples.mjs` gera os projetos em `assets/tutorials/<project-id>/`, com o manifesto final na raiz de cada ZIP. O sistema completo combina fichas funcionais de ator/token, tipos originais de item/magia, iniciativa armazenada e três packs em um único sistema instalável. Idiomas são ativados globalmente e escolhidos por conta; módulos de navegador são ativados por campanha; apps Django exigem ativação explícita pelo dono. O guia de distribuição inclui assinador local e autoteste sintético; não cria chaves reais nem publica releases. Confira [licenças e procedência](THIRD_PARTY_NOTICES.md) antes de reutilizar um projeto.
+`content/tutorials.mjs` agrega os guias e pacotes autorais de `content/tutorial-*.mjs`. `scripts/build-examples.mjs` gera os projetos em `assets/tutorials/<project-id>/`, com o manifesto final na raiz de cada ZIP. O sistema completo combina fichas funcionais de ator/token, tipos originais de item/magia, iniciativa armazenada e três packs em um único sistema instalável. Pacotes de idioma são ativados por mesa no VTT 0.4.0 e globalmente nos hosts antigos usados pelos tutoriais originais; cada conta escolhe seu idioma; módulos de navegador são ativados por campanha; apps Django exigem ativação explícita pelo dono. O guia de distribuição inclui assinador local e autoteste sintético; não cria chaves reais nem publica releases. Confira [licenças e procedência](THIRD_PARTY_NOTICES.md) antes de reutilizar um projeto.
 
-O snapshot dos contratos está versionado em `content/extension-contracts.json`, fixado no **Gravewright 0.4.0**, revisão **65c046944adc290a13d8fad664024ec2ecc83e19**. O SDK **1.0.0** e o contrato frontend **1.2.0** permanecem iguais. `npm run build` e o `npm test` normal usam fontes locais e esse snapshot; não procuram checkout pai do host, não buscam SDK remoto nem exigem repositório vizinho. Informar `GRAVEWRIGHT_SOURCE` ativa somente as verificações opcionais dependentes do host.
+O snapshot dos contratos está versionado em `content/extension-contracts.json`, fixado no **Gravewright 0.4.0**, revisão **e38769e663f2ed681bbf886b59c7bd8ed0d2deb9**. O SDK **1.0.0** e o contrato frontend **1.2.0** permanecem iguais. `npm run build` e o `npm test` normal usam fontes locais e esse snapshot; não procuram checkout pai do host, não buscam SDK remoto nem exigem repositório vizinho. Informar `GRAVEWRIGHT_SOURCE` ativa somente as verificações opcionais dependentes do host.
 
 ### Atualizar explicitamente o snapshot dos contratos
 
@@ -212,14 +217,14 @@ Atualize esse snapshot ao mudar a revisão documentada do host ou seus contratos
 
 ```sh
 export GRAVEWRIGHT_SOURCE=/caminho/para/gravewright
-export GRAVEWRIGHT_REVISION=65c046944adc290a13d8fad664024ec2ecc83e19
+export GRAVEWRIGHT_REVISION=e38769e663f2ed681bbf886b59c7bd8ed0d2deb9
 ```
 
 No PowerShell, defina as mesmas variáveis apenas no processo:
 
 ```powershell
 $env:GRAVEWRIGHT_SOURCE='C:/caminho/para/gravewright'
-$env:GRAVEWRIGHT_REVISION='65c046944adc290a13d8fad664024ec2ecc83e19'
+$env:GRAVEWRIGHT_REVISION='e38769e663f2ed681bbf886b59c7bd8ed0d2deb9'
 ```
 
 Salve o JavaScript abaixo como `data/site-maintenance/update-extension-contracts.mjs` no checkout do host escolhido explicitamente, fora da pasta publicada do site. Troque explicitamente a revisão ao documentar outra release. Ele lê bytes confirmados no Git, evitando atribuir edições pendentes a um commit; grava somente o snapshot do site e não altera configuração global do Git:

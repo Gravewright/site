@@ -19,6 +19,11 @@ The [Savage Worlds compatibility package](https://github.com/Gravewright/Savage-
 
 DnD 5e SRD 0.2.2 includes 2,535 item entries and 647 monsters in 22 packs. VTT 0.3.8 groups them by edition and supports initiative batches. This release also corrects armor, hit-point and equipment automation. Install 0.2.2 from Systems and select it in the table’s Extensions. Compatible with released VTT 0.2.3 and 0.3.7 through the existing workflows. Compendium content remains English; library imports remain GM-only.
 
+On VTT 0.4.0, installed languages are available outside tables immediately;
+the GM enables Translator per table in Settings → Extensions. Package updates
+keep one version per ID and move tables using the old version to its replacement.
+Older-host installation and validation instructions remain version-specific.
+
 ## Editorial design and interaction contract
 
 The homepage uses the genuine Moonfall capture, an installation-free demo entry,
@@ -157,7 +162,7 @@ The site includes a product wiki at [`wiki/en/index.html`](wiki/en/index.html), 
 
 Product procedures live in `content/wiki.mjs`; AI workflows live in `content/ai-guides.mjs`. `content/wiki-media.json` maps real application screenshots to relevant articles, with captions, alternative text, version and provenance. Full-size images open from their thumbnails. Screenshots can use the English interface with Portuguese captions; their captions identify the interface language. Historical images retain their original version labels. Read [screenshot provenance](assets/wiki/README.md) before replacing them.
 
-The complete technical Markdown is a checked-in snapshot of the public project guides, rather than a runtime GitHub dependency. Select an explicit host checkout at the documented 0.4.0 revision, **65c046944adc290a13d8fad664024ec2ecc83e19**. From the site root, verify that checkout and synchronize its committed guides:
+The complete technical Markdown is a checked-in snapshot of the public project guides, rather than a runtime GitHub dependency. Select an explicit host checkout at the documented 0.4.0 revision, **e38769e663f2ed681bbf886b59c7bd8ed0d2deb9**. From the site root, verify that checkout and synchronize its committed guides:
 
 ```sh
 git -C /path/to/gravewright rev-parse HEAD
@@ -197,9 +202,9 @@ The [implementation tutorial catalog](docs/en/tutorial-index.html) adds **29 bil
 
 The [extension capability map](docs/en/tutorial-capability-map.html) indexes **214 public domain methods**, **17 original SDK operations** and **13 mounting surfaces**, together with lifecycle, event, asset, storage, modal and translation helpers. It links existing implementation projects where available and the canonical API/domain guides for capabilities introduced in 0.3.2; the earlier 22 projects do not implement every newer method. Map Builder coverage links the **four Smart Object kinds**, both connection kinds and all **49 node types**, including the 0.3.3 shader control, to their complete graph examples. These counts describe the checked-in 0.4.0 contract snapshot and authored catalog, not test results or support for arbitrary feature combinations. The map distinguishes mutable campaign packs, installed system collections and operator-managed local catalogs.
 
-`content/tutorials.mjs` aggregates the authored `content/tutorial-*.mjs` guides and packages. `scripts/build-examples.mjs` materializes the projects under `assets/tutorials/<project-id>/`, with the final manifest at each ZIP root. The complete system composes the existing working actor/token sheet with original item/spell types, stored initiative and three catalog packs in one system ZIP. Language packages activate globally and are selected per account; browser modules activate per campaign; Django packages require explicit owner activation. The distribution guide includes an offline signing helper and synthetic self-test; it does not generate production keys or publish releases. See [licenses and provenance](THIRD_PARTY_NOTICES.md) before reusing a project.
+`content/tutorials.mjs` aggregates the authored `content/tutorial-*.mjs` guides and packages. `scripts/build-examples.mjs` materializes the projects under `assets/tutorials/<project-id>/`, with the final manifest at each ZIP root. The complete system composes the existing working actor/token sheet with original item/spell types, stored initiative and three catalog packs in one system ZIP. Language packages activate per table on VTT 0.4.0 and globally on the older hosts used by the original tutorials; each account chooses its language; browser modules activate per campaign; Django packages require explicit owner activation. The distribution guide includes an offline signing helper and synthetic self-test; it does not generate production keys or publish releases. See [licenses and provenance](THIRD_PARTY_NOTICES.md) before reusing a project.
 
-The host contract snapshot is committed in `content/extension-contracts.json`, pinned to **Gravewright 0.4.0**, revision **65c046944adc290a13d8fad664024ec2ecc83e19**. SDK **1.0.0** and frontend contract **1.2.0** remain unchanged. `npm run build` and ordinary `npm test` consume local source and this snapshot; they do not discover a parent host checkout, fetch a remote SDK or require a neighboring repository. Providing `GRAVEWRIGHT_SOURCE` opts into host-dependent integration checks only.
+The host contract snapshot is committed in `content/extension-contracts.json`, pinned to **Gravewright 0.4.0**, revision **e38769e663f2ed681bbf886b59c7bd8ed0d2deb9**. SDK **1.0.0** and frontend contract **1.2.0** remain unchanged. `npm run build` and ordinary `npm test` consume local source and this snapshot; they do not discover a parent host checkout, fetch a remote SDK or require a neighboring repository. Providing `GRAVEWRIGHT_SOURCE` opts into host-dependent integration checks only.
 
 ### Refresh the extension contract snapshot explicitly
 
@@ -207,14 +212,14 @@ Refresh this snapshot when changing the documented host revision or its public c
 
 ```sh
 export GRAVEWRIGHT_SOURCE=/path/to/gravewright
-export GRAVEWRIGHT_REVISION=65c046944adc290a13d8fad664024ec2ecc83e19
+export GRAVEWRIGHT_REVISION=e38769e663f2ed681bbf886b59c7bd8ed0d2deb9
 ```
 
 In PowerShell set the same process-local variables:
 
 ```powershell
 $env:GRAVEWRIGHT_SOURCE='C:/path/to/gravewright'
-$env:GRAVEWRIGHT_REVISION='65c046944adc290a13d8fad664024ec2ecc83e19'
+$env:GRAVEWRIGHT_REVISION='e38769e663f2ed681bbf886b59c7bd8ed0d2deb9'
 ```
 
 Save the following JavaScript as `data/site-maintenance/update-extension-contracts.mjs` inside the explicitly selected host checkout, outside the published site directory. Replace the revision explicitly when documenting another release. It reads committed bytes rather than attributing pending host edits to a commit, writes only the site contract snapshot and does not change global Git configuration:

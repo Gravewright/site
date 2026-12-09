@@ -252,7 +252,7 @@ export const locales = {
       ],
       [
         "Can I use the interface in Portuguese or Spanish?",
-        "Install Translator 0.1.4 from the Marketplace and activate its languages. Each user can choose English, Brazilian Portuguese or Spanish; Marketplace categories, tags and tag searches follow that choice. Documents and text written by your group keep their original language."
+        "Install Translator 0.1.4 from the Marketplace. On VTT 0.4.0, the GM enables it per table in Settings → Extensions; installed languages are available outside tables immediately. Each user can choose English, Brazilian Portuguese or Spanish; Marketplace categories, tags and tag searches follow that choice. Documents and text written by your group keep their original language."
       ],
       [
         "Where are my campaigns stored?",
@@ -597,7 +597,7 @@ export const locales = {
       ],
       [
         "Posso usar a interface em português ou espanhol?",
-        "Instale o Translator 0.1.4 pelo Marketplace e ative seus idiomas. Cada usuário pode escolher inglês, português brasileiro ou espanhol; categorias, tags e busca por tags do Marketplace seguem essa escolha. Documentos e textos escritos pelo grupo mantêm o idioma original."
+        "Instale o Translator 0.1.4 pelo Marketplace. No VTT 0.4.0, o mestre o ativa em Configurações → Extensões de cada mesa; fora delas, os idiomas instalados ficam disponíveis imediatamente. Cada usuário pode escolher inglês, português brasileiro ou espanhol; categorias, tags e busca por tags do Marketplace seguem essa escolha. Documentos e textos escritos pelo grupo mantêm o idioma original."
       ],
       [
         "Onde ficam minhas campanhas?",
