@@ -55,7 +55,7 @@ de Emil Kowalski. Nenhuma biblioteca de animação é distribuída.
 | Painel técnico inteiro na abertura | Ações de demonstração e download com aviso Alpha completo | Dar prioridade ao mapa e à explicação do produto |
 | Cards escuros repetidos | Colunas editoriais, listas abertas e expansões úteis | Distinguir exploração do produto e leitura da referência |
 | Apenas imagens estáticas do produto | Mesa ilustrada separada, com tokens em movimento e um D20 | Evocar uma jogada sem alterar as capturas reais |
-| Iluminação decorativa estática | Passagem finita de luz quente, névoa fria e halo que responde à jogada | Dar atmosfera sutil sem mover o conteúdo de leitura |
+| Luz fraca que terminava antes de ser percebida | Feixes e névoa visíveis em movimento enquanto a seção aparece, com controle de pausa | Manter a atmosfera perceptível sem mover o conteúdo de leitura |
 
 Menu e botões usam transições CSS interrompíveis; a troca de mídia usa Web
 Animations canceláveis. Ações de teclado são imediatas. Movimento reduzido remove
@@ -78,22 +78,28 @@ animação: **Aprovada**. O movimento é finito, interrompível, limitado a tran
 e opacidade, sem mover o conteúdo de leitura.
 
 A iluminação atmosférica é uma decoração CSS, não um shader WebGL nem uma
-alteração das capturas originais. Dois campos radiais suaves se deslocam um pouco
-e assentam nos primeiros 4,86 segundos de visibilidade da abertura; o convite
-final recebe uma passagem quente de 4,2 segundos. Ambos usam a curva compartilhada
-ease-in-out e animam apenas opacidade e transform. No celular há um único campo
-mais discreto. O halo do destino na mesa responde à formação dos tokens com
-transições ease-out interrompíveis de 200ms. As passagens automáticas acontecem
-uma vez por visita, sem repetição, e param ao usar o teclado, ativar movimento
-reduzido, sair da área visível, ocultar a aba ou deixar a página. Movimento
-reduzido e ausência de JS mantêm a luz estática. Observers e listeners globais
-são desconectados ao sair e restaurados na navegação pelo cache de voltar/avançar.
-Não há dependência de execução, canvas, filtro animado, acompanhamento do cursor
-ou JavaScript executado a cada quadro.
+alteração das capturas originais. Luz quente, névoa fria e feixes diagonais se
+movem continuamente sobre o mapa enquanto ele está visível. Ficam acima do
+escurecimento da imagem, abaixo da legenda e afastados do texto principal.
+Luz quente e feixes usam a curva compartilhada ease-in-out em ciclos alternados
+de 12/14 segundos; a névoa se desloca linearmente em 16 segundos. Atrasos negativos
+distintos iniciam as camadas já em movimento, sem gastar os primeiros segundos
+na parte lenta da curva. Apenas opacidade
+e transform são animados. No celular ficam a luz quente e os feixes, com menor
+intensidade; o convite final usa um campo quente. O halo do destino na mesa usa
+transições ease-out interrompíveis de 200ms. Os controles “Pausar efeitos” junto
+à legenda do mapa e ao convite final pausam e retomam todas as camadas de ambiente
+juntas, inclusive pelo teclado, sem reiniciar sua fase. Seções fora da tela,
+abas ocultas e saída da página pausam automaticamente. Movimento reduzido e
+ausência de JS mantêm a luz estática, com controles inativos ocultos. Observers e
+listeners globais são desconectados ao sair e restaurados na navegação pelo cache
+de voltar/avançar. Não há dependência de execução, canvas, filtro animado,
+acompanhamento do cursor ou JavaScript executado a cada quadro.
 Execute `scripts/test-atmosphere.py --browser /caminho/do/chromium` com a prévia
-local para verificar conclusão, interrupção, eventos de navegação e alternativas
-estáticas nos dois idiomas, em desktop e celular. As capturas e os resultados
-ficam em `test-results/atmosphere/`, ignorado pelo Git.
+local para verificar movimento após cinco segundos, pausa e retomada sincronizadas,
+suspensão fora da tela, eventos de navegação e alternativas estáticas nos dois
+idiomas, em desktop e celular. As capturas e os resultados ficam em
+`test-results/atmosphere/`, ignorado pelo Git.
 
 Execute `scripts/test-site.py --browser /caminho/do/chromium` com um Python que
 tenha Playwright, após `npm run build` e `npm start`. O teste cobre as duas homes

@@ -81,48 +81,54 @@ document.querySelectorAll('[data-media-switcher]').forEach(switcher => {
   select(0);
 });
 
-// A single atmospheric pass per section. Never replay on scroll, and release
-// compositor animations when offscreen, hidden, reduced, or keyboard-driven.
+// Persistent ambient motion has explicit pause controls. Only visible sections
+// run; offscreen/hidden sections retain their phase without rendering frames.
 const atmospheres = [...document.querySelectorAll('[data-atmosphere]')];
 if (atmospheres.length) {
-  const seen = new WeakSet();
-  const finish = element => element.removeAttribute('data-playing');
-  const finishAll = () => atmospheres.forEach(finish);
+  const visible = new WeakSet();
+  const controls = [...document.querySelectorAll('[data-effects-toggle]')];
+  let enabled = true;
+  const pauseAll = () => atmospheres.forEach(element => element.removeAttribute('data-playing'));
+  function update() {
+    for (const element of atmospheres) {
+      const playing = enabled && !motion.matches && !document.hidden && visible.has(element);
+      if (motion.matches) element.removeAttribute('data-started');
+      else if (playing) element.setAttribute('data-started', '');
+      element.toggleAttribute('data-playing', playing);
+    }
+    controls.forEach(button => {
+      button.hidden = motion.matches;
+      button.textContent = enabled ? button.dataset.pauseLabel : button.dataset.resumeLabel;
+    });
+  }
   const observer = new IntersectionObserver(entries => {
     for (const {target, isIntersecting} of entries) {
-      if (!isIntersecting) { finish(target); continue; }
-      if (seen.has(target) || document.hidden) continue;
-      seen.add(target);
-      if (!motion.matches && document.documentElement.dataset.input !== 'keyboard') {
-        target.setAttribute('data-playing', '');
-      }
+      if (isIntersecting) visible.add(target);
+      else visible.delete(target);
     }
+    update();
   }, {threshold: .15});
-  atmospheres.forEach(element => {
-    observer.observe(element);
-    element.addEventListener('animationend', () => {
-      if (!element.getAnimations({subtree:true}).some(animation => animation.playState === 'running')) finish(element);
-    });
+  atmospheres.forEach(element => observer.observe(element));
+  controls.forEach(button => {
+    button.addEventListener('click', () => { enabled = !enabled; update(); });
   });
-  const visibility = () => { if (document.hidden) finishAll(); };
-  const preference = () => { if (motion.matches) finishAll(); };
   function connect() {
-    document.addEventListener('visibilitychange', visibility);
-    document.addEventListener('keydown', finishAll, {capture:true});
-    motion.addEventListener('change', preference);
+    document.addEventListener('visibilitychange', update);
+    motion.addEventListener('change', update);
   }
   connect();
+  update();
   addEventListener('pagehide', () => {
-    finishAll();
+    pauseAll();
     observer.disconnect();
-    document.removeEventListener('visibilitychange', visibility);
-    document.removeEventListener('keydown', finishAll, {capture:true});
-    motion.removeEventListener('change', preference);
+    document.removeEventListener('visibilitychange', update);
+    motion.removeEventListener('change', update);
   });
   addEventListener('pageshow', event => {
     if (event.persisted) {
       atmospheres.forEach(element => observer.observe(element));
       connect();
+      update();
     }
   });
 }

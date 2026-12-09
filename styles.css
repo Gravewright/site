@@ -95,27 +95,34 @@ code,pre{font-family:"SFMono-Regular",Consolas,"Liberation Mono",monospace}
 .hero-landscape .media-frame{border:0;height:100%;background:none}
 .hero-landscape img{position:absolute;right:0;top:0;width:81%;height:100%;object-fit:cover;object-position:58% center;mask-image:linear-gradient(90deg,transparent 0%,#000 35%),linear-gradient(#000 65%,transparent);mask-composite:intersect;opacity:.8}
 .hero-landscape::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--bg) 8%,rgba(11,13,16,.94) 27%,rgba(11,13,16,.62) 44%,transparent 68%);pointer-events:none}
-.hero-landscape figcaption{position:absolute;bottom:var(--space-5);right:var(--space-12);z-index:1;border:0;padding:var(--space-2) var(--space-3);background:var(--bg);font-size:12px;width:auto;max-width:42%;color:var(--muted)}
+.hero-landscape figcaption{position:absolute;bottom:var(--space-5);right:var(--space-12);z-index:2;border:0;padding:var(--space-2) var(--space-3);background:var(--bg);font-size:12px;width:auto;max-width:42%;color:var(--muted)}
 .hero-landscape figcaption .text-link{display:inline}
 /* Prepainted light fields: only opacity and transform change, with no filters,
- * blend modes, WebGL context or continuous rendering loop. */
+ * blend modes, WebGL context or per-frame JavaScript. */
 .atmosphere{position:absolute;inset:0;overflow:hidden;pointer-events:none;contain:paint}
-.atmosphere-light{position:absolute;width:72%;height:85%;right:-2%;top:0;transform:none}
-.atmosphere-light--warm{opacity:.62;background:radial-gradient(ellipse at center,rgba(213,171,96,.18),rgba(213,171,96,.07) 32%,transparent 70%)}
-.atmosphere-light--cool{width:58%;height:62%;right:-12%;top:8%;opacity:.45;background:radial-gradient(ellipse at center,rgba(133,169,179,.14),rgba(133,169,179,.04) 38%,transparent 70%)}
-.atmosphere[data-playing] .atmosphere-light--warm{animation:ambient-warm 4200ms var(--ease-in-out) both}
-.atmosphere[data-playing] .atmosphere-light--cool{animation:ambient-cool 4800ms var(--ease-in-out) 60ms both}
-@keyframes ambient-warm{0%{opacity:.25;transform:translate(-3%,2%) scale(.97)}45%{opacity:.85;transform:translate(1%,-1%) scale(1.02)}100%{opacity:.62;transform:none}}
-@keyframes ambient-cool{0%{opacity:.2;transform:translate(3%,3%) scale(.97)}55%{opacity:.6;transform:translate(-2%,-1%) scale(1.02)}100%{opacity:.45;transform:none}}
+.atmosphere--hero{left:38%;z-index:1}
+.atmosphere-light{position:absolute;width:95%;height:85%;right:-4%;top:0;transform:none}
+.atmosphere-light--warm{opacity:.75;background:radial-gradient(ellipse at center,rgba(238,181,91,.32),rgba(211,151,73,.14) 35%,transparent 70%)}
+.atmosphere-light--cool{width:115%;height:52%;right:-12%;top:40%;opacity:.65;background:radial-gradient(ellipse at center,rgba(174,201,211,.22),rgba(174,201,211,.07) 40%,transparent 70%)}
+.atmosphere-light--rays{width:115%;height:115%;top:-15%;right:-5%;opacity:.55;background:linear-gradient(115deg,transparent 12%,rgba(240,204,137,.04) 22%,rgba(240,204,137,.22) 27%,transparent 36%,rgba(240,204,137,.16) 42%,transparent 50%);mask-image:radial-gradient(ellipse at 60% 20%,#000,transparent 72%)}
+.atmosphere[data-started] .atmosphere-light--warm{animation:ambient-warm 12s var(--ease-in-out) -4s infinite alternate both paused}
+.atmosphere[data-started] .atmosphere-light--cool{animation:ambient-cool 16s linear -7s infinite alternate both paused}
+.atmosphere[data-started] .atmosphere-light--rays{animation:ambient-rays 14s var(--ease-in-out) -5s infinite alternate both paused}
+.atmosphere[data-playing] .atmosphere-light{animation-play-state:running}
+@keyframes ambient-warm{from{opacity:.45;transform:translate(-8%,4%) scale(.97)}to{opacity:.9;transform:translate(8%,-4%) scale(1.04)}}
+@keyframes ambient-cool{from{opacity:.3;transform:translate(-12%,3%) scale(.97)}to{opacity:.85;transform:translate(8%,-3%) scale(1.04)}}
+@keyframes ambient-rays{from{opacity:.3;transform:translate(-10%,-2%) rotate(-3deg)}to{opacity:.75;transform:translate(10%,2%) rotate(3deg)}}
 .final-cta{position:relative;isolation:isolate}
 .atmosphere--closing{z-index:-1}
-.atmosphere--closing .atmosphere-light--warm{width:70%;height:100%;top:-24%;right:15%;background:radial-gradient(ellipse at center,rgba(213,171,96,.12),rgba(213,171,96,.03) 35%,transparent 68%)}
-.atmosphere--closing .atmosphere-light--cool{display:none}
+.atmosphere--closing .atmosphere-light--warm{width:70%;height:100%;top:-24%;right:15%;background:radial-gradient(ellipse at center,rgba(213,171,96,.2),rgba(213,171,96,.06) 35%,transparent 68%)}
+.atmosphere--closing .atmosphere-light--cool,.atmosphere--closing .atmosphere-light--rays{display:none}
+.effects-toggle{min-height:32px;padding:var(--space-1) var(--space-3);border:1px solid var(--line-strong);border-radius:var(--radius-sm);background:var(--bg-elevated);color:var(--accent-bright);font-size:12px;white-space:nowrap}
+.effects-toggle:hover{border-color:var(--accent)}
 .tabletop-light{position:absolute;left:58.333%;top:35.714%;width:40%;aspect-ratio:1;pointer-events:none;opacity:.25;transform:translate(-50%,-50%) scale(.97);background:radial-gradient(circle,rgba(232,202,145,.2),rgba(213,171,96,.06) 38%,transparent 68%);transition:opacity 200ms var(--ease-out),transform 200ms var(--ease-out)}
 .tabletop-scene[data-formation=advance] .tabletop-light{opacity:.8;transform:translate(-50%,-50%) scale(1.04)}
 .tabletop-scene[data-instant] .tabletop-light{transition:none}
-@media(max-width:768px){.atmosphere--hero{height:440px;opacity:.6}.atmosphere--hero .atmosphere-light--cool{display:none}}
-@media(prefers-reduced-motion:reduce){.atmosphere[data-playing] .atmosphere-light{animation:none}.tabletop-light{transition:none}}
+@media(max-width:768px){.atmosphere--hero{left:18%;height:440px;opacity:.7}.atmosphere--hero .atmosphere-light--cool{display:none}}
+@media(prefers-reduced-motion:reduce){.atmosphere[data-started] .atmosphere-light{animation:none}.tabletop-light{transition:none}}
 .hero-copy{width:min(660px,58%)}
 .hero h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(56px,5.5vw,88px);font-weight:400;line-height:1.04;letter-spacing:-.06em;margin-bottom:var(--space-6)}
 .hero h1 span,.hero h1 em{display:block}.hero h1 em{font-weight:400;color:var(--accent-bright)}
@@ -207,7 +214,10 @@ summary{cursor:pointer;font-size:16px;font-weight:550;padding:var(--space-5) 0}
 @media(hover:hover) and (pointer:fine){.button-primary:hover{background:var(--accent-bright)}.button-secondary:hover{border-color:var(--accent)}.download-link:hover{background:#242b34}.campaign-links a:hover,.resource-card a:hover{color:var(--accent-bright)}}
 html[data-input=pointer] .button{transition:transform 100ms var(--ease-out)}
 html[data-input=pointer] .button:active{transform:scale(.97);transition-duration:160ms}
-html[data-input=keyboard] *,html[data-input=keyboard] *::before,html[data-input=keyboard] *::after{transition:none!important;animation:none!important}
+html[data-input=keyboard] *,html[data-input=keyboard] *::before,html[data-input=keyboard] *::after{transition:none!important}
+/* Keyboard UI feedback stays instant; the explicitly controlled background
+ * keeps its phase until paused, just like other playable media. */
+html[data-input=keyboard] :not(.atmosphere-light),html[data-input=keyboard] *::before,html[data-input=keyboard] *::after{animation:none!important}
 @media(max-width:1250px){.main-nav{gap:var(--space-3);font-size:13px}.header-inner{gap:var(--space-4)}.brand{font-size:17px}.hero-copy{width:62%}.hero h1{font-size:clamp(56px,6vw,80px)}.builder-layout{grid-template-columns:minmax(0,1.6fr) minmax(230px,1fr)}.platform-downloads{grid-template-columns:1fr 1fr}}
 @media(max-width:1100px){.js .menu-toggle{display:block;margin-left:auto}.js .main-nav{position:absolute;top:76px;left:0;right:0;padding:var(--space-6);background:var(--bg-elevated);border-bottom:1px solid var(--line-strong);display:grid;grid-template-columns:1fr 1fr;max-height:calc(100dvh - 76px);overflow:auto;visibility:hidden;opacity:0;transform:translateY(-6px);transform-origin:top right}.js .main-nav.is-open{visibility:visible;opacity:1;transform:none}html[data-input=pointer] .main-nav{transition:opacity 180ms var(--ease-out),transform 180ms var(--ease-out)}.main-nav>a{padding:var(--space-3)}.no-js .header-inner{flex-wrap:wrap;padding-block:var(--space-3)}.no-js .site-header{position:static}.no-js .main-nav{flex-wrap:wrap}.no-js .hero{padding-top:var(--space-12)}.editorial-heading{gap:var(--space-8)}.hero{min-height:900px}.hero-copy{width:68%}.hero-landscape img{width:100%;opacity:.6}.builder-layout{display:block}.builder-workflow{grid-template-columns:repeat(3,1fr);margin-top:var(--space-8)}.campaign-section{grid-template-columns:1fr}.focus-grid{grid-template-columns:1fr 1fr}.campaign-copy{max-width:720px}.demo-section{gap:var(--space-10)}}
 @media(max-width:768px){:root{--shell:calc(100% - 40px)}.hero{padding-top:var(--space-32);padding-bottom:var(--space-6);min-height:0}.hero-copy{width:100%;max-width:650px}.hero h1{font-size:64px}.hero-landscape{position:relative;inset:auto;margin-top:var(--space-8);height:auto;z-index:0}.hero{display:flex;flex-direction:column}.hero-content{order:-1}.hero-landscape img{position:static;width:100%;height:auto;mask-image:linear-gradient(transparent,#000 15%);opacity:1;object-fit:contain}.hero-landscape::after{display:none}.hero-landscape figcaption{position:static;max-width:none;width:var(--shell);margin-inline:auto;background:none;padding:var(--space-3) 0}.hero-landscape figcaption .text-link{display:inline}.hero-landscape .media-frame{height:auto}.hero-meta{max-width:620px}.hero .alpha-notice{max-width:none}.editorial-heading{grid-template-columns:1fr;gap:var(--space-4)}.section{padding-block:var(--space-16)}.demo-section{grid-template-columns:1fr;gap:var(--space-8);padding-block:var(--space-10) var(--space-16)}.demo-facts{grid-template-columns:1fr 1fr 1fr;gap:var(--space-5)}.demo-facts article{border:0;padding:0}.demo-facts h3{font-size:17px}.demo-facts p{font-size:14px}.builder-workflow{grid-template-columns:1fr}.builder-workflow article{display:grid;grid-template-columns:1fr 1.5fr;gap:var(--space-6)}.sheet-options,.contribute-layout,.install-layout{grid-template-columns:1fr;gap:var(--space-6)}.extension-grid{gap:var(--space-6)}.faq-list{grid-template-columns:1fr}.footer-inner{flex-wrap:wrap}.final-cta{padding-block:var(--space-16)}.alpha-notice{padding:var(--space-4)}.media-tabs{gap:var(--space-5)}.media-tabs button{font-size:14px;text-align:left}}
@@ -215,7 +225,7 @@ html[data-input=keyboard] *,html[data-input=keyboard] *::before,html[data-input=
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important}.toast{transform:translate(-50%,0);transition:opacity 120ms ease}.js .main-nav{transform:none!important;transition:opacity 120ms ease!important}html[data-input=pointer] .button{transform:none;transition:none}}
 /* Keep the map present on small screens while preserving the complete Alpha notice. */
 @media(max-width:768px){
-  .hero{padding-bottom:var(--space-16)}
+  .hero{padding-bottom:var(--space-24)}
   .hero-landscape{position:absolute;inset:64px 0 0;height:auto;margin:0;z-index:-1}
   .hero-landscape .media-frame{height:100%}
   .hero-landscape img{position:absolute;top:0;width:100%;height:440px;object-fit:cover;object-position:60% center;opacity:.36;mask-image:linear-gradient(#000 45%,transparent 100%)}

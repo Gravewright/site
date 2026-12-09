@@ -54,7 +54,7 @@ skills. No animation library is shipped.
 | Whole technical panel in the opening | One demo action, one download action, complete Alpha notice | Give the map and product explanation priority |
 | Repeated dark cards | Editorial columns, open lists and purposeful disclosures | Distinguish product exploration from reference reading |
 | Static product imagery only | A separate illustrated tabletop with moving tokens and a D20 | Evoke a turn at the table without altering authentic screenshots |
-| Flat decorative lighting | A finite warm light pass, cool haze and a responsive tabletop halo | Add restrained atmosphere while keeping reading content still |
+| Faint lighting that ended before visitors noticed it | Visible light shafts and haze that move while the section is on screen, with pause controls | Keep the atmosphere perceptible without moving reading content |
 
 Menu and button feedback use interruptible CSS transitions; media selection uses
 cancelable Web Animations. Keyboard actions are immediate. Reduced motion removes
@@ -76,20 +76,27 @@ motion, re-entry and both languages. Motion review: **Approve**. Motion is finit
 interruptible, limited to transform/opacity, and never moves reading content.
 
 Atmospheric lighting is CSS decoration, not a WebGL shader or a change to the
-original screenshots. Two soft radial fields move slightly and settle during
-the first 4.86 seconds the hero is visible; the final invitation has one 4.2-second
-warm pass. Both use the shared ease-in-out curve and only animate opacity and
-transform. Mobile uses one dimmer field. The tabletop destination halo responds
-to formation changes with interruptible 200ms ease-out transitions. The automatic
-passes run once per page visit, never loop, and stop on keyboard input, reduced
-motion, leaving the viewport, hiding the tab or page exit. Reduced motion and
-no-JS retain static lighting. Observers and global listeners are disconnected on
-page exit and restored for browser back/forward cache navigation. No runtime
-dependency, canvas, animated filter, cursor tracking or per-frame JS is used.
+original screenshots. Warm light, cool haze and diagonal shafts drift continuously
+over the map while it is visible. They sit above the dark image treatment, below
+the caption, and away from the main text. Warm light and shafts use the shared
+ease-in-out curve in alternating 12/14-second cycles; haze drifts linearly over
+16 seconds. Staggered negative delays start the fields in motion immediately
+instead of spending the first seconds at the slow end of the curve.
+Only opacity and transform animate. Mobile retains the warm light
+and shafts at lower intensity; the final invitation uses one warm field.
+The tabletop destination halo uses interruptible 200ms ease-out transitions.
+“Pause effects” controls beside the map caption and final invitation pause/resume
+all ambient layers together, including from the keyboard, without restarting
+their phase. Offscreen sections, hidden tabs and page exit pause automatically.
+Reduced motion and no-JS retain static lighting with inactive controls hidden.
+Observers and global listeners are disconnected on page exit and restored for
+browser back/forward cache navigation. No runtime dependency, canvas, animated
+filter, cursor tracking or per-frame JS is used.
 Run `scripts/test-atmosphere.py --browser /path/to/chromium` against the local
-preview to verify completion, interruption, lifecycle events and static fallbacks
-in both languages at desktop/mobile widths. Captures and results are written to
-ignored `test-results/atmosphere/`.
+preview to verify visible movement beyond five seconds, synchronized pause/resume,
+offscreen suspension, lifecycle events and static fallbacks in both languages
+at desktop/mobile widths. Captures and results are written to ignored
+`test-results/atmosphere/`.
 
 Run `scripts/test-site.py --browser /path/to/chromium` with a Python environment
 that has Playwright, after `npm run build` and `npm start`. It covers both homes at

@@ -16,7 +16,8 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const media = JSON.parse(await readFile(resolve(root, 'content/media.json'), 'utf8'));
 await buildMediaGuide(root, media);
 const escape = (value) => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'}[c]));
-const atmosphere = (variant) => `<div class="atmosphere atmosphere--${variant}" data-atmosphere aria-hidden="true"><span class="atmosphere-light atmosphere-light--warm"></span><span class="atmosphere-light atmosphere-light--cool"></span></div>`;
+const atmosphere = (variant) => `<div class="atmosphere atmosphere--${variant}" id="atmosphere-${variant}" data-atmosphere aria-hidden="true"><span class="atmosphere-light atmosphere-light--warm"></span><span class="atmosphere-light atmosphere-light--cool"></span><span class="atmosphere-light atmosphere-light--rays"></span></div>`;
+const effectsControl = (locale) => `<button type="button" class="effects-toggle" data-effects-toggle data-pause-label="${escape(presentation[locale].pauseEffects)}" data-resume-label="${escape(presentation[locale].resumeEffects)}" aria-controls="atmosphere-hero atmosphere-closing" hidden>${escape(presentation[locale].pauseEffects)}</button>`;
 const exists = async (path) => { try { await access(resolve(root, path)); return true; } catch { return false; } };
 const link = (url, text, cls = '') => `<a${cls ? ` class="${cls}"` : ''} href="${escape(url)}">${escape(text)}</a>`;
 const heading = (label, title) => `<div class="section-heading"><p class="section-label">${escape(label)}</p><h2>${escape(title)}</h2></div>`;
@@ -68,7 +69,7 @@ async function figure(id, locale, hero = false) {
   const transcript = ready && item.type === 'video' && await exists(item.transcripts[locale]) ? ` ${link(item.transcripts[locale], t.transcript, 'text-link')}` : '';
   const music = ready && item.music ? `<small class="media-credit">${t.musicCredit}: ${link(item.music.url, item.music.title + ', ' + item.music.artist)} · ${link(item.music.licenseUrl, item.music.license)}</small>` : '';
   const fullSize = ready && item.type === 'image' ? link(mediaFile, t.builderViewFull, 'text-link') : '';
-  return `<figure class="media-frame${hero ? ' media-frame--hero' : ''}" data-media="${id}" data-state="${ready ? 'ready' : 'placeholder'}">${visual}<figcaption><span>${escape(item.title[locale])}</span>${fullSize}${transcript}${music}</figcaption></figure>`;
+  return `<figure class="media-frame${hero ? ' media-frame--hero' : ''}" data-media="${id}" data-state="${ready ? 'ready' : 'placeholder'}">${visual}<figcaption><span>${escape(item.title[locale])}</span>${fullSize}${transcript}${music}${hero ? effectsControl(locale) : ''}</figcaption></figure>`;
 }
 
 async function sceneGallery(locale) {
@@ -192,7 +193,7 @@ for (const [locale, t] of Object.entries(locales)) {
   </section>
   <section class="section shell" id="questions">${heading(t.faqLabel, t.faqTitle)}<div class="faq-list">${t.faq.map(([q, a]) => `<details><summary>${escape(q)}</summary><p>${escape(a)}</p></details>`).join('')}</div></section>
   <section class="section shell" id="contribute">${heading(t.contributeLabel, t.contributeTitle)}<div class="contribute-layout"><p class="contribution-copy">${t.contributeCopy}</p><div class="resource-card">${link(file('CONTRIBUTING'), t.contribute + ' ↗')}${link(docs, t.documentation + ' ↗')}${link(project + '/issues', t.issues + ' ↗')}${link(file('SECURITY'), t.security + ' ↗')}</div></div></section>
-  <section class="final-cta shell">${atmosphere('closing')}<img src="assets/icon.svg" alt="" width="64" height="64"><p class="section-label">${t.finalLabel}</p><h2>${t.finalTitle}</h2><p>${c.finalCopy}</p><div class="hero-actions">${link(demo,c.demo,'button button-primary')}${link('#install',t.download,'button button-secondary')}${link(docs,c.docs,'text-link')}</div></section>
+  <section class="final-cta shell">${atmosphere('closing')}<img src="assets/icon.svg" alt="" width="64" height="64"><p class="section-label">${t.finalLabel}</p><h2>${t.finalTitle}</h2><p>${c.finalCopy}</p><div class="hero-actions">${link(demo,c.demo,'button button-primary')}${link('#install',t.download,'button button-secondary')}${link(docs,c.docs,'text-link')}</div>${effectsControl(locale)}</section>
 </main>
 <footer class="site-footer"><div class="shell footer-inner"><div><a class="brand footer-brand" href="#top">Gravewright</a><p>${t.footer}</p></div><p>${publicVersion} · ${link(file('LICENSING'), locale === 'en' ? 'GPL-3.0-only + module permission' : 'GPL-3.0-only + permissão para módulos')}</p>${link('#top', t.top + ' ↑')}</div></footer>
 <div class="toast" role="status" aria-live="polite" data-toast></div>

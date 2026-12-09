@@ -3,6 +3,7 @@ export const presentation = {
   en: {
     demo: 'Try the live demo', docs: 'Read the documentation', github: 'View on GitHub', features: 'Features', extensions: 'Systems & modules',
     heroLines: ['Build your world.', 'Bring it to life.'],
+    pauseEffects: 'Pause effects', resumeEffects: 'Resume effects',
     tabletopLabel: 'The spirit of the tabletop',
     tabletopTitle: 'Your move. A new possibility.',
     tabletopCopy: 'Gather the party. Take a chance. Let the next story unfold. A little illustration of that familiar feeling around the table.',
@@ -31,6 +32,7 @@ export const presentation = {
   pt: {
     demo: 'Experimentar a demonstração', docs: 'Ler a documentação', github: 'Ver no GitHub', features: 'Recursos', extensions: 'Sistemas e módulos',
     heroLines: ['Crie seu mundo.', 'Dê vida a ele.'],
+    pauseEffects: 'Pausar efeitos', resumeEffects: 'Retomar efeitos',
     tabletopLabel: 'O espírito do tabletop',
     tabletopTitle: 'Sua jogada. Uma nova possibilidade.',
     tabletopCopy: 'Reúna o grupo. Arrisque uma jogada. Deixe a próxima história acontecer. Uma pequena ilustração daquela sensação de estar à mesa.',
