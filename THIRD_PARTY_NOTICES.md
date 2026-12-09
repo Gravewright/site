@@ -135,3 +135,15 @@ Moonfall uses only the original artwork and PDF documented in
 The official Translator 0.1.4 package is bundled unchanged under MIT, with
 `LICENSE.txt` inside `play/packages/translator-0.1.4.zip`. Its release URL and
 SHA-256 are recorded in `scripts/browser-lock.json`.
+
+## Editorial redesign and responsive copies
+
+The redesigned site retains the original logo, dark/gold identity and all
+inherited license notices. Its layout replaces the repeated grid and card
+compositions. System fonts require no redistributed font files. Responsive
+WebP copies in `assets/images/responsive/` derive only from the previously
+attributed 0.4.0 application screenshots and video poster; their source hashes,
+encoder and dimensions are recorded in `provenance.json` in that directory.
+Original media and licenses remain unchanged. Design guidance from Emil
+Kowalski's skills was used during implementation; no skill files or animation
+library are bundled in the website.

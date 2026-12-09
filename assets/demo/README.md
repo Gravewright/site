@@ -295,3 +295,24 @@ usam sempre o dragão em `gravewright-share-dragon.jpg`; a antiga URL
 Banco, mídia, módulos, caches e temporários eram novos e isolados na instalação,
 sem configuração nem dados reais de operador; o servidor foi encerrado.
 Os arquivos antigos e as duas imagens originais de dragão foram preservados.
+
+## Responsive delivery copies / Cópias responsivas
+
+The editorial website uses resized WebP delivery copies of the existing 0.4.0
+captures and video poster. Original files, interface language, screenshot version,
+licenses and full-size links remain unchanged. No screenshot content was added,
+removed or repainted. `assets/images/responsive/provenance.json` records original
+and derivative hashes, dimensions, encoder version and settings. Reproduce with
+`node scripts/build-responsive-media.mjs` using local `cwebp`; normal builds use
+the committed derivatives and require no image tool. `content/media.json` selects
+the responsive files for each language. The original dragon social image is
+unchanged.
+
+O site usa cópias WebP redimensionadas das capturas existentes da 0.4.0 e da capa
+do vídeo. Originais, idioma, versão, licenças e links em tamanho completo foram
+preservados. Nenhum conteúdo da interface foi adicionado, removido ou repintado.
+`assets/images/responsive/provenance.json` registra hashes dos originais e das
+cópias, dimensões, versão do encoder e parâmetros. Reproduza com
+`node scripts/build-responsive-media.mjs` e `cwebp` local; o build normal usa os
+arquivos versionados e não exige ferramenta de imagem. `content/media.json`
+seleciona as cópias por idioma. A arte social original do dragão não foi alterada.

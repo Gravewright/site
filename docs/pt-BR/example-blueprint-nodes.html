@@ -1,7 +1,7 @@
 <!doctype html>
-<html lang="pt-BR" class="no-js"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Os 49 tipos de nó de Blueprint, com exemplos completos | Gravewright</title><meta name="description" content="Configuração concreta e grafo validado para download de cada NODE_TYPES, de event a cooldown."><meta name="theme-color" content="#0b0d10"><link rel="canonical" href="https://gravewright.com/docs/pt-BR/example-blueprint-nodes.html"><link rel="alternate" hreflang="en" href="https://gravewright.com/docs/en/example-blueprint-nodes.html"><link rel="alternate" hreflang="pt-BR" href="https://gravewright.com/docs/pt-BR/example-blueprint-nodes.html"><link rel="alternate" hreflang="x-default" href="https://gravewright.com/docs/en/example-blueprint-nodes.html"><meta property="og:type" content="article"><meta property="og:title" content="Os 49 tipos de nó de Blueprint, com exemplos completos | Gravewright"><meta property="og:description" content="Configuração concreta e grafo validado para download de cada NODE_TYPES, de event a cooldown."><meta property="og:url" content="https://gravewright.com/docs/pt-BR/example-blueprint-nodes.html"><meta property="og:image" content="https://gravewright.com/assets/images/gravewright-share-dragon.jpg"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="../../assets/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../styles.css?v=af4a473dcab1"><link rel="stylesheet" href="../../knowledge.css?v=21306c54106f"><script src="../../script.js?v=491f1f68ccdd" defer></script><script src="../../knowledge.js?v=053e497e696c" defer></script><script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Os 49 tipos de nó de Blueprint, com exemplos completos","description":"Configuração concreta e grafo validado para download de cada NODE_TYPES, de event a cooldown.","inLanguage":"pt-BR","url":"https://gravewright.com/docs/pt-BR/example-blueprint-nodes.html","isPartOf":{"@type":"WebSite","name":"Gravewright","url":"https://gravewright.com"}}</script></head>
-<body class="knowledge-page" data-copy-label="Copiar" data-copied-label="Copiado" data-selected-label="Selecionado" data-copied-message="Copiado para a área de transferência." data-selected-message="Texto selecionado. Use o teclado para copiar."><a class="skip-link" href="#main-content">Pular para o conteúdo</a><header class="site-header" data-header><div class="shell header-inner"><a class="brand" href="../../pt-br.html"><span class="brand-icon"><img src="../../assets/icon.svg" width="34" height="34" alt=""></span><span>Gravewright</span></a><button class="menu-toggle" type="button" aria-controls="main-nav" aria-expanded="false" data-menu-toggle><span></span><span></span><span class="sr-only">Menu</span></button><nav class="main-nav" id="main-nav" data-nav aria-label="Navegação principal"><a href="../../wiki/pt-BR/index.html">Wiki do produto</a><a href="index.html" aria-current="page">Docs para devs</a><a href="ai.html">Desenvolva com IA</a><a class="language-link" data-language href="../en/example-blueprint-nodes.html" lang="en" hreflang="en">English</a><a href="https://github.com/Gravewright/gravewright" class="nav-button">GitHub ↗</a></nav></div></header>
-<div class="kb-shell"><aside class="kb-sidebar"><div class="kb-search" data-search data-index="../../knowledge-search.json" data-locale="pt" data-results-label="resultados" data-empty-label="Nenhum resultado. Tente outro termo ou navegue pelos assuntos abaixo." data-loading-label="Buscando…" data-error-label="A busca está indisponível. Use a navegação abaixo."><label for="knowledge-search">Buscar na wiki e na documentação</label><div class="kb-search-control"><span aria-hidden="true">⌕</span><input id="knowledge-search" type="search" placeholder="Tente “tokens”, “API” ou “IA”…" autocomplete="off" aria-controls="search-results"><button type="button" data-search-clear aria-label="Limpar busca" hidden>×</button></div><p class="kb-search-status" role="status" aria-live="polite"></p><ol id="search-results" class="kb-search-results" hidden></ol><noscript><p>Todos os guias abaixo funcionam sem JavaScript. A busca precisa de JavaScript.</p></noscript></div><details class="kb-topic-menu" open><summary>Explorar assuntos</summary><nav aria-label="Explorar assuntos"><a href="index.html" class="kb-all-topics">Todos os assuntos</a><div class="kb-nav-group"><p>Tutoriais de implementação</p><ul><li><a href="tutorial-index.html">Aprenda a criar módulos e sistemas</a></li><li><a href="tutorial-first-module.html">Criar, instalar e atualizar seu primeiro módulo</a></li><li><a href="tutorial-capability-map.html">Todas as capacidades de extensão e onde implementá-las</a></li><li><a href="tutorial-complete-system.html">Como criar um pacote de sistema original completo</a></li><li><a href="tutorial-journal-module.html">Como criar um módulo de diário</a></li><li><a href="tutorial-create-journal.html">Como criar um diário do zero por um módulo</a></li><li><a href="tutorial-sheet-module.html">Como criar um módulo que atua na ficha</a></li><li><a href="tutorial-system-sheet.html">Como criar e substituir uma ficha completa de sistema</a></li><li><a href="tutorial-compendium-module.html">Como criar um módulo de compêndio</a></li><li><a href="tutorial-system-compendiums.html">Como incluir compêndios em um sistema</a></li><li><a href="tutorial-maps.html">Como criar um módulo de ferramentas de cena</a></li><li><a href="tutorial-tokens.html">Como criar um módulo de ferramentas de token</a></li><li><a href="tutorial-combat.html">Como criar um módulo de ferramentas de combate</a></li><li><a href="tutorial-items.html">Como criar ferramentas de itens e inventário</a></li><li><a href="tutorial-cards.html">Como criar ferramentas de cartas e baralhos</a></li><li><a href="tutorial-audio.html">Como criar ferramentas de áudio e trilha da cena</a></li><li><a href="tutorial-chat-dice.html">Como criar ferramentas de chat, dados e prontidão</a></li><li><a href="tutorial-quests.html">Como criar automações de missões e ações de quadro</a></li><li><a href="tutorial-roll-tables.html">Como criar, sortear e restaurar tabelas de rolagem</a></li><li><a href="tutorial-journal-management.html">Como criar, organizar e compartilhar documentos de diário</a></li><li><a href="tutorial-actors.html">Criar um módulo de personagens e pastas</a></li><li><a href="tutorial-storage.html">Salvar configurações e preferências do módulo</a></li><li><a href="tutorial-assets.html">Enviar e usar arquivos de módulos e campanhas</a></li><li><a href="tutorial-localization-events.html">Traduzir um módulo e reagir a eventos</a></li><li><a href="tutorial-sdk-operations.html">Manter módulo que usa o SDK original host.call</a></li><li><a href="tutorial-customize-ui.html">Criar formulários Customize e janelas nativas do módulo</a></li><li><a href="tutorial-server-integration.html">Criar integração Django confiável e hooks de servidor</a></li><li><a href="tutorial-language-package.html">Como criar e ativar um pacote de idioma da instalação</a></li><li><a href="tutorial-publish-module.html">Como versionar, assinar e distribuir um módulo</a></li></ul></div><div class="kb-nav-group"><p>Exemplos por kind</p><ul><li><a href="examples-index.html">Exemplos completos por kind</a></li><li><a href="example-package-browser.html">Módulo de navegador: resumo da campanha</a></li><li><a href="example-package-system.html">Pacote de sistema: ficha de personagem editável</a></li><li><a href="example-package-language.html">Pacote de idioma: catálogos em português e espanhol</a></li><li><a href="example-package-django.html">Pacote Django: endpoint exclusivo do proprietário</a></li><li><a href="example-surface-actor-directory.html">actor.directory: Contador de atores legíveis</a></li><li><a href="example-surface-actor-sheet.html">actor.sheet: Inspetor de revisão da ficha</a></li><li><a href="example-surface-token-sheet.html">token.sheet: Inspetor de token vinculado ou independente</a></li><li><a href="example-surface-item-directory.html">item.directory: Contagem de itens por tipo</a></li><li><a href="example-surface-item-sheet.html">item.sheet: Inspetor de dados do item</a></li><li><a href="example-surface-scene-directory.html">scene.directory: Estado de transmissão das cenas</a></li><li><a href="example-surface-scene-controls.html">scene.controls: Controle de informações da cena</a></li><li><a href="example-surface-scene-overlay.html">scene.overlay: Marcador do centro da cena</a></li><li><a href="example-surface-chat-log.html">chat.log: Estatísticas do chat visível</a></li><li><a href="example-surface-combat-tracker.html">combat.tracker: Resumo do turno atual</a></li><li><a href="example-surface-journal-sheet.html">journal.sheet: Estrutura do diário</a></li><li><a href="example-surface-preferences.html">preferences: Preferência pessoal persistente de densidade</a></li><li><a href="example-surface-table-interface.html">table.interface: Busca de documentos autorizados</a></li><li><a href="examples-search-kinds.html">Busca: os 7 kinds e o filtro vazio</a></li><li><a href="examples-actor-image-kinds.html">Imagens de ator: portrait e token</a></li><li><a href="examples-compendium-entry-kinds.html">Entradas de compêndio: os cinco kinds</a></li><li><a href="examples-compendium-pack-kinds.html">Packs de compêndio: 3 tipos instalados e 7 locais</a></li><li><a href="examples-blueprints.html">Exemplos de Blueprint para cada kind de objeto</a></li><li><a href="example-blueprint-door.html">Blueprint kind door: abrir, fechar e preservar a trava</a></li><li><a href="example-blueprint-lever.html">Blueprint kind lever: interruptor de dois estados e Empty Object</a></li><li><a href="example-blueprint-torch.html">Blueprint kind torch: girar o mecanismo e controlar a chama</a></li><li><a href="example-blueprint-region.html">Blueprint kind region: placa de pressão com primeiro/último ocupante</a></li><li><a href="example-blueprint-connections.html">Kinds de conexão: execution e data, um grafo completo</a></li><li><a href="example-blueprint-nodes.html" aria-current="page">Os 49 tipos de nó de Blueprint, com exemplos completos</a></li></ul></div><div class="kb-nav-group"><p>Referência do projeto</p><ul><li><a href="launcher.html">Launcher gráfico</a></li><li><a href="mcp.html">Assistente MCP e ComfyUI</a></li><li><a href="getting-started.html">Primeiros passos</a></li><li><a href="architecture.html">Arquitetura</a></li><li><a href="code-map.html">Mapa do código</a></li><li><a href="development.html">Desenvolvimento</a></li><li><a href="api.html">Referência da API pública</a></li><li><a href="modules.html">Sistemas e módulos</a></li><li><a href="frontend.html">Arquitetura do frontend</a></li><li><a href="testing.html">Testes</a></li><li><a href="configuration.html">Configuração</a></li><li><a href="deployment.html">Implantação</a></li><li><a href="windows-runner.html">Instalador e Runner no Windows</a></li><li><a href="linux-runner.html">Instalador e Runner no Linux</a></li><li><a href="macos-runner.html">Instalador e Runner no macOS</a></li><li><a href="map-builder.html">Referência do Map Builder</a></li><li><a href="universal-vtt.html">Importação e exportação Universal VTT</a></li><li><a href="user-guide.html">Referência dos fluxos da aplicação</a></li><li><a href="campaign-management.html">Gestão de campanha</a></li><li><a href="journals.html">Diários e vínculos de recursos</a></li><li><a href="clocks.html">Relógios de progresso</a></li><li><a href="clues.html">Pistas por etapas</a></li><li><a href="mindmaps.html">Mapas mentais</a></li><li><a href="pdf-system.html">PDF System</a></li><li><a href="upgrading.html">Atualização e recuperação</a></li><li><a href="ethical-module-porting.html">Portabilidade ética de módulos</a></li><li><a href="contributing.html">Contribuição</a></li><li><a href="licensing.html">Licenciamento</a></li></ul></div><div class="kb-nav-group"><p>Como usar a IA</p><ul><li><a href="ai-create-system.html">Como usar a IA para criar um sistema de RPG</a></li><li><a href="ai-create-module.html">Como usar a IA para criar um módulo de interface</a></li><li><a href="ai-server-integration.html">Como usar a IA para criar uma integração Python</a></li><li><a href="ai-map-blueprint.html">Como usar a IA para planejar um Objeto Inteligente</a></li><li><a href="ai-debug-bug.html">Como usar a IA para investigar um bug</a></li><li><a href="ai-write-tests.html">Como usar a IA para escrever testes úteis</a></li><li><a href="ai-translate-extension.html">Como usar a IA para traduzir uma extensão</a></li><li><a href="ai-contribute-core.html">Como usar a IA para contribuir com o core</a></li><li><a href="ai-mcp-map.html">Usar IA para editar um mapa pelo MCP</a></li></ul></div></nav></details></aside><main id="main-content" class="kb-main"><div class="kb-breadcrumb"><a href="../../pt-br.html">Início</a><span aria-hidden="true">/</span><a href="index.html">Docs para devs</a><span aria-hidden="true">/</span><span>Os 49 tipos de nó de Blueprint, com exemplos completos</span></div><article><header class="kb-article-header"><span class="kb-eyebrow">Exemplos por kind <span aria-hidden="true">/</span> 17 min de leitura</span><h1>Os 49 tipos de nó de Blueprint, com exemplos completos</h1><p class="kb-lead">Configuração concreta e grafo validado para download de cada NODE_TYPES, de event a cooldown.</p></header><div class="kb-prose"><h2 id="um-exemplo-para-cada-nodetype">Um exemplo para cada node.type</h2>
+<html lang="pt-BR" class="no-js"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Os 49 tipos de nó de Blueprint, com exemplos completos | Gravewright</title><meta name="description" content="Configuração concreta e grafo validado para download de cada NODE_TYPES, de event a cooldown."><meta name="theme-color" content="#0b0d10"><script>document.documentElement.classList.replace('no-js','js')</script><link rel="canonical" href="https://gravewright.com/docs/pt-BR/example-blueprint-nodes.html"><link rel="alternate" hreflang="en" href="https://gravewright.com/docs/en/example-blueprint-nodes.html"><link rel="alternate" hreflang="pt-BR" href="https://gravewright.com/docs/pt-BR/example-blueprint-nodes.html"><link rel="alternate" hreflang="x-default" href="https://gravewright.com/docs/en/example-blueprint-nodes.html"><meta property="og:type" content="article"><meta property="og:title" content="Os 49 tipos de nó de Blueprint, com exemplos completos | Gravewright"><meta property="og:description" content="Configuração concreta e grafo validado para download de cada NODE_TYPES, de event a cooldown."><meta property="og:url" content="https://gravewright.com/docs/pt-BR/example-blueprint-nodes.html"><meta property="og:image" content="https://gravewright.com/assets/images/gravewright-share-dragon.jpg"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="../../assets/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../styles.css?v=5f19ac139720"><link rel="stylesheet" href="../../knowledge.css?v=07b641639c8c"><script src="../../script.js?v=d98c03c67cd2" defer></script><script src="../../knowledge.js?v=929bf849c9f4" defer></script><script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Os 49 tipos de nó de Blueprint, com exemplos completos","description":"Configuração concreta e grafo validado para download de cada NODE_TYPES, de event a cooldown.","inLanguage":"pt-BR","url":"https://gravewright.com/docs/pt-BR/example-blueprint-nodes.html","isPartOf":{"@type":"WebSite","name":"Gravewright","url":"https://gravewright.com"}}</script></head>
+<body class="knowledge-page" data-copy-label="Copiar" data-copied-label="Copiado" data-selected-label="Selecionado" data-copied-message="Copiado para a área de transferência." data-selected-message="Texto selecionado. Use o teclado para copiar."><a class="skip-link" href="#main-content">Pular para o conteúdo</a><header class="site-header" data-header><div class="shell header-inner"><a class="brand" href="../../pt-br.html"><span class="brand-icon"><img src="../../assets/icon.svg" width="34" height="34" alt=""></span><span>Gravewright</span></a><button class="menu-toggle" type="button" aria-controls="main-nav" aria-expanded="false" data-menu-toggle><span></span><span></span><span class="sr-only">Menu</span></button><nav class="main-nav" id="main-nav" data-nav aria-label="Navegação principal"><a href="../../wiki/pt-BR/index.html">Wiki do produto</a><a href="index.html" aria-current="page">Docs para devs</a><a href="ai.html">Desenvolva com IA</a><a class="language-link" data-language href="../en/example-blueprint-nodes.html" lang="en" hreflang="en" aria-label="Idioma: português brasileiro. Mudar para inglês"><span aria-hidden="true">PT-BR / </span>EN</a><a href="https://github.com/Gravewright/gravewright" class="nav-button">GitHub ↗</a></nav></div></header>
+<div class="kb-shell"><aside class="kb-sidebar"><div class="kb-search" data-search data-index="../../knowledge-search.json" data-locale="pt" data-results-label="resultados" data-empty-label="Nenhum resultado. Tente outro termo ou navegue pelos assuntos abaixo." data-loading-label="Buscando…" data-error-label="A busca está indisponível. Use a navegação abaixo."><label for="knowledge-search">Buscar na wiki e na documentação</label><div class="kb-search-control"><span aria-hidden="true">⌕</span><input id="knowledge-search" type="search" placeholder="Tente “tokens”, “API” ou “IA”…" autocomplete="off" aria-controls="search-results"><button type="button" data-search-clear aria-label="Limpar busca" hidden>×</button></div><p class="kb-search-status" role="status" aria-live="polite"></p><ol id="search-results" class="kb-search-results" hidden></ol><noscript><p>Todos os guias abaixo funcionam sem JavaScript. A busca precisa de JavaScript.</p></noscript></div><details class="kb-topic-menu" open><summary>Explorar assuntos</summary><nav aria-label="Explorar assuntos"><a href="index.html" class="kb-all-topics">Todos os assuntos</a><details class="kb-nav-group"><summary>Tutoriais de implementação<span>29</span></summary><ul><li><a href="tutorial-index.html">Aprenda a criar módulos e sistemas</a></li><li><a href="tutorial-first-module.html">Criar, instalar e atualizar seu primeiro módulo</a></li><li><a href="tutorial-capability-map.html">Todas as capacidades de extensão e onde implementá-las</a></li><li><a href="tutorial-complete-system.html">Como criar um pacote de sistema original completo</a></li><li><a href="tutorial-journal-module.html">Como criar um módulo de diário</a></li><li><a href="tutorial-create-journal.html">Como criar um diário do zero por um módulo</a></li><li><a href="tutorial-sheet-module.html">Como criar um módulo que atua na ficha</a></li><li><a href="tutorial-system-sheet.html">Como criar e substituir uma ficha completa de sistema</a></li><li><a href="tutorial-compendium-module.html">Como criar um módulo de compêndio</a></li><li><a href="tutorial-system-compendiums.html">Como incluir compêndios em um sistema</a></li><li><a href="tutorial-maps.html">Como criar um módulo de ferramentas de cena</a></li><li><a href="tutorial-tokens.html">Como criar um módulo de ferramentas de token</a></li><li><a href="tutorial-combat.html">Como criar um módulo de ferramentas de combate</a></li><li><a href="tutorial-items.html">Como criar ferramentas de itens e inventário</a></li><li><a href="tutorial-cards.html">Como criar ferramentas de cartas e baralhos</a></li><li><a href="tutorial-audio.html">Como criar ferramentas de áudio e trilha da cena</a></li><li><a href="tutorial-chat-dice.html">Como criar ferramentas de chat, dados e prontidão</a></li><li><a href="tutorial-quests.html">Como criar automações de missões e ações de quadro</a></li><li><a href="tutorial-roll-tables.html">Como criar, sortear e restaurar tabelas de rolagem</a></li><li><a href="tutorial-journal-management.html">Como criar, organizar e compartilhar documentos de diário</a></li><li><a href="tutorial-actors.html">Criar um módulo de personagens e pastas</a></li><li><a href="tutorial-storage.html">Salvar configurações e preferências do módulo</a></li><li><a href="tutorial-assets.html">Enviar e usar arquivos de módulos e campanhas</a></li><li><a href="tutorial-localization-events.html">Traduzir um módulo e reagir a eventos</a></li><li><a href="tutorial-sdk-operations.html">Manter módulo que usa o SDK original host.call</a></li><li><a href="tutorial-customize-ui.html">Criar formulários Customize e janelas nativas do módulo</a></li><li><a href="tutorial-server-integration.html">Criar integração Django confiável e hooks de servidor</a></li><li><a href="tutorial-language-package.html">Como criar e ativar um pacote de idioma da instalação</a></li><li><a href="tutorial-publish-module.html">Como versionar, assinar e distribuir um módulo</a></li></ul></details><details class="kb-nav-group" open><summary>Exemplos por kind<span>29</span></summary><ul><li><a href="examples-index.html">Exemplos completos por kind</a></li><li><a href="example-package-browser.html">Módulo de navegador: resumo da campanha</a></li><li><a href="example-package-system.html">Pacote de sistema: ficha de personagem editável</a></li><li><a href="example-package-language.html">Pacote de idioma: catálogos em português e espanhol</a></li><li><a href="example-package-django.html">Pacote Django: endpoint exclusivo do proprietário</a></li><li><a href="example-surface-actor-directory.html">actor.directory: Contador de atores legíveis</a></li><li><a href="example-surface-actor-sheet.html">actor.sheet: Inspetor de revisão da ficha</a></li><li><a href="example-surface-token-sheet.html">token.sheet: Inspetor de token vinculado ou independente</a></li><li><a href="example-surface-item-directory.html">item.directory: Contagem de itens por tipo</a></li><li><a href="example-surface-item-sheet.html">item.sheet: Inspetor de dados do item</a></li><li><a href="example-surface-scene-directory.html">scene.directory: Estado de transmissão das cenas</a></li><li><a href="example-surface-scene-controls.html">scene.controls: Controle de informações da cena</a></li><li><a href="example-surface-scene-overlay.html">scene.overlay: Marcador do centro da cena</a></li><li><a href="example-surface-chat-log.html">chat.log: Estatísticas do chat visível</a></li><li><a href="example-surface-combat-tracker.html">combat.tracker: Resumo do turno atual</a></li><li><a href="example-surface-journal-sheet.html">journal.sheet: Estrutura do diário</a></li><li><a href="example-surface-preferences.html">preferences: Preferência pessoal persistente de densidade</a></li><li><a href="example-surface-table-interface.html">table.interface: Busca de documentos autorizados</a></li><li><a href="examples-search-kinds.html">Busca: os 7 kinds e o filtro vazio</a></li><li><a href="examples-actor-image-kinds.html">Imagens de ator: portrait e token</a></li><li><a href="examples-compendium-entry-kinds.html">Entradas de compêndio: os cinco kinds</a></li><li><a href="examples-compendium-pack-kinds.html">Packs de compêndio: 3 tipos instalados e 7 locais</a></li><li><a href="examples-blueprints.html">Exemplos de Blueprint para cada kind de objeto</a></li><li><a href="example-blueprint-door.html">Blueprint kind door: abrir, fechar e preservar a trava</a></li><li><a href="example-blueprint-lever.html">Blueprint kind lever: interruptor de dois estados e Empty Object</a></li><li><a href="example-blueprint-torch.html">Blueprint kind torch: girar o mecanismo e controlar a chama</a></li><li><a href="example-blueprint-region.html">Blueprint kind region: placa de pressão com primeiro/último ocupante</a></li><li><a href="example-blueprint-connections.html">Kinds de conexão: execution e data, um grafo completo</a></li><li><a href="example-blueprint-nodes.html" aria-current="page">Os 49 tipos de nó de Blueprint, com exemplos completos</a></li></ul></details><details class="kb-nav-group"><summary>Referência do projeto<span>28</span></summary><ul><li><a href="launcher.html">Launcher gráfico</a></li><li><a href="mcp.html">Assistente MCP e ComfyUI</a></li><li><a href="getting-started.html">Primeiros passos</a></li><li><a href="architecture.html">Arquitetura</a></li><li><a href="code-map.html">Mapa do código</a></li><li><a href="development.html">Desenvolvimento</a></li><li><a href="api.html">Referência da API pública</a></li><li><a href="modules.html">Sistemas e módulos</a></li><li><a href="frontend.html">Arquitetura do frontend</a></li><li><a href="testing.html">Testes</a></li><li><a href="configuration.html">Configuração</a></li><li><a href="deployment.html">Implantação</a></li><li><a href="windows-runner.html">Instalador e Runner no Windows</a></li><li><a href="linux-runner.html">Instalador e Runner no Linux</a></li><li><a href="macos-runner.html">Instalador e Runner no macOS</a></li><li><a href="map-builder.html">Referência do Map Builder</a></li><li><a href="universal-vtt.html">Importação e exportação Universal VTT</a></li><li><a href="user-guide.html">Referência dos fluxos da aplicação</a></li><li><a href="campaign-management.html">Gestão de campanha</a></li><li><a href="journals.html">Diários e vínculos de recursos</a></li><li><a href="clocks.html">Relógios de progresso</a></li><li><a href="clues.html">Pistas por etapas</a></li><li><a href="mindmaps.html">Mapas mentais</a></li><li><a href="pdf-system.html">PDF System</a></li><li><a href="upgrading.html">Atualização e recuperação</a></li><li><a href="ethical-module-porting.html">Portabilidade ética de módulos</a></li><li><a href="contributing.html">Contribuição</a></li><li><a href="licensing.html">Licenciamento</a></li></ul></details><details class="kb-nav-group"><summary>Como usar a IA<span>9</span></summary><ul><li><a href="ai-create-system.html">Como usar a IA para criar um sistema de RPG</a></li><li><a href="ai-create-module.html">Como usar a IA para criar um módulo de interface</a></li><li><a href="ai-server-integration.html">Como usar a IA para criar uma integração Python</a></li><li><a href="ai-map-blueprint.html">Como usar a IA para planejar um Objeto Inteligente</a></li><li><a href="ai-debug-bug.html">Como usar a IA para investigar um bug</a></li><li><a href="ai-write-tests.html">Como usar a IA para escrever testes úteis</a></li><li><a href="ai-translate-extension.html">Como usar a IA para traduzir uma extensão</a></li><li><a href="ai-contribute-core.html">Como usar a IA para contribuir com o core</a></li><li><a href="ai-mcp-map.html">Usar IA para editar um mapa pelo MCP</a></li></ul></details></nav></details></aside><main id="main-content" class="kb-main"><nav class="kb-breadcrumb" aria-label="Caminho da página"><a href="../../pt-br.html">Início</a><span aria-hidden="true">/</span><a href="index.html">Docs para devs</a><span aria-hidden="true">/</span><span>Os 49 tipos de nó de Blueprint, com exemplos completos</span></nav><article><header class="kb-article-header"><span class="kb-eyebrow">Exemplos por kind <span aria-hidden="true">/</span> 17 min de leitura</span><h1>Os 49 tipos de nó de Blueprint, com exemplos completos</h1><p class="kb-lead">Configuração concreta e grafo validado para download de cada NODE_TYPES, de event a cooldown.</p></header><details class="kb-mobile-toc"><summary>Nesta página</summary><nav aria-label="Nesta página"><ul><li><a href="#um-exemplo-para-cada-nodetype">Um exemplo para cada node.type</a></li><li><a href="#como-usar-e-conferir-os-exemplos">Como usar e conferir os exemplos</a></li><li><a href="#execute-a-fixture-em-uma-instalacao-de-desenvolvimento">Execute a fixture em uma instalação de desenvolvimento</a></li><li><a href="#configuracao-central-de-cada-exemplo">Configuração central de cada exemplo</a></li><li><a href="#teste-como-gm-e-jogador">Teste como GM e jogador</a></li><li><a href="#como-usar-a-ia-para-adaptar-qualquer-no">Como usar a IA para adaptar qualquer nó</a></li><li><a href="#controlar-shader-no-host-033">Controlar shader no host 0.3.3</a></li></ul></nav></details><div class="kb-prose"><h2 id="um-exemplo-para-cada-nodetype">Um exemplo para cada node.type</h2>
 <p>Os 49 tipos abaixo vêm de NODE_TYPES na revisão documentada. Cada link fornece um documento Blueprint v2 completo e validado, com caminho que alcança o nó apresentado. O trecho exibido é o nó central; o download inclui evento, conexões e consumidores necessários.</p>
 <p>Estes JSONs descrevem o <strong>subdocumento Blueprint v2</strong> armazenado pelo host. São fixtures para desenvolvimento: não são módulo instalável, projeto completo do Builder ou arquivo de campanha. Recrie os nós no editor ou use os arquivos em testes isolados de contribuição ao host. Este guia não presume um botão de importar JSON no editor de Objetos Inteligentes.</p>
 <p>Baixe o <a href="../../assets/examples/blueprints/examples.zip">pacote completo de exemplos</a> ou <a href="../../assets/examples/blueprints/check-examples.py">o validador</a>. Todos os exemplos usam dados sintéticos originais. O avaliador Python interno serve ao desenvolvimento do código-fonte; módulos de navegador devem usar o SDK público.</p>
@@ -10,13 +10,13 @@
 <p>No editor, crie o tipo de objeto compatível e os nós do grafo baixado; vincule recursos pelos seletores reais. IDs dos arquivos são sintéticos. O validador testa a forma e o avaliador prevê ações, mas não resolve permissão, existência de recurso ou compatibilidade do alvo. O grafo setRegion pertence a uma região; setAppearance usa uma referência explícita a uma superfície dinâmica. Selecione alvos reais antes de executar na mesa. Não interprete uma ação prevista como prova de aplicação no servidor.</p>
 <h2 id="execute-a-fixture-em-uma-instalacao-de-desenvolvimento">Execute a fixture em uma instalação de desenvolvimento</h2>
 <p>Extraia o pacote de exemplos em <code>data/blueprint-examples</code>, dentro de um checkout descartável da versão documentada. Na raiz do checkout, execute:</p>
-<div class="code-block"><div class="code-toolbar"><span>sh</span><button type="button" data-copy="code-1">Copiar</button></div><pre><code data-code="code-1" class="language-sh">uv run --locked python data/blueprint-examples/check-examples.py --host .</code></pre></div>
+<div class="code-block"><div class="code-toolbar"><span>sh</span><button type="button" data-copy="code-1">Copiar</button></div><pre tabindex="0"><code data-code="code-1" class="language-sh">uv run --locked python data/blueprint-examples/check-examples.py --host .</code></pre></div>
 <p>O verificador configura banco em memória, bloqueia consultas ao banco e chama as funções reais <code>clean_blueprint</code> e <code>evaluate_graph</code>. Ele valida os quatro tipos de objeto, os dois tipos de conexão e os 49 tipos de nó, incluindo requestRoll e setQuestStatus. Confere as duas visibilidades de rolagem, os seis status de missão e a continuação da execução sem rolar dados nem alterar diários. Isso verifica o formato e as ações previstas. Use também <strong>Test behavior</strong> para conferir alvos reais, autorização e a cadeia completa no servidor.</p>
 <p>requestRoll valida expressão de dados, rótulo, visibilidade (public ou gm) e público, mas apenas prevê um pedido. Destinatários elegíveis escolhem rolar na janela nativa; streamers não recebem pedidos. setQuestStatus vincula missão existente da campanha e aceita draft, available, active, completed, failed ou archived. A execução real usa autoridade de GM ativo pelo serviço de diários; jogadores não ganham permissão geral de editar diários. O UUID sintético de resources.quest não comprova que a missão pertence à campanha. Delay é retomado pelo verificador usando a continuação real. Counter é avaliado duas vezes com a memória preservada. Interact, Emit event e Timer são pedidos de execução posterior: o avaliador local não executa grafos receptores. Teleport exige token disparador real; contexto inventado no navegador não autoriza movimento.</p>
 <h2 id="configuracao-central-de-cada-exemplo">Configuração central de cada exemplo</h2>
 <h3 id="event">event</h3>
 <p>Inicia o grafo interact e solicita state:open.</p>
-<div class="code-block"><div class="code-toolbar"><span>json</span><button type="button" data-copy="code-2">Copiar</button></div><pre><code data-code="code-2" class="language-json">{
+<div class="code-block"><div class="code-toolbar"><span>json</span><button type="button" data-copy="code-2">Copiar</button></div><pre tabindex="0"><code data-code="code-2" class="language-json">{
   &quot;id&quot;: &quot;start&quot;,
   &quot;type&quot;: &quot;event&quot;,
   &quot;x&quot;: 40,
@@ -26,7 +26,7 @@
 <p><a href="../../assets/examples/blueprints/nodes/event.json">Baixar Blueprint completo de event</a></p>
 <h3 id="light">light</h3>
 <p>Habilita uma luz nativa por targetId; exige iluminação dinâmica disponível.</p>
-<div class="code-block"><div class="code-toolbar"><span>json</span><button type="button" data-copy="code-3">Copiar</button></div><pre><code data-code="code-3" class="language-json">{
+<div class="code-block"><div class="code-toolbar"><span>json</span><button type="button" data-copy="code-3">Copiar</button></div><pre tabindex="0"><code data-code="code-3" class="language-json">{
   &quot;id&quot;: &quot;sample&quot;,
   &quot;type&quot;: &quot;light&quot;,
   &quot;x&quot;: 300,
@@ -37,7 +37,7 @@
 <p><a href="../../assets/examples/blueprints/nodes/light.json">Baixar Blueprint completo de light</a></p>
 <h3 id="sound">sound</h3>
 <p>Toca o som da campanha com volume 0.5.</p>
-<div class="code-block"><div class="code-toolbar"><span>json</span><button type="button" data-copy="code-4">Copiar</button></div><pre><code data-code="code-4" class="language-json">{
+<div class="code-block"><div class="code-toolbar"><span>json</span><button type="button" data-copy="code-4">Copiar</button></div><pre tabindex="0"><code data-code="code-4" class="language-json">{
   &quot;id&quot;: &quot;sample&quot;,
   &quot;type&quot;: &quot;sound&quot;,
   &quot;x&quot;: 300,
@@ -48,7 +48,7 @@
 <p><a href="../../assets/examples/blueprints/nodes/sound.json">Baixar Blueprint completo de sound</a></p>
 <h3 id="state">state</h3>
 <p>Muda a porta para open, sem emitir outro evento.</p>
-<div class="code-block"><div class="code-toolbar"><span>json</span><button type="button" data-copy="code-5">Copiar</button></div><pre><code data-code="code-5" class="language-json">{
+<div class="code-block"><div class="code-toolbar"><span>json</span><button type="button" data-copy="code-5">Copiar</button></div><pre tabindex="0"><code data-code="code-5" class="language-json">{
   &quot;id&quot;: &quot;sample&quot;,
   &quot;type&quot;: &quot;state&quot;,
   &quot;x&quot;: 300,
@@ -58,7 +58,7 @@
 <p><a href="../../assets/examples/blueprints/nodes/state.json">Baixar Blueprint completo de state</a></p>
 <h3 id="interact">interact</h3>
 <p>Solicita interação da porta referenciada; o servidor executa a cadeia enfileirada e aplica limites.</p>
-<div class="code-block"><div class="code-toolbar"><span>json</span><button type="button" data-copy="code-6">Copiar</button></div><pre><code data-code="code-6" class="language-json">{
+<div class="code-block"><div class="code-toolbar"><span>json</span><button type="button" data-copy="code-6">Copiar</button></div><pre tabindex="0"><code data-code="code-6" class="language-json">{
   &quot;id&quot;: &quot;sample&quot;,
   &quot;type&quot;: &quot;interact&quot;,
   &quot;x&quot;: 300,
@@ -67,7 +67,7 @@
 <p><a href="../../assets/examples/blueprints/nodes/interact.json">Baixar Blueprint completo de interact</a></p>
 <h3 id="condition">condition</h3>
 <p>Compara closed e escolhe true → open. Test conectado substitui a comparação padrão.</p>
-<div class="code-block"><div class="code-toolbar"><span>json</span><button type="button" data-copy="code-7">Copiar</button></div><pre><code data-code="code-7" class="language-json">{
+<div class="code-block"><div class="code-toolbar"><span>json</span><button type="button" data-copy="code-7">Copiar</button></div><pre tabindex="0"><code data-code="code-7" class="language-json">{
   &quot;id&quot;: &quot;sample&quot;,
   &quot;type&quot;: &quot;condition&quot;,
   &quot;x&quot;: 300,
@@ -77,7 +77,7 @@
 <p><a href="../../assets/examples/blueprints/nodes/condition.json">Baixar Blueprint completo de condition</a></p>
 <h3 id="sequence">sequence</h3>
 <p>Executa then1 → open; use then2–then4 para ações seguintes ordenadas.</p>
-<div class="code-block"><div class="code-toolbar"><span>json</span><button type="button" data-copy="code-8">Copiar</button></div><pre><code data-code="code-8" class="language-json">{
+<div class="code-block"><div class="code-toolbar"><span>json</span><button type="button" data-copy="code-8">Copiar</button></div><pre tabindex="0"><code data-code="code-8" class="language-json">{
   &quot;id&quot;: &quot;sample&quot;,
   &quot;type&quot;: &quot;sequence&quot;,
   &quot;x&quot;: 300,
@@ -86,7 +86,7 @@
 <p><a href="../../assets/examples/blueprints/nodes/sequence.json">Baixar Blueprint completo de sequence</a></p>
 <h3 id="sprite">sprite</h3>
 <p>Usa imagem da campanha em Target porta/imagem compatível, preservando a caixa.</p>
-<div class="code-block"><div class="code-toolbar"><span>json</span><button type="button" data-copy="code-9">Copiar</button></div><pre><code data-code="code-9" class="language-json">{
+<div class="code-block"><div class="code-toolbar"><span>json</span><button type="button" data-copy="code-9">Copiar</button></div><pre tabindex="0"><code data-code="code-9" class="language-json">{
   &quot;id&quot;: &quot;sample&quot;,
   &quot;type&quot;: &quot;sprite&quot;,
   &quot;x&quot;: 300,
@@ -97,7 +97,7 @@
 <p><a href="../../assets/examples/blueprints/nodes/sprite.json">Baixar Blueprint completo de sprite</a></p>
 <h3 id="property">property</h3>
 <p>Lê estado inicial → compara closed → condição → open.</p>
-<div class="code-block"><div class="code-toolbar"><span>json</span><button type="button" data-copy="code-10">Copiar</button></div><pre><code data-code="code-10" class="language-json">{
+<div class="code-block"><div class="code-toolbar"><span>json</span><button type="button" data-copy="code-10">Copiar</button></div><pre tabindex="0"><code data-code="code-10" class="language-json">{
   &quot;id&quot;: &quot;sample&quot;,
   &quot;type&quot;: &quot;property&quot;,
   &quot;x&quot;: 300,
@@ -107,7 +107,7 @@
 <p><a href="../../assets/examples/blueprints/nodes/property.json">Baixar Blueprint completo de property</a></p>
 <h3 id="compare">compare</h3>
 <p>Retorna se o estado é closed; resultado booleano alimenta condition.test.</p>
-<div class="code-block"><div class="code-toolbar"><span>json</span><button type="button" data-copy="code-11">Copiar</button></div><pre><code data-code="code-11" class="language-json">{
+<div class="code-block"><div class="code-toolbar"><span>json</span><button type="button" data-copy="code-11">Copiar</button></div><pre tabindex="0"><code data-code="code-11" class="language-json">{
   &quot;id&quot;: &quot;sample&quot;,
   &quot;type&quot;: &quot;compare&quot;,
   &quot;x&quot;: 300,
@@ -117,7 +117,7 @@
 <p><a href="../../assets/examples/blueprints/nodes/compare.json">Baixar Blueprint completo de compare</a></p>
 <h3 id="reference">reference</h3>
 <p>Envia UUID de elemento pela saída door à entrada target de state.</p>
-<div class="code-block"><div class="code-toolbar"><span>json</span><button type="button" data-copy="code-12">Copiar</button></div><pre><code data-code="code-12" class="language-json">{
+<div class="code-block"><div class="code-toolbar"><span>json</span><button type="button" data-copy="code-12">Copiar</button></div><pre tabindex="0"><code data-code="code-12" class="language-json">{
   &quot;id&quot;: &quot;sample&quot;,
   &quot;type&quot;: &quot;reference&quot;,
   &quot;x&quot;: 300,
@@ -127,7 +127,7 @@
 <p><a href="../../assets/examples/blueprints/nodes/reference.json">Baixar Blueprint completo de reference</a></p>
 <h3 id="reveal">reveal</h3>
 <p>Revela porta secreta; use uma porta compatível como alvo.</p>
-<div class="code-block"><div class="code-toolbar"><span>json</span><button type="button" data-copy="code-13">Copiar</button></div><pre><code data-code="code-13" class="language-json">{
+<div class="code-block"><div class="code-toolbar"><span>json</span><button type="button" data-copy="code-13">Copiar</button></div><pre tabindex="0"><code data-code="code-13" class="language-json">{
   &quot;id&quot;: &quot;sample&quot;,
   &quot;type&quot;: &quot;reveal&quot;,
   &quot;x&quot;: 300,
@@ -136,7 +136,7 @@
 <p><a href="../../assets/examples/blueprints/nodes/reveal.json">Baixar Blueprint completo de reveal</a></p>
 <h3 id="barrier">barrier</h3>
 <p>Libera movimento por uma porta sem mudar os demais canais de barreira.</p>
-<div class="code-block"><div class="code-toolbar"><span>json</span><button type="button" data-copy="code-14">Copiar</button></div><pre><code data-code="code-14" class="language-json">{
+<div class="code-block"><div class="code-toolbar"><span>json</span><button type="button" data-copy="code-14">Copiar</button></div><pre tabindex="0"><code data-code="code-14" class="language-json">{
   &quot;id&quot;: &quot;sample&quot;,
   &quot;type&quot;: &quot;barrier&quot;,
   &quot;x&quot;: 300,
@@ -147,7 +147,7 @@
 <p><a href="../../assets/examples/blueprints/nodes/barrier.json">Baixar Blueprint completo de barrier</a></p>
 <h3 id="soundcontrol">soundControl</h3>
 <p>Para a faixa selecionada; use volume para ajustar seu volume explicitamente.</p>
-<div class="code-block"><div class="code-toolbar"><span>json</span><button type="button" data-copy="code-15">Copiar</button></div><pre><code data-code="code-15" class="language-json">{
+<div class="code-block"><div class="code-toolbar"><span>json</span><button type="button" data-copy="code-15">Copiar</button></div><pre tabindex="0"><code data-code="code-15" class="language-json">{
   &quot;id&quot;: &quot;sample&quot;,
   &quot;type&quot;: &quot;soundControl&quot;,
   &quot;x&quot;: 300,
@@ -159,7 +159,7 @@
 <p><a href="../../assets/examples/blueprints/nodes/soundControl.json">Baixar Blueprint completo de soundControl</a></p>
 <h3 id="flame">flame</h3>
 <p>Acende componentes habilitados da tocha composta, preservando o mecanismo.</p>
-<div class="code-block"><div class="code-toolbar"><span>json</span><button type="button" data-copy="code-16">Copiar</button></div><pre><code data-code="code-16" class="language-json">{
+<div class="code-block"><div class="code-toolbar"><span>json</span><button type="button" data-copy="code-16">Copiar</button></div><pre tabindex="0"><code data-code="code-16" class="language-json">{
   &quot;id&quot;: &quot;sample&quot;,
   &quot;type&quot;: &quot;flame&quot;,
   &quot;x&quot;: 300,
@@ -169,7 +169,7 @@
 <p><a href="../../assets/examples/blueprints/nodes/flame.json">Baixar Blueprint completo de flame</a></p>
 <h3 id="all">all</h3>
 <p>Exige duas comparações closed verdadeiras; menos de duas entradas retorna false.</p>
-<div class="code-block"><div class="code-toolbar"><span>json</span><button type="button" data-copy="code-17">Copiar</button></div><pre><code data-code="code-17" class="language-json">{
+<div class="code-block"><div class="code-toolbar"><span>json</span><button type="button" data-copy="code-17">Copiar</button></div><pre tabindex="0"><code data-code="code-17" class="language-json">{
   &quot;id&quot;: &quot;sample&quot;,
   &quot;type&quot;: &quot;all&quot;,
   &quot;x&quot;: 300,
@@ -178,7 +178,7 @@
 <p><a href="../../assets/examples/blueprints/nodes/all.json">Baixar Blueprint completo de all</a></p>
 <h3 id="any">any</h3>
 <p>Aceita qualquer uma das duas comparações closed; exige pelo menos duas entradas.</p>
-<div class="code-block"><div class="code-toolbar"><span>json</span><button type="button" data-copy="code-18">Copiar</button></div><pre><code data-code="code-18" class="language-json">{
+<div class="code-block"><div class="code-toolbar"><span>json</span><button type="button" data-copy="code-18">Copiar</button></div><pre tabindex="0"><code data-code="code-18" class="language-json">{
   &quot;id&quot;: &quot;sample&quot;,
   &quot;type&quot;: &quot;any&quot;,
   &quot;x&quot;: 300,
@@ -187,7 +187,7 @@
 <p><a href="../../assets/examples/blueprints/nodes/any.json">Baixar Blueprint completo de any</a></p>
 <h3 id="getvariable">getVariable</h3>
 <p>Lê variável booleana ready do elemento, padrão true → condição → open.</p>
-<div class="code-block"><div class="code-toolbar"><span>json</span><button type="button" data-copy="code-19">Copiar</button></div><pre><code data-code="code-19" class="language-json">{
+<div class="code-block"><div class="code-toolbar"><span>json</span><button type="button" data-copy="code-19">Copiar</button></div><pre tabindex="0"><code data-code="code-19" class="language-json">{
   &quot;id&quot;: &quot;sample&quot;,
   &quot;type&quot;: &quot;getVariable&quot;,
   &quot;x&quot;: 300,
@@ -200,7 +200,7 @@
 <p><a href="../../assets/examples/blueprints/nodes/getVariable.json">Baixar Blueprint completo de getVariable</a></p>
 <h3 id="setvariable">setVariable</h3>
 <p>Grava ready=true booleano no escopo element.</p>
-<div class="code-block"><div class="code-toolbar"><span>json</span><button type="button" data-copy="code-20">Copiar</button></div><pre><code data-code="code-20" class="language-json">{
+<div class="code-block"><div class="code-toolbar"><span>json</span><button type="button" data-copy="code-20">Copiar</button></div><pre tabindex="0"><code data-code="code-20" class="language-json">{
   &quot;id&quot;: &quot;sample&quot;,
   &quot;type&quot;: &quot;setVariable&quot;,
   &quot;x&quot;: 300,
@@ -213,7 +213,7 @@
 <p><a href="../../assets/examples/blueprints/nodes/setVariable.json">Baixar Blueprint completo de setVariable</a></p>
 <h3 id="comparevalue">compareValue</h3>
 <p>Compara valor booleano a false; Value booleano desconectado usa false.</p>
-<div class="code-block"><div class="code-toolbar"><span>json</span><button type="button" data-copy="code-21">Copiar</button></div><pre><code data-code="code-21" class="language-json">{
+<div class="code-block"><div class="code-toolbar"><span>json</span><button type="button" data-copy="code-21">Copiar</button></div><pre tabindex="0"><code data-code="code-21" class="language-json">{
   &quot;id&quot;: &quot;sample&quot;,
   &quot;type&quot;: &quot;compareValue&quot;,
   &quot;x&quot;: 300,
@@ -225,7 +225,7 @@
 <p><a href="../../assets/examples/blueprints/nodes/compareValue.json">Baixar Blueprint completo de compareValue</a></p>
 <h3 id="emitevent">emitEvent</h3>
 <p>Enfileira signal:ready em Self; o receptor incluído solicita state:open.</p>
-<div class="code-block"><div class="code-toolbar"><span>json</span><button type="button" data-copy="code-22">Copiar</button></div><pre><code data-code="code-22" class="language-json">{
+<div class="code-block"><div class="code-toolbar"><span>json</span><button type="button" data-copy="code-22">Copiar</button></div><pre tabindex="0"><code data-code="code-22" class="language-json">{
   &quot;id&quot;: &quot;sample&quot;,
   &quot;type&quot;: &quot;emitEvent&quot;,
   &quot;x&quot;: 300,
@@ -236,7 +236,7 @@
 <p><a href="../../assets/examples/blueprints/nodes/emitEvent.json">Baixar Blueprint completo de emitEvent</a></p>
 <h3 id="delay">delay</h3>
 <p>Espera 3 segundos antes de open; avaliador fornece continuação e servidor agenda.</p>
-<div class="code-block"><div class="code-toolbar"><span>json</span><button type="button" data-copy="code-23">Copiar</button></div><pre><code data-code="code-23" class="language-json">{
+<div class="code-block"><div class="code-toolbar"><span>json</span><button type="button" data-copy="code-23">Copiar</button></div><pre tabindex="0"><code data-code="code-23" class="language-json">{
   &quot;id&quot;: &quot;sample&quot;,
   &quot;type&quot;: &quot;delay&quot;,
   &quot;x&quot;: 300,
@@ -246,7 +246,7 @@
 <p><a href="../../assets/examples/blueprints/nodes/delay.json">Baixar Blueprint completo de delay</a></p>
 <h3 id="timer">timer</h3>
 <p>Inicia timer de 3 segundos cujo vencimento emite signal:ready.</p>
-<div class="code-block"><div class="code-toolbar"><span>json</span><button type="button" data-copy="code-24">Copiar</button></div><pre><code data-code="code-24" class="language-json">{
+<div class="code-block"><div class="code-toolbar"><span>json</span><button type="button" data-copy="code-24">Copiar</button></div><pre tabindex="0"><code data-code="code-24" class="language-json">{
   &quot;id&quot;: &quot;sample&quot;,
   &quot;type&quot;: &quot;timer&quot;,
   &quot;x&quot;: 300,
@@ -258,7 +258,7 @@
 <p><a href="../../assets/examples/blueprints/nodes/timer.json">Baixar Blueprint completo de timer</a></p>
 <h3 id="switch">switch</h3>
 <p>Compara texto open ao case1 → open; valores sem correspondência usam default.</p>
-<div class="code-block"><div class="code-toolbar"><span>json</span><button type="button" data-copy="code-25">Copiar</button></div><pre><code data-code="code-25" class="language-json">{
+<div class="code-block"><div class="code-toolbar"><span>json</span><button type="button" data-copy="code-25">Copiar</button></div><pre tabindex="0"><code data-code="code-25" class="language-json">{
   &quot;id&quot;: &quot;sample&quot;,
   &quot;type&quot;: &quot;switch&quot;,
   &quot;x&quot;: 300,
@@ -275,7 +275,7 @@
 <p><a href="../../assets/examples/blueprints/nodes/switch.json">Baixar Blueprint completo de switch</a></p>
 <h3 id="random">random</h3>
 <p>Escolhe entre dois ramos de peso igual; avaliador determinístico usa branch1 por padrão.</p>
-<div class="code-block"><div class="code-toolbar"><span>json</span><button type="button" data-copy="code-26">Copiar</button></div><pre><code data-code="code-26" class="language-json">{
+<div class="code-block"><div class="code-toolbar"><span>json</span><button type="button" data-copy="code-26">Copiar</button></div><pre tabindex="0"><code data-code="code-26" class="language-json">{
   &quot;id&quot;: &quot;sample&quot;,
   &quot;type&quot;: &quot;random&quot;,
   &quot;x&quot;: 300,
@@ -288,7 +288,7 @@
 <p><a href="../../assets/examples/blueprints/nodes/random.json">Baixar Blueprint completo de random</a></p>
 <h3 id="elementgroup">elementGroup</h3>
 <p>Envia dois UUIDs ordenados à entrada target de state; runtime resolve cada membro.</p>
-<div class="code-block"><div class="code-toolbar"><span>json</span><button type="button" data-copy="code-27">Copiar</button></div><pre><code data-code="code-27" class="language-json">{
+<div class="code-block"><div class="code-toolbar"><span>json</span><button type="button" data-copy="code-27">Copiar</button></div><pre tabindex="0"><code data-code="code-27" class="language-json">{
   &quot;id&quot;: &quot;sample&quot;,
   &quot;type&quot;: &quot;elementGroup&quot;,
   &quot;x&quot;: 300,
@@ -303,7 +303,7 @@
 <p><a href="../../assets/examples/blueprints/nodes/elementGroup.json">Baixar Blueprint completo de elementGroup</a></p>
 <h3 id="lightreference">lightReference</h3>
 <p>Vincula luz nativa por light → light.target.</p>
-<div class="code-block"><div class="code-toolbar"><span>json</span><button type="button" data-copy="code-28">Copiar</button></div><pre><code data-code="code-28" class="language-json">{
+<div class="code-block"><div class="code-toolbar"><span>json</span><button type="button" data-copy="code-28">Copiar</button></div><pre tabindex="0"><code data-code="code-28" class="language-json">{
   &quot;id&quot;: &quot;sample&quot;,
   &quot;type&quot;: &quot;lightReference&quot;,
   &quot;x&quot;: 300,
@@ -313,7 +313,7 @@
 <p><a href="../../assets/examples/blueprints/nodes/lightReference.json">Baixar Blueprint completo de lightReference</a></p>
 <h3 id="soundreference">soundReference</h3>
 <p>Vincula som por sound → sound.target.</p>
-<div class="code-block"><div class="code-toolbar"><span>json</span><button type="button" data-copy="code-29">Copiar</button></div><pre><code data-code="code-29" class="language-json">{
+<div class="code-block"><div class="code-toolbar"><span>json</span><button type="button" data-copy="code-29">Copiar</button></div><pre tabindex="0"><code data-code="code-29" class="language-json">{
   &quot;id&quot;: &quot;sample&quot;,
   &quot;type&quot;: &quot;soundReference&quot;,
   &quot;x&quot;: 300,
@@ -323,7 +323,7 @@
 <p><a href="../../assets/examples/blueprints/nodes/soundReference.json">Baixar Blueprint completo de soundReference</a></p>
 <h3 id="eventcontext">eventContext</h3>
 <p>Lê contagem confiável → comparação numérica com 1 → condição → open.</p>
-<div class="code-block"><div class="code-toolbar"><span>json</span><button type="button" data-copy="code-30">Copiar</button></div><pre><code data-code="code-30" class="language-json">{
+<div class="code-block"><div class="code-toolbar"><span>json</span><button type="button" data-copy="code-30">Copiar</button></div><pre tabindex="0"><code data-code="code-30" class="language-json">{
   &quot;id&quot;: &quot;sample&quot;,
   &quot;type&quot;: &quot;eventContext&quot;,
   &quot;x&quot;: 300,
@@ -333,7 +333,7 @@
 <p><a href="../../assets/examples/blueprints/nodes/eventContext.json">Baixar Blueprint completo de eventContext</a></p>
 <h3 id="move">move</h3>
 <p>Move elemento compatível uma célula em x; dx/dy usam células.</p>
-<div class="code-block"><div class="code-toolbar"><span>json</span><button type="button" data-copy="code-31">Copiar</button></div><pre><code data-code="code-31" class="language-json">{
+<div class="code-block"><div class="code-toolbar"><span>json</span><button type="button" data-copy="code-31">Copiar</button></div><pre tabindex="0"><code data-code="code-31" class="language-json">{
   &quot;id&quot;: &quot;sample&quot;,
   &quot;type&quot;: &quot;move&quot;,
   &quot;x&quot;: 300,
@@ -344,7 +344,7 @@
 <p><a href="../../assets/examples/blueprints/nodes/move.json">Baixar Blueprint completo de move</a></p>
 <h3 id="rotate">rotate</h3>
 <p>Gira elemento compatível 90 graus; regiões exigem múltiplos de 90.</p>
-<div class="code-block"><div class="code-toolbar"><span>json</span><button type="button" data-copy="code-32">Copiar</button></div><pre><code data-code="code-32" class="language-json">{
+<div class="code-block"><div class="code-toolbar"><span>json</span><button type="button" data-copy="code-32">Copiar</button></div><pre tabindex="0"><code data-code="code-32" class="language-json">{
   &quot;id&quot;: &quot;sample&quot;,
   &quot;type&quot;: &quot;rotate&quot;,
   &quot;x&quot;: 300,
@@ -354,7 +354,7 @@
 <p><a href="../../assets/examples/blueprints/nodes/rotate.json">Baixar Blueprint completo de rotate</a></p>
 <h3 id="setinteraction">setInteraction</h3>
 <p>Habilita interação direta de jogador em porta ou mecanismo compatível.</p>
-<div class="code-block"><div class="code-toolbar"><span>json</span><button type="button" data-copy="code-33">Copiar</button></div><pre><code data-code="code-33" class="language-json">{
+<div class="code-block"><div class="code-toolbar"><span>json</span><button type="button" data-copy="code-33">Copiar</button></div><pre tabindex="0"><code data-code="code-33" class="language-json">{
   &quot;id&quot;: &quot;sample&quot;,
   &quot;type&quot;: &quot;setInteraction&quot;,
   &quot;x&quot;: 300,
@@ -364,7 +364,7 @@
 <p><a href="../../assets/examples/blueprints/nodes/setInteraction.json">Baixar Blueprint completo de setInteraction</a></p>
 <h3 id="setregion">setRegion</h3>
 <p>Habilita presença na região proprietária; Target porta é incompatível.</p>
-<div class="code-block"><div class="code-toolbar"><span>json</span><button type="button" data-copy="code-34">Copiar</button></div><pre><code data-code="code-34" class="language-json">{
+<div class="code-block"><div class="code-toolbar"><span>json</span><button type="button" data-copy="code-34">Copiar</button></div><pre tabindex="0"><code data-code="code-34" class="language-json">{
   &quot;id&quot;: &quot;sample&quot;,
   &quot;type&quot;: &quot;setRegion&quot;,
   &quot;x&quot;: 300,
@@ -374,7 +374,7 @@
 <p><a href="../../assets/examples/blueprints/nodes/setRegion.json">Baixar Blueprint completo de setRegion</a></p>
 <h3 id="setvisibility">setVisibility</h3>
 <p>Mostra arte em Target visual compatível, sem alterar estado do mecanismo.</p>
-<div class="code-block"><div class="code-toolbar"><span>json</span><button type="button" data-copy="code-35">Copiar</button></div><pre><code data-code="code-35" class="language-json">{
+<div class="code-block"><div class="code-toolbar"><span>json</span><button type="button" data-copy="code-35">Copiar</button></div><pre tabindex="0"><code data-code="code-35" class="language-json">{
   &quot;id&quot;: &quot;sample&quot;,
   &quot;type&quot;: &quot;setVisibility&quot;,
   &quot;x&quot;: 300,
@@ -384,7 +384,7 @@
 <p><a href="../../assets/examples/blueprints/nodes/setVisibility.json">Baixar Blueprint completo de setVisibility</a></p>
 <h3 id="setappearance">setAppearance</h3>
 <p>Escolhe material em Target de superfície dinâmica compatível, preservando dados de restauração.</p>
-<div class="code-block"><div class="code-toolbar"><span>json</span><button type="button" data-copy="code-36">Copiar</button></div><pre><code data-code="code-36" class="language-json">{
+<div class="code-block"><div class="code-toolbar"><span>json</span><button type="button" data-copy="code-36">Copiar</button></div><pre tabindex="0"><code data-code="code-36" class="language-json">{
   &quot;id&quot;: &quot;sample&quot;,
   &quot;type&quot;: &quot;setAppearance&quot;,
   &quot;x&quot;: 300,
@@ -394,7 +394,7 @@
 <p><a href="../../assets/examples/blueprints/nodes/setAppearance.json">Baixar Blueprint completo de setAppearance</a></p>
 <h3 id="showmessage">showMessage</h3>
 <p>Mostra texto original ao público trigger após autorização do servidor.</p>
-<div class="code-block"><div class="code-toolbar"><span>json</span><button type="button" data-copy="code-37">Copiar</button></div><pre><code data-code="code-37" class="language-json">{
+<div class="code-block"><div class="code-toolbar"><span>json</span><button type="button" data-copy="code-37">Copiar</button></div><pre tabindex="0"><code data-code="code-37" class="language-json">{
   &quot;id&quot;: &quot;sample&quot;,
   &quot;type&quot;: &quot;showMessage&quot;,
   &quot;x&quot;: 300,
@@ -407,7 +407,7 @@
 <p><a href="../../assets/examples/blueprints/nodes/showMessage.json">Baixar Blueprint completo de showMessage</a></p>
 <h3 id="showhandout">showHandout</h3>
 <p>Apresenta diário autorizado a trigger; use ID real de diário da campanha.</p>
-<div class="code-block"><div class="code-toolbar"><span>json</span><button type="button" data-copy="code-38">Copiar</button></div><pre><code data-code="code-38" class="language-json">{
+<div class="code-block"><div class="code-toolbar"><span>json</span><button type="button" data-copy="code-38">Copiar</button></div><pre tabindex="0"><code data-code="code-38" class="language-json">{
   &quot;id&quot;: &quot;sample&quot;,
   &quot;type&quot;: &quot;showHandout&quot;,
   &quot;x&quot;: 300,
@@ -420,7 +420,7 @@
 <p><a href="../../assets/examples/blueprints/nodes/showHandout.json">Baixar Blueprint completo de showHandout</a></p>
 <h3 id="requestroll">requestRoll</h3>
 <p>Pede a trigger uma rolagem 1d20+2 com resultado público. O destinatário escolhe Rolar; o grafo continua sem ramo pelo resultado.</p>
-<div class="code-block"><div class="code-toolbar"><span>json</span><button type="button" data-copy="code-39">Copiar</button></div><pre><code data-code="code-39" class="language-json">{
+<div class="code-block"><div class="code-toolbar"><span>json</span><button type="button" data-copy="code-39">Copiar</button></div><pre tabindex="0"><code data-code="code-39" class="language-json">{
   &quot;id&quot;: &quot;sample&quot;,
   &quot;type&quot;: &quot;requestRoll&quot;,
   &quot;x&quot;: 300,
@@ -435,7 +435,7 @@
 <p><a href="../../assets/examples/blueprints/nodes/requestRoll.json">Baixar Blueprint completo de requestRoll</a></p>
 <h3 id="setqueststatus">setQuestStatus</h3>
 <p>Solicita status active de missão existente da campanha por ação criada pelo GM; não concede permissão geral de editar diários.</p>
-<div class="code-block"><div class="code-toolbar"><span>json</span><button type="button" data-copy="code-40">Copiar</button></div><pre><code data-code="code-40" class="language-json">{
+<div class="code-block"><div class="code-toolbar"><span>json</span><button type="button" data-copy="code-40">Copiar</button></div><pre tabindex="0"><code data-code="code-40" class="language-json">{
   &quot;id&quot;: &quot;sample&quot;,
   &quot;type&quot;: &quot;setQuestStatus&quot;,
   &quot;x&quot;: 300,
@@ -446,7 +446,7 @@
 <p><a href="../../assets/examples/blueprints/nodes/setQuestStatus.json">Baixar Blueprint completo de setQuestStatus</a></p>
 <h3 id="camerafocus">cameraFocus</h3>
 <p>Foca câmera de trigger nas coordenadas 25%, 40% da cena.</p>
-<div class="code-block"><div class="code-toolbar"><span>json</span><button type="button" data-copy="code-41">Copiar</button></div><pre><code data-code="code-41" class="language-json">{
+<div class="code-block"><div class="code-toolbar"><span>json</span><button type="button" data-copy="code-41">Copiar</button></div><pre tabindex="0"><code data-code="code-41" class="language-json">{
   &quot;id&quot;: &quot;sample&quot;,
   &quot;type&quot;: &quot;cameraFocus&quot;,
   &quot;x&quot;: 300,
@@ -460,7 +460,7 @@
 <p><a href="../../assets/examples/blueprints/nodes/cameraFocus.json">Baixar Blueprint completo de cameraFocus</a></p>
 <h3 id="teleport">teleport</h3>
 <p>Move o token disparador verificado para destino na mesma cena; exige contexto de token.</p>
-<div class="code-block"><div class="code-toolbar"><span>json</span><button type="button" data-copy="code-42">Copiar</button></div><pre><code data-code="code-42" class="language-json">{
+<div class="code-block"><div class="code-toolbar"><span>json</span><button type="button" data-copy="code-42">Copiar</button></div><pre tabindex="0"><code data-code="code-42" class="language-json">{
   &quot;id&quot;: &quot;sample&quot;,
   &quot;type&quot;: &quot;teleport&quot;,
   &quot;x&quot;: 300,
@@ -470,7 +470,7 @@
 <p><a href="../../assets/examples/blueprints/nodes/teleport.json">Baixar Blueprint completo de teleport</a></p>
 <h3 id="counter">counter</h3>
 <p>Passa no segundo evento, preservando memória entre execuções.</p>
-<div class="code-block"><div class="code-toolbar"><span>json</span><button type="button" data-copy="code-43">Copiar</button></div><pre><code data-code="code-43" class="language-json">{
+<div class="code-block"><div class="code-toolbar"><span>json</span><button type="button" data-copy="code-43">Copiar</button></div><pre tabindex="0"><code data-code="code-43" class="language-json">{
   &quot;id&quot;: &quot;sample&quot;,
   &quot;type&quot;: &quot;counter&quot;,
   &quot;x&quot;: 300,
@@ -480,7 +480,7 @@
 <p><a href="../../assets/examples/blueprints/nodes/counter.json">Baixar Blueprint completo de counter</a></p>
 <h3 id="once">once</h3>
 <p>Passa uma vez; escolhe false nas seguintes com a mesma memória de nó.</p>
-<div class="code-block"><div class="code-toolbar"><span>json</span><button type="button" data-copy="code-44">Copiar</button></div><pre><code data-code="code-44" class="language-json">{
+<div class="code-block"><div class="code-toolbar"><span>json</span><button type="button" data-copy="code-44">Copiar</button></div><pre tabindex="0"><code data-code="code-44" class="language-json">{
   &quot;id&quot;: &quot;sample&quot;,
   &quot;type&quot;: &quot;once&quot;,
   &quot;x&quot;: 300,
@@ -489,7 +489,7 @@
 <p><a href="../../assets/examples/blueprints/nodes/once.json">Baixar Blueprint completo de once</a></p>
 <h3 id="cooldown">cooldown</h3>
 <p>Passa imediatamente e bloqueia por 10 segundos com relógio do servidor.</p>
-<div class="code-block"><div class="code-toolbar"><span>json</span><button type="button" data-copy="code-45">Copiar</button></div><pre><code data-code="code-45" class="language-json">{
+<div class="code-block"><div class="code-toolbar"><span>json</span><button type="button" data-copy="code-45">Copiar</button></div><pre tabindex="0"><code data-code="code-45" class="language-json">{
   &quot;id&quot;: &quot;sample&quot;,
   &quot;type&quot;: &quot;cooldown&quot;,
   &quot;x&quot;: 300,
@@ -499,7 +499,7 @@
 <p><a href="../../assets/examples/blueprints/nodes/cooldown.json">Baixar Blueprint completo de cooldown</a></p>
 <h3 id="clockcontrol">clockControl</h3>
 <p>Avança um segmento do relógio escolhido da campanha/cena. O servidor exige autoridade de GM ativo; não concede edição geral do relógio.</p>
-<div class="code-block"><div class="code-toolbar"><span>json</span><button type="button" data-copy="code-46">Copiar</button></div><pre><code data-code="code-46" class="language-json">{
+<div class="code-block"><div class="code-toolbar"><span>json</span><button type="button" data-copy="code-46">Copiar</button></div><pre tabindex="0"><code data-code="code-46" class="language-json">{
   &quot;id&quot;: &quot;sample&quot;,
   &quot;type&quot;: &quot;clockControl&quot;,
   &quot;x&quot;: 300,
@@ -511,7 +511,7 @@
 <p><a href="../../assets/examples/blueprints/nodes/clockControl.json">Baixar Blueprint completo de clockControl</a></p>
 <h3 id="cluecontrol">clueControl</h3>
 <p>Avança uma etapa da pista escolhida; o conteúdo permitido só aparece ao completar, sem revelar notas do mestre.</p>
-<div class="code-block"><div class="code-toolbar"><span>json</span><button type="button" data-copy="code-47">Copiar</button></div><pre><code data-code="code-47" class="language-json">{
+<div class="code-block"><div class="code-toolbar"><span>json</span><button type="button" data-copy="code-47">Copiar</button></div><pre tabindex="0"><code data-code="code-47" class="language-json">{
   &quot;id&quot;: &quot;sample&quot;,
   &quot;type&quot;: &quot;clueControl&quot;,
   &quot;x&quot;: 300,
@@ -523,7 +523,7 @@
 <p><a href="../../assets/examples/blueprints/nodes/clueControl.json">Baixar Blueprint completo de clueControl</a></p>
 <h3 id="openmindmap">openMindMap</h3>
 <p>Abre um mapa mental autorizado para quem disparou a ação, com foco opcional em tópico. Permissões do mapa e dos recursos vinculados continuam valendo.</p>
-<div class="code-block"><div class="code-toolbar"><span>json</span><button type="button" data-copy="code-48">Copiar</button></div><pre><code data-code="code-48" class="language-json">{
+<div class="code-block"><div class="code-toolbar"><span>json</span><button type="button" data-copy="code-48">Copiar</button></div><pre tabindex="0"><code data-code="code-48" class="language-json">{
   &quot;id&quot;: &quot;sample&quot;,
   &quot;type&quot;: &quot;openMindMap&quot;,
   &quot;x&quot;: 300,
@@ -537,7 +537,7 @@
 <p><a href="../../assets/examples/blueprints/nodes/openMindMap.json">Baixar Blueprint completo de openMindMap</a></p>
 <h3 id="mindmapnode">mindMapNode</h3>
 <p>Conclui um tópico existente por ação criada pelo GM, sem conceder edição geral do grafo.</p>
-<div class="code-block"><div class="code-toolbar"><span>json</span><button type="button" data-copy="code-49">Copiar</button></div><pre><code data-code="code-49" class="language-json">{
+<div class="code-block"><div class="code-toolbar"><span>json</span><button type="button" data-copy="code-49">Copiar</button></div><pre tabindex="0"><code data-code="code-49" class="language-json">{
   &quot;id&quot;: &quot;sample&quot;,
   &quot;type&quot;: &quot;mindMapNode&quot;,
   &quot;x&quot;: 300,
@@ -549,7 +549,7 @@
 <p><a href="../../assets/examples/blueprints/nodes/mindMapNode.json">Baixar Blueprint completo de mindMapNode</a></p>
 <h3 id="shadercontrol">shaderControl</h3>
 <p>Define a opacidade do shader escolhido como 0.35. Exige host 0.3.3; vincule um shader real do mesmo mapa ou conecte uma variável Number a Value.</p>
-<div class="code-block"><div class="code-toolbar"><span>json</span><button type="button" data-copy="code-50">Copiar</button></div><pre><code data-code="code-50" class="language-json">{
+<div class="code-block"><div class="code-toolbar"><span>json</span><button type="button" data-copy="code-50">Copiar</button></div><pre tabindex="0"><code data-code="code-50" class="language-json">{
   &quot;id&quot;: &quot;sample&quot;,
   &quot;type&quot;: &quot;shaderControl&quot;,
   &quot;x&quot;: 300,
@@ -563,7 +563,7 @@
 <p>Use <strong>Simulate</strong> para inspecionar um evento local. Depois use <strong>Test behavior</strong> para ensaiar pelo servidor; as alterações desse ensaio são revertidas. Gere ou atualize a cena como GM e teste uma cena sintética com GM e jogador autorizado. Confira que streamer não consegue gravar. Ao editar novamente o projeto, use <strong>Update scene</strong> antes de esperar mudanças no comportamento da mesa.</p>
 <p>Para nós com Target, teste recurso real compatível, UUID ausente e recurso de outra campanha. Para mensagens e diários, teste público trigger e um segundo jogador. Para memória/tempo, repita com o mesmo nó, depois reinicie intencionalmente a memória pelos controles do GM. Consulte o resultado de cada ação em Automation, incluindo ignorados por alvo incompatível.</p>
 <h2 id="como-usar-a-ia-para-adaptar-qualquer-no">Como usar a IA para adaptar qualquer nó</h2>
-<div class="code-block"><div class="code-toolbar"><span>text</span><button type="button" data-copy="code-51">Copiar</button></div><pre><code data-code="code-51" class="language-text">Meu alvo é Gravewright 0.3.3, revisãocc4fd08. Adapte o Blueprint completo do nó [type] para [objetivo]. Confira blueprints.py, blueprint_runtime.py e o guia Map Builder. Diferencie validação do documento, previsão do avaliador e aplicação no servidor. Escolha proprietário/Target compatível e recursos da campanha. Entregue JSON completo, passos no editor, resultado esperado e testes GM/jogador com alvo ausente, permissão negada e repetição. Preserve portas tipadas, memória e retomadas quando aplicáveis.</code></pre></div>
+<div class="code-block"><div class="code-toolbar"><span>text</span><button type="button" data-copy="code-51">Copiar</button></div><pre tabindex="0"><code data-code="code-51" class="language-text">Meu alvo é Gravewright 0.3.3, revisãocc4fd08. Adapte o Blueprint completo do nó [type] para [objetivo]. Confira blueprints.py, blueprint_runtime.py e o guia Map Builder. Diferencie validação do documento, previsão do avaliador e aplicação no servidor. Escolha proprietário/Target compatível e recursos da campanha. Entregue JSON completo, passos no editor, resultado esperado e testes GM/jogador com alvo ausente, permissão negada e repetição. Preserve portas tipadas, memória e retomadas quando aplicáveis.</code></pre></div>
 <p><a href="examples-blueprints.html">Todos os kinds de objeto</a> · <a href="example-blueprint-connections.html">Conexões execution/data</a></p>
 <h2 id="controlar-shader-no-host-033">Controlar shader no host 0.3.3</h2>
 <p>O <a href="../../assets/examples/blueprints/nodes/shaderControl.json">grafo completo de shaderControl</a> começa em Ao interagir e define a opacidade do shader escolhido como <strong>0.35</strong>. No editor do Objeto Inteligente, escolha <strong>Adicionar nó → Controlar shader</strong>, vincule um shader do mesmo mapa, escolha <strong>Opacidade</strong>, informe o valor e conecte a saída de execução do evento à ação. Substitua o UUID sintético de <code>resources.shader</code> pelo seletor real de alvos.</p>

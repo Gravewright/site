@@ -18,11 +18,11 @@ export const locales = {
     "lang": "en",
     "file": "index.html",
     "otherFile": "pt-br.html",
-    "otherLabel": "Português",
+    "otherLabel": "PT-BR",
     "docs": "en",
     "suffix": "",
-    "title": "Gravewright 0.4.0 — Graphical launcher and procedural maps",
-    "description": "Start with the graphical launcher, generate procedural maps and edit your world with Smart Objects and an optional MCP assistant. Free, open-source universal VTT.",
+    "title": "Gravewright — Free, open-source virtual tabletop · Alpha",
+    "description": "Build interactive maps, generate procedural worlds and prepare RPG sessions with Gravewright, a free, open-source, self-hosted VTT in Alpha. Try the live demo.",
     "skip": "Skip to content",
     "home": "Gravewright home",
     "navigation": "Main navigation",
@@ -34,9 +34,9 @@ export const locales = {
       "Community"
     ],
     "eyebrow": "Universal VTT · Free and open source · Alpha",
-    "lead": "Your world. Your players. Your next great session.",
-    "intro": "Build maps, prepare your campaign and run the session in your browser. Your worlds and data stay on your own server.",
-    "download": "Get Gravewright",
+    "lead": "Build your world. Bring it to life.",
+    "intro": "A free, open-source virtual tabletop for creating interactive maps, exploring worlds, and running tabletop RPG sessions. Self-hosted. Yours to shape.",
+    "download": "Download Alpha",
     "explore": "Explore Map Builder",
     "notes": "Available release",
     "documentation": "Documentation",
@@ -63,8 +63,8 @@ export const locales = {
       ]
     ],
     "aboutLabel": "One table, many ways to play",
-    "aboutTitle": "Make room for your worlds.",
-    "aboutCopy": "Prepare the places your group will explore, organize its discoveries and set the mood for the next scene. Gravewright brings the shared tools of an RPG session together; installed systems provide their own sheets and rules.",
+    "aboutTitle": "Prepare the story behind the map.",
+    "aboutCopy": "Journals, quests, progress clocks, clues and mind maps share the same campaign records. Plan a session, organize your files and prepare what your players will discover.",
     "features": [
       [
         "Reveal the world at your pace",
@@ -235,6 +235,10 @@ export const locales = {
     "faqTitle": "A few things about your new table.",
     "faq": [
       [
+        "Can I use Gravewright for a long-running campaign?",
+        "We do not recommend it during Alpha. Features, interfaces, data structures and compatibility can change between releases. Use it for experimentation, testing and one-shots; always back up before updating."
+      ],
+      [
         "Which RPG systems can I use?",
         "Gravewright is a universal VTT. Use a compatible system extension for dedicated sheets and automations, or map PDF sheets for your group’s game. Available rules support depends on the system you install."
       ],
@@ -272,7 +276,7 @@ export const locales = {
       ],
       [
         "How do I install the Savage Worlds compatibility package?",
-        "Get version 0.1.2 from Systems and select it for your table, following the package’s installation guide and host requirements. That guide currently documents VTT 0.2.3. Sheets, item templates, assets and automation belong to the same system package; no separate rules module is required."
+        "Get version 0.1.4 from Systems and select it for your table, following the package’s installation guide and host requirements. That guide currently documents VTT 0.2.3. Sheets, item templates, assets and automation belong to the same system package; no separate rules module is required."
       ],
       [
         "Can I add my own systems and modules?",
@@ -285,8 +289,8 @@ export const locales = {
     "contribute": "Ways to contribute",
     "issues": "Share feedback",
     "security": "Security policy",
-    "finalLabel": "Make room for your next adventure",
-    "finalTitle": "Your campaign has a place here.",
+    "finalLabel": "Try the tools. Help shape their future.",
+    "finalTitle": "Explore what your world can become.",
     "footer": "A universal tabletop for the worlds you create.",
     "top": "Back to top",
     "mediaSoon": "Preview coming soon",
@@ -298,7 +302,7 @@ export const locales = {
     "musicCredit": "Music",
     "systemDetails": "See this optional system in action",
     "builderLabel": "Map Builder · Updated in 0.4.0",
-    "builderTitle": "Build the map. Connect what happens next.",
+    "builderTitle": "Make your world react.",
     "builderCopy": "Paint a map, import finished artwork or bring in Universal VTT geometry. Align and group objects, save reusable models and give your own artwork Smart Object behaviors, activation areas and shader controls. Rehearse as a player before generating or updating the linked scene; your project saves automatically as you prepare.",
     "builderSteps": [
       [
@@ -359,11 +363,11 @@ export const locales = {
     "lang": "pt-BR",
     "file": "pt-br.html",
     "otherFile": "index.html",
-    "otherLabel": "English",
+    "otherLabel": "EN",
     "docs": "pt-BR",
     "suffix": ".pt-BR",
-    "title": "Gravewright 0.4.0 — Launcher gráfico e mapas procedurais",
-    "description": "Inicie pelo launcher gráfico, gere mapas procedurais e edite seu mundo com Objetos Inteligentes e um assistente MCP opcional. VTT universal gratuito e de código aberto.",
+    "title": "Gravewright — Mesa virtual gratuita e de código aberto · Alpha",
+    "description": "Crie mapas interativos, gere mundos procedurais e prepare sessões de RPG com o Gravewright, um VTT gratuito, de código aberto e hospedado por você, em Alpha.",
     "skip": "Pular para o conteúdo",
     "home": "Página inicial do Gravewright",
     "navigation": "Navegação principal",
@@ -375,9 +379,9 @@ export const locales = {
       "Comunidade"
     ],
     "eyebrow": "VTT universal · Gratuito e open source · Alpha",
-    "lead": "Seu mundo. Seu grupo. Sua próxima grande sessão.",
-    "intro": "Crie mapas, prepare sua campanha e jogue pelo navegador. Seus mundos e dados ficam no seu servidor.",
-    "download": "Baixar Gravewright",
+    "lead": "Crie seu mundo. Dê vida a ele.",
+    "intro": "Uma mesa virtual gratuita e de código aberto para criar mapas interativos, explorar mundos e realizar sessões de RPG de mesa. Hospedada por você. Do seu jeito.",
+    "download": "Baixar versão Alpha",
     "explore": "Explore o Map Builder",
     "notes": "Versão disponível",
     "documentation": "Documentação",
@@ -404,8 +408,8 @@ export const locales = {
       ]
     ],
     "aboutLabel": "Uma mesa, muitas formas de jogar",
-    "aboutTitle": "Dê espaço aos seus mundos.",
-    "aboutCopy": "Prepare os lugares que o grupo vai explorar, organize suas descobertas e crie a atmosfera da próxima cena. O Gravewright reúne as ferramentas compartilhadas de uma sessão de RPG; os sistemas instalados trazem suas próprias fichas e regras.",
+    "aboutTitle": "Prepare a história por trás do mapa.",
+    "aboutCopy": "Diários, missões, relógios de progresso, pistas e mapas mentais compartilham os registros da campanha. Planeje a sessão, organize seus arquivos e prepare as descobertas dos jogadores.",
     "features": [
       [
         "Revele o mundo no seu ritmo",
@@ -576,6 +580,10 @@ export const locales = {
     "faqTitle": "Conheça sua nova mesa.",
     "faq": [
       [
+        "Posso usar o Gravewright em uma campanha longa?",
+        "Não recomendamos esse uso durante o Alpha. Funcionalidades, interfaces, estruturas de dados e compatibilidade podem mudar entre versões. Use para experimentar, testar e realizar one-shots; faça backup antes de atualizar."
+      ],
+      [
         "Quais sistemas de RPG posso usar?",
         "O Gravewright é um VTT universal. Use uma extensão de sistema compatível para ter fichas e automações próprias ou mapeie fichas PDF para o jogo do grupo. O suporte às regras depende do sistema instalado."
       ],
@@ -613,7 +621,7 @@ export const locales = {
       ],
       [
         "Como instalo o pacote de compatibilidade Savage Worlds?",
-        "Obtenha a versão 0.1.2 em Sistemas e selecione-a para sua mesa, seguindo o guia de instalação e os requisitos do host do pacote. Esse guia ainda documenta o VTT 0.2.3. Fichas, modelos de itens, arquivos e automações pertencem ao mesmo pacote de sistema; não há módulo separado de regras."
+        "Obtenha a versão 0.1.4 em Sistemas e selecione-a para sua mesa, seguindo o guia de instalação e os requisitos do host do pacote. Esse guia ainda documenta o VTT 0.2.3. Fichas, modelos de itens, arquivos e automações pertencem ao mesmo pacote de sistema; não há módulo separado de regras."
       ],
       [
         "Posso adicionar meus próprios sistemas e módulos?",
@@ -626,8 +634,8 @@ export const locales = {
     "contribute": "Como participar",
     "issues": "Enviar feedback",
     "security": "Política de segurança",
-    "finalLabel": "Abra espaço para sua próxima aventura",
-    "finalTitle": "Sua campanha tem lugar aqui.",
+    "finalLabel": "Experimente as ferramentas. Ajude a construir seu futuro.",
+    "finalTitle": "Explore o que seu mundo pode se tornar.",
     "footer": "Uma mesa virtual universal para os mundos que você cria.",
     "top": "Voltar ao topo",
     "mediaSoon": "Prévia em breve",
@@ -639,7 +647,7 @@ export const locales = {
     "musicCredit": "Música",
     "systemDetails": "Veja este sistema opcional em uso",
     "builderLabel": "Map Builder · Novidades da 0.4.0",
-    "builderTitle": "Crie o mapa. Conecte o que acontece depois.",
+    "builderTitle": "Faça seu mundo reagir.",
     "builderCopy": "Pinte um mapa, importe uma imagem pronta ou traga a geometria de um Universal VTT. Alinhe e agrupe objetos, salve modelos reutilizáveis e dê às suas imagens comportamentos de Objetos Inteligentes, áreas de ativação e controle de shaders. Ensaie como jogador antes de gerar ou atualizar a cena vinculada; o projeto é salvo automaticamente durante a preparação.",
     "builderSteps": [
       [

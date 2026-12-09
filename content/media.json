@@ -20,6 +20,36 @@
     "files": {
       "en": "assets/images/map-builder-nodes-040.webp",
       "pt": "assets/images/map-builder-nodes-040.pt-BR.webp"
+    },
+    "responsive": {
+      "en": [
+        {
+          "file": "assets/images/responsive/map-builder-nodes-040-640.webp",
+          "width": 640
+        },
+        {
+          "file": "assets/images/responsive/map-builder-nodes-040-1280.webp",
+          "width": 1280
+        },
+        {
+          "file": "assets/images/responsive/map-builder-nodes-040-1920.webp",
+          "width": 1920
+        }
+      ],
+      "pt": [
+        {
+          "file": "assets/images/responsive/map-builder-nodes-040.pt-BR-640.webp",
+          "width": 640
+        },
+        {
+          "file": "assets/images/responsive/map-builder-nodes-040.pt-BR-1280.webp",
+          "width": 1280
+        },
+        {
+          "file": "assets/images/responsive/map-builder-nodes-040.pt-BR-1920.webp",
+          "width": 1920
+        }
+      ]
     }
   },
   {
@@ -43,6 +73,44 @@
     "brief": {
       "en": "Real Gravewright 0.4.0 interface captured from core 65c0469 in an isolated fictional campaign with the original approved artwork. Native controls, English and Brazilian Portuguese captures, lossless pixels; provenance in assets/demo/README.md.",
       "pt": "Interface real do Gravewright 0.4.0 capturada do core 65c0469 em campanha fictícia isolada com a arte original autorizada. Controles nativos, capturas em inglês e português brasileiro, pixels sem perdas; procedência em assets/demo/README.md."
+    },
+    "responsive": {
+      "en": [
+        {
+          "file": "assets/images/responsive/table-overview-040-640.webp",
+          "width": 640
+        },
+        {
+          "file": "assets/images/responsive/table-overview-040-960.webp",
+          "width": 960
+        },
+        {
+          "file": "assets/images/responsive/table-overview-040-1280.webp",
+          "width": 1280
+        },
+        {
+          "file": "assets/images/responsive/table-overview-040-1920.webp",
+          "width": 1920
+        }
+      ],
+      "pt": [
+        {
+          "file": "assets/images/responsive/table-overview-040.pt-BR-640.webp",
+          "width": 640
+        },
+        {
+          "file": "assets/images/responsive/table-overview-040.pt-BR-960.webp",
+          "width": 960
+        },
+        {
+          "file": "assets/images/responsive/table-overview-040.pt-BR-1280.webp",
+          "width": 1280
+        },
+        {
+          "file": "assets/images/responsive/table-overview-040.pt-BR-1920.webp",
+          "width": 1920
+        }
+      ]
     }
   },
   {
@@ -69,7 +137,8 @@
       "en": "assets/videos/gravewright-040-showcase.en.txt",
       "pt": "assets/videos/gravewright-040-showcase.pt-BR.txt"
     },
-    "brief": "Real 0.4.0 interface recorded from commit 779b6d0 with isolated synthetic data, no operator configuration or private assets. Silent continuous recording, transcoded to H.264; no UI replacement or restyling. See assets/demo/scripts/media-040-provenance.json."
+    "brief": "Real 0.4.0 interface recorded from commit 779b6d0 with isolated synthetic data, no operator configuration or private assets. Silent continuous recording, transcoded to H.264; no UI replacement or restyling. See assets/demo/scripts/media-040-provenance.json.",
+    "posterPreview": "assets/images/responsive/map-builder-poster-040-1280.webp"
   },
   {
     "id": "sheet",
@@ -112,6 +181,36 @@
     "brief": {
       "en": "Real Gravewright 0.4.0 interface captured from core 65c0469 in an isolated fictional campaign with the original approved artwork. Native controls, English and Brazilian Portuguese captures, lossless pixels; provenance in assets/demo/README.md.",
       "pt": "Interface real do Gravewright 0.4.0 capturada do core 65c0469 em campanha fictícia isolada com a arte original autorizada. Controles nativos, capturas em inglês e português brasileiro, pixels sem perdas; procedência em assets/demo/README.md."
+    },
+    "responsive": {
+      "en": [
+        {
+          "file": "assets/images/responsive/campaign-dashboard-040-640.webp",
+          "width": 640
+        },
+        {
+          "file": "assets/images/responsive/campaign-dashboard-040-1280.webp",
+          "width": 1280
+        },
+        {
+          "file": "assets/images/responsive/campaign-dashboard-040-1920.webp",
+          "width": 1920
+        }
+      ],
+      "pt": [
+        {
+          "file": "assets/images/responsive/campaign-dashboard-040.pt-BR-640.webp",
+          "width": 640
+        },
+        {
+          "file": "assets/images/responsive/campaign-dashboard-040.pt-BR-1280.webp",
+          "width": 1280
+        },
+        {
+          "file": "assets/images/responsive/campaign-dashboard-040.pt-BR-1920.webp",
+          "width": 1920
+        }
+      ]
     }
   },
   {
@@ -282,6 +381,36 @@
     "brief": {
       "en": "Real English interface, fictional Moonfall Workshop project. Lossless screenshot from the new 0.4.0 recording.",
       "pt": "Interface real em inglês, projeto fictício Moonfall Workshop. Captura sem perdas da nova gravação da 0.4.0."
+    },
+    "responsive": {
+      "en": [
+        {
+          "file": "assets/images/responsive/map-builder-forest-040-640.webp",
+          "width": 640
+        },
+        {
+          "file": "assets/images/responsive/map-builder-forest-040-1280.webp",
+          "width": 1280
+        },
+        {
+          "file": "assets/images/responsive/map-builder-forest-040-1920.webp",
+          "width": 1920
+        }
+      ],
+      "pt": [
+        {
+          "file": "assets/images/responsive/map-builder-forest-040-640.webp",
+          "width": 640
+        },
+        {
+          "file": "assets/images/responsive/map-builder-forest-040-1280.webp",
+          "width": 1280
+        },
+        {
+          "file": "assets/images/responsive/map-builder-forest-040-1920.webp",
+          "width": 1920
+        }
+      ]
     }
   }
 ]

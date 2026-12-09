@@ -1,0 +1,222 @@
+{
+  "encoder": "1.6.0\nlibsharpyuv: 0.4.2",
+  "settings": "WebP quality 85, method 6, proportional resize; no crop, recoloring or UI edits. Full originals remain linked.",
+  "records": [
+    {
+      "file": "assets/images/responsive/map-builder-nodes-040-640.webp",
+      "source": "assets/images/map-builder-nodes-040.webp",
+      "width": 640,
+      "height": 360,
+      "bytes": 13210,
+      "sha256": "5ab4f38e997f1092d2d3d2e4eb20fe8bb17fd5c0427d18aaefd8fb0ddb294052",
+      "sourceSha256": "5f8eb720b006d9c0aba53a2d3b4e38deb6bdaef2ee08655969a5405d10dad32c"
+    },
+    {
+      "file": "assets/images/responsive/map-builder-nodes-040-1280.webp",
+      "source": "assets/images/map-builder-nodes-040.webp",
+      "width": 1280,
+      "height": 720,
+      "bytes": 39828,
+      "sha256": "e9bd4f1bb8d44e7d64aaf922a17440a448252ede2dff6b02dbcdd190503304cf",
+      "sourceSha256": "5f8eb720b006d9c0aba53a2d3b4e38deb6bdaef2ee08655969a5405d10dad32c"
+    },
+    {
+      "file": "assets/images/responsive/map-builder-nodes-040-1920.webp",
+      "source": "assets/images/map-builder-nodes-040.webp",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 75572,
+      "sha256": "a37b51f396ddf0232217fa8d989ee2d3b2bba29955b1787e16389c0631016ff0",
+      "sourceSha256": "5f8eb720b006d9c0aba53a2d3b4e38deb6bdaef2ee08655969a5405d10dad32c"
+    },
+    {
+      "file": "assets/images/responsive/map-builder-nodes-040.pt-BR-640.webp",
+      "source": "assets/images/map-builder-nodes-040.pt-BR.webp",
+      "width": 640,
+      "height": 360,
+      "bytes": 14098,
+      "sha256": "ed3fbb7fc1aab3602e1a94ec283987703a85dfb4da44850bc00c106a72de082a",
+      "sourceSha256": "1418274b9891fae7662f77512a2ac4b4f3e4c007295a1000e5db9fe34a5d0d9a"
+    },
+    {
+      "file": "assets/images/responsive/map-builder-nodes-040.pt-BR-1280.webp",
+      "source": "assets/images/map-builder-nodes-040.pt-BR.webp",
+      "width": 1280,
+      "height": 720,
+      "bytes": 43106,
+      "sha256": "36a37741615be1c21cfc6397409c64524e022c88b26bacb74836c6f1f6f0daae",
+      "sourceSha256": "1418274b9891fae7662f77512a2ac4b4f3e4c007295a1000e5db9fe34a5d0d9a"
+    },
+    {
+      "file": "assets/images/responsive/map-builder-nodes-040.pt-BR-1920.webp",
+      "source": "assets/images/map-builder-nodes-040.pt-BR.webp",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 79144,
+      "sha256": "9dd492ee87b834f86e1ae98be32c9d5fa7116bc3f3facda9058ee420513d8cb6",
+      "sourceSha256": "1418274b9891fae7662f77512a2ac4b4f3e4c007295a1000e5db9fe34a5d0d9a"
+    },
+    {
+      "file": "assets/images/responsive/table-overview-040-640.webp",
+      "source": "assets/images/table-overview-040.webp",
+      "width": 640,
+      "height": 360,
+      "bytes": 76432,
+      "sha256": "a54b5f5e73ec2ca2b99f6d54c74f59a4965d8a670e3dc9213a67ffbc14a2e6fc",
+      "sourceSha256": "2465859c51bd8c1ef3cf66f9ac9076797e96660d46e94fa21af79d3fb9ef3578"
+    },
+    {
+      "file": "assets/images/responsive/table-overview-040-960.webp",
+      "source": "assets/images/table-overview-040.webp",
+      "width": 960,
+      "height": 540,
+      "bytes": 169166,
+      "sha256": "31226503d015463e7a09d03d8cc5a86f14e0e37e04fa203d4b7a8f07f6cd6eeb",
+      "sourceSha256": "2465859c51bd8c1ef3cf66f9ac9076797e96660d46e94fa21af79d3fb9ef3578"
+    },
+    {
+      "file": "assets/images/responsive/table-overview-040-1280.webp",
+      "source": "assets/images/table-overview-040.webp",
+      "width": 1280,
+      "height": 720,
+      "bytes": 268094,
+      "sha256": "96e7c89d65623c08d98bee53f767f9a9410c34f5e8121ef0216e06ffdc019da1",
+      "sourceSha256": "2465859c51bd8c1ef3cf66f9ac9076797e96660d46e94fa21af79d3fb9ef3578"
+    },
+    {
+      "file": "assets/images/responsive/table-overview-040-1920.webp",
+      "source": "assets/images/table-overview-040.webp",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 571418,
+      "sha256": "169a3550a58576a0f1d9eb42a5d02f2e7fe7ccb9ba3701d11e71f4bccce0da35",
+      "sourceSha256": "2465859c51bd8c1ef3cf66f9ac9076797e96660d46e94fa21af79d3fb9ef3578"
+    },
+    {
+      "file": "assets/images/responsive/table-overview-040.pt-BR-640.webp",
+      "source": "assets/images/table-overview-040.pt-BR.webp",
+      "width": 640,
+      "height": 360,
+      "bytes": 76614,
+      "sha256": "0e0250f53a487d864688028b86003cac728426d00369d8e0d3807a02142c7e6c",
+      "sourceSha256": "53ec1ff92f58a5dba19ea0675bb0261955a255625da8d9cd5d27f2e19b7571d6"
+    },
+    {
+      "file": "assets/images/responsive/table-overview-040.pt-BR-960.webp",
+      "source": "assets/images/table-overview-040.pt-BR.webp",
+      "width": 960,
+      "height": 540,
+      "bytes": 169756,
+      "sha256": "71cfeceb1073a3397afc5447534042dce851afcf453b79dd600af2bf51ffc953",
+      "sourceSha256": "53ec1ff92f58a5dba19ea0675bb0261955a255625da8d9cd5d27f2e19b7571d6"
+    },
+    {
+      "file": "assets/images/responsive/table-overview-040.pt-BR-1280.webp",
+      "source": "assets/images/table-overview-040.pt-BR.webp",
+      "width": 1280,
+      "height": 720,
+      "bytes": 264878,
+      "sha256": "62cff7fccc7e8876c9086bcb678cc53dbfe3322529765dfc9209621c6eb88f19",
+      "sourceSha256": "53ec1ff92f58a5dba19ea0675bb0261955a255625da8d9cd5d27f2e19b7571d6"
+    },
+    {
+      "file": "assets/images/responsive/table-overview-040.pt-BR-1920.webp",
+      "source": "assets/images/table-overview-040.pt-BR.webp",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 573036,
+      "sha256": "57274d370737f6f970307e324999f53e87b9d0353eb406e2f9a92c0b0242dea5",
+      "sourceSha256": "53ec1ff92f58a5dba19ea0675bb0261955a255625da8d9cd5d27f2e19b7571d6"
+    },
+    {
+      "file": "assets/images/responsive/campaign-dashboard-040-640.webp",
+      "source": "assets/images/campaign-dashboard-040.webp",
+      "width": 640,
+      "height": 360,
+      "bytes": 9886,
+      "sha256": "bdd8af49473c6c4c06035bd5b45fa6fa6dd80fe7b4a9c031b3f1dda5497ac2c3",
+      "sourceSha256": "420275c3891ac2db8d15ddd9022f42641b222eaf66e395cee23b9eb15343797b"
+    },
+    {
+      "file": "assets/images/responsive/campaign-dashboard-040-1280.webp",
+      "source": "assets/images/campaign-dashboard-040.webp",
+      "width": 1280,
+      "height": 720,
+      "bytes": 28696,
+      "sha256": "950155771d4354e721c791602c23510865a3e8b7b82e24e8847a92de604abc3c",
+      "sourceSha256": "420275c3891ac2db8d15ddd9022f42641b222eaf66e395cee23b9eb15343797b"
+    },
+    {
+      "file": "assets/images/responsive/campaign-dashboard-040-1920.webp",
+      "source": "assets/images/campaign-dashboard-040.webp",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 60236,
+      "sha256": "5565611162dca362671d994cd4fc400eaf849929257572abf70f22d073871950",
+      "sourceSha256": "420275c3891ac2db8d15ddd9022f42641b222eaf66e395cee23b9eb15343797b"
+    },
+    {
+      "file": "assets/images/responsive/campaign-dashboard-040.pt-BR-640.webp",
+      "source": "assets/images/campaign-dashboard-040.pt-BR.webp",
+      "width": 640,
+      "height": 360,
+      "bytes": 9966,
+      "sha256": "0df6641658c7a07383d57fe587d0c40f455cc232e951a83a4ee75661e083e8af",
+      "sourceSha256": "e6e967ce0a17264c17f10183af4d284c5294e960ffa7ea1d1af94c5f4c61c71f"
+    },
+    {
+      "file": "assets/images/responsive/campaign-dashboard-040.pt-BR-1280.webp",
+      "source": "assets/images/campaign-dashboard-040.pt-BR.webp",
+      "width": 1280,
+      "height": 720,
+      "bytes": 29076,
+      "sha256": "83fbcea8f4ea526c18736a2d444635a77185a76233e1986563b377559a1840ff",
+      "sourceSha256": "e6e967ce0a17264c17f10183af4d284c5294e960ffa7ea1d1af94c5f4c61c71f"
+    },
+    {
+      "file": "assets/images/responsive/campaign-dashboard-040.pt-BR-1920.webp",
+      "source": "assets/images/campaign-dashboard-040.pt-BR.webp",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 60970,
+      "sha256": "aad818bf237ffacaf83369c5f1954dbf0a57581e64c0e4bfa7682507537da2f9",
+      "sourceSha256": "e6e967ce0a17264c17f10183af4d284c5294e960ffa7ea1d1af94c5f4c61c71f"
+    },
+    {
+      "file": "assets/images/responsive/map-builder-forest-040-640.webp",
+      "source": "assets/images/map-builder-forest-040.webp",
+      "width": 640,
+      "height": 360,
+      "bytes": 14098,
+      "sha256": "8d575cb19a01b2ff2ac9fc625a64c160d589160fdabcd4367d76418f0f153424",
+      "sourceSha256": "4573b5584e9fbdb82c05cc7e0e5e74e735aad9969668ff7ac3e3c1dc5467312a"
+    },
+    {
+      "file": "assets/images/responsive/map-builder-forest-040-1280.webp",
+      "source": "assets/images/map-builder-forest-040.webp",
+      "width": 1280,
+      "height": 720,
+      "bytes": 33182,
+      "sha256": "a79e57a97039b1e0f08c7c06f32312c1c3b4fc1353b7e0f30de41e86cea28050",
+      "sourceSha256": "4573b5584e9fbdb82c05cc7e0e5e74e735aad9969668ff7ac3e3c1dc5467312a"
+    },
+    {
+      "file": "assets/images/responsive/map-builder-forest-040-1920.webp",
+      "source": "assets/images/map-builder-forest-040.webp",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 57914,
+      "sha256": "c9351653dd5f700f166806af7d0e0d402e2c66b2773de7353e1e1247d1c033e2",
+      "sourceSha256": "4573b5584e9fbdb82c05cc7e0e5e74e735aad9969668ff7ac3e3c1dc5467312a"
+    },
+    {
+      "file": "assets/images/responsive/map-builder-poster-040-1280.webp",
+      "source": "assets/images/map-builder-poster-040.webp",
+      "width": 1280,
+      "height": 720,
+      "bytes": 32902,
+      "sha256": "9a055ee06df7de5554a0837ea0e984e936c78bf8d0ea05f4c6dc09d3ab9fd993",
+      "sourceSha256": "f85ced74df5439d8dc36be091860491117de3283e34cf7611f96f42ee42b7b54"
+    }
+  ]
+}

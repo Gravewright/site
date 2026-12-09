@@ -109,7 +109,7 @@ export function renderMarkdown(markdown, { resolveLink = href => href, copyLabel
         while (i < source.length && !new RegExp(`^\\s*${marker}{${length},}\\s*$`).test(source[i])) code.push(source[i++]);
         if (i < source.length) i++;
         const id = `code-${++codeNumber}`, language = fence[2].trim().split(/\s+/)[0].replace(/[^\w+-]/g, '');
-        output.push(`<div class="code-block"><div class="code-toolbar"><span>${escape(language || 'text')}</span><button type="button" data-copy="${id}">${escape(copyLabel)}</button></div><pre><code data-code="${id}"${language ? ` class="language-${language}"` : ''}>${escape(code.join('\n'))}</code></pre></div>`); continue;
+        output.push(`<div class="code-block"><div class="code-toolbar"><span>${escape(language || 'text')}</span><button type="button" data-copy="${id}">${escape(copyLabel)}</button></div><pre tabindex="0"><code data-code="${id}"${language ? ` class="language-${language}"` : ''}>${escape(code.join('\n'))}</code></pre></div>`); continue;
       }
       const heading = /^ {0,3}(#{1,6})\s+(.+?)\s*$/.exec(line);
       if (heading) {

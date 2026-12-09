@@ -19,6 +19,69 @@ The [Savage Worlds compatibility package](https://github.com/Gravewright/Savage-
 
 DnD 5e SRD 0.2.2 includes 2,535 item entries and 647 monsters in 22 packs. VTT 0.3.8 groups them by edition and supports initiative batches. This release also corrects armor, hit-point and equipment automation. Install 0.2.2 from Systems and select it in the table’s Extensions. Compatible with released VTT 0.2.3 and 0.3.7 through the existing workflows. Compendium content remains English; library imports remain GM-only.
 
+## Editorial design and interaction contract
+
+The homepage uses the genuine Moonfall capture, an installation-free demo entry,
+a wide Smart Object composition, switchable real procedural media, campaign
+preparation and optional packages. Downloads follow the guides. The desktop
+container reaches 1440px; reading columns remain limited to 800px. System Georgia
+headlines add editorial character without downloading a font. Gold highlights
+primary actions and Alpha information; the repeating grid and scroll reveals
+have been removed.
+
+`content/presentation.mjs` owns the new English/Portuguese editorial copy.
+`scripts/components.mjs` renders the full, always-open Alpha notice on both homes,
+before platform links, and on first-session, installation, launcher, backup and
+upgrade guides. Do not collapse it or remove the recommendation against long
+campaigns. Version and package links still come from `content/site.mjs`.
+
+The knowledge hubs link directly to existing topic routes. Sidebar groups use
+native disclosures, the active article's group stays open, and narrow layouts
+include an article contents disclosure. Code blocks are keyboard-scrollable;
+search remains local and accent-insensitive. Language links retain the article
+and use the matching heading position when possible. No snapshot, SDK version,
+example code or ZIP was refreshed for the visual change.
+
+The implementation applies Emil Kowalski's
+[design engineering](https://github.com/emilkowalski/skills/tree/main/skills/emil-design-eng),
+[animate](https://github.com/emilkowalski/skills/tree/main/skills/animate) and
+[animation review](https://github.com/emilkowalski/skills/tree/main/skills/review-animations)
+skills. No animation library is shipped.
+
+| Before | After | Why |
+| --- | --- | --- |
+| 680ms scroll reveals and opening animations | Static reading content; 180ms pointer-driven media change | Keep information visible and feedback immediate |
+| Whole technical panel in the opening | One demo action, one download action, complete Alpha notice | Give the map and product explanation priority |
+| Repeated dark cards | Editorial columns, open lists and purposeful disclosures | Distinguish product exploration from reference reading |
+| Static product imagery only | A separate illustrated tabletop with moving tokens and a D20 | Evoke a turn at the table without altering authentic screenshots |
+
+Menu and button feedback use interruptible CSS transitions; media selection uses
+cancelable Web Animations. Keyboard actions are immediate. Reduced motion removes
+movement, and touch does not receive hover animations. The small head script
+selects enhanced navigation before first paint to prevent the no-JS layout from
+jumping. With JavaScript disabled, the complete navigation and both media panels
+remain available.
+
+The illustrative tabletop makes one finite move when it first enters view.
+“Play a turn” moves the party and rolls a local D20 (1–20); it does not modify
+the browser demo or a campaign. Only transforms animate, using interruptible
+700ms CSS transitions (the explanatory scene has a longer budget than UI),
+with the shared ease-in-out/ease-out curves and 60/100ms token delays. Keyboard
+activation and reduced motion settle immediately. Leaving the viewport or hiding
+the page finishes the motion; returning does not replay it. Without JavaScript,
+the illustration stays visible and the inactive controls remain hidden.
+The browser checks cover replay, interruption, result bounds, keyboard, reduced
+motion, re-entry and both languages. Motion review: **Approve** — finite,
+interruptible, transform-only, and no movement of reading content.
+
+Run `scripts/test-site.py --browser /path/to/chromium` with a Python environment
+that has Playwright, after `npm run build` and `npm start`. It covers both homes at
+1920, 1440, 1280, 1024, 768, 390 and 360px, representative articles at desktop and
+mobile widths, Alpha visibility, menu focus, tabs, video, local search, clipboard,
+language switching and no-JS reading. Captures and results go only to ignored
+`test-results/redesign/`. Native demo verification remains `scripts/test-browser.py`.
+These browser tests do not establish Safari/Firefox or real-device compatibility.
+
 ## Current release: 0.4.0
 
 Choose the complete graphical package for Windows x64, Linux x64 (AppImage), macOS Apple Silicon or macOS Intel. Keep the launcher next to the application files and prepare the installation there. It supports start/stop, repair, diagnostics and settings; data remains installation-local. The source ZIP and native scripts remain available.
@@ -30,7 +93,7 @@ A new real 0.4.0 Map Builder video demonstrates dungeon generation, entrances an
 ## Current guides and retained features
 
 The homepage groups downloads into four cards: **Windows**, **macOS**,
-**Linux** and **Source code**, in both the hero and installation section.
+**Linux** and **Source code**, in the installation section, after the complete Alpha notice.
 The macOS card has separate **Apple Silicon** and **Intel** buttons. Native ZIPs contain the full application and matching graphical launcher.
 The source ZIP contains the terminal installers and is also the managed updater
 artifact. The release page provides checksums for every package.
@@ -48,7 +111,7 @@ The home page’s `#release` area presents the current release and links to its 
 
 ## Map Builder feature and historical media
 
-The current tabletop capture appears immediately after the hero. The `#map-builder` section follows it and is the target of its secondary action and the first navigation item. It presents building the map, connecting Smart Object nodes and generating a GM-only scene. Updating the linked scene and activating it for players are separate actions. Links lead to the [Map Builder](docs/en/map-builder.html) and [Universal VTT](docs/en/universal-vtt.html) guides.
+The current tabletop capture forms the cinematic hero. The browser demo comes next, followed by `#map-builder`, linked directly from the main navigation. It presents building the map, connecting Smart Object nodes and generating a GM-only scene. Updating the linked scene and activating it for players are separate actions. Links lead to the [Map Builder](docs/en/map-builder.html) and [Universal VTT](docs/en/universal-vtt.html) guides.
 
 The featured tabletop, Map Builder and dashboard captures show the 0.4.0 interface using disposable fictional campaigns. Older 0.3.2 feature captures are grouped in a collapsed visual archive with an explicit historical label. `content/media.json` records each file’s actual dimensions, interface language, captions and framing; the image link opens its full size. Earlier 0.3.0 Builder captures and other historical media keep their original files and version labels. A new public download never changes the provenance of an old screenshot.
 
@@ -192,6 +255,7 @@ Missing media render as designed placeholders, with the expected filename visibl
 
 | File | Purpose |
 | --- | --- |
+| `content/presentation.mjs`, `scripts/components.mjs` | Shared editorial copy and the reusable Alpha notice |
 | `content/site.mjs` | English/Portuguese copy, public version, release URLs and source commands |
 | `content/wiki.mjs`, `content/ai-guides.mjs` | Product procedures and AI development guides in both languages |
 | `content/reference/` | Complete technical reference snapshot and pinned source catalog |

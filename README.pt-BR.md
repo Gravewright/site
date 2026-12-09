@@ -19,6 +19,71 @@ O [pacote de compatibilidade Savage Worlds](https://github.com/Gravewright/Savag
 
 DnD 5e SRD 0.2.2 inclui 2.535 itens e 647 monstros em 22 compêndios. O VTT 0.3.8 organiza o conteúdo por edição e oferece iniciativa em lote. A versão também corrige automações de armadura, pontos de vida e equipamentos. Instale a 0.2.2 em Sistemas e selecione-a nas Extensões da mesa. Compatível com os VTTs publicados 0.2.3 e 0.3.7 pelos fluxos existentes. Os compêndios continuam em inglês; importações para a biblioteca são exclusivas do mestre.
 
+## Direção editorial e contrato de interação
+
+A homepage usa a captura real de Moonfall, acesso à demonstração sem instalação,
+composição ampla de Objetos Inteligentes, mídias procedurais reais alternáveis,
+preparação de campanha e pacotes opcionais. Os downloads vêm depois dos guias.
+O container desktop chega a 1440px; a leitura fica limitada a 800px. Títulos em
+Georgia do sistema dão personalidade editorial sem baixar fontes. O dourado
+marca ações principais e avisos Alpha; o grid repetitivo e as animações ao rolar
+foram removidos.
+
+`content/presentation.mjs` contém os novos textos em inglês e português.
+`scripts/components.mjs` renderiza o aviso Alpha completo e sempre aberto nas
+duas homepages, antes dos links de plataforma e nos guias de primeira sessão,
+instalação, launcher, backups e atualização. Não recolha o aviso nem remova a
+recomendação contra campanhas longas. Versão e links de pacotes continuam em
+`content/site.mjs`.
+
+Os índices de conhecimento apontam diretamente para assuntos existentes. Grupos
+da sidebar usam expansões nativas, mantendo aberto o grupo do artigo atual;
+telas estreitas oferecem sumário expansível. Blocos de código aceitam rolagem
+pelo teclado; a busca continua local e ignora acentos. A troca de idioma mantém
+o artigo e, quando possível, a posição do título correspondente. O redesign não
+atualiza o snapshot, a versão do SDK, o código dos exemplos ou seus ZIPs.
+
+A implementação aplica as skills de
+[design engineering](https://github.com/emilkowalski/skills/tree/main/skills/emil-design-eng),
+[animação](https://github.com/emilkowalski/skills/tree/main/skills/animate) e
+[revisão de animações](https://github.com/emilkowalski/skills/tree/main/skills/review-animations)
+de Emil Kowalski. Nenhuma biblioteca de animação é distribuída.
+
+| Antes | Depois | Motivo |
+| --- | --- | --- |
+| Revelações de 680ms ao rolar e animações de abertura | Leitura estática; troca de mídia por ponteiro em 180ms | Manter informação visível e resposta imediata |
+| Painel técnico inteiro na abertura | Ações de demonstração e download com aviso Alpha completo | Dar prioridade ao mapa e à explicação do produto |
+| Cards escuros repetidos | Colunas editoriais, listas abertas e expansões úteis | Distinguir exploração do produto e leitura da referência |
+| Apenas imagens estáticas do produto | Mesa ilustrada separada, com tokens em movimento e um D20 | Evocar uma jogada sem alterar as capturas reais |
+
+Menu e botões usam transições CSS interrompíveis; a troca de mídia usa Web
+Animations canceláveis. Ações de teclado são imediatas. Movimento reduzido remove
+deslocamentos, e toque não recebe animações de hover. Um pequeno script no head
+seleciona a navegação aprimorada antes da primeira pintura, evitando saltos do
+layout sem JS. Sem JavaScript, a navegação completa e as duas mídias permanecem
+acessíveis.
+
+A mesa ilustrada faz um movimento finito ao aparecer pela primeira vez.
+“Jogar um turno” move o grupo e rola um D20 local (1–20); isso não altera a
+demonstração nem uma campanha. Apenas transforms são animados, com transições
+CSS interrompíveis de 700ms (a cena explicativa tem um tempo maior que a interface),
+as curvas compartilhadas ease-in-out/ease-out e atrasos de 60/100ms entre tokens.
+Teclado e movimento reduzido apresentam o resultado imediatamente. Sair da área
+visível ou ocultar a página encerra o movimento; voltar não o repete. Sem
+JavaScript, a ilustração continua visível e os controles inativos ficam ocultos.
+Os testes de navegador cobrem repetição, interrupção, limites do resultado,
+teclado, movimento reduzido, retorno à cena e os dois idiomas. Revisão de
+animação: **Aprovada** — finita, interrompível, apenas transforms e sem mover
+o conteúdo de leitura.
+
+Execute `scripts/test-site.py --browser /caminho/do/chromium` com um Python que
+tenha Playwright, após `npm run build` e `npm start`. O teste cobre as duas homes
+em 1920, 1440, 1280, 1024, 768, 390 e 360px, artigos em desktop e mobile, aviso
+Alpha, foco do menu, abas, vídeo, busca, cópia, idioma e leitura sem JS. Capturas e
+resultados ficam apenas em `test-results/redesign/`, ignorado pelo Git. A validação
+da demo nativa continua em `scripts/test-browser.py`. Esses testes não comprovam
+compatibilidade com Safari/Firefox ou aparelhos físicos.
+
 ## Versão atual: 0.4.0
 
 Escolha o pacote gráfico completo para Windows x64, Linux x64 (AppImage), macOS Apple Silicon ou macOS Intel. Mantenha o launcher junto à aplicação. Ele prepara, inicia, para, verifica e repara a instalação; os dados continuam na própria pasta. O ZIP de código-fonte e os scripts nativos continuam disponíveis.
@@ -30,7 +95,7 @@ O vídeo novo mostra o Map Builder real da 0.4.0: masmorra, entrada, luzes, Obje
 ## Guias atuais e recursos preservados
 
 A página inicial organiza os downloads em quatro blocos: **Windows**, **macOS**,
-**Linux** e **Código-fonte**, tanto no início quanto na seção de instalação.
+**Linux** e **Código-fonte**, na seção de instalação, após o aviso Alpha completo.
 O bloco do macOS oferece botões separados para **Apple Silicon** e **Intel**. Os ZIPs nativos contêm a aplicação completa e o launcher gráfico
 correspondente. O ZIP de código-fonte contém os instaladores de terminal e também
 é usado pelo atualizador gerenciado. A página da release fornece os checksums de
@@ -49,7 +114,7 @@ A área `#release` da página inicial apresenta a versão atual e aponta para se
 
 ## Destaque do Map Builder e mídias históricas
 
-A captura atual da mesa aparece logo após a apresentação. A seção `#map-builder` vem em seguida e é o destino do botão secundário e do primeiro item de navegação. Ela mostra a construção do mapa, as conexões entre nodes de Objetos Inteligentes e a geração de uma cena exclusiva do mestre. Atualizar a cena vinculada e ativá-la para os jogadores são ações separadas. Os links apontam para os guias de [Map Builder](docs/pt-BR/map-builder.html) e [Universal VTT](docs/pt-BR/universal-vtt.html).
+A captura atual da mesa compõe a abertura cinematográfica. A demonstração no navegador vem em seguida, antes da seção `#map-builder`, acessível diretamente pela navegação principal. Ela mostra a construção do mapa, as conexões entre nodes de Objetos Inteligentes e a geração de uma cena exclusiva do mestre. Atualizar a cena vinculada e ativá-la para os jogadores são ações separadas. Os links apontam para os guias de [Map Builder](docs/pt-BR/map-builder.html) e [Universal VTT](docs/pt-BR/universal-vtt.html).
 
 As capturas de destaque da mesa, do Map Builder e do painel de campanhas mostram a interface 0.4.0, com campanhas fictícias descartáveis. As capturas anteriores da 0.3.2 ficam em um arquivo visual recolhido e identificado como histórico. `content/media.json` registra as dimensões reais, o idioma da interface, as legendas e o enquadramento de cada arquivo; o link abre a imagem completa. As capturas anteriores do Builder 0.3.0 e outras mídias históricas preservam seus arquivos e suas versões. Um novo download público não altera a procedência de uma imagem antiga.
 
@@ -193,6 +258,7 @@ Enquanto faltarem arquivos, o site mostra placeholders com o nome esperado. Não
 
 | Arquivo | Função |
 | --- | --- |
+| `content/presentation.mjs`, `scripts/components.mjs` | Textos editoriais compartilhados e aviso Alpha reutilizável |
 | `content/site.mjs` | Textos em inglês/português, versão pública, links da release e comandos |
 | `content/wiki.mjs`, `content/ai-guides.mjs` | Procedimentos do produto e guias de desenvolvimento com IA nos dois idiomas |
 | `content/reference/` | Cópia completa da referência técnica e catálogo com revisão de origem |

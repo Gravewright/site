@@ -4,13 +4,14 @@ import { resolve, dirname, posix } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import assert from 'node:assert/strict';
 import { locales, download, release, publicVersion, dndProject, dndRelease, swadeProject, swadeRelease } from '../content/site.mjs';
+import { presentation } from '../content/presentation.mjs';
 import { socialImage } from './seo.mjs';
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const media = JSON.parse(await readFile(resolve(root, 'content/media.json'), 'utf8'));
 const exists = async path => { try { await access(resolve(root, path)); return true; } catch { return false; } };
 const mediaFile = (item, locale) => item.files?.[locale] || item.file;
-const mediaPaths = item => [...new Set([item.file, ...Object.values(item.files || {}), item.poster,
-  ...Object.values(item.captions || {}), ...Object.values(item.transcripts || {})].filter(Boolean))];
+const mediaPaths = item => [...new Set([item.file, ...Object.values(item.files || {}), item.poster, item.posterPreview,
+  ...Object.values(item.responsive || {}).flat().map(v=>v.file), ...Object.values(item.captions || {}), ...Object.values(item.transcripts || {})].filter(Boolean))];
 const nonempty = value => typeof value === 'string' && value.trim().length > 0;
 assert(Array.isArray(media) && media.length > 0, 'Media metadata must be a nonempty array');
 assert.equal(new Set(media.map(item => item.id)).size, media.length, 'Duplicate media ID');
@@ -50,6 +51,7 @@ for (const item of media) {
 }
 const pages = new Map();
 assert.deepEqual(Object.keys(locales.en), Object.keys(locales.pt), 'Locale keys differ');
+assert.deepEqual(Object.keys(presentation.en), Object.keys(presentation.pt), 'Editorial locale keys differ');
 for (const [locale, t] of Object.entries(locales)) {
   const html = await readFile(resolve(root, t.file), 'utf8');
   const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map(match => match[1]);

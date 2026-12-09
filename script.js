@@ -3,7 +3,7 @@ document.documentElement.classList.replace('no-js', 'js');
 const header = document.querySelector('[data-header]');
 const toggle = document.querySelector('[data-menu-toggle]');
 const nav = document.querySelector('[data-nav]');
-const mobile = matchMedia('(max-width: 1000px)');
+const mobile = matchMedia('(max-width: 1100px)');
 const motion = matchMedia('(prefers-reduced-motion: reduce)');
 
 function setMenu(open, restoreFocus = false) {
@@ -38,27 +38,100 @@ document.querySelector('[data-language]').addEventListener('click', event => {
   if (location.hash && !document.body.classList.contains('knowledge-page')) event.currentTarget.hash = location.hash;
 });
 
-if (!motion.matches && 'IntersectionObserver' in window) {
-  document.documentElement.classList.add('has-motion');
-  const observer = new IntersectionObserver(entries => {
-    for (const entry of entries) if (entry.isIntersecting) {
-      entry.target.classList.add('is-visible');
-      observer.unobserve(entry.target);
+// Keyboard actions stay instant; pointer feedback uses the shared motion tokens.
+document.addEventListener('pointerdown', () => { document.documentElement.dataset.input = 'pointer'; }, {passive:true});
+document.addEventListener('keydown', () => { document.documentElement.dataset.input = 'keyboard'; }, {capture:true});
+
+// Both genuine demonstrations remain visible without JavaScript.
+document.querySelectorAll('[data-media-switcher]').forEach(switcher => {
+  const tablist = switcher.querySelector('[data-media-tabs]');
+  const tabs = [...switcher.querySelectorAll('[data-media-tab]')];
+  const panels = [...switcher.querySelectorAll('[data-media-panel]')];
+  let animation;
+  function select(index, animate = false) {
+    animation?.cancel();
+    tabs.forEach((tab, i) => {
+      tab.setAttribute('aria-selected', String(i === index));
+      tab.tabIndex = i === index ? 0 : -1;
+      panels[i].hidden = i !== index;
+      if (i !== index) panels[i].querySelector('video')?.pause();
+    });
+    if (animate && !motion.matches && panels[index].animate) {
+      animation = panels[index].animate([
+        {opacity:0, transform:'translateY(4px)'}, {opacity:1, transform:'translateY(0)'},
+      ], {duration:180, easing:'cubic-bezier(.23,1,.32,1)'});
     }
-  }, { threshold: 0.04 });
-  document.querySelectorAll('.section-heading, .focus-grid, .license-card').forEach(element => {
-    element.classList.add('reveal-item');
-    observer.observe(element);
+  }
+  tablist.hidden = false;
+  tablist.setAttribute('role','tablist');
+  tabs.forEach((tab,i) => {
+    tab.setAttribute('role','tab');
+    panels[i].setAttribute('role','tabpanel');
+    panels[i].setAttribute('aria-labelledby',tab.id);
+    panels[i].tabIndex = 0;
+    tab.addEventListener('click',event=>select(i,event.detail>0));
+    tab.addEventListener('keydown',event=>{
+      if (!['ArrowLeft','ArrowRight','Home','End'].includes(event.key)) return;
+      event.preventDefault();
+      const target=event.key==='Home'?0:event.key==='End'?tabs.length-1:(i+(event.key==='ArrowRight'?1:-1)+tabs.length)%tabs.length;
+      select(target); tabs[target].focus();
+    });
   });
-  motion.addEventListener('change', () => {
-    if (motion.matches) {
-      document.documentElement.classList.remove('has-motion');
-      observer.disconnect();
-    }
-  });
-}
+  motion.addEventListener('change',()=>{if(motion.matches) animation?.cancel();});
+  select(0);
+});
 
 let toastTimer;
+// One finite illustration on arrival, then explicit turns. CSS transitions
+// retarget from their current positions even when a turn interrupts another.
+document.querySelectorAll('[data-tabletop]').forEach(scene => {
+  const button = scene.querySelector('[data-play-turn]');
+  const die = scene.querySelector('[data-die-shape]');
+  let turn = 0;
+  let rotation = 0;
+  let entered = false;
+  scene.querySelector('.tabletop-controls').hidden = false;
+  function play(instant, announce) {
+    scene.toggleAttribute('data-instant', instant);
+    scene.dataset.formation = scene.dataset.formation === 'advance' ? 'return' : 'advance';
+    rotation += 360;
+    die.style.transform = `rotate(${rotation}deg)`;
+    if (announce) {
+      const roll = Math.floor(Math.random() * 20) + 1;
+      scene.querySelector('[data-die-value]').textContent = roll;
+      scene.querySelector('[data-turn-result]').textContent = scene.dataset.result
+        .replace('{turn}', ++turn).replace('{roll}', roll);
+    }
+  }
+  const observer = new IntersectionObserver(entries => {
+    const visible = entries.some(entry => entry.isIntersecting);
+    if (visible && !entered) {
+      entered = true;
+      play(motion.matches || document.documentElement.dataset.input === 'keyboard', false);
+    } else if (!visible) {
+      // Finish ongoing movement outside the viewport; never restart on re-entry.
+      scene.setAttribute('data-instant', '');
+    }
+  }, {threshold: .45});
+  observer.observe(scene);
+  button.addEventListener('click', event => {
+    entered = true;
+    play(event.detail === 0 || motion.matches, true);
+  });
+  const settle = () => { if (document.hidden) scene.setAttribute('data-instant', ''); };
+  document.addEventListener('visibilitychange', settle);
+  addEventListener('pagehide', () => {
+    observer.disconnect();
+    document.removeEventListener('visibilitychange', settle);
+  });
+  addEventListener('pageshow', event => {
+    if (event.persisted) {
+      observer.observe(scene);
+      document.addEventListener('visibilitychange', settle);
+    }
+  });
+});
+
 const labels = document.body.dataset;
 document.querySelectorAll('[data-copy]').forEach(button => {
   let resetTimer;
