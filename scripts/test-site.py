@@ -49,6 +49,44 @@ async def run(args):
             broken = await page.locator('img').evaluate_all('(images)=>images.filter(i=>i.getClientRects().length && (!i.complete || !i.naturalWidth)).map(i=>i.src)')
             assert not broken, broken
 
+        async def check_tabletop_geometry(lang, formation):
+            for width in WIDTHS:
+                await page.set_viewport_size({'width':width, 'height':900})
+                issues = await page.locator('.tabletop-plan').evaluate('''svg => {
+                  const inverse = svg.getScreenCTM().inverse();
+                  const box = element => {
+                    const b = element.getBoundingClientRect();
+                    const p = new DOMPoint(b.left,b.top).matrixTransform(inverse);
+                    const q = new DOMPoint(b.right,b.bottom).matrixTransform(inverse);
+                    return {x:p.x,y:p.y,w:q.x-p.x,h:q.y-p.y};
+                  };
+                  const failures = [];
+                  const cell = svg.querySelector('pattern').width.baseVal.value;
+                  const tokens = [...svg.querySelectorAll('.tabletop-token')].map(box);
+                  const die = box(svg.querySelector('.tabletop-die'));
+                  const wall = svg.querySelector('.tabletop-walls');
+                  const points = Array.from({length:Math.ceil(wall.getTotalLength())},(_,i)=>wall.getPointAtLength(i));
+                  tokens.forEach((b,i) => {
+                    const x=b.x+b.w/2, y=b.y+b.h/2, r=b.w/2;
+                    if (Math.abs((x-cell/2)/cell-Math.round((x-cell/2)/cell))>.01 ||
+                        Math.abs((y-cell/2)/cell-Math.round((y-cell/2)/cell))>.01) failures.push('Token off grid: '+i);
+                    if (b.w>cell || b.h>cell) failures.push('Token exceeds cell: '+i);
+                    if (points.some(p=>Math.hypot(p.x-x,p.y-y)<r+2)) failures.push('Token touches wall: '+i);
+                    tokens.slice(i+1).forEach(c=>{
+                      if(Math.hypot(c.x+c.w/2-x,c.y+c.h/2-y)<r+c.w/2+2) failures.push('Tokens overlap');
+                    });
+                  });
+                  if(points.some(p=>p.x>die.x-2 && p.x<die.x+die.w+2 && p.y>die.y-2 && p.y<die.y+die.h+2)) failures.push('Die touches wall');
+                  for(const b of [...tokens,die]) {
+                    if(b.x<0 || b.y<0 || b.x+b.w>svg.viewBox.baseVal.width || b.y+b.h>svg.viewBox.baseVal.height) failures.push('Piece outside board');
+                  }
+                  return failures;
+                }''')
+                assert not issues, (lang, formation, width, issues)
+                if width in [1440,390]:
+                    await page.locator('.tabletop-board').screenshot(path=str(output / f'aligned-{lang}-{formation}-{width}.png'))
+            await page.set_viewport_size({'width':1440, 'height':900})
+
         for lang, home in [('en', '/'), ('pt-BR', '/pt-br.html')]:
             for width in WIDTHS:
                 await visit(home, width)
@@ -80,6 +118,7 @@ async def run(args):
             await page.wait_for_timeout(850)
             assert await scene.evaluate('e=>e.getAnimations({subtree:true}).length') == 0
             await scene.screenshot(path=str(output / f'tabletop-{lang}-1440.png'))
+            await check_tabletop_geometry(lang, 'advance')
             play_turn = scene.locator('[data-play-turn]')
             await play_turn.click()
             await page.wait_for_timeout(100)
@@ -88,12 +127,13 @@ async def run(args):
             await play_turn.click()
             await page.wait_for_timeout(850)
             assert await scene.evaluate('e=>e.getAnimations({subtree:true}).length') == 0
-            assert 1 <= int(await scene.locator('[data-die-value]').inner_text()) <= 20
+            assert 1 <= int(await scene.locator('[data-die-value]').text_content()) <= 20
             await expect(scene.locator('[data-turn-result]')).to_contain_text('2 · D20:')
             await play_turn.focus()
             await page.keyboard.press('Enter')
             assert await scene.evaluate('e=>e.getAnimations({subtree:true}).length') == 0
             await expect(scene.locator('[data-turn-result]')).to_contain_text('3 · D20:')
+            await check_tabletop_geometry(lang, 'return')
             await page.emulate_media(reduced_motion='reduce')
             await play_turn.click()
             assert await scene.evaluate('e=>e.getAnimations({subtree:true}).length') == 0

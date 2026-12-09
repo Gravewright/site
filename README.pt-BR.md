@@ -72,6 +72,10 @@ as curvas compartilhadas ease-in-out/ease-out e atrasos de 60/100ms entre tokens
 Teclado e movimento reduzido apresentam o resultado imediatamente. Sair da área
 visível ou ocultar a página encerra o movimento; voltar não o repete. Sem
 JavaScript, a ilustração continua visível e os controles inativos ficam ocultos.
+O grid, os centros dos tokens, a luz do destino e o dado compartilham as mesmas
+coordenadas SVG. Os tokens cabem nas células de 40 unidades nas duas formações,
+e o dado fica dentro da sala à direita. Os testes de navegador verificam alinhamento,
+sobreposições e distância das paredes nas sete larguras usadas na revisão.
 Os testes de navegador cobrem repetição, interrupção, limites do resultado,
 teclado, movimento reduzido, retorno à cena e os dois idiomas. Revisão de
 animação: **Aprovada**. O movimento é finito, interrompível, limitado a transform

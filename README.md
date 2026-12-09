@@ -71,6 +71,10 @@ with the shared ease-in-out/ease-out curves and 60/100ms token delays. Keyboard
 activation and reduced motion settle immediately. Leaving the viewport or hiding
 the page finishes the motion; returning does not replay it. Without JavaScript,
 the illustration stays visible and the inactive controls remain hidden.
+The grid, token centers, destination light and die share the same SVG coordinate
+space. Tokens fit inside the 40-unit cells in both formations, and the die stays
+inside the eastern room. Browser checks cover grid alignment, overlaps and wall
+clearance at all seven supported review widths.
 The browser checks cover replay, interruption, result bounds, keyboard, reduced
 motion, re-entry and both languages. Motion review: **Approve**. Motion is finite,
 interruptible, limited to transform/opacity, and never moves reading content.

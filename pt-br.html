@@ -29,7 +29,7 @@
   <meta name="twitter:image" content="https://gravewright.com/assets/images/gravewright-share-dragon.jpg">
   <meta name="twitter:image:alt" content="Gravewright: The Dragon’s Legacy: um dragão vermelho sobre uma fortaleza cercada por lava.">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://gravewright.com/#website","url":"https://gravewright.com/","name":"Gravewright","inLanguage":["en","pt-BR"]},{"@type":"WebPage","@id":"https://gravewright.com/pt-br.html#webpage","url":"https://gravewright.com/pt-br.html","name":"Gravewright: Mesa virtual gratuita e de código aberto · Alpha","description":"Crie mapas interativos, gere mundos procedurais e prepare sessões de RPG com o Gravewright, um VTT gratuito, de código aberto e hospedado por você, em Alpha.","inLanguage":"pt-BR","isPartOf":{"@id":"https://gravewright.com/#website"},"mainEntity":{"@id":"https://gravewright.com/#software"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://gravewright.com/assets/images/gravewright-share-dragon.jpg","width":1200,"height":676,"caption":"Gravewright: The Dragon’s Legacy: um dragão vermelho sobre uma fortaleza cercada por lava."}},{"@type":"SoftwareApplication","@id":"https://gravewright.com/#software","name":"Gravewright","url":"https://gravewright.com/","description":"Crie mapas interativos, gere mundos procedurais e prepare sessões de RPG com o Gravewright, um VTT gratuito, de código aberto e hospedado por você, em Alpha.","applicationCategory":"GameApplication","operatingSystem":"Windows, Linux, macOS","softwareVersion":"0.4.0","inLanguage":"en","isAccessibleForFree":true,"license":"https://spdx.org/licenses/GPL-3.0-only.html","downloadUrl":"https://github.com/Gravewright/gravewright/releases/tag/v0.4.0","sameAs":"https://github.com/Gravewright/gravewright","image":"https://gravewright.com/assets/images/gravewright-share-dragon.jpg","screenshot":"https://gravewright.com/assets/images/map-builder-nodes-040.pt-BR.webp"}]}</script>
-  <link rel="icon" href="assets/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css?v=01e190d034bc"><link rel="stylesheet" href="knowledge.css?v=07b641639c8c">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css?v=60e7273fe0e6"><link rel="stylesheet" href="knowledge.css?v=07b641639c8c">
   <script src="script.js?v=29e705be4942" defer></script>
 </head>
 <body class="product-page" data-copy-label="Copiar" data-copied-label="Copiado" data-selected-label="Selecionado" data-copied-message="Comandos copiados." data-selected-message="Área de transferência indisponível. Comandos selecionados para copiar manualmente.">
@@ -67,20 +67,35 @@
       </div>
     </div>
     <div class="tabletop-board" aria-hidden="true">
-      <span class="tabletop-light"></span>
       <svg class="tabletop-plan" viewBox="0 0 600 280" fill="none">
-        <defs><pattern id="tabletop-grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" stroke="currentColor" stroke-opacity=".12"/></pattern></defs>
+        <defs>
+          <pattern id="tabletop-grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" stroke="currentColor" stroke-opacity=".12"/></pattern>
+          <radialGradient id="tabletop-glow"><stop stop-color="#e8ca91" stop-opacity=".2"/><stop offset=".55" stop-color="#d5ab60" stop-opacity=".06"/><stop offset="1" stop-color="#d5ab60" stop-opacity="0"/></radialGradient>
+        </defs>
         <path fill="url(#tabletop-grid)" d="M0 0H600V280H0z"/>
+        <circle class="tabletop-light" cx="340" cy="100" r="96" fill="url(#tabletop-glow)"/>
         <path class="tabletop-walls" d="M40 240V80H200V40H440V160H560V240H360V200H240V240H40Z M48 232V88H208V48H432V168H552V232H368V192H232V232H48Z"/>
-        <path class="tabletop-route" d="M110 180H230V100H350"/>
-        <circle cx="350" cy="100" r="24" class="tabletop-destination"/>
-        <path d="M342 100H358M350 92V108" stroke="currentColor"/>
+        <path class="tabletop-route" d="M100 180H220V100H340"/>
+        <circle cx="340" cy="100" r="18" class="tabletop-destination"/>
+        <path d="M332 100H348M340 92V108" stroke="currentColor"/>
         <path d="M65 120H90M65 128H90M65 136H90M65 144H90" stroke="currentColor" opacity=".35"/>
+        <g class="tabletop-token tabletop-token--sword">
+          <circle r="18"/><circle class="tabletop-token-rim" r="15"/>
+          <svg x="-11" y="-11" width="22" height="22" viewBox="0 0 32 32" fill="none"><path d="M12 20L23 5L26 6L27 9L16 24M9 17L20 26M8 25L12 21M6 27L8 25"/></svg>
+        </g>
+        <g class="tabletop-token tabletop-token--star">
+          <circle r="18"/><circle class="tabletop-token-rim" r="15"/>
+          <svg x="-11" y="-11" width="22" height="22" viewBox="0 0 32 32" fill="none"><path d="M16 5L19 13L27 16L19 19L16 27L13 19L5 16L13 13Z"/></svg>
+        </g>
+        <g class="tabletop-token tabletop-token--shield">
+          <circle r="18"/><circle class="tabletop-token-rim" r="15"/>
+          <svg x="-11" y="-11" width="22" height="22" viewBox="0 0 32 32" fill="none"><path d="M16 5L25 9V16Q25 22 16 27Q7 22 7 16V9Z M16 10V21M11 15H21"/></svg>
+        </g>
+        <g class="tabletop-die" transform="translate(472 172)">
+          <svg data-die-shape width="56" height="56" viewBox="0 0 100 100" fill="none"><path class="tabletop-die-face" d="M50 4L90 27V73L50 96L10 73V27Z"/><path d="M50 4L74 64H26L50 4Z M10 27L26 64L10 73M90 27L74 64L90 73M26 64L50 96L74 64M10 27L50 4L90 27M10 73L50 96L90 73"/></svg>
+          <text x="28" y="30" text-anchor="middle" dominant-baseline="middle" data-die-value>20</text>
+        </g>
       </svg>
-      <span class="tabletop-token tabletop-token--sword"><svg viewBox="0 0 32 32" fill="none"><path d="M12 20L23 5L26 6L27 9L16 24M9 17L20 26M8 25L12 21M6 27L8 25"/></svg></span>
-      <span class="tabletop-token tabletop-token--star"><svg viewBox="0 0 32 32" fill="none"><path d="M16 5L19 13L27 16L19 19L16 27L13 19L5 16L13 13Z"/></svg></span>
-      <span class="tabletop-token tabletop-token--shield"><svg viewBox="0 0 32 32" fill="none"><path d="M16 5L25 9V16Q25 22 16 27Q7 22 7 16V9Z M16 10V21M11 15H21"/></svg></span>
-      <span class="tabletop-die"><svg data-die-shape viewBox="0 0 100 100" fill="none"><path class="tabletop-die-face" d="M50 4L90 27V73L50 96L10 73V27Z"/><path d="M50 4L74 64H26L50 4Z M10 27L26 64L10 73M90 27L74 64L90 73M26 64L50 96L74 64M10 27L50 4L90 27M10 73L50 96L90 73"/></svg><b data-die-value>20</b></span>
     </div>
   </section>
   <section class="demo-section shell" id="demo">
