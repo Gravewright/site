@@ -64,6 +64,11 @@ seleciona a navegação aprimorada antes da primeira pintura, evitando saltos do
 layout sem JS. Sem JavaScript, a navegação completa e as duas mídias permanecem
 acessíveis.
 
+Links de seção deslizam suavemente após clique ou toque usando a rolagem nativa
+via CSS, com duração definida pelo navegador e espaço para o cabeçalho fixo.
+URLs e histórico mantêm o comportamento nativo; teclado e movimento reduzido
+continuam imediatos.
+
 A mesa ilustrada faz um movimento finito ao aparecer pela primeira vez.
 “Jogar um turno” move o grupo e rola um D20 local (1–20); isso não altera a
 demonstração nem uma campanha. Transforms e opacidade são animados, com transições

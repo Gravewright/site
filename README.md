@@ -63,6 +63,10 @@ selects enhanced navigation before first paint to prevent the no-JS layout from
 jumping. With JavaScript disabled, the complete navigation and both media panels
 remain available.
 
+Section links scroll smoothly after a click or tap using native CSS scrolling,
+with browser-controlled timing and the fixed header offset. URLs and history
+keep their native behavior; keyboard navigation and reduced motion stay immediate.
+
 The illustrative tabletop makes one finite move when it first enters view.
 “Play a turn” moves the party and rolls a local D20 (1–20); it does not modify
 the browser demo or a campaign. Transforms and opacity animate, using interruptible
