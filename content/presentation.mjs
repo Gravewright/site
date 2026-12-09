@@ -7,7 +7,7 @@ export const presentation = {
     tabletopTitle: 'Your move. A new possibility.',
     tabletopCopy: 'Gather the party. Take a chance. Let the next story unfold. A little illustration of that familiar feeling around the table.',
     tabletopPlay: 'Play a turn', tabletopReady: 'The party is ready.', tabletopResult: 'Turn {turn} · D20: {roll}',
-    alphaTitle: 'Software in active development — Alpha',
+    alphaTitle: 'Software in active development (Alpha)',
     alphaParagraphs: [
       'Gravewright is currently in Alpha and undergoes frequent changes. Features, interfaces, data structures, and compatibility between versions may change throughout development.',
       'At this stage, we do not recommend using Gravewright for long-running campaigns or campaigns that rely on stability and continuity across releases.',
@@ -35,7 +35,7 @@ export const presentation = {
     tabletopTitle: 'Sua jogada. Uma nova possibilidade.',
     tabletopCopy: 'Reúna o grupo. Arrisque uma jogada. Deixe a próxima história acontecer. Uma pequena ilustração daquela sensação de estar à mesa.',
     tabletopPlay: 'Jogar um turno', tabletopReady: 'O grupo está pronto.', tabletopResult: 'Turno {turn} · D20: {roll}',
-    alphaTitle: 'Software em desenvolvimento — Alpha',
+    alphaTitle: 'Software em desenvolvimento (Alpha)',
     alphaParagraphs: [
       'O Gravewright ainda está em estágio Alpha e passa por mudanças frequentes. Funcionalidades, interfaces, estruturas de dados e compatibilidade entre versões podem mudar durante o desenvolvimento.',
       'Neste momento, não recomendamos utilizar o Gravewright em campanhas de longa duração ou em campanhas que dependam de estabilidade e continuidade entre versões.',

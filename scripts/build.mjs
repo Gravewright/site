@@ -65,7 +65,7 @@ async function figure(id, locale, hero = false) {
     </div>`;
   }
   const transcript = ready && item.type === 'video' && await exists(item.transcripts[locale]) ? ` ${link(item.transcripts[locale], t.transcript, 'text-link')}` : '';
-  const music = ready && item.music ? `<small class="media-credit">${t.musicCredit}: ${link(item.music.url, item.music.title + ' — ' + item.music.artist)} · ${link(item.music.licenseUrl, item.music.license)}</small>` : '';
+  const music = ready && item.music ? `<small class="media-credit">${t.musicCredit}: ${link(item.music.url, item.music.title + ', ' + item.music.artist)} · ${link(item.music.licenseUrl, item.music.license)}</small>` : '';
   const fullSize = ready && item.type === 'image' ? link(mediaFile, t.builderViewFull, 'text-link') : '';
   return `<figure class="media-frame${hero ? ' media-frame--hero' : ''}" data-media="${id}" data-state="${ready ? 'ready' : 'placeholder'}">${visual}<figcaption><span>${escape(item.title[locale])}</span>${fullSize}${transcript}${music}</figcaption></figure>`;
 }

@@ -10,8 +10,8 @@ export function seoHead(locale, t, media, project, download) {
   const builder = media.find(item => item.id === 'builder');
   const screenshot = builder.files?.[locale] || builder.file;
   const alt = locale === 'en'
-    ? 'Gravewright — The Dragon’s Legacy: a red dragon above a fortress surrounded by lava.'
-    : 'Gravewright — The Dragon’s Legacy: um dragão vermelho sobre uma fortaleza cercada por lava.';
+    ? 'Gravewright: The Dragon’s Legacy: a red dragon above a fortress surrounded by lava.'
+    : 'Gravewright: The Dragon’s Legacy: um dragão vermelho sobre uma fortaleza cercada por lava.';
   const escape = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const meta = (key, value, property = false) => `<meta ${property ? 'property' : 'name'}="${key}" content="${escape(value)}">`;
   const graph = {
