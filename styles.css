@@ -97,6 +97,25 @@ code,pre{font-family:"SFMono-Regular",Consolas,"Liberation Mono",monospace}
 .hero-landscape::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--bg) 8%,rgba(11,13,16,.94) 27%,rgba(11,13,16,.62) 44%,transparent 68%);pointer-events:none}
 .hero-landscape figcaption{position:absolute;bottom:var(--space-5);right:var(--space-12);z-index:1;border:0;padding:var(--space-2) var(--space-3);background:var(--bg);font-size:12px;width:auto;max-width:42%;color:var(--muted)}
 .hero-landscape figcaption .text-link{display:inline}
+/* Prepainted light fields: only opacity and transform change, with no filters,
+ * blend modes, WebGL context or continuous rendering loop. */
+.atmosphere{position:absolute;inset:0;overflow:hidden;pointer-events:none;contain:paint}
+.atmosphere-light{position:absolute;width:72%;height:85%;right:-2%;top:0;transform:none}
+.atmosphere-light--warm{opacity:.62;background:radial-gradient(ellipse at center,rgba(213,171,96,.18),rgba(213,171,96,.07) 32%,transparent 70%)}
+.atmosphere-light--cool{width:58%;height:62%;right:-12%;top:8%;opacity:.45;background:radial-gradient(ellipse at center,rgba(133,169,179,.14),rgba(133,169,179,.04) 38%,transparent 70%)}
+.atmosphere[data-playing] .atmosphere-light--warm{animation:ambient-warm 4200ms var(--ease-in-out) both}
+.atmosphere[data-playing] .atmosphere-light--cool{animation:ambient-cool 4800ms var(--ease-in-out) 60ms both}
+@keyframes ambient-warm{0%{opacity:.25;transform:translate(-3%,2%) scale(.97)}45%{opacity:.85;transform:translate(1%,-1%) scale(1.02)}100%{opacity:.62;transform:none}}
+@keyframes ambient-cool{0%{opacity:.2;transform:translate(3%,3%) scale(.97)}55%{opacity:.6;transform:translate(-2%,-1%) scale(1.02)}100%{opacity:.45;transform:none}}
+.final-cta{position:relative;isolation:isolate}
+.atmosphere--closing{z-index:-1}
+.atmosphere--closing .atmosphere-light--warm{width:70%;height:100%;top:-24%;right:15%;background:radial-gradient(ellipse at center,rgba(213,171,96,.12),rgba(213,171,96,.03) 35%,transparent 68%)}
+.atmosphere--closing .atmosphere-light--cool{display:none}
+.tabletop-light{position:absolute;left:58.333%;top:35.714%;width:40%;aspect-ratio:1;pointer-events:none;opacity:.25;transform:translate(-50%,-50%) scale(.97);background:radial-gradient(circle,rgba(232,202,145,.2),rgba(213,171,96,.06) 38%,transparent 68%);transition:opacity 200ms var(--ease-out),transform 200ms var(--ease-out)}
+.tabletop-scene[data-formation=advance] .tabletop-light{opacity:.8;transform:translate(-50%,-50%) scale(1.04)}
+.tabletop-scene[data-instant] .tabletop-light{transition:none}
+@media(max-width:768px){.atmosphere--hero{height:440px;opacity:.6}.atmosphere--hero .atmosphere-light--cool{display:none}}
+@media(prefers-reduced-motion:reduce){.atmosphere[data-playing] .atmosphere-light{animation:none}.tabletop-light{transition:none}}
 .hero-copy{width:min(660px,58%)}
 .hero h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(56px,5.5vw,88px);font-weight:400;line-height:1.04;letter-spacing:-.06em;margin-bottom:var(--space-6)}
 .hero h1 span,.hero h1 em{display:block}.hero h1 em{font-weight:400;color:var(--accent-bright)}

@@ -11,6 +11,7 @@ export function tabletopScene(copy) {
       </div>
     </div>
     <div class="tabletop-board" aria-hidden="true">
+      <span class="tabletop-light"></span>
       <svg class="tabletop-plan" viewBox="0 0 600 280" fill="none">
         <defs><pattern id="tabletop-grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" stroke="currentColor" stroke-opacity=".12"/></pattern></defs>
         <path fill="url(#tabletop-grid)" d="M0 0H600V280H0z"/>

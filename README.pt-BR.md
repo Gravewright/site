@@ -55,6 +55,7 @@ de Emil Kowalski. Nenhuma biblioteca de animação é distribuída.
 | Painel técnico inteiro na abertura | Ações de demonstração e download com aviso Alpha completo | Dar prioridade ao mapa e à explicação do produto |
 | Cards escuros repetidos | Colunas editoriais, listas abertas e expansões úteis | Distinguir exploração do produto e leitura da referência |
 | Apenas imagens estáticas do produto | Mesa ilustrada separada, com tokens em movimento e um D20 | Evocar uma jogada sem alterar as capturas reais |
+| Iluminação decorativa estática | Passagem finita de luz quente, névoa fria e halo que responde à jogada | Dar atmosfera sutil sem mover o conteúdo de leitura |
 
 Menu e botões usam transições CSS interrompíveis; a troca de mídia usa Web
 Animations canceláveis. Ações de teclado são imediatas. Movimento reduzido remove
@@ -65,7 +66,7 @@ acessíveis.
 
 A mesa ilustrada faz um movimento finito ao aparecer pela primeira vez.
 “Jogar um turno” move o grupo e rola um D20 local (1–20); isso não altera a
-demonstração nem uma campanha. Apenas transforms são animados, com transições
+demonstração nem uma campanha. Transforms e opacidade são animados, com transições
 CSS interrompíveis de 700ms (a cena explicativa tem um tempo maior que a interface),
 as curvas compartilhadas ease-in-out/ease-out e atrasos de 60/100ms entre tokens.
 Teclado e movimento reduzido apresentam o resultado imediatamente. Sair da área
@@ -73,8 +74,26 @@ visível ou ocultar a página encerra o movimento; voltar não o repete. Sem
 JavaScript, a ilustração continua visível e os controles inativos ficam ocultos.
 Os testes de navegador cobrem repetição, interrupção, limites do resultado,
 teclado, movimento reduzido, retorno à cena e os dois idiomas. Revisão de
-animação: **Aprovada** — finita, interrompível, apenas transforms e sem mover
-o conteúdo de leitura.
+animação: **Aprovada**. O movimento é finito, interrompível, limitado a transform
+e opacidade, sem mover o conteúdo de leitura.
+
+A iluminação atmosférica é uma decoração CSS, não um shader WebGL nem uma
+alteração das capturas originais. Dois campos radiais suaves se deslocam um pouco
+e assentam nos primeiros 4,86 segundos de visibilidade da abertura; o convite
+final recebe uma passagem quente de 4,2 segundos. Ambos usam a curva compartilhada
+ease-in-out e animam apenas opacidade e transform. No celular há um único campo
+mais discreto. O halo do destino na mesa responde à formação dos tokens com
+transições ease-out interrompíveis de 200ms. As passagens automáticas acontecem
+uma vez por visita, sem repetição, e param ao usar o teclado, ativar movimento
+reduzido, sair da área visível, ocultar a aba ou deixar a página. Movimento
+reduzido e ausência de JS mantêm a luz estática. Observers e listeners globais
+são desconectados ao sair e restaurados na navegação pelo cache de voltar/avançar.
+Não há dependência de execução, canvas, filtro animado, acompanhamento do cursor
+ou JavaScript executado a cada quadro.
+Execute `scripts/test-atmosphere.py --browser /caminho/do/chromium` com a prévia
+local para verificar conclusão, interrupção, eventos de navegação e alternativas
+estáticas nos dois idiomas, em desktop e celular. As capturas e os resultados
+ficam em `test-results/atmosphere/`, ignorado pelo Git.
 
 Execute `scripts/test-site.py --browser /caminho/do/chromium` com um Python que
 tenha Playwright, após `npm run build` e `npm start`. O teste cobre as duas homes

@@ -81,6 +81,52 @@ document.querySelectorAll('[data-media-switcher]').forEach(switcher => {
   select(0);
 });
 
+// A single atmospheric pass per section. Never replay on scroll, and release
+// compositor animations when offscreen, hidden, reduced, or keyboard-driven.
+const atmospheres = [...document.querySelectorAll('[data-atmosphere]')];
+if (atmospheres.length) {
+  const seen = new WeakSet();
+  const finish = element => element.removeAttribute('data-playing');
+  const finishAll = () => atmospheres.forEach(finish);
+  const observer = new IntersectionObserver(entries => {
+    for (const {target, isIntersecting} of entries) {
+      if (!isIntersecting) { finish(target); continue; }
+      if (seen.has(target) || document.hidden) continue;
+      seen.add(target);
+      if (!motion.matches && document.documentElement.dataset.input !== 'keyboard') {
+        target.setAttribute('data-playing', '');
+      }
+    }
+  }, {threshold: .15});
+  atmospheres.forEach(element => {
+    observer.observe(element);
+    element.addEventListener('animationend', () => {
+      if (!element.getAnimations({subtree:true}).some(animation => animation.playState === 'running')) finish(element);
+    });
+  });
+  const visibility = () => { if (document.hidden) finishAll(); };
+  const preference = () => { if (motion.matches) finishAll(); };
+  function connect() {
+    document.addEventListener('visibilitychange', visibility);
+    document.addEventListener('keydown', finishAll, {capture:true});
+    motion.addEventListener('change', preference);
+  }
+  connect();
+  addEventListener('pagehide', () => {
+    finishAll();
+    observer.disconnect();
+    document.removeEventListener('visibilitychange', visibility);
+    document.removeEventListener('keydown', finishAll, {capture:true});
+    motion.removeEventListener('change', preference);
+  });
+  addEventListener('pageshow', event => {
+    if (event.persisted) {
+      atmospheres.forEach(element => observer.observe(element));
+      connect();
+    }
+  });
+}
+
 let toastTimer;
 // One finite illustration on arrival, then explicit turns. CSS transitions
 // retarget from their current positions even when a turn interrupts another.

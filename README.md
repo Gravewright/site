@@ -54,6 +54,7 @@ skills. No animation library is shipped.
 | Whole technical panel in the opening | One demo action, one download action, complete Alpha notice | Give the map and product explanation priority |
 | Repeated dark cards | Editorial columns, open lists and purposeful disclosures | Distinguish product exploration from reference reading |
 | Static product imagery only | A separate illustrated tabletop with moving tokens and a D20 | Evoke a turn at the table without altering authentic screenshots |
+| Flat decorative lighting | A finite warm light pass, cool haze and a responsive tabletop halo | Add restrained atmosphere while keeping reading content still |
 
 Menu and button feedback use interruptible CSS transitions; media selection uses
 cancelable Web Animations. Keyboard actions are immediate. Reduced motion removes
@@ -64,15 +65,31 @@ remain available.
 
 The illustrative tabletop makes one finite move when it first enters view.
 “Play a turn” moves the party and rolls a local D20 (1–20); it does not modify
-the browser demo or a campaign. Only transforms animate, using interruptible
+the browser demo or a campaign. Transforms and opacity animate, using interruptible
 700ms CSS transitions (the explanatory scene has a longer budget than UI),
 with the shared ease-in-out/ease-out curves and 60/100ms token delays. Keyboard
 activation and reduced motion settle immediately. Leaving the viewport or hiding
 the page finishes the motion; returning does not replay it. Without JavaScript,
 the illustration stays visible and the inactive controls remain hidden.
 The browser checks cover replay, interruption, result bounds, keyboard, reduced
-motion, re-entry and both languages. Motion review: **Approve** — finite,
-interruptible, transform-only, and no movement of reading content.
+motion, re-entry and both languages. Motion review: **Approve**. Motion is finite,
+interruptible, limited to transform/opacity, and never moves reading content.
+
+Atmospheric lighting is CSS decoration, not a WebGL shader or a change to the
+original screenshots. Two soft radial fields move slightly and settle during
+the first 4.86 seconds the hero is visible; the final invitation has one 4.2-second
+warm pass. Both use the shared ease-in-out curve and only animate opacity and
+transform. Mobile uses one dimmer field. The tabletop destination halo responds
+to formation changes with interruptible 200ms ease-out transitions. The automatic
+passes run once per page visit, never loop, and stop on keyboard input, reduced
+motion, leaving the viewport, hiding the tab or page exit. Reduced motion and
+no-JS retain static lighting. Observers and global listeners are disconnected on
+page exit and restored for browser back/forward cache navigation. No runtime
+dependency, canvas, animated filter, cursor tracking or per-frame JS is used.
+Run `scripts/test-atmosphere.py --browser /path/to/chromium` against the local
+preview to verify completion, interruption, lifecycle events and static fallbacks
+in both languages at desktop/mobile widths. Captures and results are written to
+ignored `test-results/atmosphere/`.
 
 Run `scripts/test-site.py --browser /path/to/chromium` with a Python environment
 that has Playwright, after `npm run build` and `npm start`. It covers both homes at
