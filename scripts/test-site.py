@@ -18,7 +18,7 @@ async def run(args):
     output = ROOT / 'test-results' / 'redesign'
     output.mkdir(parents=True, exist_ok=True)
     # Chromium singleton sockets have a short path limit; keep temp files one level up.
-    os.environ['TMPDIR'] = str(output.parent)
+    os.environ.setdefault('TMPDIR', str(output.parent))
     results, errors, external = [], [], []
     async with async_playwright() as p:
         browser = await p.chromium.launch(executable_path=args.browser, headless=True,

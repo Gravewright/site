@@ -147,10 +147,10 @@ const guides = [
   ],
   "en": {
     "title": "Use AI to edit a map through MCP",
-    "summary": "Plan a catalog-based mechanism, preview and test it, then apply the exact edit to a 0.4.0 project.",
+    "summary": "Plan a catalog-based mechanism, preview and test it, then apply the exact edit to a 0.4.1 project.",
     "goal": "Configure an original lantern-and-gate mechanism in an existing saved Map Builder project, with optional approved ComfyUI artwork. Keep project editing, scene updating and player activation distinct.",
     "context": [
-      "The installed 0.4.0 MCP reference and the exact project ID/current selection.",
+      "The installed 0.4.1 MCP reference and the exact project ID/current selection.",
       "Native map capabilities, catalogs, existing assets and the project revision returned by the server.",
       "The intended trigger, door/light targets, player audience and whether updating the live scene is authorized.",
       "If artwork is requested: approved ComfyUI profiles or the connected client’s actual image-generation capability."
@@ -163,7 +163,7 @@ const guides = [
       "Update the linked scene only when requested, check it privately and activate for players separately."
     ],
     "request": [
-      "Target: Gravewright 0.4.0. Project: [project ID]. Authorized edit: [elements and desired result].",
+      "Target: Gravewright 0.4.1. Project: [project ID]. Authorized edit: [elements and desired result].",
       "Read current context, capabilities and catalog. Prefer a built-in Smart Object when it fits; otherwise connect supported nodes and preserve unrelated events.",
       "Bind the existing gate and light by actual IDs. Preview changes and test the behavior before applying the exact preview hash/version with a fresh logical request ID.",
       "If new artwork is required, first check actual image-generation capability or approved ComfyUI workflows. Generate real bytes, import them, then place the returned asset ID. Use overhead door art matching opening/thickness; do not substitute a text claim for an image.",
@@ -180,10 +180,10 @@ const guides = [
   },
   "pt": {
     "title": "Usar IA para editar um mapa pelo MCP",
-    "summary": "Planeje um mecanismo pelo catálogo, valide e teste, depois aplique a alteração exata ao projeto 0.4.0.",
+    "summary": "Planeje um mecanismo pelo catálogo, valide e teste, depois aplique a alteração exata ao projeto 0.4.1.",
     "goal": "Configure um mecanismo original de lanterna e portão num projeto salvo do Map Builder, com arte opcional de workflow ComfyUI aprovado. Diferencie edição do projeto, atualização da cena e ativação para jogadores.",
     "context": [
-      "Referência MCP da 0.4.0 instalada e ID exato do projeto/seleção atual.",
+      "Referência MCP da 0.4.1 instalada e ID exato do projeto/seleção atual.",
       "Capacidades, catálogos, assets e revisão do projeto retornados pelo servidor.",
       "Gatilho desejado, alvos de porta/luz, público e autorização ou não para atualizar a cena ao vivo.",
       "Se houver pedido de arte: perfis ComfyUI aprovados ou capacidade real de geração do cliente conectado."
@@ -196,7 +196,7 @@ const guides = [
       "Atualize a cena vinculada somente quando pedido, confira em particular e ative para jogadores separadamente."
     ],
     "request": [
-      "Alvo: Gravewright 0.4.0. Projeto: [ID]. Edição autorizada: [elementos e resultado desejado].",
+      "Alvo: Gravewright 0.4.1. Projeto: [ID]. Edição autorizada: [elementos e resultado desejado].",
       "Leia contexto, capacidades e catálogo atuais. Prefira Objeto Inteligente pronto quando adequado; senão conecte nodes suportados preservando eventos sem relação com a mudança.",
       "Vincule portão e luz existentes pelos IDs reais. Valide as mudanças e teste antes de aplicar o hash/versão exatos com ID novo para essa operação lógica.",
       "Se precisar de arte nova, confira primeiro capacidade real de gerar imagens ou workflows ComfyUI aprovados. Gere bytes reais, importe e posicione o asset retornado. Use arte de porta vista de cima proporcional à abertura/espessura; não substitua imagem por declaração textual.",

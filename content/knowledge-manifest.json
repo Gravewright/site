@@ -1,6 +1,6 @@
 {
-  "version": "0.4.0",
-  "sourceRevision": "65c046944adc290a13d8fad664024ec2ecc83e19",
+  "version": "0.4.1",
+  "sourceRevision": "576141feba7b6fc547854bf974a7f61ad371435a",
   "pages": [
     {
       "path": "wiki/en/index.html",
@@ -19,6 +19,13 @@
       "locale": "en",
       "area": "docs",
       "hub": true
+    },
+    {
+      "path": "wiki/en/release-0-4-1.html",
+      "locale": "en",
+      "area": "wiki",
+      "slug": "release-0-4-1",
+      "images": 0
     },
     {
       "path": "wiki/en/getting-started.html",
@@ -884,6 +891,13 @@
       "locale": "pt",
       "area": "docs",
       "hub": true
+    },
+    {
+      "path": "wiki/pt-BR/release-0-4-1.html",
+      "locale": "pt",
+      "area": "wiki",
+      "slug": "release-0-4-1",
+      "images": 0
     },
     {
       "path": "wiki/pt-BR/getting-started.html",

@@ -2,13 +2,13 @@
 
 [English](README.md) · [Português (Brasil)](README.pt-BR.md)
 
-O botão **Demo** abre a mesa original com uma campanha Moonfall privada, inteiramente armazenada no navegador do visitante. Veja a [arquitetura e validação](docs/pt-BR/browser-instance.md).
+O botão **Demo** abre a mesa original da 0.4.0 com uma campanha Moonfall privada, inteiramente armazenada no navegador do visitante. Veja a [arquitetura e validação](docs/pt-BR/browser-instance.md).
 
-Site de apresentação do Gravewright, um **VTT universal**, com páginas em inglês (`index.html`) e português brasileiro (`pt-br.html`). O download público é a **0.4.0 Alpha**. A versão acrescenta launcher gráfico, doze tipos de mapas procedurais e edição opcional por MCP com geração de imagens pelo ComfyUI. Preparação de campanha, relógios, pistas, mapas mentais, mapeamento PDF e fluxos Universal VTT continuam disponíveis das versões anteriores. O grupo escolhe pacotes de sistemas compatíveis ou fichas PDF; as regras pertencem ao sistema instalado. O GitHub Pages serve os arquivos gerados em `gravewright.com`; este repositório não inclui workflow de implantação.
+Site de apresentação do Gravewright, um **VTT universal**, com páginas em inglês (`index.html`) e português brasileiro (`pt-br.html`). O download público é a **0.4.1 Alpha**. A versão acrescenta salas com vários formatos, spray de objetos, terrenos procedurais orgânicos, biblioteca mais flexível e 985 imagens opcionais vistas de cima com créditos. Launcher gráfico e fluxos opcionais MCP/ComfyUI continuam disponíveis. Preparação de campanha, relógios, pistas, mapas mentais, mapeamento PDF e fluxos Universal VTT continuam disponíveis das versões anteriores. O grupo escolhe pacotes de sistemas compatíveis ou fichas PDF; as regras pertencem ao sistema instalado. O GitHub Pages serve os arquivos gerados em `gravewright.com`; este repositório não inclui workflow de implantação.
 
 | Produto disponível | Release | Detalhes |
 | --- | --- | --- |
-| Gravewright VTT | [0.4.0 Alpha](https://github.com/Gravewright/gravewright/releases/tag/v0.4.0) | ZIPs por plataforma com launcher gráfico e código-fonte; ZIP portátil de código-fonte também disponível |
+| Gravewright VTT | [0.4.1 Alpha](https://github.com/Gravewright/gravewright/releases/tag/v0.4.1) | ZIPs por plataforma com launcher gráfico e código-fonte; ZIP portátil de código-fonte também disponível |
 | DnD 5e SRD | [0.2.2](https://github.com/Gravewright/marketplace/releases/tag/gravewright.5e-srd-v0.2.2) | Um pacote de sistema opcional: 2014/SRD 5.1 e 2024/SRD 5.2.1, fichas próprias, arraste do SRD, salvamento automático e automações de combate |
 | Savage Worlds Compatibility Package for Gravewright | [0.1.4](https://github.com/Gravewright/Savage-Worlds-Compatibility-Package-for-Gravewright/releases/tag/v0.1.4) | Um pacote de sistema com fichas gratuitas de personagens/NPCs, modelos vazios de itens, automações de SWADE e três estilos de baralho de ação; sem compêndios nem textos do livro |
 | Translator | [0.1.4](https://github.com/Gravewright/marketplace/releases/tag/gravewright.translator-v0.1.4) | Catálogos da interface em inglês, português brasileiro e espanhol, além de API de tradução para extensões |
@@ -118,13 +118,13 @@ resultados ficam apenas em `test-results/redesign/`, ignorado pelo Git. A valida
 da demo nativa continua em `scripts/test-browser.py`. Esses testes não comprovam
 compatibilidade com Safari/Firefox ou aparelhos físicos.
 
-## Versão atual: 0.4.0
+## Versão atual: 0.4.1
 
 Escolha o pacote gráfico completo para Windows x64, Linux x64 (AppImage), macOS Apple Silicon ou macOS Intel. Mantenha o launcher junto à aplicação. Ele prepara, inicia, para, verifica e repara a instalação; os dados continuam na própria pasta. O ZIP de código-fonte e os scripts nativos continuam disponíveis.
 
-A release traz doze tipos de mapas procedurais, recursos opcionais, entradas exteriores e cobertura de água. O assistente MCP configurado pode editar objetos, luzes, efeitos e grafos de Objetos Inteligentes. A geração pelo ComfyUI é opcional e depende de um workflow configurado. Consulte [atualização e recuperação](docs/pt-BR/upgrading.html) para a migração das configurações e os registros do assistente.
+A 0.4.1 acrescenta Salas em um arraste, tamanho proporcional e spray de objetos, favoritos/recentes, filtros de coleção preservados, tamanhos de miniatura e prévias maiores. Painéis recolhem separadamente; Tab foca no mapa e controles avançados ficam agrupados. Mapas procedurais usam ajustes e capacidade por tipo, cavernas orgânicas, cidades conectadas, trilhas livres, fundo personalizável e materiais por coleção. A arte incluída soma 985 imagens em 22 grupos de 18 fontes; módulos de imagens podem fornecer pacotes creditados pela API pública. Consulte [todas as novidades](wiki/pt-BR/release-0-4-1.html) e [atualização e recuperação](docs/pt-BR/upgrading.html), incluindo a migração `0016_mapasset_builder_metadata`.
 
-O vídeo novo mostra o Map Builder real da 0.4.0: masmorra, entrada, luzes, Objeto Inteligente, água na floresta e desfazer/refazer. Há legendas e transcrições nos dois idiomas. As imagens antigas preservam sua versão e procedência em [mídias](assets/demo/README.md).
+O vídeo preservado mostra o Map Builder real da 0.4.0: masmorra, entrada, luzes, Objeto Inteligente, água na floresta e desfazer/refazer. Há legendas e transcrições nos dois idiomas. As imagens antigas preservam sua versão e procedência em [mídias](assets/demo/README.md).
 
 ## Guias atuais e recursos preservados
 
@@ -135,7 +135,7 @@ correspondente. O ZIP de código-fonte contém os instaladores de terminal e tam
 é usado pelo atualizador gerenciado. A página da release fornece os checksums de
 todos os pacotes.
 
-A referência da 0.4.0 também cobre os fluxos introduzidos nas versões anteriores:
+A referência da 0.4.1 também cobre os fluxos introduzidos nas versões anteriores:
 
 - [Cenas](wiki/pt-BR/scenes.html): criação de mapas vazios com nome, cor, dimensões e opção de grid, além de ativação para todos ou para jogadores selecionados com bolinhas nas cores de identificação.
 - [Controles da mesa](wiki/pt-BR/tabletop.html): ponteiros na cor do ping de cada participante, opções de exibir ou compartilhar ponteiros, atalhos configuráveis e títulos nas medições locais.
@@ -162,7 +162,7 @@ O site inclui a wiki de produto em [`wiki/pt-BR/index.html`](wiki/pt-BR/index.ht
 
 Os procedimentos do produto ficam em `content/wiki.mjs`; os fluxos de IA, em `content/ai-guides.mjs`. `content/wiki-media.json` associa capturas reais da aplicação aos artigos relevantes, com legenda, texto alternativo, versão e procedência. As miniaturas abrem a imagem completa. As capturas podem usar a interface em inglês com legendas em português; as legendas identificam o idioma da interface. Imagens históricas mantêm a versão original. Leia a [procedência das capturas](assets/wiki/README.md) antes de substituí-las.
 
-O Markdown técnico completo é uma cópia versionada dos guias públicos do projeto, sem depender do GitHub durante a leitura. Escolha explicitamente um checkout do host na revisão documentada da 0.4.0, **65c046944adc290a13d8fad664024ec2ecc83e19**. Na raiz do site, confira esse checkout e sincronize seus guias confirmados no Git:
+O Markdown técnico completo é uma cópia versionada dos guias públicos do projeto, sem depender do GitHub durante a leitura. Escolha explicitamente um checkout do host na revisão documentada da 0.4.1, **576141feba7b6fc547854bf974a7f61ad371435a**. Na raiz do site, confira esse checkout e sincronize seus guias confirmados no Git:
 
 ```sh
 git -C /caminho/para/gravewright rev-parse HEAD
@@ -174,7 +174,7 @@ A sincronização lê o HEAD confirmado no Git do checkout escolhido, sem incorp
 
 `content/reference/catalog.json` registra a revisão e a versão de origem. Os links de fonte apontam para essa revisão. `scripts/build-knowledge.mjs` renderiza a cópia com `scripts/markdown.mjs`, resolve links entre guias para os artigos locais e gera `knowledge-search.json`, o manifesto e o sitemap completo. Edite o Markdown no projeto principal primeiro, mantenha inglês e português alinhados e sincronize novamente. Revise os guias quando a versão pública mudar; a versão da cópia deve corresponder a `publicVersion`.
 
-A cópia da 0.4.0 contém **28 artigos de referência bilíngues (56 arquivos Markdown)** e cobre todos os guias públicos em inglês e português da lista permitida. Os 26 artigos bilíngues da wiki cobrem instalação gráfica, mapas procedurais, assistente do mestre com ComfyUI opcional, arte manual de portas, preparação de campanhas e ferramentas da mesa. Os nove guias de IA incluem um fluxo concreto de edição por MCP. Ativação de módulos de compêndio, coleções reutilizáveis, substituição de pacotes e retorno a versões anteriores continuam documentados. Propostas de direção de design ficam fora da referência pública; nenhum guia público estável foi omitido.
+A cópia da 0.4.1 contém **28 artigos de referência bilíngues (56 arquivos Markdown)** e cobre todos os guias públicos em inglês e português da lista permitida. Os 27 artigos bilíngues da wiki cobrem instalação gráfica, mapas procedurais, assistente do mestre com ComfyUI opcional, arte manual de portas, preparação de campanhas e ferramentas da mesa. Os nove guias de IA incluem um fluxo concreto de edição por MCP. Ativação de módulos de compêndio, coleções reutilizáveis, substituição de pacotes e retorno a versões anteriores continuam documentados. Propostas de direção de design ficam fora da referência pública; nenhum guia público estável foi omitido.
 
 Os bytes originais da cópia são preservados. Durante a renderização, `publicationCopy` alinha a redação histórica de empacotamento com a decisão atual do `AGENTS.md`: cada novo sistema de RPG é um único pacote instalável com interface, regras, recursos e traduções. Também atualiza a introdução anterior à publicação do Map Builder para descrever a revisão documentada. Revise essas adaptações editoriais explícitas ao sincronizar guias mais novos; assinaturas de APIs e avisos legais exatos são preservados.
 
@@ -182,7 +182,7 @@ Os exemplos de IA explicam como fornecer contexto do repositório, manter sistem
 
 ## Exemplos executáveis para desenvolvedores
 
-Comece por [Exemplos completos por kind](docs/pt-BR/examples-index.html). O catálogo tem 29 artigos bilíngues: quatro variantes completas de pacote de extensão, as 13 superfícies de montagem do SDK, contratos de busca/imagens/compêndios, os quatro kinds de Objetos Inteligentes, os dois kinds de conexão e um grafo para cada um dos 49 tipos de nó. Cada exemplo traz pré-requisitos, código completo, resultado esperado, erros, validação e um prompt contextual de IA. A referência dos contratos acompanha a 0.4.0. Receitas existentes de módulos/sistemas preservam o alvo compatível 0.3.0 declarado quando o SDK não mudou; os exemplos Blueprint de `requestRoll` e `setQuestStatus` exigem a 0.3.1. Os quatro tipos de nó para relógios, pistas e mapas mentais exigem a 0.3.2, e `shaderControl` exige a 0.3.3. Os exemplos não inventam `kind` na raiz dos manifestos nem confundem packs de sistema instalado com catálogos nativos locais.
+Comece por [Exemplos completos por kind](docs/pt-BR/examples-index.html). O catálogo tem 29 artigos bilíngues: quatro variantes completas de pacote de extensão, as 13 superfícies de montagem do SDK, contratos de busca/imagens/compêndios, os quatro kinds de Objetos Inteligentes, os dois kinds de conexão e um grafo para cada um dos 49 tipos de nó. Cada exemplo traz pré-requisitos, código completo, resultado esperado, erros, validação e um prompt contextual de IA. A referência dos contratos acompanha a 0.4.1. Receitas existentes de módulos/sistemas preservam o alvo compatível 0.3.0 declarado quando o SDK não mudou; os exemplos Blueprint de `requestRoll` e `setQuestStatus` exigem a 0.3.1. Os quatro tipos de nó para relógios, pistas e mapas mentais exigem a 0.3.2, e `shaderControl` exige a 0.3.3. Os exemplos não inventam `kind` na raiz dos manifestos nem confundem packs de sistema instalado com catálogos nativos locais.
 
 `content/examples*.mjs` contém os fontes autorais. `scripts/build-examples.mjs` gera os quatro pacotes, os fontes e ZIPs das superfícies e o pacote de Blueprints com sua licença. O manifesto fica diretamente na raiz dos ZIPs. **Instalar de ZIP** permite testar código revisado em host descartável; publicação no Marketplace usa registros assinados. Não há chaves privadas nem credenciais nos downloads. O exemplo de idioma é propositalmente parcial. O exemplo Django exige ativação confiável explícita e não é complemento de sistema de RPG. As capturas reais e sua procedência estão em [assets/examples/previews](assets/examples/previews/README.md).
 
@@ -200,11 +200,11 @@ O pacote de Blueprints inclui seu próprio verificador; consulte o README baixad
 
 O [catálogo de implementação](docs/pt-BR/tutorial-index.html) acrescenta **29 artigos bilíngues** e **22 novos projetos-fonte em ZIP**, além dos exemplos por kind existentes. Comece por [seu primeiro módulo](docs/pt-BR/tutorial-first-module.html), uma [ação na ficha existente](docs/pt-BR/tutorial-sheet-module.html), um [módulo de diário](docs/pt-BR/tutorial-journal-module.html) ou pelo [sistema original completo](docs/pt-BR/tutorial-complete-system.html). Cada projeto traz arquivos, instalação e ativação, campos de entrada, ações executáveis, resultados observáveis, tratamento de falhas e prompt de adaptação com IA. Os guias cobrem atores, tokens, cenas, itens, combate, cartas, áudio, chat/dados, missões, tabelas de rolagem, compêndios, arquivos, armazenamento, tradução, personalização e integração confiável de servidor.
 
-O [mapa de capacidades de extensão](docs/pt-BR/tutorial-capability-map.html) indexa **214 métodos públicos de domínio**, **17 operações do SDK original** e **13 superfícies de montagem**, além de helpers de ciclo de vida, eventos, recursos, armazenamento, modais e tradução. Ele aponta para projetos de implementação existentes quando disponíveis e para os guias canônicos da API e dos domínios nas capacidades introduzidas na 0.3.2; os 22 projetos anteriores não implementam todos os métodos novos. O Map Builder liga os **quatro kinds de Objeto Inteligente**, os dois kinds de conexão e os **49 tipos de nó**, incluindo o controle de shader da 0.3.3, aos seus grafos completos. Essas quantidades descrevem a cópia do contrato 0.4.0 e o catálogo autoral versionados, não resultados de testes nem suporte a combinações arbitrárias. O mapa distingue packs mutáveis da campanha, coleções de sistema instalado e catálogos locais do operador.
+O [mapa de capacidades de extensão](docs/pt-BR/tutorial-capability-map.html) indexa **216 métodos públicos de domínio**, **17 operações do SDK original** e **13 superfícies de montagem**, além de helpers de ciclo de vida, eventos, recursos, armazenamento, modais e tradução. Ele aponta para projetos de implementação existentes quando disponíveis e para os guias canônicos da API e dos domínios nas capacidades introduzidas na 0.3.2; os 22 projetos anteriores não implementam todos os métodos novos. O Map Builder liga os **quatro kinds de Objeto Inteligente**, os dois kinds de conexão e os **49 tipos de nó**, incluindo o controle de shader da 0.3.3, aos seus grafos completos. Essas quantidades descrevem a cópia do contrato 0.4.1 e o catálogo autoral versionados, não resultados de testes nem suporte a combinações arbitrárias. O mapa distingue packs mutáveis da campanha, coleções de sistema instalado e catálogos locais do operador.
 
 `content/tutorials.mjs` agrega os guias e pacotes autorais de `content/tutorial-*.mjs`. `scripts/build-examples.mjs` gera os projetos em `assets/tutorials/<project-id>/`, com o manifesto final na raiz de cada ZIP. O sistema completo combina fichas funcionais de ator/token, tipos originais de item/magia, iniciativa armazenada e três packs em um único sistema instalável. Idiomas são ativados globalmente e escolhidos por conta; módulos de navegador são ativados por campanha; apps Django exigem ativação explícita pelo dono. O guia de distribuição inclui assinador local e autoteste sintético; não cria chaves reais nem publica releases. Confira [licenças e procedência](THIRD_PARTY_NOTICES.md) antes de reutilizar um projeto.
 
-O snapshot dos contratos está versionado em `content/extension-contracts.json`, fixado no **Gravewright 0.4.0**, revisão **65c046944adc290a13d8fad664024ec2ecc83e19**. O SDK **1.0.0** e o contrato frontend **1.2.0** permanecem iguais. `npm run build` e o `npm test` normal usam fontes locais e esse snapshot; não procuram checkout pai do host, não buscam SDK remoto nem exigem repositório vizinho. Informar `GRAVEWRIGHT_SOURCE` ativa somente as verificações opcionais dependentes do host.
+O snapshot dos contratos está versionado em `content/extension-contracts.json`, fixado no **Gravewright 0.4.1**, revisão **576141feba7b6fc547854bf974a7f61ad371435a**. O SDK **1.0.0** e o contrato frontend **1.2.0** permanecem iguais. `npm run build` e o `npm test` normal usam fontes locais e esse snapshot; não procuram checkout pai do host, não buscam SDK remoto nem exigem repositório vizinho. Informar `GRAVEWRIGHT_SOURCE` ativa somente as verificações opcionais dependentes do host.
 
 ### Atualizar explicitamente o snapshot dos contratos
 
@@ -212,14 +212,14 @@ Atualize esse snapshot ao mudar a revisão documentada do host ou seus contratos
 
 ```sh
 export GRAVEWRIGHT_SOURCE=/caminho/para/gravewright
-export GRAVEWRIGHT_REVISION=65c046944adc290a13d8fad664024ec2ecc83e19
+export GRAVEWRIGHT_REVISION=576141feba7b6fc547854bf974a7f61ad371435a
 ```
 
 No PowerShell, defina as mesmas variáveis apenas no processo:
 
 ```powershell
 $env:GRAVEWRIGHT_SOURCE='C:/caminho/para/gravewright'
-$env:GRAVEWRIGHT_REVISION='65c046944adc290a13d8fad664024ec2ecc83e19'
+$env:GRAVEWRIGHT_REVISION='576141feba7b6fc547854bf974a7f61ad371435a'
 ```
 
 Salve o JavaScript abaixo como `data/site-maintenance/update-extension-contracts.mjs` no checkout do host escolhido explicitamente, fora da pasta publicada do site. Troque explicitamente a revisão ao documentar outra release. Ele lê bytes confirmados no Git, evitando atribuir edições pendentes a um commit; grava somente o snapshot do site e não altera configuração global do Git:

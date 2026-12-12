@@ -1,7 +1,7 @@
 // Product copy and public download identity shared by both pages.
-// Update publicVersion only after the VTT release and its ZIP are published.
+// Publish a publicVersion change only after the matching VTT release and ZIPs are available.
 export const project = 'https://github.com/Gravewright/gravewright';
-export const publicVersion = '0.4.0';
+export const publicVersion = '0.4.1';
 export const release = `${project}/releases/tag/v${publicVersion}`;
 export const download = release;
 export const platformDownloads = [["Windows · x64", "windows-x64"], ["macOS · Apple Silicon", "macos-arm64"], ["macOS · Intel", "macos-x86_64"], ["Linux · x64 / AppImage", "linux-x86_64"], ["Source code", "django"]].map(([label, platform]) => [label, `${project}/releases/download/v${publicVersion}/Gravewright-${publicVersion}-${platform}.zip`]);
@@ -40,7 +40,7 @@ export const locales = {
     "explore": "Explore Map Builder",
     "notes": "Available release",
     "documentation": "Documentation",
-    "downloadHint": "0.4.0 Alpha · Graphical launcher for Windows, Linux and macOS",
+    "downloadHint": "0.4.1 Alpha · Graphical launcher for Windows, Linux and macOS",
     "systemHint": "Your game, your tools · Independent systems, modules and PDF sheets",
     "panelLabel": "Everything starts at your table",
     "panelAria": "Your campaign with Gravewright",
@@ -85,7 +85,7 @@ export const locales = {
     ],
     "experienceLabel": "Gravewright in action · Real application footage",
     "experienceTitle": "From a seed to a playable map.",
-    "experienceCopy": "Watch a new recording of the real 0.4.0 Map Builder: choose an exterior entrance, preview a dungeon with lights, inspect a Smart Object, set forest water coverage and undo your changes. English interface, with English and Portuguese captions; fictional data only.",
+    "experienceCopy": "Watch the retained recording of the real 0.4.0 Map Builder: exterior entrances, dungeon lights, Smart Objects, forest water coverage and undo. The download adds the 0.4.1 tools described below; this video keeps its original version. English interface with English and Portuguese captions; fictional data only.",
     "galleryTitle": "Another world to explore",
     "galleryCopy": "Expand the preserved Dragon’s Legacy battle scene.",
     "roles": [
@@ -119,20 +119,24 @@ export const locales = {
       ]
     ],
     "releaseLabel": "The latest Alpha",
-    "releaseTitle": "Start simply. Build more of your world.",
-    "releaseCopy": "Gravewright 0.4.0 brings a graphical launcher, twelve procedural map types and an optional MCP assistant for map editing. Your installation, campaigns and tools remain together in their own folder.",
+    "releaseTitle": "Shape the map. Make room for the story.",
+    "releaseCopy": "Gravewright 0.4.1 expands the Map Builder with one-drag rooms, organic procedural terrain and 985 optional overhead images. A more flexible editor keeps your tools and collections close.",
     "releaseFeatures": [
       [
-        "A launcher for your table",
-        "Prepare, start and stop the VTT, check or repair the installation and open updates from one window."
+        "Rooms with more shape",
+        "Draw rectangular, circular, oval, triangular, hexagonal or octagonal rooms with separate floor and wall materials. Resize objects proportionally or scatter them with a spaced spray."
       ],
       [
-        "Maps shaped by your choices",
-        "Choose from twelve map types. Keep only the features you need, add an exterior entrance and set the percentage of water, banks and crossings."
+        "An editor that fits your work",
+        "Collapse each panel, focus on the map with Tab, keep advanced controls out of the way and browse favorites, recent images and larger previews. Set initial image sizes and filter procedural materials by collection."
       ],
       [
-        "Assistance inside the editor",
-        "A configured MCP client can edit assets, lights, effects and Smart Objects using the catalog or nodes. Optional ComfyUI image generation imports new assets into your library."
+        "Natural terrain, usable layouts",
+        "Generate curved cave tunnels, connected city streets and forests with open trails. Capacity follows the chosen dimensions and map type; customize the background and keep the settings relevant."
+      ],
+      [
+        "Overhead art with credits",
+        "Install 985 optional images in 22 groups, with source links and licenses. Compatible image modules can add credited packs; copied artwork stays in the campaign library."
       ]
     ],
     "installLabel": "Start your campaign",
@@ -259,8 +263,8 @@ export const locales = {
         "Your campaigns stay on your host. The default portable installation stores the database and uploaded media in the application folder; you can configure other locations. Stop the Runner and back up the database, media, configuration and installed extensions before an upgrade."
       ],
       [
-        "Is 0.4.0 available to download?",
-        "Yes. Gravewright 0.4.0 Alpha is available now. Platform ZIPs include the graphical launcher and the full application. Systems and modules are installed separately. Back up your installation and read the release notes before upgrading, especially if your installation reports the older, incorrectly numbered 3.0.1 version. This release migrates installation settings and adds assistant records. Follow the upgrade guide and reload connected tabs."
+        "Is 0.4.1 available to download?",
+        "Yes. Gravewright 0.4.1 Alpha is available as complete platform ZIPs with the graphical launcher, and as a source ZIP. Back up .env, data and local extensions together before updating, preserve existing migrations and follow the upgrade guide. Migration 0016_mapasset_builder_metadata preserves imported image roles, collections, families and credits. Reload connected tabs after updating."
       ],
       [
         "What can I build with Map Builder?",
@@ -301,13 +305,13 @@ export const locales = {
     "transcript": "Read the transcript",
     "musicCredit": "Music",
     "systemDetails": "See this optional system in action",
-    "builderLabel": "Map Builder · Updated in 0.4.0",
+    "builderLabel": "Map Builder · Updated in 0.4.1",
     "builderTitle": "Make your world react.",
     "builderCopy": "Paint a map, import finished artwork or bring in Universal VTT geometry. Align and group objects, save reusable models and give your own artwork Smart Object behaviors, activation areas and shader controls. Rehearse as a player before generating or updating the linked scene; your project saves automatically as you prepare.",
     "builderSteps": [
       [
         "Build or generate your map",
-        "Paint floors or choose from twelve procedural map types. Select optional objects, an exterior entrance and water coverage, preview the result and apply it as one undoable change."
+        "Draw a room with floor and surrounding walls, paint terrain, or choose from twelve procedural map types. Set materials, dimensions and optional features, preview the result and apply it as one undoable change."
       ],
       [
         "Choose a model or connect the nodes",
@@ -385,7 +389,7 @@ export const locales = {
     "explore": "Explore o Map Builder",
     "notes": "Versão disponível",
     "documentation": "Documentação",
-    "downloadHint": "0.4.0 Alpha · Launcher gráfico para Windows, Linux e macOS",
+    "downloadHint": "0.4.1 Alpha · Launcher gráfico para Windows, Linux e macOS",
     "systemHint": "Seu jogo, suas ferramentas · Sistemas independentes, módulos e fichas PDF",
     "panelLabel": "Tudo começa na sua mesa",
     "panelAria": "Sua campanha com o Gravewright",
@@ -430,7 +434,7 @@ export const locales = {
     ],
     "experienceLabel": "Gravewright em ação · Capturas reais do aplicativo",
     "experienceTitle": "Da semente a um mapa para jogar.",
-    "experienceCopy": "Veja uma nova gravação do Map Builder real da 0.4.0: escolha uma entrada exterior, visualize uma masmorra com luzes, inspecione um Objeto Inteligente, ajuste a cobertura de água da floresta e desfaça alterações. Interface em inglês, legendas em inglês e português e dados fictícios.",
+    "experienceCopy": "Veja a gravação preservada do Map Builder real da 0.4.0: entradas externas, luzes, Objetos Inteligentes, água da floresta e desfazer. O download acrescenta as ferramentas da 0.4.1 descritas abaixo; este vídeo mantém sua versão original. Interface em inglês, legendas em inglês e português e dados fictícios.",
     "galleryTitle": "Outro mundo para explorar",
     "galleryCopy": "Amplie a cena de batalha preservada de The Dragon’s Legacy.",
     "roles": [
@@ -464,20 +468,24 @@ export const locales = {
       ]
     ],
     "releaseLabel": "A nova Alpha",
-    "releaseTitle": "Comece com facilidade. Construa seu mundo.",
-    "releaseCopy": "O Gravewright 0.4.0 traz launcher gráfico, doze tipos de mapas procedurais e assistente MCP opcional para editar mapas. Instalação, campanhas e ferramentas continuam juntas na própria pasta.",
+    "releaseTitle": "Dê forma ao mapa. Abra espaço para a história.",
+    "releaseCopy": "O Gravewright 0.4.1 amplia o Map Builder com salas em um arraste, terrenos procedurais orgânicos e 985 imagens opcionais em vista superior. Um editor mais flexível mantém ferramentas e coleções à mão.",
     "releaseFeatures": [
       [
-        "Um launcher para sua mesa",
-        "Prepare, inicie e pare o VTT, verifique ou repare a instalação e abra as atualizações numa única janela."
+        "Salas com mais formas",
+        "Desenhe salas retangulares, circulares, ovais, triangulares, hexagonais ou octogonais com materiais de chão e parede separados. Ajuste objetos proporcionalmente ou espalhe-os com spray e espaçamento."
       ],
       [
-        "Mapas com suas escolhas",
-        "Escolha entre doze tipos de mapa. Mantenha só os recursos desejados, adicione uma entrada exterior e defina a porcentagem de água, margens e travessias."
+        "Um editor que acompanha seu trabalho",
+        "Recolha cada painel, foque no mapa com Tab e agrupe ajustes avançados. Navegue por favoritos, imagens recentes e prévias maiores. Defina tamanhos iniciais e filtre materiais procedurais por coleção."
       ],
       [
-        "Assistência dentro do editor",
-        "Um cliente MCP configurado pode editar assets, luzes, efeitos e Objetos Inteligentes pelo catálogo ou pelos nodes. A geração opcional pelo ComfyUI importa novos assets para sua biblioteca."
+        "Terrenos naturais, espaços utilizáveis",
+        "Gere túneis curvos, ruas conectadas e florestas com trilhas livres. A capacidade acompanha as dimensões e o tipo de mapa; personalize o fundo com configurações próprias de cada ambiente."
+      ],
+      [
+        "Arte vista de cima, com créditos",
+        "Instale 985 imagens opcionais em 22 grupos, com fontes e licenças. Módulos compatíveis podem fornecer pacotes de imagens creditadas; as cópias ficam na biblioteca da campanha."
       ]
     ],
     "installLabel": "Comece sua campanha",
@@ -604,8 +612,8 @@ export const locales = {
         "As campanhas ficam no seu host. A instalação portátil padrão guarda o banco de dados e a mídia enviada na pasta do aplicativo; você pode configurar outros locais. Encerre o Runner e faça backup do banco, da mídia, das configurações e das extensões instaladas antes de atualizar."
       ],
       [
-        "A 0.4.0 já está disponível para baixar?",
-        "Sim. O Gravewright 0.4.0 Alpha já está disponível. Os ZIPs por plataforma incluem launcher gráfico e a aplicação completa. Sistemas e módulos são instalados separadamente. Faça backup da instalação e leia as notas antes de atualizar, especialmente se sua instalação informa a antiga numeração incorreta 3.0.1. Esta versão migra configurações da instalação e acrescenta registros do assistente. Siga o guia de atualização e recarregue as abas conectadas."
+        "A 0.4.1 já está disponível para baixar?",
+        "Sim. O Gravewright 0.4.1 Alpha está disponível em ZIPs completos por plataforma, com launcher gráfico, e em ZIP de código-fonte. Faça backup conjunto de .env, data e extensões locais, preserve as migrações existentes e siga o guia de atualização. A migração 0016_mapasset_builder_metadata preserva tipos, coleções, famílias e créditos das imagens importadas. Recarregue as abas conectadas após atualizar."
       ],
       [
         "O que posso criar com o Map Builder?",
@@ -646,13 +654,13 @@ export const locales = {
     "transcript": "Ler a transcrição",
     "musicCredit": "Música",
     "systemDetails": "Veja este sistema opcional em uso",
-    "builderLabel": "Map Builder · Novidades da 0.4.0",
+    "builderLabel": "Map Builder · Novidades da 0.4.1",
     "builderTitle": "Faça seu mundo reagir.",
     "builderCopy": "Pinte um mapa, importe uma imagem pronta ou traga a geometria de um Universal VTT. Alinhe e agrupe objetos, salve modelos reutilizáveis e dê às suas imagens comportamentos de Objetos Inteligentes, áreas de ativação e controle de shaders. Ensaie como jogador antes de gerar ou atualizar a cena vinculada; o projeto é salvo automaticamente durante a preparação.",
     "builderSteps": [
       [
         "Construa ou gere seu mapa",
-        "Pinte pisos ou escolha entre doze tipos de mapas procedurais. Selecione objetos opcionais, entrada exterior e cobertura de água, visualize o resultado e aplique numa alteração que pode ser desfeita."
+        "Desenhe uma sala com chão e paredes, pinte terrenos ou escolha entre doze tipos de mapas procedurais. Defina materiais, dimensões e recursos opcionais, visualize e aplique o resultado numa alteração que pode ser desfeita."
       ],
       [
         "Escolha um modelo ou conecte os nós",
