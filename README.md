@@ -1,5 +1,7 @@
 # Gravewright website
 
+The public technical reference and API contracts are synchronized with Gravewright **0.4.1**, commit **18397977cbd5926af0565e8090bb55f53099aeef**. Installation guides use the complete native graphical packages.
+
 [English](README.md) · [Português (Brasil)](README.pt-BR.md)
 
 The **Demo** button opens the original 0.4.0 tabletop with a private Moonfall campaign stored entirely in the visitor’s browser. See [browser architecture and validation](docs/en/browser-instance.md).
@@ -8,10 +10,10 @@ Product website for Gravewright, a **universal virtual tabletop**, with English 
 
 | Available product | Release | Details |
 | --- | --- | --- |
-| Gravewright VTT | [0.4.1 Alpha](https://github.com/Gravewright/gravewright/releases/tag/v0.4.1) | Platform ZIPs with graphical launcher and source; portable source ZIP also available |
+| Gravewright VTT | [0.4.1 Alpha](https://github.com/Gravewright/gravewright/releases/tag/v0.4.1) | Complete platform ZIPs with graphical launcher and application files |
 | DnD 5e SRD | [0.2.2](https://github.com/Gravewright/marketplace/releases/tag/gravewright.5e-srd-v0.2.2) | One optional system package: 2014/SRD 5.1 and 2024/SRD 5.2.1, dedicated sheets, SRD drag and drop, automatic saving and combat automation |
 | Savage Worlds Compatibility Package for Gravewright | [0.1.4](https://github.com/Gravewright/Savage-Worlds-Compatibility-Package-for-Gravewright/releases/tag/v0.1.4) | One system package with free character/NPC sheets, empty item templates, SWADE automation and three action-deck styles; no compendiums or rulebook text |
-| Translator | [0.1.4](https://github.com/Gravewright/marketplace/releases/tag/gravewright.translator-v0.1.4) | English, Brazilian Portuguese and Spanish interface catalogs, plus an API for extension translations |
+| Translator | [0.1.5](https://github.com/Gravewright/marketplace/releases/tag/gravewright.translator-v0.1.5) | English, Brazilian Portuguese and Spanish interface catalogs, plus an API for extension translations |
 
 The main page leads with the universal VTT and its shared tools. The DnD sheet and compendium images remain in an optional system example, collapsed by default near the extensions section. PDF and system sheets are presented as choices; no particular ruleset is required by the platform.
 
@@ -116,7 +118,7 @@ These browser tests do not establish Safari/Firefox or real-device compatibility
 
 ## Current release: 0.4.1
 
-Choose the complete graphical package for Windows x64, Linux x64 (AppImage), macOS Apple Silicon or macOS Intel. Keep the launcher next to the application files and prepare the installation there. It supports start/stop, repair, diagnostics and settings; data remains installation-local. The source ZIP and native scripts remain available.
+Choose the complete graphical package for Windows x64, Linux x64 (AppImage), macOS Apple Silicon or macOS Intel. Keep the launcher next to the application files and prepare the installation there. It supports start/stop, repair, diagnostics and settings; data remains installation-local. The first migration from 0.4.0 requires a complete native package.
 
 Release 0.4.1 adds one-drag Room shapes, proportional object sizing and spray, favorites/recent images, retained collection filters, thumbnail sizes and larger previews. Tool panels collapse independently; Tab focuses the map, and advanced controls stay grouped. Procedural maps use type-specific settings and capacity, organic caves, connected cities, open forest trails, custom backgrounds and collection-scoped materials. Included artwork totals 985 images in 22 groups from 18 sources; image modules can supply additional credited packs through the public API. Follow [all changes](wiki/en/release-0-4-1.html) and [upgrade and recovery](docs/en/upgrading.html), including migration `0016_mapasset_builder_metadata`.
 
@@ -124,11 +126,10 @@ The retained real 0.4.0 Map Builder video demonstrates dungeon generation, entra
 
 ## Current guides and retained features
 
-The homepage groups downloads into four cards: **Windows**, **macOS**,
-**Linux** and **Source code**, in the installation section, after the complete Alpha notice.
+The homepage groups downloads into three cards: **Windows**, **macOS** and
+**Linux**, in the installation section, after the complete Alpha notice.
 The macOS card has separate **Apple Silicon** and **Intel** buttons. Native ZIPs contain the full application and matching graphical launcher.
-The source ZIP contains the terminal installers and is also the managed updater
-artifact. The release page provides checksums for every package.
+The `-django.zip` is an internal managed-updater payload, not an installation download. The release page provides checksums for every package.
 
 The 0.4.1 reference also covers the workflows introduced in earlier releases:
 
@@ -149,7 +150,7 @@ The featured tabletop, Map Builder and dashboard captures show the 0.4.0 interfa
 
 The build fingerprints CSS and JavaScript URLs from their content hashes on every page, so returning visitors receive the styles and scripts matching the published HTML.
 
-The source-only alternative is one ZIP for all three platforms: `Install Windows.bat`, `Install Linux.sh` and `Install macOS.command`. The three Runner guide links come from `runnerGuides` in the locale content.
+All installation downloads are complete native packages. The Linux AppImage stays inside its platform ZIP alongside the application files. Platform guide links come from `runnerGuides` in the locale content.
 
 ## Product wiki and developer documentation
 
@@ -157,7 +158,7 @@ The site includes a product wiki at [`wiki/en/index.html`](wiki/en/index.html), 
 
 Product procedures live in `content/wiki.mjs`; AI workflows live in `content/ai-guides.mjs`. `content/wiki-media.json` maps real application screenshots to relevant articles, with captions, alternative text, version and provenance. Full-size images open from their thumbnails. Screenshots can use the English interface with Portuguese captions; their captions identify the interface language. Historical images retain their original version labels. Read [screenshot provenance](assets/wiki/README.md) before replacing them.
 
-The complete technical Markdown is a checked-in snapshot of the public project guides, rather than a runtime GitHub dependency. Select an explicit host checkout at the documented 0.4.1 revision, **576141feba7b6fc547854bf974a7f61ad371435a**. From the site root, verify that checkout and synchronize its committed guides:
+The complete technical Markdown is a checked-in snapshot of the public project guides, rather than a runtime GitHub dependency. Select an explicit host checkout at the documented 0.4.1 revision, **18397977cbd5926af0565e8090bb55f53099aeef**. From the site root, verify that checkout and synchronize its committed guides:
 
 ```sh
 git -C /path/to/gravewright rev-parse HEAD
@@ -199,7 +200,7 @@ The [extension capability map](docs/en/tutorial-capability-map.html) indexes **2
 
 `content/tutorials.mjs` aggregates the authored `content/tutorial-*.mjs` guides and packages. `scripts/build-examples.mjs` materializes the projects under `assets/tutorials/<project-id>/`, with the final manifest at each ZIP root. The complete system composes the existing working actor/token sheet with original item/spell types, stored initiative and three catalog packs in one system ZIP. Language packages activate globally and are selected per account; browser modules activate per campaign; Django packages require explicit owner activation. The distribution guide includes an offline signing helper and synthetic self-test; it does not generate production keys or publish releases. See [licenses and provenance](THIRD_PARTY_NOTICES.md) before reusing a project.
 
-The host contract snapshot is committed in `content/extension-contracts.json`, pinned to **Gravewright 0.4.1**, revision **576141feba7b6fc547854bf974a7f61ad371435a**. SDK **1.0.0** and frontend contract **1.2.0** remain unchanged. `npm run build` and ordinary `npm test` consume local source and this snapshot; they do not discover a parent host checkout, fetch a remote SDK or require a neighboring repository. Providing `GRAVEWRIGHT_SOURCE` opts into host-dependent integration checks only.
+The host contract snapshot is committed in `content/extension-contracts.json`, pinned to **Gravewright 0.4.1**, revision **18397977cbd5926af0565e8090bb55f53099aeef**. SDK **1.0.0** and frontend contract **1.2.0** remain unchanged. `npm run build` and ordinary `npm test` consume local source and this snapshot; they do not discover a parent host checkout, fetch a remote SDK or require a neighboring repository. Providing `GRAVEWRIGHT_SOURCE` opts into host-dependent integration checks only.
 
 ### Refresh the extension contract snapshot explicitly
 
@@ -207,14 +208,14 @@ Refresh this snapshot when changing the documented host revision or its public c
 
 ```sh
 export GRAVEWRIGHT_SOURCE=/path/to/gravewright
-export GRAVEWRIGHT_REVISION=576141feba7b6fc547854bf974a7f61ad371435a
+export GRAVEWRIGHT_REVISION=18397977cbd5926af0565e8090bb55f53099aeef
 ```
 
 In PowerShell set the same process-local variables:
 
 ```powershell
 $env:GRAVEWRIGHT_SOURCE='C:/path/to/gravewright'
-$env:GRAVEWRIGHT_REVISION='576141feba7b6fc547854bf974a7f61ad371435a'
+$env:GRAVEWRIGHT_REVISION='18397977cbd5926af0565e8090bb55f53099aeef'
 ```
 
 Save the following JavaScript as `data/site-maintenance/update-extension-contracts.mjs` inside the explicitly selected host checkout, outside the published site directory. Replace the revision explicitly when documenting another release. It reads committed bytes rather than attributing pending host edits to a commit, writes only the site contract snapshot and does not change global Git configuration:

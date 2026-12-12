@@ -4,14 +4,13 @@ export const project = 'https://github.com/Gravewright/gravewright';
 export const publicVersion = '0.4.1';
 export const release = `${project}/releases/tag/v${publicVersion}`;
 export const download = release;
-export const platformDownloads = [["Windows · x64", "windows-x64"], ["macOS · Apple Silicon", "macos-arm64"], ["macOS · Intel", "macos-x86_64"], ["Linux · x64 / AppImage", "linux-x86_64"], ["Source code", "django"]].map(([label, platform]) => [label, `${project}/releases/download/v${publicVersion}/Gravewright-${publicVersion}-${platform}.zip`]);
+export const platformDownloads = [["Windows · x64", "windows-x64"], ["macOS · Apple Silicon", "macos-arm64"], ["macOS · Intel", "macos-x86_64"], ["Linux · x64 / AppImage", "linux-x86_64"]].map(([label, platform]) => [label, `${project}/releases/download/v${publicVersion}/Gravewright-${publicVersion}-${platform}.zip`]);
 export const dndProject = 'https://github.com/Gravewright/dnd-srd-5e';
 export const dndRelease = 'https://github.com/Gravewright/marketplace/releases/tag/gravewright.5e-srd-v0.2.2';
 export const swadeProject = 'https://github.com/Gravewright/Savage-Worlds-Compatibility-Package-for-Gravewright';
 export const swadeName = 'Savage Worlds Compatibility Package for Gravewright';
 export const swadeVersion = '0.1.4';
 export const swadeRelease = `https://github.com/Gravewright/marketplace/releases/tag/gravewright.savage-worlds-v${swadeVersion}`;
-export const commands = "git clone https://github.com/Gravewright/gravewright.git\ncd gravewright\nuv sync --locked\ncp -n .env.example .env\nuv run --locked python manage.py migrate\nuv run --locked python main.py";
 
 export const locales = {
   "en": {
@@ -161,10 +160,6 @@ export const locales = {
     "localCopy": "The launcher starts a table on your own computer. For players joining over your network or the internet, follow the hosting guide to configure access.",
     "deployment": "Set up a shared table",
     "runnerGuide": "Launcher and platform guides",
-    "sourceLabel": "More ways to host",
-    "sourceTitle": "Run Gravewright your way.",
-    "sourceCopy": "Prefer a server or a source checkout? Use Python 3.14 or newer and uv. The commands below use a POSIX shell and keep your existing configuration.",
-    "sourceHeader": "Terminal · source setup",
     "copy": "Copy",
     "copied": "Copied",
     "selected": "Selected",
@@ -219,7 +214,7 @@ export const locales = {
         "Translator",
         "0.1.4",
         "Choose English, Brazilian Portuguese or Spanish for your interface. Version 0.1.4 includes the new scene, token, Builder and shader controls. The official translation API also serves compatible systems and modules.",
-        "https://github.com/Gravewright/marketplace/releases/tag/gravewright.translator-v0.1.4"
+        "https://github.com/Gravewright/marketplace/releases/tag/gravewright.translator-v0.1.5"
       ],
       [
         "Gravewright 3D Dice",
@@ -256,15 +251,15 @@ export const locales = {
       ],
       [
         "Can I use the interface in Portuguese or Spanish?",
-        "Install Translator 0.1.4 from the Marketplace and activate its languages. Each user can choose English, Brazilian Portuguese or Spanish; Marketplace categories, tags and tag searches follow that choice. Documents and text written by your group keep their original language."
+        "Install Translator 0.1.5 from the Marketplace and activate its languages. Each user can choose English, Brazilian Portuguese or Spanish; Marketplace categories, tags and tag searches follow that choice. Documents and text written by your group keep their original language."
       ],
       [
         "Where are my campaigns stored?",
-        "Your campaigns stay on your host. The default portable installation stores the database and uploaded media in the application folder; you can configure other locations. Stop the Runner and back up the database, media, configuration and installed extensions before an upgrade."
+        "Your campaigns stay on your host. The default portable installation stores the database and uploaded media in the application folder; you can configure other locations. Stop the VTT in the graphical launcher and back up the database, media, configuration and installed extensions before an upgrade."
       ],
       [
         "Is 0.4.1 available to download?",
-        "Yes. Gravewright 0.4.1 Alpha is available as complete platform ZIPs with the graphical launcher, and as a source ZIP. Back up .env, data and local extensions together before updating, preserve existing migrations and follow the upgrade guide. Migration 0016_mapasset_builder_metadata preserves imported image roles, collections, families and credits. Reload connected tabs after updating."
+        "Yes. Gravewright 0.4.1 Alpha is available as complete platform ZIPs with the graphical launcher. Back up .env, data and local extensions together before updating, preserve existing migrations and follow the upgrade guide. Migration 0016_mapasset_builder_metadata preserves imported image roles, collections, families and credits. Reload connected tabs after updating."
       ],
       [
         "What can I build with Map Builder?",
@@ -510,10 +505,6 @@ export const locales = {
     "localCopy": "O launcher inicia a mesa no seu computador. Para jogadores pela rede ou internet, siga o guia de hospedagem para configurar o acesso.",
     "deployment": "Prepare uma mesa compartilhada",
     "runnerGuide": "Guias do launcher e das plataformas",
-    "sourceLabel": "Outras formas de hospedar",
-    "sourceTitle": "Execute do seu jeito.",
-    "sourceCopy": "Prefere um servidor ou uma cópia do código? Use Python 3.14 ou superior e uv. Os comandos abaixo usam um shell POSIX e preservam sua configuração existente.",
-    "sourceHeader": "Terminal · instalação pelo código",
     "copy": "Copiar",
     "copied": "Copiado",
     "selected": "Selecionado",
@@ -568,7 +559,7 @@ export const locales = {
         "Translator",
         "0.1.4",
         "Escolha inglês, português brasileiro ou espanhol para a interface. A versão 0.1.4 inclui os novos controles de cenas, tokens, Builder e shaders. A API oficial de tradução também atende sistemas e módulos compatíveis.",
-        "https://github.com/Gravewright/marketplace/releases/tag/gravewright.translator-v0.1.4"
+        "https://github.com/Gravewright/marketplace/releases/tag/gravewright.translator-v0.1.5"
       ],
       [
         "Gravewright 3D Dice",
@@ -605,15 +596,15 @@ export const locales = {
       ],
       [
         "Posso usar a interface em português ou espanhol?",
-        "Instale o Translator 0.1.4 pelo Marketplace e ative seus idiomas. Cada usuário pode escolher inglês, português brasileiro ou espanhol; categorias, tags e busca por tags do Marketplace seguem essa escolha. Documentos e textos escritos pelo grupo mantêm o idioma original."
+        "Instale o Translator 0.1.5 pelo Marketplace e ative seus idiomas. Cada usuário pode escolher inglês, português brasileiro ou espanhol; categorias, tags e busca por tags do Marketplace seguem essa escolha. Documentos e textos escritos pelo grupo mantêm o idioma original."
       ],
       [
         "Onde ficam minhas campanhas?",
-        "As campanhas ficam no seu host. A instalação portátil padrão guarda o banco de dados e a mídia enviada na pasta do aplicativo; você pode configurar outros locais. Encerre o Runner e faça backup do banco, da mídia, das configurações e das extensões instaladas antes de atualizar."
+        "As campanhas ficam no seu host. A instalação portátil padrão guarda o banco de dados e a mídia enviada na pasta do aplicativo; você pode configurar outros locais. Encerre o VTT pelo launcher gráfico e faça backup do banco, da mídia, das configurações e das extensões instaladas antes de atualizar."
       ],
       [
         "A 0.4.1 já está disponível para baixar?",
-        "Sim. O Gravewright 0.4.1 Alpha está disponível em ZIPs completos por plataforma, com launcher gráfico, e em ZIP de código-fonte. Faça backup conjunto de .env, data e extensões locais, preserve as migrações existentes e siga o guia de atualização. A migração 0016_mapasset_builder_metadata preserva tipos, coleções, famílias e créditos das imagens importadas. Recarregue as abas conectadas após atualizar."
+        "Sim. O Gravewright 0.4.1 Alpha está disponível em ZIPs completos por plataforma, com launcher gráfico. Faça backup conjunto de .env, data e extensões locais, preserve as migrações existentes e siga o guia de atualização. A migração 0016_mapasset_builder_metadata preserva tipos, coleções, famílias e créditos das imagens importadas. Recarregue as abas conectadas após atualizar."
       ],
       [
         "O que posso criar com o Map Builder?",

@@ -1,5 +1,7 @@
 # Site do Gravewright
 
+A referência técnica pública e os contratos da API estão sincronizados com o Gravewright **0.4.1**, commit **18397977cbd5926af0565e8090bb55f53099aeef**. Os guias de instalação usam os pacotes gráficos nativos completos.
+
 [English](README.md) · [Português (Brasil)](README.pt-BR.md)
 
 O botão **Demo** abre a mesa original da 0.4.0 com uma campanha Moonfall privada, inteiramente armazenada no navegador do visitante. Veja a [arquitetura e validação](docs/pt-BR/browser-instance.md).
@@ -8,10 +10,10 @@ Site de apresentação do Gravewright, um **VTT universal**, com páginas em ing
 
 | Produto disponível | Release | Detalhes |
 | --- | --- | --- |
-| Gravewright VTT | [0.4.1 Alpha](https://github.com/Gravewright/gravewright/releases/tag/v0.4.1) | ZIPs por plataforma com launcher gráfico e código-fonte; ZIP portátil de código-fonte também disponível |
+| Gravewright VTT | [0.4.1 Alpha](https://github.com/Gravewright/gravewright/releases/tag/v0.4.1) | ZIPs completos por plataforma com launcher gráfico e arquivos da aplicação |
 | DnD 5e SRD | [0.2.2](https://github.com/Gravewright/marketplace/releases/tag/gravewright.5e-srd-v0.2.2) | Um pacote de sistema opcional: 2014/SRD 5.1 e 2024/SRD 5.2.1, fichas próprias, arraste do SRD, salvamento automático e automações de combate |
 | Savage Worlds Compatibility Package for Gravewright | [0.1.4](https://github.com/Gravewright/Savage-Worlds-Compatibility-Package-for-Gravewright/releases/tag/v0.1.4) | Um pacote de sistema com fichas gratuitas de personagens/NPCs, modelos vazios de itens, automações de SWADE e três estilos de baralho de ação; sem compêndios nem textos do livro |
-| Translator | [0.1.4](https://github.com/Gravewright/marketplace/releases/tag/gravewright.translator-v0.1.4) | Catálogos da interface em inglês, português brasileiro e espanhol, além de API de tradução para extensões |
+| Translator | [0.1.5](https://github.com/Gravewright/marketplace/releases/tag/gravewright.translator-v0.1.5) | Catálogos da interface em inglês, português brasileiro e espanhol, além de API de tradução para extensões |
 
 A página principal apresenta primeiro o VTT universal e suas ferramentas comuns. As imagens da ficha e do compêndio DnD permanecem em um exemplo opcional de sistema, recolhido por padrão perto da seção de extensões. Fichas PDF e de sistemas são apresentadas como escolhas; a plataforma não exige um conjunto específico de regras.
 
@@ -120,7 +122,7 @@ compatibilidade com Safari/Firefox ou aparelhos físicos.
 
 ## Versão atual: 0.4.1
 
-Escolha o pacote gráfico completo para Windows x64, Linux x64 (AppImage), macOS Apple Silicon ou macOS Intel. Mantenha o launcher junto à aplicação. Ele prepara, inicia, para, verifica e repara a instalação; os dados continuam na própria pasta. O ZIP de código-fonte e os scripts nativos continuam disponíveis.
+Escolha o pacote gráfico completo para Windows x64, Linux x64 (AppImage), macOS Apple Silicon ou macOS Intel. Mantenha o launcher junto à aplicação. Ele prepara, inicia, para, verifica e repara a instalação; os dados continuam na própria pasta. A primeira migração da 0.4.0 exige um pacote nativo completo.
 
 A 0.4.1 acrescenta Salas em um arraste, tamanho proporcional e spray de objetos, favoritos/recentes, filtros de coleção preservados, tamanhos de miniatura e prévias maiores. Painéis recolhem separadamente; Tab foca no mapa e controles avançados ficam agrupados. Mapas procedurais usam ajustes e capacidade por tipo, cavernas orgânicas, cidades conectadas, trilhas livres, fundo personalizável e materiais por coleção. A arte incluída soma 985 imagens em 22 grupos de 18 fontes; módulos de imagens podem fornecer pacotes creditados pela API pública. Consulte [todas as novidades](wiki/pt-BR/release-0-4-1.html) e [atualização e recuperação](docs/pt-BR/upgrading.html), incluindo a migração `0016_mapasset_builder_metadata`.
 
@@ -128,11 +130,10 @@ O vídeo preservado mostra o Map Builder real da 0.4.0: masmorra, entrada, luzes
 
 ## Guias atuais e recursos preservados
 
-A página inicial organiza os downloads em quatro blocos: **Windows**, **macOS**,
-**Linux** e **Código-fonte**, na seção de instalação, após o aviso Alpha completo.
+A página inicial organiza os downloads em três blocos: **Windows**, **macOS** e
+**Linux**, na seção de instalação, após o aviso Alpha completo.
 O bloco do macOS oferece botões separados para **Apple Silicon** e **Intel**. Os ZIPs nativos contêm a aplicação completa e o launcher gráfico
-correspondente. O ZIP de código-fonte contém os instaladores de terminal e também
-é usado pelo atualizador gerenciado. A página da release fornece os checksums de
+correspondente. O `-django.zip` é um payload interno do atualizador gerenciado, sem oferta como instalação. A página da release fornece os checksums de
 todos os pacotes.
 
 A referência da 0.4.1 também cobre os fluxos introduzidos nas versões anteriores:
@@ -154,7 +155,7 @@ As capturas de destaque da mesa, do Map Builder e do painel de campanhas mostram
 
 O build inclui hashes de conteúdo nas URLs de CSS e JavaScript em todas as páginas. Assim, quem retorna ao site recebe os estilos e scripts correspondentes ao HTML publicado.
 
-A alternativa de código-fonte é um único ZIP para os três sistemas: `Install Windows.bat`, `Install Linux.sh` e `Install macOS.command`. Os três guias de Runner vêm de `runnerGuides` nos textos por idioma.
+Todos os downloads de instalação são pacotes nativos completos. O AppImage Linux permanece dentro do ZIP da plataforma junto dos arquivos da aplicação. Os guias de plataforma vêm de `runnerGuides` nos textos por idioma.
 
 ## Wiki do produto e documentação para devs
 
@@ -162,7 +163,7 @@ O site inclui a wiki de produto em [`wiki/pt-BR/index.html`](wiki/pt-BR/index.ht
 
 Os procedimentos do produto ficam em `content/wiki.mjs`; os fluxos de IA, em `content/ai-guides.mjs`. `content/wiki-media.json` associa capturas reais da aplicação aos artigos relevantes, com legenda, texto alternativo, versão e procedência. As miniaturas abrem a imagem completa. As capturas podem usar a interface em inglês com legendas em português; as legendas identificam o idioma da interface. Imagens históricas mantêm a versão original. Leia a [procedência das capturas](assets/wiki/README.md) antes de substituí-las.
 
-O Markdown técnico completo é uma cópia versionada dos guias públicos do projeto, sem depender do GitHub durante a leitura. Escolha explicitamente um checkout do host na revisão documentada da 0.4.1, **576141feba7b6fc547854bf974a7f61ad371435a**. Na raiz do site, confira esse checkout e sincronize seus guias confirmados no Git:
+O Markdown técnico completo é uma cópia versionada dos guias públicos do projeto, sem depender do GitHub durante a leitura. Escolha explicitamente um checkout do host na revisão documentada da 0.4.1, **18397977cbd5926af0565e8090bb55f53099aeef**. Na raiz do site, confira esse checkout e sincronize seus guias confirmados no Git:
 
 ```sh
 git -C /caminho/para/gravewright rev-parse HEAD
@@ -204,7 +205,7 @@ O [mapa de capacidades de extensão](docs/pt-BR/tutorial-capability-map.html) in
 
 `content/tutorials.mjs` agrega os guias e pacotes autorais de `content/tutorial-*.mjs`. `scripts/build-examples.mjs` gera os projetos em `assets/tutorials/<project-id>/`, com o manifesto final na raiz de cada ZIP. O sistema completo combina fichas funcionais de ator/token, tipos originais de item/magia, iniciativa armazenada e três packs em um único sistema instalável. Idiomas são ativados globalmente e escolhidos por conta; módulos de navegador são ativados por campanha; apps Django exigem ativação explícita pelo dono. O guia de distribuição inclui assinador local e autoteste sintético; não cria chaves reais nem publica releases. Confira [licenças e procedência](THIRD_PARTY_NOTICES.md) antes de reutilizar um projeto.
 
-O snapshot dos contratos está versionado em `content/extension-contracts.json`, fixado no **Gravewright 0.4.1**, revisão **576141feba7b6fc547854bf974a7f61ad371435a**. O SDK **1.0.0** e o contrato frontend **1.2.0** permanecem iguais. `npm run build` e o `npm test` normal usam fontes locais e esse snapshot; não procuram checkout pai do host, não buscam SDK remoto nem exigem repositório vizinho. Informar `GRAVEWRIGHT_SOURCE` ativa somente as verificações opcionais dependentes do host.
+O snapshot dos contratos está versionado em `content/extension-contracts.json`, fixado no **Gravewright 0.4.1**, revisão **18397977cbd5926af0565e8090bb55f53099aeef**. O SDK **1.0.0** e o contrato frontend **1.2.0** permanecem iguais. `npm run build` e o `npm test` normal usam fontes locais e esse snapshot; não procuram checkout pai do host, não buscam SDK remoto nem exigem repositório vizinho. Informar `GRAVEWRIGHT_SOURCE` ativa somente as verificações opcionais dependentes do host.
 
 ### Atualizar explicitamente o snapshot dos contratos
 
@@ -212,14 +213,14 @@ Atualize esse snapshot ao mudar a revisão documentada do host ou seus contratos
 
 ```sh
 export GRAVEWRIGHT_SOURCE=/caminho/para/gravewright
-export GRAVEWRIGHT_REVISION=576141feba7b6fc547854bf974a7f61ad371435a
+export GRAVEWRIGHT_REVISION=18397977cbd5926af0565e8090bb55f53099aeef
 ```
 
 No PowerShell, defina as mesmas variáveis apenas no processo:
 
 ```powershell
 $env:GRAVEWRIGHT_SOURCE='C:/caminho/para/gravewright'
-$env:GRAVEWRIGHT_REVISION='576141feba7b6fc547854bf974a7f61ad371435a'
+$env:GRAVEWRIGHT_REVISION='18397977cbd5926af0565e8090bb55f53099aeef'
 ```
 
 Salve o JavaScript abaixo como `data/site-maintenance/update-extension-contracts.mjs` no checkout do host escolhido explicitamente, fora da pasta publicada do site. Troque explicitamente a revisão ao documentar outra release. Ele lê bytes confirmados no Git, evitando atribuir edições pendentes a um commit; grava somente o snapshot do site e não altera configuração global do Git:

@@ -178,7 +178,11 @@ async def run(args):
             await page.locator('[data-language]').click()
             assert page.url.endswith('#map-builder'), page.url
             await visit(home)
-            assert await page.locator('#downloads .download-link').count() == 5
+            links = await page.locator('#downloads .download-link').evaluate_all('(links) => links.map(link => link.href)')
+            assert len(links) == 4, links
+            for platform in ['windows-x64', 'linux-x86_64', 'macos-arm64', 'macos-x86_64']:
+                assert any(link.endswith(f'Gravewright-0.4.1-{platform}.zip') for link in links), links
+            assert not await page.locator('#downloads [data-copy]').count(), 'Graphical installation must not offer terminal commands'
             assert await page.locator('#downloads [data-alpha-notice]').count() == 1
             await page.locator('.faq-list summary').first.click()
             await expect(page.locator('.faq-list details').first).to_have_attribute('open', '')

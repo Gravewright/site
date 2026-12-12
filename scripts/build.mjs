@@ -3,7 +3,7 @@ import { readFile, writeFile, access } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { resolve, dirname } from 'node:path';
-import { locales, project, release, download, commands, publicVersion, dndProject, dndRelease, swadeProject, swadeName, swadeVersion, swadeRelease, platformDownloads } from '../content/site.mjs';
+import { locales, project, release, download, publicVersion, dndProject, dndRelease, swadeProject, swadeName, swadeVersion, swadeRelease, platformDownloads } from '../content/site.mjs';
 import { presentation } from '../content/presentation.mjs';
 import { alphaNotice } from './components.mjs';
 import { tabletopScene } from './tabletop-scene.mjs';
@@ -29,13 +29,11 @@ function downloads(locale) {
     windows: '<path d="M3 4h8v7H3zm10 0h8v7h-8zM3 13h8v7H3zm10 0h8v7h-8z"/>',
     mac: '<rect x="5" y="3" width="14" height="13" rx="2"/><path d="M2 20h20l-3-4H5z"/>',
     linux: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3m6 0h4"/>',
-    source: '<path d="m8 6-6 6 6 6m8-12 6 6-6 6M14 3l-4 18"/>',
   };
   const groups = [
     ['windows', 'Windows', pt ? 'Aplicativo para Windows x64' : 'Windows x64 application', [[0, 'Windows x64']]],
     ['mac', 'macOS', pt ? 'Escolha o processador do Mac' : 'Choose your Mac processor', [[1, 'Apple Silicon'], [2, 'Intel']]],
     ['linux', 'Linux', 'AppImage · x86_64', [[3, 'Linux x64']]],
-    ['source', pt ? 'Código-fonte' : 'Source code', pt ? 'ZIP com instaladores de terminal' : 'ZIP with terminal installers', [[4, pt ? 'Código-fonte' : 'Source code']]],
   ];
   return `<div class="platform-downloads" role="group" aria-label="${pt ? 'Downloads por plataforma' : 'Platform downloads'}">${groups.map(([id, title, detail, entries]) => `<article class="download-card"><div class="download-card-heading"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${icons[id]}</svg><h3>${escape(title)}</h3></div><p>${escape(detail)}</p><div class="download-card-actions">${entries.map(([index, label]) => `<a class="download-link" href="${escape(platformDownloads[index][1])}" aria-label="${escape((pt ? 'Baixar ' : 'Download ') + (id === 'mac' ? 'macOS · ' : '') + label)}"><span>${escape(label)}</span><span aria-hidden="true">↓</span></a>`).join('')}</div></article>`).join('')}</div>`;
 }
@@ -185,11 +183,7 @@ for (const [locale, t] of Object.entries(locales)) {
   <section class="section shell" id="install">${heading(t.installLabel, t.installTitle)}<div class="section-copy"><p>${t.installCopy}</p><p class="requirements-line">${t.requirement}</p></div>
     <div id="downloads">${alphaNotice(locale, doc('upgrading'), 'download-alpha')}
     ${downloads(locale)}<p class="platform-note">${c.platformNote}</p><div class="quick-links">${link(release, c.checksums)}${link(doc('getting-started'), c.installation)}${link(doc('upgrading'), c.compatibility)}</div></div>${steps(t.steps)}<div class="install-actions">${link(release, t.notes + ' ↗', 'button button-secondary')}<div class="runner-guides"><span>${escape(t.runnerGuide)}</span><div class="quick-links">${t.runnerGuides.map(([name, page]) => link(doc(page.replace(/\.md$/, '')), name + ' ↗')).join('')}</div></div></div>
-    <details class="terminal-details"><summary>${c.terminal}</summary><aside class="hosting-note"><h3>${t.localTitle}</h3><p>${t.localCopy}</p>${link(doc('deployment'), t.deployment + ' ↗', 'text-link')}</aside>
-    <div class="install-layout"><div class="install-copy"><p class="section-label">${t.sourceLabel}</p><h3>${t.sourceTitle}</h3><p>${t.sourceCopy}</p></div>
-      <div class="terminal"><div class="terminal-header"><span>${t.sourceHeader}</span><button type="button" data-copy="source">${t.copy}</button></div>
-      <pre tabindex="0"><code data-code="source">${escape(commands)}</code></pre><div class="terminal-footer"><a href="http://127.0.0.1:3000">http://127.0.0.1:3000</a></div></div>
-    </div></details>
+    <aside class="hosting-note"><h3>${t.localTitle}</h3><p>${t.localCopy}</p>${link(doc('deployment'), t.deployment + ' ↗', 'text-link')}</aside>
   </section>
   <section class="section shell" id="questions">${heading(t.faqLabel, t.faqTitle)}<div class="faq-list">${t.faq.map(([q, a]) => `<details><summary>${escape(q)}</summary><p>${escape(a)}</p></details>`).join('')}</div></section>
   <section class="section shell" id="contribute">${heading(t.contributeLabel, t.contributeTitle)}<div class="contribute-layout"><p class="contribution-copy">${t.contributeCopy}</p><div class="resource-card">${link(file('CONTRIBUTING'), t.contribute + ' ↗')}${link(docs, t.documentation + ' ↗')}${link(project + '/issues', t.issues + ' ↗')}${link(file('SECURITY'), t.security + ' ↗')}</div></div></section>

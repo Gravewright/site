@@ -65,7 +65,7 @@ Confira vínculo com a campanha, permissões dos documentos e cena transmitida a
   article('installation', 'setup', ['docs/en/launcher.md', 'docs/pt-BR/launcher.md', 'docs/en/windows-runner.md', 'docs/pt-BR/windows-runner.md', 'docs/en/linux-runner.md', 'docs/pt-BR/linux-runner.md', 'docs/en/macos-runner.md', 'docs/pt-BR/macos-runner.md'],
     text("Install and start Gravewright", "Choose your platform package and use the graphical launcher to prepare, start, stop and repair the VTT.", `## Choose your download
 
-Download the complete **Windows**, **Linux** or **macOS** package for your computer from the official 0.4.1 release. The separate **Source code** ZIP includes the native installers for terminal, server and recovery workflows. Extract the entire package into a writable folder; do not move the executable away from its application files.
+Download the complete **Windows**, **Linux** or **macOS** package for your computer from the official 0.4.1 release. Extract the entire package into a writable folder; do not move the executable away from its application files.
 
 | Platform | Graphical package | Open after extraction |
 | --- | --- | --- |
@@ -74,7 +74,7 @@ Download the complete **Windows**, **Linux** or **macOS** package for your compu
 | macOS Apple Silicon | macOS ARM64 ZIP | Gravewright.app |
 | macOS Intel | macOS x64 ZIP | Gravewright.app |
 
-The graphical packages include their own launcher runtime. The first preparation downloads missing VTT dependencies and needs internet. Windows requires Windows 10 version 1803 or newer, or Windows 11. The AppImage targets x86_64 with glibc 2.35+ and FUSE; the source installer supports other documented Linux configurations, including ARM64. macOS requires 13.5 or newer; Intel Macs also require Apple's Command Line Tools and SDK. Graphical packages are currently unsigned and unnotarized. See the [launcher reference](docs:launcher) and your platform guide for requirements.
+The graphical packages include their own launcher runtime. The first preparation downloads missing VTT dependencies and needs internet. Windows requires Windows 10 version 1803 or newer, or Windows 11. The included AppImage targets x86_64 with glibc 2.35+ and FUSE. Linux ARM64 does not currently have a graphical package. macOS requires 13.5 or newer; Intel Macs also require Apple's Command Line Tools and SDK. Graphical packages are currently unsigned and unnotarized. See the [launcher reference](docs:launcher) and your platform guide for requirements.
 
 ## Prepare, play and stop
 
@@ -92,15 +92,15 @@ Defaults stay inside this installation: secrets in **.env**, installation prefer
 
 ## Recover from a startup problem
 
-**Open logs** opens the launcher's diagnostic folder. **Verify installation** can apply pending migrations and collect assets; it is not a read-only inspection. **Repair installation** repeats dependency preparation and regenerates the Runner without erasing campaigns. Back up before a repair involving a new schema. After moving the complete installation, the launcher prepares its new location. A permission error reports the path that must be made writable; no global-storage fallback is used.
+**Open logs** opens the launcher's diagnostic folder. **Verify installation** can apply pending migrations and collect assets; it is not a read-only inspection. **Repair installation** repeats dependency preparation without erasing campaigns. Back up before a repair involving a new schema. After moving the complete installation, the launcher prepares its new location. A permission error reports the path that must be made writable; no global-storage fallback is used.
 
-The source ZIP retains **Install Windows.bat**, **Install Linux.sh** and **Install macOS.command** and their generated Runners. Follow [Windows](docs:windows-runner), [Linux](docs:linux-runner) or [macOS](docs:macos-runner) for terminal and recovery commands. A standalone AppImage still needs the extracted VTT source beside it.
+Follow [Windows](docs:windows-runner), [Linux](docs:linux-runner) or [macOS](docs:macos-runner) for graphical preparation and recovery. The Linux package contains an AppImage alongside the application files; keep the complete extracted folder together.
 
 Network reachability follows the VTT's network settings. A working loopback address alone does not make the table available to remote players. Follow [hosting](docs:deployment) for LAN/public access, HTTPS and WebSockets.
 `),
     text("Instalar e iniciar o Gravewright", "Escolha o pacote da plataforma e use o launcher gr\u00e1fico para preparar, iniciar, parar e reparar o VTT.", `## Escolha seu download
 
-Baixe o pacote completo **Windows**, **Linux** ou **macOS** para seu computador na release oficial 0.4.1. O ZIP separado de **Código-fonte** inclui os instaladores nativos para terminal, servidor e recuperação. Extraia o pacote inteiro numa pasta gravável; mantenha o executável junto aos arquivos da aplicação.
+Baixe o pacote completo **Windows**, **Linux** ou **macOS** para seu computador na release oficial 0.4.1. Extraia o pacote inteiro numa pasta gravável; mantenha o executável junto aos arquivos da aplicação.
 
 | Plataforma | Pacote gráfico | Abra após extrair |
 | --- | --- | --- |
@@ -109,7 +109,7 @@ Baixe o pacote completo **Windows**, **Linux** ou **macOS** para seu computador 
 | macOS Apple Silicon | ZIP macOS ARM64 | Gravewright.app |
 | macOS Intel | ZIP macOS x64 | Gravewright.app |
 
-Os pacotes gráficos incluem o runtime do launcher. O primeiro preparo baixa dependências ausentes do VTT e precisa de internet. O Windows exige Windows 10 versão 1803 ou superior, ou Windows 11. O AppImage atende x86_64 com glibc 2.35+ e FUSE; o instalador do código-fonte atende outras configurações Linux documentadas, inclusive ARM64. O macOS exige 13.5 ou superior; Macs Intel também precisam das Command Line Tools e SDK Apple. Os pacotes gráficos ainda não têm assinatura nem notarização. Confira a [referência do launcher](docs:launcher) e o guia da plataforma.
+Os pacotes gráficos incluem o runtime do launcher. O primeiro preparo baixa dependências ausentes do VTT e precisa de internet. O Windows exige Windows 10 versão 1803 ou superior, ou Windows 11. O AppImage incluído atende x86_64 com glibc 2.35+ e FUSE. O Linux ARM64 ainda não tem pacote gráfico. O macOS exige 13.5 ou superior; Macs Intel também precisam das Command Line Tools e SDK Apple. Os pacotes gráficos ainda não têm assinatura nem notarização. Confira a [referência do launcher](docs:launcher) e o guia da plataforma.
 
 ## Prepare, jogue e encerre
 
@@ -127,9 +127,9 @@ Os padrões ficam na instalação: segredos em **.env**, preferências da instal
 
 ## Recupere uma falha de inicialização
 
-**Abrir logs** abre a pasta de diagnóstico do launcher. **Verificar instalação** pode aplicar migrações pendentes e coletar assets; não é uma consulta somente de leitura. **Reparar instalação** repete o preparo das dependências e regenera o Runner sem apagar campanhas. Faça backup antes de um reparo que envolva novo esquema. Depois de mover a instalação completa, o launcher prepara o novo local. Erros de permissão informam o caminho que precisa ser gravável; não há desvio para armazenamento global.
+**Abrir logs** abre a pasta de diagnóstico do launcher. **Verificar instalação** pode aplicar migrações pendentes e coletar assets; não é uma consulta somente de leitura. **Reparar instalação** repete o preparo das dependências sem apagar campanhas. Faça backup antes de um reparo que envolva novo esquema. Depois de mover a instalação completa, o launcher prepara o novo local. Erros de permissão informam o caminho que precisa ser gravável; não há desvio para armazenamento global.
 
-O ZIP de código-fonte mantém **Install Windows.bat**, **Install Linux.sh**, **Install macOS.command** e os Runners gerados. Consulte [Windows](docs:windows-runner), [Linux](docs:linux-runner) ou [macOS](docs:macos-runner) para comandos de terminal e recuperação. Um AppImage avulso ainda precisa do código-fonte extraído do VTT ao lado.
+Consulte [Windows](docs:windows-runner), [Linux](docs:linux-runner) ou [macOS](docs:macos-runner) para preparo gráfico e recuperação. O pacote Linux contém um AppImage junto aos arquivos da aplicação; mantenha a pasta extraída completa.
 
 O acesso de rede segue as configurações do VTT. Um endereço loopback funcionando não disponibiliza a mesa a jogadores remotos. Siga [hospedagem](docs:deployment) para acesso local/público, HTTPS e WebSockets.
 `), ['getting-started', 'backups-updates']),
@@ -514,7 +514,7 @@ Use **Draw** (default shortcut **B**) to open Mini Paint. Players can edit, eras
 
 If updates stop, check the network and reconnect. Refreshing reloads authorized server state; it does not turn an unsaved browser draft into a saved project. Keep an interrupted Builder tab open until recovery is complete.
 
-At the end, stop audio, confirm important edits have saved and take a campaign snapshot or installation backup when appropriate. The host can stop the Runner with **Ctrl+C** after the group has left.
+At the end, stop audio, confirm important edits have saved and take a campaign snapshot or installation backup when appropriate. The host can click **Stop VTT** in the graphical launcher after the group has left.
 `),
     text('Navegar e conduzir a mesa', 'Encontre as ferramentas da cena e estabeleça uma rotina confiável para a sessão.', `
 ## Encontre sua área de trabalho
@@ -567,7 +567,7 @@ Use **Desenhar** (atalho padrão **B**) para abrir o Mini Paint. Jogadores edita
 
 Se as atualizações pararem, confira a rede e reconecte. Atualizar a página recarrega o estado autorizado do servidor; não transforma um rascunho local em projeto salvo. Mantenha aberta uma aba interrompida do Builder até concluir a recuperação.
 
-Ao terminar, pare o áudio, confirme o salvamento de edições importantes e faça um snapshot da campanha ou backup da instalação quando adequado. O responsável pode encerrar o Runner com **Ctrl+C** depois que o grupo sair.
+Ao terminar, pare o áudio, confirme o salvamento de edições importantes e faça um snapshot da campanha ou backup da instalação quando adequado. O responsável pode clicar em **Parar VTT** no launcher gráfico depois que o grupo sair.
 `), ['scenes', 'tokens', 'chat-dice']),
 
   article('scenes', 'table', [...userGuide, ...builderGuide, ...releaseNotes, 'gravewright/maps/services.py'],
@@ -1932,7 +1932,7 @@ The default database is **data/gravewright.sqlite3**, not a root **db.sqlite3**.
 
 ## Apply an update
 
-The owner can open the library notification bell and choose **View update**, or go to **Administration → Updates**. Review installed/available versions and release notes, create a backup, then choose the install action when ready. Keep the Runner open while download, verification, dependency preparation, backup, migration and restart complete. Table connections are interrupted during the change; the page reloads after the expected version is confirmed.
+The owner can open the library notification bell and choose **View update**, or go to **Administration → Updates**. Review installed/available versions and release notes, create a backup, then choose the install action when ready. Keep the graphical launcher open while download, verification, dependency preparation, backup, migration and restart complete. Table connections are interrupted during the change; the page reloads after the expected version is confirmed.
 
 The bell is informational; it does not automatically authorize an installation. Installed release notes remain available offline. Direct ASGI deployments require their operator's update procedure rather than assuming the local Runner workflow applies.
 
@@ -1940,7 +1940,9 @@ The graphical launcher’s **Updates** button opens the same owner-only screen w
 
 ## Manual replacement and recovery
 
-Stop the Runner, preserve **.env**, configured data/media, local extensions and recovery state, replace application files with the verified full release and rerun the platform installer. Updates to a reissued ZIP with the same version need manual installation because the updater compares versions.
+The first upgrade from a terminal-based installation, including 0.4.0, requires the complete native package. Its old updater cannot prepare a GUI-only payload. Back up the full installation before migrating.
+
+Stop the VTT and close the launcher. Preserve **.env**, configured data/media, local extensions and recovery state, replace application files with the verified complete native package and open its graphical launcher to prepare the installation. Updates to a reissued ZIP with the same version need manual installation because the updater compares versions.
 
 If recovery fails, keep transaction and backup directories and inspect diagnostics. Do not delete them or restore old code over a newer migrated database. Restore matching code, database and media together.
 
@@ -1972,7 +1974,7 @@ O banco padrão é **data/gravewright.sqlite3**, não **db.sqlite3** na raiz. Um
 
 ## Aplique uma atualização
 
-O proprietário pode abrir o sino da biblioteca e escolher **Ver atualização**, ou entrar em **Administração → Atualizações**. Confira versões e notas, faça backup e escolha instalar quando estiver pronto. Mantenha o Runner aberto durante download, verificação, dependências, backup, migrações e reinício. Conexões da mesa são interrompidas; a página recarrega depois de confirmar a versão esperada.
+O proprietário pode abrir o sino da biblioteca e escolher **Ver atualização**, ou entrar em **Administração → Atualizações**. Confira versões e notas, faça backup e escolha instalar quando estiver pronto. Mantenha o launcher gráfico aberto durante download, verificação, dependências, backup, migrações e reinício. Conexões da mesa são interrompidas; a página recarrega depois de confirmar a versão esperada.
 
 O sino informa; não autoriza instalação automaticamente. Notas da versão instalada continuam disponíveis offline. Hospedagem ASGI direta exige o procedimento do operador, sem presumir o mesmo fluxo do Runner local.
 
@@ -1980,7 +1982,9 @@ O botão **Atualizações** do launcher gráfico abre a mesma tela do proprietá
 
 ## Substituição manual e recuperação
 
-Pare o Runner, preserve **.env**, dados/mídias configurados, extensões locais e estado de recuperação, substitua arquivos da aplicação pela release completa verificada e execute o instalador. ZIP reemitido com a mesma versão exige instalação manual porque o atualizador compara versões.
+A primeira atualização de uma instalação por terminal, incluindo a 0.4.0, exige o pacote nativo completo. O atualizador antigo não prepara o payload exclusivo da interface gráfica. Faça backup da instalação completa antes de migrar.
+
+Pare o VTT e feche o launcher. Preserve **.env**, dados/mídias configurados, extensões locais e estado de recuperação, substitua arquivos da aplicação pelo pacote nativo completo verificado e abra seu launcher gráfico para preparar a instalação. ZIP reemitido com a mesma versão exige instalação manual porque o atualizador compara versões.
 
 Se a recuperação falhar, preserve diretórios de transação e backup e confira diagnósticos. Não os exclua nem restaure código antigo sobre banco já migrado. Restaure código, banco e mídias correspondentes juntos.
 
