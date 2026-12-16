@@ -1,6 +1,6 @@
 {
-  "hostVersion": "0.4.0",
-  "sourceRevision": "e38769e663f2ed681bbf886b59c7bd8ed0d2deb9",
+  "hostVersion": "0.4.2",
+  "sourceRevision": "64af2c88f9a44164e063499f1f2e202d6c6ccd4f",
   "frontend": {
     "version": "1.2.0",
     "domains": {
@@ -172,7 +172,9 @@
         "generate": "generate",
         "update": "update",
         "sync": "sync",
-        "adopt": "adopt"
+        "adopt": "adopt",
+        "assetPacks": "asset-packs",
+        "importAssetPack": "import-asset-pack"
       },
       "blueprints": {
         "save": "save",
@@ -353,7 +355,27 @@
         "installLocal"
       ]
     },
+    "surfaces": [
+      "actor.directory",
+      "actor.sheet",
+      "token.sheet",
+      "item.directory",
+      "item.sheet",
+      "scene.directory",
+      "scene.controls",
+      "scene.overlay",
+      "chat.log",
+      "combat.tracker",
+      "journal.sheet",
+      "preferences",
+      "table.interface",
+      "dice.result"
+    ],
     "local": {
+      "ui": [
+        "register",
+        "openModal"
+      ],
       "i18n": [
         "locale",
         "t",
@@ -1056,6 +1078,39 @@
       ],
       "augment": "Dedicated root after native content; overlay roots are viewport-clipped and do not capture input until the module opts in.",
       "lifetime": "Disposed before table, scene, document, replacement, or module-set revision changes.",
+      "operations": [
+        "actor.list",
+        "actor.read",
+        "actor.create",
+        "actor.update",
+        "actor.data.read",
+        "actor.data.update",
+        "actor.delete",
+        "token.read",
+        "token.move",
+        "token.data.read",
+        "token.data.update",
+        "asset.list",
+        "asset.upload",
+        "asset.download",
+        "actor.image.upload",
+        "card.asset.upload",
+        "locale.apply"
+      ],
+      "events": [
+        "actor.created",
+        "actor.updated",
+        "actor.deleted"
+      ]
+    },
+    "dice.result": {
+      "context": "schemas/dice.result.context.json",
+      "modes": [
+        "augment",
+        "replace"
+      ],
+      "augment": "Dedicated root after the native roll body; author and message moderation stay outside the surface.",
+      "lifetime": "One authorized chat roll card, including history and batches. Disposed on message removal, history replacement, table exit, access revocation or module replacement.",
       "operations": [
         "actor.list",
         "actor.read",

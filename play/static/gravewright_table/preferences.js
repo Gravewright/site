@@ -4,12 +4,17 @@ import { conditionLayout } from '/static/gravewright_tokens/quick-controls.js';
 import { mountShortcuts } from './shortcuts.js';
 import { mountDockMenu } from './dock-menu.js';
 import { mountDockPreferences } from './dock-preferences.js';
+import { mountInterfaceMode } from './interface-mode.js';
+import { mountMenubar } from './menubar.js';
+import { mountEntryPreferences } from './entry-preferences.js';
 
 const table = document.querySelector('#table-workspace');
 if (table) {
     const stopShortcuts = mountShortcuts(table);
     const stopDockMenu = mountDockMenu(table);
     const stopDockPreferences = mountDockPreferences(table);
+    const interfaceMode = mountInterfaceMode(table);
+    const stopMenubar = mountMenubar(table);
     const http = new HttpClient();
     const observers = [];
     function whenVisible(root, load) {
@@ -94,6 +99,7 @@ if (table) {
     showConditions();
     window.addEventListener('gravewright:condition-layout', showConditions);
     window.addEventListener('storage', showConditions);
+    const stopEntryPreferences = mountEntryPreferences(table, {renderingPreferences, conditionLayout, interfaceMode});
     const marketplace = table.querySelector('[data-table-marketplace]');
     if (marketplace) {
         const button = marketplace.querySelector('[data-install-marketplace]');
@@ -115,7 +121,7 @@ if (table) {
     }
     window.addEventListener('pagehide', event => {
         if (!event.persisted) {
-            stop(); stopShortcuts(); stopDockMenu(); stopDockPreferences(); observers.forEach(observer => observer.disconnect());
+            stopEntryPreferences(); stop(); stopShortcuts(); stopDockMenu(); stopDockPreferences(); interfaceMode.dispose(); stopMenubar(); observers.forEach(observer => observer.disconnect());
             window.removeEventListener('gravewright:condition-layout', showConditions);
             window.removeEventListener('storage', showConditions);
         }

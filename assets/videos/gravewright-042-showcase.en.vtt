@@ -1,0 +1,45 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.267
+Gravewright Mode keeps your tabletop open, with floating windows and a lower dock.
+
+2
+00:00:05.267 --> 00:00:09.605
+Switch to Classic Mode: the same tools, with a fixed sidebar on the right.
+
+3
+00:00:09.605 --> 00:00:12.613
+/roll shares the result with the whole campaign.
+
+4
+00:00:12.613 --> 00:00:17.700
+/rs shares the roll with the current scene, marked by a purple side accent.
+
+5
+00:00:17.700 --> 00:00:36.314
+Select a light to see its radius directly on the map.
+
+6
+00:00:36.314 --> 00:00:40.669
+Drag the edge to resize the light, previewing its reach before release.
+
+7
+00:00:40.669 --> 00:00:44.506
+Reveal vision lets this light grant sight to players, within its reach.
+
+8
+00:00:44.506 --> 00:00:50.079
+Scene sound sources also show an adjustable radius.
+
+9
+00:00:50.079 --> 00:00:54.454
+Resize the sound range directly on the map.
+
+10
+00:00:54.454 --> 00:01:00.117
+Enable proximity volume to grow louder as a controlled token approaches.
+
+11
+00:01:00.117 --> 00:01:04.450
+Gravewright 0.4.2. Your next story starts here.

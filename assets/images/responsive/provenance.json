@@ -210,13 +210,13 @@
       "sourceSha256": "4573b5584e9fbdb82c05cc7e0e5e74e735aad9969668ff7ac3e3c1dc5467312a"
     },
     {
-      "file": "assets/images/responsive/map-builder-poster-040-1280.webp",
-      "source": "assets/images/map-builder-poster-040.webp",
+      "file": "assets/images/responsive/gravewright-042-showcase-poster-1280.webp",
+      "source": "assets/images/gravewright-042-showcase-poster.webp",
       "width": 1280,
       "height": 720,
-      "bytes": 32902,
-      "sha256": "9a055ee06df7de5554a0837ea0e984e936c78bf8d0ea05f4c6dc09d3ab9fd993",
-      "sourceSha256": "f85ced74df5439d8dc36be091860491117de3283e34cf7611f96f42ee42b7b54"
+      "bytes": 253846,
+      "sha256": "49fe7a336c57865648be3fe306f1dc894448b88c7809a419ddd55641bf871053",
+      "sourceSha256": "40d0a7b068f8a96eab9b4eff657f1c8f899f6e8a62c3b682f23ad5419cb916ef"
     }
   ]
 }

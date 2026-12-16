@@ -1,6 +1,6 @@
 {
-  "version": "0.4.0",
-  "sourceRevision": "e38769e663f2ed681bbf886b59c7bd8ed0d2deb9",
+  "version": "0.4.2",
+  "sourceRevision": "64af2c88f9a44164e063499f1f2e202d6c6ccd4f",
   "pages": [
     {
       "path": "wiki/en/index.html",
@@ -19,6 +19,20 @@
       "locale": "en",
       "area": "docs",
       "hub": true
+    },
+    {
+      "path": "wiki/en/release-0-4-2.html",
+      "locale": "en",
+      "area": "wiki",
+      "slug": "release-0-4-2",
+      "images": 0
+    },
+    {
+      "path": "wiki/en/release-0-4-1.html",
+      "locale": "en",
+      "area": "wiki",
+      "slug": "release-0-4-1",
+      "images": 0
     },
     {
       "path": "wiki/en/getting-started.html",
@@ -438,6 +452,13 @@
       "locale": "en",
       "area": "docs",
       "slug": "example-package-django",
+      "images": 0
+    },
+    {
+      "path": "docs/en/example-surface-dice-result.html",
+      "locale": "en",
+      "area": "docs",
+      "slug": "example-surface-dice-result",
       "images": 0
     },
     {
@@ -886,6 +907,20 @@
       "hub": true
     },
     {
+      "path": "wiki/pt-BR/release-0-4-2.html",
+      "locale": "pt",
+      "area": "wiki",
+      "slug": "release-0-4-2",
+      "images": 0
+    },
+    {
+      "path": "wiki/pt-BR/release-0-4-1.html",
+      "locale": "pt",
+      "area": "wiki",
+      "slug": "release-0-4-1",
+      "images": 0
+    },
+    {
       "path": "wiki/pt-BR/getting-started.html",
       "locale": "pt",
       "area": "wiki",
@@ -1303,6 +1338,13 @@
       "locale": "pt",
       "area": "docs",
       "slug": "example-package-django",
+      "images": 0
+    },
+    {
+      "path": "docs/pt-BR/example-surface-dice-result.html",
+      "locale": "pt",
+      "area": "docs",
+      "slug": "example-surface-dice-result",
       "images": 0
     },
     {

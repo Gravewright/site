@@ -87,6 +87,7 @@ arquivo não puder ser lido ou gravado, a tela informa o caminho dele.
 | Segurança | Tentativas de entrada por endereço / janela | 30 / 300 s | 3–1000 / 10–86400 s |
 | Assistente | Tempo por pedido ao assistente | 600 s | 10–3600 s |
 | Diagnóstico | Diagnóstico do renderizador da mesa | desligado | |
+| Diagnóstico | Registro detalhado de ações | desligado | Aplica sem reiniciar; use temporariamente para diagnóstico |
 | Diagnóstico | Registrar tratadores lentos de tempo real / gravações lentas no banco | 500 / 250 ms | 0–60000 ms; 0 desliga o aviso |
 
 Tamanhos em bytes usam 1 MB = 1024 × 1024 bytes. Os orçamentos de trabalho do
@@ -101,6 +102,39 @@ O aviso de banco lento (`gravewright.database`) nomeia a operação de tempo rea
 e o código do projeto que abriu a transação, com tempos de lock, commit e SQL;
 um comando aparece só como verbo e tabela. Erros de lock do SQLite são sempre
 registrados.
+
+Ative **Configurações → Diagnóstico → Registro detalhado de ações** para registrar
+operações rápidas e lentas do servidor enquanto reproduz um problema. Salvar aplica
+a mudança também às conexões abertas; desativar interrompe a saída detalhada.
+A configuração `GRAVEWRIGHT_ACTION_LOG_ENABLED` começa desligada e é independente
+dos limites dos avisos de lentidão. No aplicativo nativo, `data/logs/server.log`
+recebe linhas com horário e `INFO gravewright.actions: Action`, com um objeto JSON
+por operação concluída; a saída do console também aparece no log do launcher.
+O log do servidor mantém a rotação de 5 MiB e três cópias anteriores. Na execução
+direta do código-fonte, os registros vão para o console do servidor.
+
+Cada registro inclui um `trace_id` exclusivo do diagnóstico, horário inicial,
+tipo da operação, UUIDs disponíveis de mesa/usuário/conexão/requisição/cena, espera
+na fila, tempo de processamento, contagem e tempo de SQL, tamanho dos quadros
+enviados e desfecho. Requisições HTTP identificam endpoint e status; sincronizações
+identificam o recurso nativo; entregas de alterações identificam as projeções
+atualizadas. Ações nativas comuns usam uma lista permitida; outros valores aparecem
+como `unknown`. Avisos de banco lento recebem o mesmo identificador quando há uma
+ação de diagnóstico ativa. `completed` significa que o tratador retornou, sem
+garantir que o navegador renderizou a resposta. Desconexões normais, respostas
+recusadas, falhas e cancelamentos são diferenciados. O diagnóstico HTTP preserva
+a execução síncrona e ASGI nativa. A desconexão do cliente propaga o cancelamento
+sem convertê-lo em erro do servidor; a contagem de SQL ocorre na conexão de banco
+que executa cada consulta.
+
+Rolagens resumem os dados iniciais por número de faces, total de dados gerados,
+repetições e reutilização de resultado anterior. Para `99d100`, `dice` contém
+`{"100":99}`. Tempos de reserva, avaliação e persistência separam o trabalho do
+motor das esperas pelo banco. Expressões, rótulos, faces sorteadas, totais, textos
+do chat, corpos de requisição, parâmetros de URL e credenciais ficam de fora.
+Este diagnóstico é do servidor: não é uma transcrição da partida nem uma medição
+de animações/FPS do navegador. O tempo HTTP termina na criação da resposta, antes
+do término do envio de um corpo transmitido por streaming.
 
 ## Variáveis de ambiente do servidor
 
@@ -233,7 +267,7 @@ selecionam o extra opcional `vips`. Para um ambiente do código-fonte, instale c
 uv sync --locked --extra vips
 ```
 
-Para um Runner nativo, instale no ambiente Python indicado pelo inicializador gerado; a `.venv` do checkout pode ser outro ambiente. Mantenha `--extra vips` nas sincronizações de dependências seguintes. Um `uv sync` exato sem esse argumento, uma reinstalação nativa ou a preparação de uma atualização gerenciada do núcleo seleciona as dependências padrão e pode remover ou omitir o extra. Verifique novamente a disponibilidade após essas operações; escolher libvips nas Configurações não a instala.
+Para manutenção interna de uma instalação nativa, use seu ambiente Python privado registrado; a `.venv` do checkout pode ser outro ambiente. Mantenha `--extra vips` nas sincronizações de dependências seguintes. Um `uv sync` exato sem esse argumento, uma reinstalação nativa ou a preparação de uma atualização gerenciada do núcleo seleciona as dependências padrão e pode remover ou omitir o extra. Verifique novamente a disponibilidade após essas operações; escolher libvips nas Configurações não a instala.
 
 O Pillow decodifica o mapa inteiro, então prepara mapas de até 64 milhões de
 pixels mesmo quando a maior imagem de mapa é maior; mapas maiores precisam da
@@ -283,25 +317,22 @@ e ativos. O instalador nativo instala e ativa o Translator oficial quando `pt-BR
 idioma padrão. A retenção de pontos de restauração e de auditoria é aplicada
 pelas operações que os criam, não por um agendador em segundo plano.
 
-## Armazenamento do Runner dentro da instalação
+## Armazenamento do runtime dentro da instalação
 
 O estado padrão permanece no projeto descompactado: `data/` para o banco, as
 Configurações (`configuration.json`), logs, locks, assets coletados e coleções de
 conteúdo; `data/runner/` para ferramentas gerenciadas, ambientes, caches e
 arquivos temporários; `data/updates/` para transações de atualização e
-recuperação. Instalador, Runner e `main.py` configuram o armazenamento dos
+recuperação. O launcher nativo e os serviços Python privados configuram o armazenamento dos
 processos filhos antes de executar ferramentas. Nenhum padrão escolhe
 configurações ou release ativa em AppData, HOME, XDG ou Library do macOS.
 
-O Runner do [Windows](windows-runner.md), do [Linux](linux-runner.md) e do
-[macOS](macos-runner.md) lê o `.env` da raiz do projeto e nunca importa
-configurações da pasta de dados do usuário. Se o `.env` não existir, ele grava um
-a partir do `.env.example` com uma nova chave privada. `--data-dir` do Runner
-escolhe sua pasta de estado, inclusive `compendiums/` e `staticfiles/`; não muda
-o banco nem os uploads. Defina os caminhos deles no `.env`. Um
-`GRAVEWRIGHT_RUNNER_ROOT` explícito escolhe o armazenamento de
-ferramentas/caches. Caminhos relativos partem da raiz da instalação. Uma pasta
-sem permissão de escrita gera erro, sem trocar para uma pasta compartilhada do
-usuário. Para comandos manuais de terminal, configure o
-[armazenamento local das ferramentas](upgrading.md#armazenamento-local-das-ferramentas)
-antes de executar uv ou npm.
+O aplicativo nativo de [Windows](windows-runner.md), [Linux](linux-runner.md) e
+[macOS](macos-runner.md) prepara a configuração dentro da instalação e preserva
+os caminhos existentes. Se faltar `.env`, o preparo privado cria o arquivo com
+um novo segredo. A configuração comum acontece pela interface do launcher e do
+VTT. Overrides explícitos para desenvolvimento/manutenção mantêm sua semântica:
+`GRAVEWRIGHT_RUNNER_ROOT` escolhe ferramentas/caches, sem mudar banco ou uploads;
+caminhos relativos partem da instalação. Uma pasta sem permissão de escrita gera
+erro, sem fallback para perfis compartilhados. Comandos internos de uv/npm usam
+[armazenamento local das ferramentas](upgrading.md#armazenamento-local-das-ferramentas).

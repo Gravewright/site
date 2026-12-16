@@ -2,7 +2,7 @@
 import { observed, prefetchSnapshot } from "../runtime/widgets/game-board/model/prefetch-metrics.js";
 import { tileBlobCache } from "../runtime/widgets/game-board/model/tile-blob-cache.js";
 import { pingShapes, PING_DURATION } from "../runtime/widgets/game-board/model/map-ping.js";
-import { LONG_PRESS_MS, movedBeyondThreshold, zoomAround } from "../runtime/widgets/game-board/model/board-input.js";
+import { GM_MIN_SCALE, LONG_PRESS_MS, MAX_SCALE, movedBeyondThreshold, zoomAround } from "../runtime/widgets/game-board/model/board-input.js";
 import { PRIORITY, TileScheduler } from "../runtime/widgets/game-board/model/tile-scheduler.js";
 import { fitToSurface, planTiles, regionTileUrls, sameRegion, visibleRange, worldPoint } from "../runtime/widgets/game-board/model/board-view.js";
 import { StableRegionHeartbeat } from "../runtime/widgets/game-board/model/stable-region-heartbeat.js";
@@ -211,6 +211,7 @@ function createBoard(element, options, emit) {
       sceneLayers ??= new SceneLayers(board);
       sceneLayers.render({ ...props.state, ...props.tokenPresentation }, props.grid?.cellSize ?? 70, props.manifest.width, props.manifest.height, !!props.gm);
       sceneLayers.setEditingLayer(props.editingLayer || "game");
+      sceneLayers.setDrawingOverlay(!!props.drawingOverlay);
     }
   }
   function assetDragOver(event) {
@@ -275,7 +276,7 @@ function createBoard(element, options, emit) {
     if (!engine)
       return;
     const view = engine.viewport();
-    const next = zoomAround(surfacePoint(event), { x: view.x, y: view.y }, view.scale, event.deltaY);
+    const next = zoomAround(surfacePoint(event), { x: view.x, y: view.y }, view.scale, event.deltaY, props.gm ? GM_MIN_SCALE : void 0);
     engine.setViewport({ x: next.position.x, y: next.position.y, scale: next.scale });
     refreshTiles();
   }
@@ -290,13 +291,14 @@ function createBoard(element, options, emit) {
     cancelAnimationFrame(focusFrame);
     focusFrame = 0;
   }
-  function focusCamera(world) {
+  function focusCamera(world, minimumScale = 0) {
     const engine = board;
     if (!engine)
       return;
     cancelCameraFocus();
     const from = engine.viewport(), { width, height } = engine.surface;
-    const target = { x: width / 2 - world.x * from.scale, y: height / 2 - world.y * from.scale };
+    const scale = Math.max(from.scale, Math.min(MAX_SCALE, Number.isFinite(minimumScale) ? minimumScale : 0));
+    const target = { x: width / 2 - world.x * scale, y: height / 2 - world.y * scale, scale };
     const start = performance.now();
     let lastTiles = start;
     const step = (now) => {
@@ -304,7 +306,7 @@ function createBoard(element, options, emit) {
         return;
       const progress = Math.min(1, (now - start) / 450);
       const ease = progress * progress * (3 - 2 * progress);
-      engine.setViewport({ x: from.x + (target.x - from.x) * ease, y: from.y + (target.y - from.y) * ease, scale: from.scale });
+      engine.setViewport({ x: from.x + (target.x - from.x) * ease, y: from.y + (target.y - from.y) * ease, scale: from.scale + (target.scale - from.scale) * ease });
       overlayView.value = { ...engine.viewport() };
       if (now - lastTiles >= 80 || progress === 1) {
         refreshTiles();
@@ -314,12 +316,12 @@ function createBoard(element, options, emit) {
     };
     focusFrame = requestAnimationFrame(step);
   }
-  function ping(world, focus, color) {
+  function ping(world, focus, color, minimumScale = 0) {
     const engine = board;
     if (!engine)
       return;
     if (focus)
-      focusCamera(world);
+      focusCamera(world, minimumScale);
     const id = `ping:${pings += 1}`;
     const start = performance.now();
     const step = () => {
@@ -502,7 +504,10 @@ function createBoard(element, options, emit) {
         applySceneLayers();
     }
   }
-  return { viewport, worldAt, editingLayer(layer) {
+  return { viewport, worldAt, drawingOverlay(active) {
+    props.drawingOverlay = active;
+    sceneLayers?.setDrawingOverlay(active);
+  }, editingLayer(layer) {
     props.editingLayer = layer;
     sceneLayers?.setEditingLayer(layer);
   }, previewSelection(value) {

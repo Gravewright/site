@@ -1,0 +1,15 @@
+Gravewright 0.4.2 — actual application interface, fictional Moonfall Vigil campaign. Epic instrumental music; no narration.
+
+00:00:00.000 — Gravewright Mode keeps your tabletop open, with floating windows and a lower dock.
+00:00:05.267 — Switch to Classic Mode: the same tools, with a fixed sidebar on the right.
+00:00:09.605 — /roll shares the result with the whole campaign.
+00:00:12.613 — /rs shares the roll with the current scene, marked by a purple side accent.
+00:00:17.700 — Select a light to see its radius directly on the map.
+00:00:36.314 — Drag the edge to resize the light, previewing its reach before release.
+00:00:40.669 — Reveal vision lets this light grant sight to players, within its reach.
+00:00:44.506 — Scene sound sources also show an adjustable radius.
+00:00:50.079 — Resize the sound range directly on the map.
+00:00:54.454 — Enable proximity volume to grow louder as a controlled token approaches.
+00:01:00.117 — Gravewright 0.4.2. Your next story starts here.
+
+Music: “Crusade” — Kevin MacLeod (incompetech.com), CC BY 4.0. https://creativecommons.org/licenses/by/4.0/ . Source: https://www.incompetech.com/music/royalty-free/index.html?isrc=USUAN1100884 . Excerpt, fades and volume adjustment.

@@ -147,3 +147,14 @@ encoder and dimensions are recorded in `provenance.json` in that directory.
 Original media and licenses remain unchanged. Design guidance from Emil
 Kowalski's skills was used during implementation; no skill files or animation
 library are bundled in the website.
+
+## Gravewright 0.4.2 showcase soundtrack
+
+“Crusade” by Kevin MacLeod (incompetech.com), licensed under
+[Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/).
+[Official track and attribution](https://www.incompetech.com/music/royalty-free/index.html?isrc=USUAN1100884).
+ISRC: USUAN1100884. Used in `assets/videos/gravewright-042-showcase.mp4`.
+Changes: excerpt, volume adjustment and opening/closing fades, synchronized to
+actual interface footage. No endorsement implied. The music retains CC BY 4.0
+and is not relicensed as software. Credits accompany the player and both
+transcripts; [source record](assets/videos/gravewright-042-music-license.md).

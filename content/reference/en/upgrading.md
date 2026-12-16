@@ -2,20 +2,20 @@
 
 [Documentation](../README.md) · [Português](../pt-BR/upgrading.md)
 
-This guide covers the **Gravewright 0.4.0 — Alpha** release. Its source
-artifact is `Gravewright-0.4.0-django.zip`, with the matching
-`Gravewright-0.4.0-django.zip.sha256`. See the [release notes](../releases/0.4.0.md)
-for features and [deployment](deployment.md) for public-server configuration.
+This guide covers **Gravewright 0.4.2 — Alpha**. Users install and update through
+the native application and complete Windows, Linux or macOS packages.
+`Gravewright-0.4.2-django.zip` is an internal payload for compatible managed
+updates, not a public installer. See the [release notes](../releases/0.4.2.md).
 
 ## Before upgrading
 
 1. Record the running version and configured paths. Stop all table and campaign
-   manager writes, then stop the Runner and every ASGI/maintenance process using
+   manager writes, then stop the VTT through the launcher and every ASGI/maintenance process using
    the installation. A browser closed by itself does not stop the server.
 2. Back up `.env`, the configured database, its adjacent `configuration.json`
    and private media together. Include
    external module/content directories, local `extensions/`, trust keys and
-   Runner/update recovery state. By default, `.env` and `extensions/` are at the
+   private runtime/update recovery state. By default, `.env` and `extensions/` are at the
    installation root; the database, media and runtime/recovery state are under
    `data/`. Protect this backup: it contains accounts, GM secrets, private sheets
    and retained deleted attachments.
@@ -23,7 +23,7 @@ for features and [deployment](deployment.md) for public-server configuration.
    recovery in a separate directory with separate database/media settings before
    using an important campaign as the first upgrade check.
 4. Use the complete release archive and its matching SHA-256 value. Never reuse
-   the checksum of a different ZIP or replace only an installer entrypoint.
+   the checksum of a different ZIP or replace only the native executable.
 
 Do not redirect defaults to a shared OS profile to repair an installation. A
 non-writable installation must report the failing path. Explicit operator
@@ -31,78 +31,92 @@ storage overrides remain supported, and must be backed up as well.
 
 ## Upgrade paths
 
-After completing the stopped-instance backup, restart the **current** Runner
-for a compatible managed installation, then use
-**Administration → Updates → Install update**. Keep **Keep a .old copy for rollback**
-enabled when recovery is wanted. Leave that Runner open while the supervisor
-downloads, verifies, prepares dependencies, snapshots data, migrates, replaces
-files and restarts. Reconnecting browsers reload after the target version is
-confirmed. Do not run a second server against that database during this process.
+### First transition to the native 0.4.1 interface
 
-The graphical launcher's **Updates** button opens that same screen. Keep the
-launcher window open while the managed update runs. Source updates preserve
-`Gravewright.exe`, `Gravewright.AppImage`, `Gravewright.app/` and `launcher/`;
-they do not replace the graphical launcher. To update its binary, stop the VTT
-and close the launcher, then install the complete platform ZIP while preserving
-your configuration and data. See [launcher](launcher.md).
+The updater in **0.4.0 and earlier releases** requires public installers that
+are no longer distributed. **Do not use Administration → Updates for this first
+transition.** Use the complete platform package:
 
-For a manual upgrade, stop the installation, preserve the configuration and
-data listed above, replace application files with the complete release, then run
-the platform installer and use its regenerated Runner:
+1. Click **Stop VTT**, close the launcher and take the coordinated backup above.
+2. Download the Windows, Linux or macOS ZIP for your architecture and verify its checksum.
+3. Replace application files with the complete package while preserving `.env`,
+   `data/`, local extensions and any configured external storage.
+4. Open `Gravewright.exe`, `Gravewright.AppImage` or `Gravewright.app` in the updated
+   folder and click **Prepare and start**. Private preparation applies migrations
+   and retains existing data.
+5. Confirm the version in Administration and reload player browser tabs.
 
-| Platform | Prepare the upgrade | Start |
-| --- | --- | --- |
-| Windows | `Install Windows.bat` | `Gravewright Runner.bat` |
-| Linux | `bash "./Install Linux.sh"` | `bash "./Gravewright Runner.sh"` |
-| macOS | `bash "./Install macOS.command"` | `bash "./Gravewright Runner.command"` |
+Do not move only the executable or use a source archive as an installer. When
+moving an entire installation, prepare its new location through the launcher
+before playing.
 
-The installers preserve project `.env` and prepare locked Python/frontend
-dependencies. They apply migrations before startup. Rerun installation after
-moving the source because launchers and environments refer to its location.
-Do not copy a generated Runner from another machine or installation.
+### Updates after the transition
 
-Source deployments started directly with Daphne require an operator-managed
-upgrade. Configure local tool storage below, prepare the frontend as described
-in [frontend](frontend.md), and run from the installation root with the intended
-configuration:
+Installations already using the compatible native runtime offer **Updates** in
+the launcher and **Administration → Updates → Install update** in the VTT.
+Leave **Keep a .old copy for rollback** enabled when you want recovery retained
+after success. The private supervisor downloads, verifies, prepares dependencies,
+snapshots data, migrates, replaces files and restarts. Keep the launcher open
+until completion and never start another server against the same database.
 
-```bash
-uv sync --locked --no-dev
-uv run --locked --no-dev python manage.py migrate --plan
-uv run --locked --no-dev python manage.py migrate --noinput
-uv run --locked --no-dev python manage.py collectstatic --noinput
-uv run --locked --no-dev python manage.py check
-```
+Code updates preserve the graphical binary. To replace it, stop the VTT, close
+the launcher and install the complete platform package while preserving
+configuration and data. The updater consumes `*-django.zip` internally; users
+do not open scripts. See [launcher](launcher.md).
 
-Retain `--extra vips` on dependency synchronization if that installation uses
-the optional libvips tiler. After these commands, restart the service using its
-existing deployment profile. `check --deploy` and public HTTPS/WSS verification
-also apply to public deployments.
+Python procedures for contributors and server maintenance are documented in
+[development](development.md) and [deployment](deployment.md); they are not the
+installation or operation workflow for playing.
 
 ### Numbering and same-version packages
 
-The release identifier is **0.4.0**, following **0.3.10**. The updater compares
-version numbers; compatible earlier installations discover this release through
-the configured repository. The project remains in Alpha and the browser SDK
+The release identifier is **0.4.2**, following **0.4.1**. The updater compares
+version numbers; the first transition from the old installer runtime requires
+the complete platform package described above. The project remains in Alpha and the browser SDK
 remains `1.0.0`; optional APIs still need capability checks. Historical release
 notes retain their original identifiers.
 
 An installation reporting the earlier incorrectly numbered **3.0.1** considers
-0.4.0 a lower version and will not receive it through automatic discovery.
+0.4.2 a lower version and will not receive it through automatic discovery.
 Back up its matching source, database and media, then use the manual installation
-procedure with the complete 0.4.0 archive and matching checksum. This corrects
+procedure with the complete 0.4.2 archive and matching checksum. This corrects
 the release numbering; do not try to downgrade the database by swapping older
 code over it. If recovery is needed, restore matching source, database and media
 together.
 
-A host already reporting **0.4.0** will not receive a reissued 0.4.0 through
+A host already reporting **0.4.2** will not receive a reissued 0.4.2 through
 version discovery. Use the manual upgrade procedure with the replacement ZIP
 and its own checksum. Do not downgrade a database by swapping older source over
 it; recovery requires matching source, database and media.
 
-## Database and settings migration in 0.4.0
+## Updating from 0.4.1 to 0.4.2
 
-Compared with 0.3.10, this release adds:
+Use the native application or Administration's compatible-update workflow after
+backing up the installation. The complete platform package is still required
+when moving from 0.4.0 or earlier to the native runtime.
+
+Migration `gravewright_campaigns.0006_onboarding_entry_settings_dismissed` stores
+the entry-settings opt-out separately from legacy onboarding. Existing members
+see the new prompt unless they explicitly save the opt-out. Campaign content and
+previous interface preferences remain intact. Reload table tabs after updating.
+
+## Database and settings migration in 0.4.1
+
+Compared with 0.4.0, this release adds:
+
+| Migration | Stored capability |
+| --- | --- |
+| [maps/0016_mapasset_builder_metadata.py](../../gravewright/maps/migrations/0016_mapasset_builder_metadata.py) | `MapAsset.builder_metadata` JSON field for imported module image roles, collections, families and credits |
+
+Existing images receive empty metadata; the migration installs no packs and
+changes no saved placements. Imported module images remain in the campaign
+with their credits when the module is disabled or removed. The included library
+is optional and only adds images when a GM installs a pack.
+
+### Earlier 0.4.0 migrations
+
+When upgrading from a release older than 0.4.0, also retain these migrations,
+introduced after 0.3.10:
 
 | Migration | Stored capability |
 | --- | --- |
@@ -118,7 +132,7 @@ earlier pending migrations. No ComfyUI installation or AI subscription is
 required to migrate or use the VTT. Enable integrations separately as described
 in [MCP and ComfyUI](mcp.md).
 
-On Runner startup, recognized legacy `.env` settings move into
+On native runtime startup, recognized legacy `.env` settings move into
 `configuration.json` beside the database. Existing saved settings take priority;
 custom paths and unrecognized operator values are preserved. A private
 `data/.env.before-settings-*` copy retains the old file. Review **Settings →
@@ -158,7 +172,7 @@ selection rules.
 
 ## Verification and recovery
 
-After startup, check that Administration reports **0.4.0**. Sign in as a GM and
+After startup, check that Administration reports **0.4.2**. Sign in as a GM and
 a player using a synthetic or copied campaign. Verify the campaign manager and
 table, a mapped PDF, map upload/Universal VTT import, a clock, and a clue whose
 content remains hidden until completion. Check private journal visibility,
@@ -170,7 +184,8 @@ isolated automated scenarios. Also check individual scene assignments, the saved
 blank-map grid, cursor preferences, token bar audiences and a reusable Builder
 object. Rehearse a Smart Object shader action before applying it to a live scene.
 Generate and undo a procedural map, reopen a saved Builder project and check
-its door artwork. If assistant integrations are enabled, test a small map edit
+its door artwork. Draw and undo a room, test object spray and check the credits
+on an imported module image. If assistant integrations are enabled, test a small map edit
 and undo; verify ComfyUI job import separately when configured. Check that the
 launcher stops and restarts the same installation with its saved preferences.
 
@@ -179,14 +194,13 @@ the supervisor attempts recovery and handles interrupted transactions on the
 next launch. Preserve `.env`, `data/`, tool environments and immutable launcher
 copies together. Avoid deleting recovery directories to suppress a failure.
 
-A retained `.old` folder contains the previous source and matching data under
-`.gravewright-rollback`. Its name comes from the installation directory, with a
-unique suffix for collisions. Runner defaults place it under
-`data/updates/retained/`; normal `main.py` places it under
-`data/updates/<installation-hash>/retained/`. With every server stopped, invoke
-[rollback_update.py](../../scripts/rollback_update.py) using the installation's
-Python and the actual retained path, as shown in [deployment](deployment.md).
-This returns data to the backup time and discards subsequent changes.
+A retained `.old` folder contains previous source and matching data under
+`.gravewright-rollback`. Preserve the complete folder, environments and logs
+with your backup. The supervisor recovers interrupted transactions at the next
+launch. For manual recovery, restore a matching coordinated backup with every
+instance closed; never mix old code with a migrated database. The interface
+does not offer an additional rollback button. Internal maintenance procedures
+are in [deployment](deployment.md). Restoring a backup discards later changes.
 
 When inspecting a restored full database, use
 `GRAVEWRIGHT_AUTOMATION_WORKER_ENABLED=false` before startup if overdue Blueprint
@@ -196,9 +210,10 @@ restore that pending queue.
 
 ## Local tool storage
 
-Native installers, generated Runners and `main.py` configure tool caches and
-temporary storage inside `data/runner/` automatically. Manual uv/npm commands
-need the same environment before they run. From the writable installation root,
+The native application configures tool caches and temporary storage inside
+`data/runner/` automatically. The following commands are only for contributors
+and internal maintenance using uv/npm. They are not required to install or play.
+From the writable installation root,
 use a fresh shell and keep these variables scoped to that shell.
 
 On Linux/macOS Bash:

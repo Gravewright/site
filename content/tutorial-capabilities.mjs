@@ -2,6 +2,7 @@ import contracts from './extension-contracts.json' with {type:'json'};
 
 const baseGuides={actors:'tutorial-actors',tokens:'tutorial-tokens',maps:'tutorial-maps',journals:'tutorial-journal-management',items:'tutorial-items',combat:'tutorial-combat',cards:'tutorial-cards',audio:'tutorial-audio',compendiums:'tutorial-compendium-module',clocks:'clocks',clues:'clues',mindmaps:'mindmaps',mapBuilder:'map-builder',blueprints:'map-builder',library:'api',system:'api',ownership:'api'};
 function guide(domain,method){
+  if(domain==='mapBuilder'&&['assetPacks','importAssetPack'].includes(method))return 'modules';
   if(domain==='combat'&&method==='rollInitiativeBatch')return 'api';
   if(domain==='maps'&&['navigate','exportUniversalVtt','importUniversalVtt'].includes(method))return 'universal-vtt';
   if(domain==='actors'&&method==='saveSheet')return 'tutorial-sheet-module';
@@ -51,6 +52,7 @@ Comece pelo [resultado que quer construir](docs:tutorial-index), e use a tabela 
 | Ferramenta de diário, ficha, carta, áudio ou mesa | Pacote de navegador com entry e register | [Projeto básico](docs:tutorial-first-module) e famílias abaixo |
 | RPG com fichas, tipos, iniciativa e catálogo | Um único pacote system, entry, assets e content.compendiums | [Sistema completo](docs:tutorial-complete-system) |
 | Traduzir meu módulo | Catálogos privados registrados em api.i18n | [Tradução e eventos](docs:tutorial-localization-events) |
+| Distribuir imagens para o Map Builder | Pacote declarativo com mapBuilder.packs e arquivos de imagem creditados | [Contrato de pacotes de imagens](docs:modules) |
 | Acrescentar idioma à instalação | Pacote locales sem system/Django | [Pacote de idioma](docs:tutorial-language-package) |
 | Rota ou serviço Python confiável | Pacote Django, ativação pelo dono/Runner | [Integração de servidor](docs:tutorial-server-integration) |
 | Distribuir uma versão aprovada | ZIP imutável, hash, assinatura e catálogo HTTPS | [Publicação](docs:tutorial-publish-module) |
@@ -101,7 +103,7 @@ Os quatro donos door/lever/torch/region, as conexões execution/data e os 49 nod
 
 O tutorial de [cenas](docs:tutorial-maps) mostra a API pública de camadas/objetos. Criar novos kinds ou portas do editor exige contribuição ao core e seus testes; a release 0.3.2 não promete uma API de plugin para registrar tipos arbitrários de nó.
 
-## Automação MCP na 0.4.0
+## Automação MCP
 
 O [assistente MCP](docs:mcp) oferece ferramentas separadas para ler catálogos, validar/aplicar edições, testar Objetos Inteligentes e atualizar uma cena vinculada. Também usa workflows ComfyUI aprovados pelo operador. Isso não acrescenta métodos ao objeto api dos módulos nem permite registrar tipos de nó arbitrários. Para começar pela interface, veja [Assistente do mestre e ComfyUI](wiki:gm-assistant); para o gerador, veja [Mapas procedurais](wiki:procedural-maps). Preserve a revisão do projeto, a revisão da cena e os IDs de pedido de cada operação.
 
@@ -128,6 +130,7 @@ Begin with the [outcome you want to build](docs:tutorial-index). Use this table 
 | Journal, sheet, cards, audio or table tool | Browser package with entry and register | [First module](docs:tutorial-first-module) and families below |
 | RPG sheets, types, initiative and catalog | One system package with entry/assets/content.compendiums | [Complete system](docs:tutorial-complete-system) |
 | Translate your own module | Private api.i18n catalogs | [Translation and events](docs:tutorial-localization-events) |
+| Distribute Map Builder images | Declarative mapBuilder.packs package with credited image files | [Image pack contract](docs:modules) |
 | Add an installation language | locales package without system/Django | [Language package](docs:tutorial-language-package) |
 | Trusted Python routes/services | Django package, owner/Runner activation | [Server integration](docs:tutorial-server-integration) |
 | Distribute an approved release | Immutable ZIP, hash, signature and HTTPS catalog | [Publication](docs:tutorial-publish-module) |
@@ -178,7 +181,7 @@ All four door/lever/torch/region owners, execution/data connections and 49 node.
 
 The [scene tutorial](docs:tutorial-maps) implements public layer/object operations. Adding new kinds or editor ports requires a core contribution and tests; 0.3.3 does not promise a plugin API for arbitrary node-type registration.
 
-## MCP automation in 0.4.0
+## MCP automation
 
 The [MCP assistant](docs:mcp) offers separate tools for reading catalogs, previewing/applying edits, testing Smart Objects and updating a linked scene. It also uses operator-approved ComfyUI workflows. This does not add methods to the module api object or enable registration of arbitrary node types. Start with [GM assistant and ComfyUI](wiki:gm-assistant) for the interface workflow and [Procedural maps](wiki:procedural-maps) for generation. Preserve the project revision, scene revision and operation request IDs.
 

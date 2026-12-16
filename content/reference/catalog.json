@@ -1,6 +1,6 @@
 {
-  "sourceRevision": "e38769e663f2ed681bbf886b59c7bd8ed0d2deb9",
-  "version": "0.4.0",
+  "sourceRevision": "64af2c88f9a44164e063499f1f2e202d6c6ccd4f",
+  "version": "0.4.2",
   "articles": [
     {
       "slug": "launcher",
@@ -226,12 +226,12 @@
         "docs/pt-BR/windows-runner.md"
       ],
       "en": {
-        "title": "Windows installer and Runner",
+        "title": "Windows graphical installation",
         "summary": "Native Windows preparation, portable tools, startup and recovery.",
         "file": "content/reference/en/windows-runner.md"
       },
       "pt": {
-        "title": "Instalador e Runner no Windows",
+        "title": "Instalação gráfica no Windows",
         "summary": "Preparação nativa no Windows, ferramentas portáteis, execução e recuperação.",
         "file": "content/reference/pt/windows-runner.md"
       }
@@ -244,12 +244,12 @@
         "docs/pt-BR/linux-runner.md"
       ],
       "en": {
-        "title": "Linux installer and Runner",
+        "title": "Linux graphical installation",
         "summary": "Native Linux preparation, portable tools, dependencies and platform limits.",
         "file": "content/reference/en/linux-runner.md"
       },
       "pt": {
-        "title": "Instalador e Runner no Linux",
+        "title": "Instalação gráfica no Linux",
         "summary": "Preparação nativa no Linux, ferramentas portáteis, dependências e limites da plataforma.",
         "file": "content/reference/pt/linux-runner.md"
       }
@@ -262,12 +262,12 @@
         "docs/pt-BR/macos-runner.md"
       ],
       "en": {
-        "title": "macOS installer and Runner",
+        "title": "macOS graphical installation",
         "summary": "Native macOS preparation, portable tools, startup and platform support.",
         "file": "content/reference/en/macos-runner.md"
       },
       "pt": {
-        "title": "Instalador e Runner no macOS",
+        "title": "Instalação gráfica no macOS",
         "summary": "Preparação nativa no macOS, ferramentas portáteis, execução e plataformas suportadas.",
         "file": "content/reference/pt/macos-runner.md"
       }

@@ -4,7 +4,7 @@
 
 [English](MEDIA.md) · [Português (Brasil)](MEDIA.pt-BR.md)
 
-Todos os caminhos abaixo são relativos à raiz deste repositório. Esta lista deriva de `content/media.json` e acompanha o Gravewright **0.4.0 Alpha**. Dimensões, idiomas e duração devem corresponder aos arquivos finais.
+Todos os caminhos abaixo são relativos à raiz deste repositório. Esta lista deriva de `content/media.json` e acompanha o Gravewright **0.4.2 Alpha**. Dimensões, idiomas e duração devem corresponder aos arquivos finais.
 
 **Para substituir:** copie os arquivos com os nomes exatos, execute `npm run build` e atualize a página. Não é necessário editar HTML. O build mostra a mídia quando o arquivo existe e mantém o placeholder enquanto estiver ausente. Para trocar nomes ou textos alternativos, edite `content/media.json` e gere novamente.
 
@@ -34,25 +34,28 @@ Interface real do Gravewright 0.4.0 capturada do core 65c0469 em campanha fictí
 
 Interface real do Gravewright 0.4.0 capturada do core 65c0469 em campanha fictícia isolada com a arte original autorizada. Controles nativos, capturas em inglês e português brasileiro, pixels sem perdas; procedência em assets/demo/README.md.
 
-## Gravewright 0.4.0 · Mapas procedurais em ação
+## Gravewright 0.4.2 · Sua mesa em ação
 
-- Arquivo padrão / alternativa: `assets/videos/gravewright-040-showcase.mp4`
+- Arquivo padrão / alternativa: `assets/videos/gravewright-042-showcase.mp4`
 - Dimensões: **1920 × 1080**
-- Descrição / alt em inglês: Real 0.4.0 Map Builder: a dungeon with exterior stairs and lights, a door Smart Object editor, forest water coverage and undo/redo. English interface with English and Portuguese captions.
-- Descrição / alt em português: Map Builder real da 0.4.0: masmorra com escadas exteriores e luzes, editor de porta inteligente, água na floresta e desfazer/refazer. Interface em inglês com legendas em inglês e português.
-- Duração da edição final: **54.64 s**
+- Descrição / alt em inglês: Real Gravewright and Classic interfaces, campaign and scene rolls, draggable light and sound radii, shared vision and proximity volume. English interface with bilingual captions and epic instrumental music.
+- Descrição / alt em português: Interfaces reais Gravewright e Classic, rolagens de campanha e cena, raios arrastáveis de luz e som, visão compartilhada e volume por proximidade. Interface em inglês com legendas bilíngues e música instrumental épica.
+- Duração da edição final: **64.466 s**
 
 
-Real 0.4.0 interface recorded from commit 779b6d0 with isolated synthetic data, no operator configuration or private assets. Silent continuous recording, transcoded to H.264; no UI replacement or restyling. See assets/demo/scripts/media-040-provenance.json.
+Real 0.4.2 interface captured from commit 520a73a with isolated synthetic Moonfall data and authorized artwork. Continuous native interactions, no replacement UI. Epic soundtrack: Crusade by Kevin MacLeod, CC BY 4.0; excerpt, fades and volume adjusted. See assets/demo/scripts/media-042-video-provenance.json.
 
-- Capa do vídeo: `assets/images/map-builder-poster-040.webp`
-- Legendas em inglês: `assets/videos/gravewright-040-showcase.en.vtt`
-- Legendas em português: `assets/videos/gravewright-040-showcase.pt-BR.vtt`
-- Transcrição em inglês: `assets/videos/gravewright-040-showcase.en.txt`
-- Transcrição em português: `assets/videos/gravewright-040-showcase.pt-BR.txt`
+- Capa do vídeo: `assets/images/gravewright-042-showcase-poster.webp`
+- Legendas em inglês: `assets/videos/gravewright-042-showcase.en.vtt`
+- Legendas em português: `assets/videos/gravewright-042-showcase.pt-BR.vtt`
+- Transcrição em inglês: `assets/videos/gravewright-042-showcase.en.txt`
+- Transcrição em português: `assets/videos/gravewright-042-showcase.pt-BR.txt`
 
 
 O vídeo usa `aria-label` e um título visível, pois `<video>` não aceita `alt` como uma imagem. Use a descrição acima para orientar a transcrição. A capa é exibida pelo player e compartilha o contexto acessível dele.
+
+
+Trilha: [Crusade — Kevin MacLeod](https://www.incompetech.com/music/royalty-free/index.html?isrc=USUAN1100884), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Preserve os créditos junto ao player, nas transcrições e nos avisos de terceiros.
 
 ## Histórico 0.2.1 · Exemplo de ficha de sistema · Seraphina Vale (DnD 5e SRD)
 

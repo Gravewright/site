@@ -23,7 +23,7 @@ Regras, escolhas, layouts, automações e traduções de jogos ficam juntos em u
 instalado separadamente em Módulos. O núcleo valida descritores, autorização e
 armazenamento sem interpretar regras de jogos. As versões acima identificam
 hosts mínimos históricos; veja os detalhes atuais de atualização nas
-[notas da 0.4.0](../releases/0.4.0.md) e os marcadores atuais de Python e navegador
+[notas da 0.4.1](../releases/0.4.1.md) e os marcadores atuais de Python e navegador
 na [referência da API](api.md).
 
 ## Confiança e limites da instalação
@@ -71,7 +71,7 @@ example.actor-counter/
 }
 ```
 
-Escolha sua licença real e inclua seu texto em `LICENSE.txt`. A licença da extensão não precisa corresponder ao valor ilustrativo acima; consulte a política de licenciamento. O schema rejeita campos desconhecidos e exige todos os campos mostrados; apenas um [módulo de compêndio](#compêndios-fornecidos-por-pacotes) pode omitir `entry`. IDs precisam de pelo menos um ponto ou hífen, começar com letra minúscula e usar letras minúsculas/dígitos em seus componentes. Versões possuem três números, sem sufixos de pré-lançamento/build. Intervalos do SDK aceitam comparações separadas por espaços, como `>=1.0.0 <2.0.0`; não aceitam `^`, `~`, curingas ou `||`. O carregador verifica o SDK **1.0.0**; a API de domínio separada informa **1.2.0**.
+Escolha sua licença real e inclua seu texto em `LICENSE.txt`. A licença da extensão não precisa corresponder ao valor ilustrativo acima; consulte a política de licenciamento. O schema rejeita campos desconhecidos e exige todos os campos mostrados; um [módulo de compêndio](#compêndios-fornecidos-por-pacotes) ou [módulo de imagens](#módulos-de-imagens-para-o-map-builder) pode omitir `entry`. IDs precisam de pelo menos um ponto ou hífen, começar com letra minúscula e usar letras minúsculas/dígitos em seus componentes. Versões possuem três números, sem sufixos de pré-lançamento/build. Intervalos do SDK aceitam comparações separadas por espaços, como `>=1.0.0 <2.0.0`; não aceitam `^`, `~`, curingas ou `||`. O carregador verifica o SDK **1.0.0**; a API de domínio separada informa **1.2.0**.
 
 O contrato de domínio oferece `api.capabilities()` para descrever métodos explícitos sem conceder permissões. Pacotes de sistema confiáveis registram suas próprias operações com `api.systems.register_api(system_id, operations)` em `AppConfig.ready()`; módulos de navegador descobrem o provedor da campanha atual por `api.system.state()` e o chamam por `api.system.call(operation, data, options)`. Uploads binários recebem `File`/`Blob`; downloads retornam `{blob, name, contentType, size}`. Esses métodos preservam CSRF, autorização nativa, leases de ativação e o ciclo de vida do contexto; o descarte cancela operações pendentes. Veja a [referência da API](api.md) para payloads, revisões e opções de tempo limite.
 
@@ -299,6 +299,7 @@ O [registro e os schemas de contexto](../../gravewright/modules/contracts/regist
 | `scene.controls` | Controles da cena atual |
 | `scene.overlay` | Sobreposição limitada à área visível da cena |
 | `chat.log` | Área de chat |
+| `dice.result` | Corpo de uma rolagem autorizada; resultado confirmado e metadados da mensagem |
 | `combat.tracker` | Combate da cena atual |
 | `preferences` | Preferências da mesa |
 | `table.interface` | Área da mesa |
@@ -308,6 +309,105 @@ O [registro e os schemas de contexto](../../gravewright/modules/contracts/regist
 Coordenadas usam pixels lógicos da cena: origem superior esquerda, x para direita, y para baixo e âncora dos tokens no centro. `viewport.sceneToViewport({x,y})` e `viewport.viewportToScene({x,y})` convertem pixels CSS da área visível, independentemente da densidade de pixels. Use a identidade da cena montada, não a seleção global de mapas.
 
 A API global `gravewright.ui` também oferece `app.shell` e `inside.content`; são superfícies da página do host, não domínios aceitos pelo runtime de pacotes assinados. Veja a [arquitetura do frontend](frontend.md).
+
+### Personalizar o visual dos resultados de dados
+
+Registre a superfície `dice.result` para substituir ou complementar **o corpo
+completo de uma rolagem**, incluindo nome opcional, fórmula, total, detalhes e
+resultados múltiplos. O autor e o botão de exclusão do GM permanecem fora dessa
+superfície. Os dois modos de interface e o histórico carregado usam o mesmo
+contrato. Detecte suporte com
+`api.capabilities().surfaces?.includes('dice.result')`; essa adição não altera
+`api.dice.roll` nem a versão do SDK.
+
+```javascript
+// main.js de um pacote de navegador ou sistema instalado
+export default {
+  start({ styles }) { styles.use('rolls.css'); },
+  register({ register }) {
+    register('dice.result', {
+      mode: 'replace', // 'augment' adiciona conteúdo após o resultado nativo
+      mount({ root, context, api }) {
+        root.classList.add('example-roll');
+        if (context.displayLabel) {
+          const title = document.createElement('strong');
+          title.textContent = context.displayLabel;
+          root.append(title);
+        }
+        if (context.visibility !== 'public') {
+          const badge = document.createElement('small');
+          badge.textContent = api.i18n.t('GM roll');
+          root.append(badge);
+        }
+        const rows = context.roll.batch ?? [context.roll];
+        for (const row of rows) {
+          const line = document.createElement('div');
+          const formula = document.createElement('code');
+          const total = document.createElement('strong');
+          formula.textContent = row.expression ?? context.roll.expression;
+          const value = row.result.value.value;
+          total.textContent = typeof value === 'boolean'
+            ? api.i18n.t(value ? 'Yes' : 'No') : String(value);
+          line.append(formula, total);
+          root.append(line);
+        }
+      },
+    });
+  },
+  stop() {},
+};
+```
+
+```css
+/* rolls.css: os seletores do pacote ficam dentro da raiz que ele controla. */
+.example-roll { display:grid; gap:var(--space-1); font-size:var(--text-base); }
+.example-roll > div { display:flex; align-items:center; gap:var(--space-2); }
+.example-roll code { flex:1; min-width:0; overflow-wrap:anywhere; }
+.example-roll > div > strong { color:var(--accent-bright); font-size:var(--text-2xl); }
+.example-roll small { color:var(--text-muted); font-size:var(--text-sm); }
+```
+
+O contexto imutável contém a identidade padrão da mesa/montagem e estes campos:
+
+| Campo | Valor |
+| --- | --- |
+| `messageId` | ID da mensagem de chat como string |
+| `sceneId` | ID da cena da mensagem, ou `null` para mensagens da campanha |
+| `author` | `{id: string \| null, name: string}` |
+| `visibility` | `public`, `gm` ou `whisper`, conforme enviado pelo servidor |
+| `createdAt` | Timestamp Unix em milissegundos |
+| `label` | Nome original da mensagem/rolagem escrito pelo usuário |
+| `displayLabel` | Título exibido pelo host, com títulos de fórmula alinhados à expressão real |
+| `roll` | Cópia imutável em profundidade da rolagem confirmada: `expression`, `result`, `batch` opcional e metadados existentes |
+
+`roll.result.value.value` é o total calculado ou booleano. `result.rolls` contém
+`sourceSpan`, `plan`, `facts` e `selection` de cada termo; use esses dados para
+montar detalhes próprios, sem interpretar o texto exibido nem rolar novamente.
+Cada entrada de `batch` tem seu próprio `result` e pode fornecer uma `expression`.
+Os dados originais permanecem intactos. O contexto não inclui HTML do transporte
+nem listas de destinatários. Somente mensagens já autorizadas e entregues ao
+cliente geram essa superfície; ela não concede assinatura adicional, acesso novo
+a histórico nem permissão de escrita.
+
+Valem as regras existentes de substituição: um candidato é escolhido
+automaticamente; o GM pode escolher entre candidatos concorrentes pelo campo
+`replacements`, usando a chave `dice.result`. O renderizador recebe `signal` e
+`onDispose`; libere listeners, observers e timers nesse ciclo. Remover uma
+mensagem, recarregar o histórico, sair/perder acesso ou alterar o pacote ativo
+descarta as montagens. Erros ou rejeições durante a montagem restauram o corpo
+nativo. Como nas demais superfícies do SDK, pacotes executam JavaScript confiável
+na página, sem sandbox; use `textContent` para valores escritos pelo usuário e o
+Translator fornecido para textos da interface.
+
+Integrações da página podem usar
+`const unregister = gravewright.ui.register('dice.result', declaration)` e chamar
+`unregister()` para remover seu renderizador. Se substituições da página e de
+pacotes instalados coexistirem, o corpo nativo volta após a saída da última.
+Pacotes instalados usam a fase
+síncrona `register` mostrada acima para vincular a limpeza à ativação. Registros
+feitos após a chegada das mensagens também montam os cartões existentes. Alterar
+a apresentação não repete sons, modifica resultados salvos, envia rolagens nem
+muda permissões de moderação.
 
 ## Arquivos, persistência e eventos
 
@@ -420,7 +520,7 @@ O marketplace também aceita registros assinados com `"type": "django"`. Eles
 aparecem em **Módulos**, identificados como **Django · Server**. Também é possível
 usar **Instalar de ZIP**. A instalação valida e extrai o pacote; o botão de
 ativação executa o código confiável e reinicia o servidor. Esse fluxo exige o
-Runner ou `main.py`, além do `uv`, sem editar o `.env` manualmente.
+runtime nativo gerenciado e `uv`, sem editar o `.env` manualmente.
 
 Mantenha os campos habituais de identidade, SDK, descrição, autor e licença,
 omita `entry`, `system` e `locales`, e acrescente:
@@ -759,3 +859,87 @@ imediatamente. Abrir após o descarte gera `stale_context`; abrir um elemento
 já montado gera `conflict`. O helper está disponível em `start`, `customize`,
 registro e callbacks de superfícies. `api.ui.register` conserva seu
 comportamento restrito à fase de registro.
+
+## Módulos de imagens para o Map Builder
+
+Módulos de imagens são pacotes comuns com manifesto, catálogos JSON e imagens
+locais PNG/JPEG/WebP. Não precisam de `entry` nem JavaScript; uma entrada opcional
+pode fornecer recursos adicionais. Instale o ZIP em **Módulos → Instalar de ZIP**,
+ative a versão na campanha e abra **Map Builder → Instalar pacotes de módulos**.
+O recurso começa na 0.4.1; versões anteriores rejeitam o novo campo do manifesto.
+
+`manifest.json` mínimo (use a licença real das suas imagens):
+
+```json
+{
+  "id": "example.overhead-art",
+  "name": "Overhead Art",
+  "version": "1.0.0",
+  "sdk": {"requires": ">=1.0.0 <2.0.0", "tested": "1.0.0"},
+  "description": "Top-down textures and objects for Map Builder",
+  "author": "Your name",
+  "license": "CC0-1.0",
+  "mapBuilder": {"packs": ["packs/garden.json"]}
+}
+```
+
+`packs/garden.json`, com caminhos relativos à raiz do pacote:
+
+```json
+{
+  "id": "garden",
+  "name": "Garden",
+  "author": "Your name",
+  "license": "CC0-1.0",
+  "perspective": "top-down",
+  "assets": [
+    {"id": "grass", "name": "Grass", "file": "art/grass.png", "role": "floor", "collection": "Garden"},
+    {"id": "tree", "name": "Tree", "file": "art/tree.png", "role": "decoration", "collection": "Garden", "family": "Trees"}
+  ]
+}
+```
+
+Inclua `art/grass.png`, `art/tree.png` e o texto da licença no ZIP, junto de
+`manifest.json` e `packs/garden.json`. `source` e `licenseUrl` são links HTTP(S)
+opcionais de créditos no catálogo. As categorias são `floor` (chão), `wall`
+(parede), `door` (porta) e `decoration` (objeto). Coleção e família aceitam até
+80 caracteres; cada família contém uma única categoria. As imagens devem ter
+vista diretamente de cima, declarada por `perspective: "top-down"`; esse campo
+não converte a perspectiva da imagem.
+
+Cada pacote aceita até 16 catálogos, com 1–512 imagens cada. Os limites são 1 MiB
+por JSON, 16 MiB/16 milhões de pixels por imagem estática e 256 milhões de pixels
+decodificados por catálogo, além dos limites normais do ZIP. `mapBuilder` não pode
+ser combinado com `system`, `content`, `locales` ou `django`. O servidor valida
+caminhos, formatos decodificados, integridade e ativação na campanha; não aceita
+URLs remotas de imagens nem catálogos executáveis.
+
+O mestre importa cópias para a biblioteca da campanha, com créditos e categorias.
+Repetir a importação não duplica imagens. Desativar ou remover o módulo não apaga
+as cópias em uso. Classificar no projeto é uma edição separada, com revisão;
+importar não altera a cena. O instalador integrado adiciona as classificações em
+uma única etapa de desfazer.
+
+Um módulo com código usa o `api` recebido do host:
+
+```js
+const {packs} = await api.mapBuilder.assetPacks();
+const pack = packs.find(pack => pack.moduleId === 'example.overhead-art');
+const requestId = crypto.randomUUID(); // Reuse only when retrying this import.
+const imported = await api.mapBuilder.importAssetPack(
+  {moduleId: pack.moduleId, packId: pack.id}, {requestId}
+);
+const {project} = await api.mapBuilder.read({projectId});
+const known = new Set(project.document.assets.map(asset => asset.assetId));
+project.document.assets.push(...imported.classifications.filter(asset => !known.has(asset.assetId)));
+await api.mapBuilder.save({
+  projectId, expectedVersion: project.version,
+  folderId: project.folderId, document: project.document
+});
+```
+
+Em Python: `api.map_builder.asset_packs(campaign_id, user_id)` e
+`api.map_builder.import_asset_pack(campaign_id, user_id, module_id, pack_id,
+request_id=uuid)`. As duas chamadas exigem mestre da campanha; chamadas de módulos
+montados também mantêm a validação de ativação. Leia o projeto antes de salvar e,
+em conflito de revisão, atualize os dados em vez de substituir a versão esperada.

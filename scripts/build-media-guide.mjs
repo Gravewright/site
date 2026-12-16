@@ -31,7 +31,7 @@ export async function buildMediaGuide(root, media) {
           `- ${pt ? 'Transcrição em inglês' : 'English transcript'}: \`${item.transcripts.en}\``,
           `- ${pt ? 'Transcrição em português' : 'Portuguese transcript'}: \`${item.transcripts.pt}\``,
           pt ? '\nO vídeo usa `aria-label` e um título visível, pois `<video>` não aceita `alt` como uma imagem. Use a descrição acima para orientar a transcrição. A capa é exibida pelo player e compartilha o contexto acessível dele.' : '\nVideo uses an `aria-label` and visible title because `<video>` does not support image-style `alt`. Use the description above to guide the transcript. The poster appears inside the player and shares its accessible context.');
-        if (item.music) lines.push(pt ? `\nTrilha: [${item.music.title} — ${item.music.artist}](${item.music.url}), [${item.music.license}](${item.music.licenseUrl}). Preserve os créditos no encerramento, nas transcrições e nos avisos de terceiros.` : `\nSoundtrack: [${item.music.title} — ${item.music.artist}](${item.music.url}), [${item.music.license}](${item.music.licenseUrl}). Preserve attribution in the end card, transcripts and third-party notices.`);
+        if (item.music) lines.push(pt ? `\nTrilha: [${item.music.title} — ${item.music.artist}](${item.music.url}), [${item.music.license}](${item.music.licenseUrl}). Preserve os créditos junto ao player, nas transcrições e nos avisos de terceiros.` : `\nSoundtrack: [${item.music.title} — ${item.music.artist}](${item.music.url}), [${item.music.license}](${item.music.licenseUrl}). Preserve attribution beside the player, in transcripts and third-party notices.`);
       }
     }
     lines.push(`## ${pt ? 'Formatos e acessibilidade' : 'Formats and accessibility'}`,

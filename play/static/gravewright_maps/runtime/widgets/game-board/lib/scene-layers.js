@@ -1,6 +1,6 @@
 // widgets/game-board/lib/scene-layers.js
 import { transformedPoint } from "../../../features/selection/model/objects.js";
-import { arrowHead } from "../../../features/drawing/model/drawing.js";
+import { arrowHead, textFontFamily, textLayout } from "../../../features/drawing/model/drawing.js";
 import { Container, Graphics, Sprite, Texture, Text } from "/static/gravewright_maps/vendor/pixi.js";
 import { effectQuality } from "../../../shared/rendering/effect-quality.js";
 import { renderingPreferences } from "/static/gravewright_maps/render-profile.js";
@@ -35,6 +35,7 @@ var SceneLayers = class {
   #effectRun = 0;
   #doorRun = 0;
   #visionKey = "";
+  #visionState;
   #fogLayer;
   #fogTexture;
   #fogCanvas;
@@ -61,6 +62,7 @@ var SceneLayers = class {
   #dotTexture;
   #doorLayer;
   #drawingLayer;
+  #drawingOverlay = false;
   #cardLayer;
   #lightLayer;
   #shaderLayer;
@@ -352,6 +354,7 @@ var SceneLayers = class {
     this.#zoneLayer = void 0;
     this.#zoneKey = "";
     this.#visionKey = "";
+    this.#visionState = void 0;
     this.#lightState = void 0;
     this.#lightPolygons?.dispose();
     this.#lightPolygons = void 0;
@@ -411,7 +414,7 @@ var SceneLayers = class {
       const sceneIdentity = JSON.stringify([state.containerId, state.blockId, state.sceneId, gm]);
       this.clear(sceneIdentity === this.#sceneIdentity);
       this.#sceneIdentity = sceneIdentity;
-      this.#mount(profile);
+      this.#mount(profile, width, height);
       last = void 0;
     }
     this.#last = keys;
@@ -438,7 +441,7 @@ var SceneLayers = class {
     }
     const awaitingLights = last && !limited && !changed.lighting && this.#lightPolygons.pending && this.#visionIdentity === "gm" && visionKey === this.#visionKey;
     if (awaitingLights) {
-    } else if (!last || changed.walls || changed.lighting || effects && !limited) {
+    } else if (!last || changed.walls || changed.lighting || effects) {
       this.#visionKey = visionKey;
       this.darkness(
         { ...this.#lightState, vision: state.vision, previewTokenVision: state.previewTokenVision },
@@ -454,7 +457,7 @@ var SceneLayers = class {
     this.board.invalidate?.();
   }
   /** Mounted layers and resources shared by every part of one scene. */
-  #mount(profile) {
+  #mount(profile, width, height) {
     this.#profile = profile;
     this.#quality = effectQuality(profile);
     this.#started = performance.now();
@@ -466,8 +469,12 @@ var SceneLayers = class {
     this.#gmImageLayer.sortableChildren = true;
     this.#doorLayer = this.layer("door-art", 170);
     this.#drawingLayer = this.layer("drawings", 185);
+    this.#drawingLayer.visible = !this.#drawingOverlay;
     this.#cardLayer = this.layer("cards", 210);
+    const lightBounds = new Graphics().rect(0, 0, width, height).fill("white");
+    this.layer("light-bounds", 239).addChild(lightBounds);
     this.#lightLayer = this.layer("lights", 240);
+    this.#lightLayer.mask = lightBounds;
     this.#shaderLayer = this.layer("shaders", 245);
     this.#particleLayer = this.layer("particles", 250);
     const canvas = document.createElement("canvas");
@@ -527,6 +534,12 @@ var SceneLayers = class {
       });
     }
   }
+  /** The active SVG workspace owns previews, including erasing and translucent strokes. */
+  setDrawingOverlay(active) {
+    this.#drawingOverlay = Boolean(active);
+    if (this.#drawingLayer) this.#drawingLayer.visible = !this.#drawingOverlay;
+    this.board.invalidate?.();
+  }
   /** Rebuild only the drawings whose rows changed; collaborative strokes add one node each. */
   syncDrawings(drawings, gm) {
     const layer = this.#drawingLayer, previous = this.#drawingEntries, next = /* @__PURE__ */ new Map();
@@ -543,18 +556,37 @@ var SceneLayers = class {
       entry.node.zIndex = index;
       next.set(id, entry);
     }
-    for (const { node } of previous.values()) node.destroy();
+    for (const { node } of previous.values()) node.destroy({ children: true });
     this.#drawingEntries = next;
     this.#dropSelection("drawing:", new Set([...next.keys()].map((id) => `drawing:${String(id).replace(/#\d+$/, "")}`)));
   }
   drawing(row, gm) {
     const a = row.points[0], b = row.points.at(-1);
     if (row.kind === "text") {
-      const text = new Text({ text: row.text, style: { fontFamily: "sans-serif", fontSize: row.fontSize, fill: row.color } });
-      text.position.set(a.x, a.y);
-      text.angle = row.rotation ?? 0;
-      text.alpha = row.opacity * (gm && row.audience === "gm" ? 0.55 : 1);
-      return text;
+      const layout = textLayout(row), node = new Container();
+      if (row.textBackground && row.textBackground !== "none") {
+        node.addChild(new Graphics().rect(0, 0, layout.width, layout.height).fill({ color: row.textBackground, alpha: row.textBackgroundOpacity ?? 0.7 }));
+      }
+      const text = new Text({ text: layout.lines.join("\n"), style: {
+        fontFamily: textFontFamily(row),
+        fontSize: row.fontSize,
+        fill: row.color,
+        fontWeight: row.fontWeight ?? "normal",
+        fontStyle: row.fontStyle ?? "normal",
+        align: row.textAlign ?? "left",
+        lineHeight: layout.lineHeight,
+        whiteSpace: "pre",
+        ...row.textOutline && row.textOutline !== "none" && row.textOutlineWidth > 0 ? { stroke: { color: row.textOutline, width: row.textOutlineWidth, join: "round" } } : {}
+      } });
+      const available = layout.width - Math.max(0, ...layout.lineWidths);
+      const halfStroke = row.textOutline && row.textOutline !== "none" ? (row.textOutlineWidth ?? 0) / 2 : 0;
+      text.x = (row.textAlign === "right" ? available : row.textAlign === "center" ? available / 2 : 0) - halfStroke;
+      text.y = -halfStroke;
+      node.addChild(text);
+      node.position.set(a.x, a.y);
+      node.angle = row.rotation ?? 0;
+      node.alpha = row.opacity * (gm && row.audience === "gm" ? 0.55 : 1);
+      return node;
     }
     const g = new Graphics();
     if (row.kind === "rect")
@@ -723,9 +755,9 @@ var SceneLayers = class {
     if (this.#closed || !this.#lightLayer) return;
     this.mountLights(rows);
     this.#startEffects();
-    const state = this.#lightState;
-    if (state && this.#visionIdentity === "gm" && sceneDarkness(state.lighting) > 0)
-      this.paintDarkness({ ...state, previewTokenVision: false }, ...this.#geometry, this.#gm, []);
+    const state = this.#visionState;
+    if (state && sceneDarkness(state.lighting) > 0)
+      this.paintDarkness(state, ...this.#geometry, this.#gm, this.#visionPolygons);
     this.board.invalidate?.();
   }
   mountParticles(rows, cell) {
@@ -820,6 +852,7 @@ var SceneLayers = class {
     this.#visionCanvas = void 0;
   }
   queueVision(state, cell, width, height, gm) {
+    this.#visionState = state;
     if (sceneDarkness(state.lighting) === 0) {
       this.clearVision();
       return;
@@ -857,6 +890,7 @@ var SceneLayers = class {
     ]));
   }
   darkness(state, cell, width, height, gm) {
+    this.#visionState = state;
     const darkness = sceneDarkness(state.lighting);
     if (darkness === 0) {
       this.clearVision();
@@ -924,7 +958,8 @@ var SceneLayers = class {
       ctx.save();
       ctx.globalCompositeOperation = "destination-out";
       ctx.fillStyle = "#000";
-      for (const polygon of polygons) {
+      const shared = this.#lightRows.filter(({ light, visionReady }) => visionReady && light.provides_vision === true && light.enabled && light.intensity > 0);
+      for (const polygon of [...polygons, ...shared.map((row) => row.polygon)]) {
         ctx.beginPath();
         for (let i = 0; i < polygon.length; i += 2)
           if (i === 0) ctx.moveTo(polygon[i], polygon[i + 1]);

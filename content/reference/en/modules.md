@@ -22,7 +22,7 @@ belong together in one installable system package. Do not require a separately
 installed Server Rules companion under Modules. The core validates descriptors,
 authorization and storage without interpreting a game's rules. The version
 references above describe historical minimum hosts; see the
-[0.4.0 release notes](../releases/0.4.0.md) for the current upgrade details and
+[0.4.1 release notes](../releases/0.4.1.md) for the current upgrade details and
 [API reference](api.md) for the current browser and Python markers.
 
 ## Trust and installation boundaries
@@ -70,7 +70,7 @@ example.actor-counter/
 }
 ```
 
-Choose your actual license and include its text in `LICENSE.txt`. An extension's license need not match this illustrative value; see the licensing policy. The manifest schema rejects unknown keys and requires every field shown; only a [compendium module](#compendiums-supplied-by-packages) may omit `entry`. IDs must contain at least one dot or hyphen, begin with a lowercase letter, and use lowercase letters/digits in their components. Versions use three numeric components, without prerelease/build suffixes. SDK ranges support whitespace-separated comparisons such as `>=1.0.0 <2.0.0`; `^`, `~`, wildcards, and `||` are not supported. The package loader currently checks SDK **1.0.0**; the separate domain API reports **1.2.0**.
+Choose your actual license and include its text in `LICENSE.txt`. An extension's license need not match this illustrative value; see the licensing policy. The manifest schema rejects unknown keys and requires every field shown; a [compendium module](#compendiums-supplied-by-packages) or [image module](#map-builder-image-modules) may omit `entry`. IDs must contain at least one dot or hyphen, begin with a lowercase letter, and use lowercase letters/digits in their components. Versions use three numeric components, without prerelease/build suffixes. SDK ranges support whitespace-separated comparisons such as `>=1.0.0 <2.0.0`; `^`, `~`, wildcards, and `||` are not supported. The package loader currently checks SDK **1.0.0**; the separate domain API reports **1.2.0**.
 
 The domain contract's `api.capabilities()` describes explicit methods without granting permissions. Trusted system packages register their own operations with `api.systems.register_api(system_id, operations)` from `AppConfig.ready()`; browser modules discover the current campaign provider through `api.system.state()` and call it through `api.system.call(operation, data, options)`. Binary uploads accept `File`/`Blob`; downloads return `{blob, name, contentType, size}`. These methods retain CSRF, native authorization, activation leases and the owning context's lifetime; disposal cancels pending work. See the [API reference](api.md) for payloads, revisions and timeout options.
 
@@ -296,6 +296,7 @@ The [registry and context schemas](../../gravewright/modules/contracts/registry.
 | `scene.controls` | Controls for the current scene |
 | `scene.overlay` | Overlay clipped to the current scene viewport |
 | `chat.log` | Chat area |
+| `dice.result` | One authorized roll body; confirmed result and message metadata |
 | `combat.tracker` | Combat for the current scene |
 | `preferences` | Table preferences |
 | `table.interface` | Table workspace |
@@ -305,6 +306,101 @@ The [registry and context schemas](../../gravewright/modules/contracts/registry.
 Coordinates are logical scene pixels, origin at top left, positive x right and y down. Token coordinates refer to the center. `viewport.sceneToViewport({x,y})` and `viewport.viewportToScene({x,y})` convert to/from CSS viewport pixels independently of device pixel ratio. Use the mounted scene identity rather than a globally selected map.
 
 The global `gravewright.ui` also exposes `app.shell` and `inside.content`; these are host-page surfaces, not accepted domains in the signed module runtime. See [frontend architecture](frontend.md).
+
+### Custom dice result designs
+
+Register the `dice.result` surface to replace or augment **one complete roll
+body**, including its optional label, formula, total, details and batch entries.
+The author and GM message-deletion control stay outside this surface. Both table
+layouts and loaded chat history use the same contract. Discover support with
+`api.capabilities().surfaces?.includes('dice.result')`; the additive surface does
+not change the existing `api.dice.roll` method or SDK version.
+
+```javascript
+// main.js in an installed browser/system package
+export default {
+  start({ styles }) { styles.use('rolls.css'); },
+  register({ register }) {
+    register('dice.result', {
+      mode: 'replace', // 'augment' adds content after the native result
+      mount({ root, context, api }) {
+        root.classList.add('example-roll');
+        if (context.displayLabel) {
+          const title = document.createElement('strong');
+          title.textContent = context.displayLabel;
+          root.append(title);
+        }
+        if (context.visibility !== 'public') {
+          const badge = document.createElement('small');
+          badge.textContent = api.i18n.t('GM roll');
+          root.append(badge);
+        }
+        const rows = context.roll.batch ?? [context.roll];
+        for (const row of rows) {
+          const line = document.createElement('div');
+          const formula = document.createElement('code');
+          const total = document.createElement('strong');
+          formula.textContent = row.expression ?? context.roll.expression;
+          const value = row.result.value.value;
+          total.textContent = typeof value === 'boolean'
+            ? api.i18n.t(value ? 'Yes' : 'No') : String(value);
+          line.append(formula, total);
+          root.append(line);
+        }
+      },
+    });
+  },
+  stop() {},
+};
+```
+
+```css
+/* rolls.css: package selectors stay inside their owned root. */
+.example-roll { display:grid; gap:var(--space-1); font-size:var(--text-base); }
+.example-roll > div { display:flex; align-items:center; gap:var(--space-2); }
+.example-roll code { flex:1; min-width:0; overflow-wrap:anywhere; }
+.example-roll > div > strong { color:var(--accent-bright); font-size:var(--text-2xl); }
+.example-roll small { color:var(--text-muted); font-size:var(--text-sm); }
+```
+
+The frozen context contains the standard table/mount identity and these fields:
+
+| Field | Value |
+| --- | --- |
+| `messageId` | Chat message ID as a string |
+| `sceneId` | Message scene ID, or `null` for campaign-wide messages |
+| `author` | `{id: string \| null, name: string}` |
+| `visibility` | `public`, `gm` or `whisper`, as delivered by the server |
+| `createdAt` | Unix timestamp in milliseconds |
+| `label` | Original authored message/roll label |
+| `displayLabel` | Native display title, with formula titles aligned to the actual expression |
+| `roll` | A cloned, deeply frozen confirmed roll: `expression`, `result`, optional `batch` and existing metadata |
+
+`roll.result.value.value` is the evaluated total or boolean. `result.rolls`
+contains each term's `sourceSpan`, `plan`, `facts` and `selection`; use them to
+build custom details without parsing the displayed text or rolling again. Each
+batch entry has its own `result` and may supply an `expression`. Original data is
+unchanged. The context omits transport HTML and recipient lists. Only messages
+already authorized and delivered to that client can create this surface; no new
+subscription, historical-data endpoint or write permission is granted.
+
+Existing replacement selection applies: one candidate is automatic; a GM can
+choose among competing candidates through the existing `replacements` mapping
+using the `dice.result` key. The renderer receives the usual `signal` and
+`onDispose`; release listeners, observers and timers there. Removing a message,
+reloading history, leaving/revoking access or changing the active package disposes
+its mounts. Rejected/throwing mounts restore the native body. As with other SDK
+surfaces, mounted packages are trusted page JavaScript, not sandboxed code; use
+`textContent` for authored values and the supplied Translator for interface text.
+
+Host-page integrations can use
+`const unregister = gravewright.ui.register('dice.result', declaration)` and call
+`unregister()` to remove their renderer. When host-page and installed-package
+replacements coexist, the native body returns after the last replacement leaves.
+Installed packages use the synchronous
+`register` phase above so activation owns disposal. Registering after messages
+have arrived also mounts those existing cards. Presentation changes do not replay
+roll sounds, alter stored results, send rolls or change moderation permissions.
 
 ## Assets, persistence, and events
 
@@ -416,8 +512,7 @@ The marketplace also accepts signed catalog records with `"type": "django"`.
 These appear in **Modules** with a **Django · Server** badge. A local Django ZIP
 can be installed through **Install from ZIP** in the same library. Installation
 only validates and extracts the archive; use its activation button to execute
-the trusted server code and restart the host. This requires the managed Runner
-or `main.py`, plus `uv`. There is no manual `.env` change for marketplace apps.
+the trusted server code and restart the host. This requires the managed native runtime and `uv`. There is no manual `.env` change for marketplace apps.
 
 Use the normal manifest identity, SDK, description, author and license fields,
 omit `entry`, `system` and `locales`, and add:
@@ -747,3 +842,87 @@ after disposal throws `stale_context`; opening an already mounted element
 throws `conflict`. This helper is available to `start`, `customize`, registration
 and surface callbacks. `api.ui.register` retains its existing registration-phase
 behavior.
+
+## Map Builder image modules
+
+Image modules are ordinary browser packages containing a manifest, one or more
+JSON image catalogs and local PNG/JPEG/WebP artwork. They need no `entry` or
+JavaScript. An optional entry may supply additional browser features. Install the
+ZIP through **Modules → Install from ZIP**, activate its exact version for the
+campaign, then open **Map Builder → Install module packs**. This host capability
+starts in 0.4.1; older hosts reject the new manifest field.
+
+Minimal `manifest.json` (choose the actual license of your artwork):
+
+```json
+{
+  "id": "example.overhead-art",
+  "name": "Overhead Art",
+  "version": "1.0.0",
+  "sdk": {"requires": ">=1.0.0 <2.0.0", "tested": "1.0.0"},
+  "description": "Top-down textures and objects for Map Builder",
+  "author": "Your name",
+  "license": "CC0-1.0",
+  "mapBuilder": {"packs": ["packs/garden.json"]}
+}
+```
+
+`packs/garden.json`, with paths relative to the package root:
+
+```json
+{
+  "id": "garden",
+  "name": "Garden",
+  "author": "Your name",
+  "license": "CC0-1.0",
+  "perspective": "top-down",
+  "assets": [
+    {"id": "grass", "name": "Grass", "file": "art/grass.png", "role": "floor", "collection": "Garden"},
+    {"id": "tree", "name": "Tree", "file": "art/tree.png", "role": "decoration", "collection": "Garden", "family": "Trees"}
+  ]
+}
+```
+
+Include `art/grass.png`, `art/tree.png` and your license text in the ZIP alongside
+`manifest.json` and `packs/garden.json`. `source` and `licenseUrl` are optional
+HTTP(S) credit links at catalog level. Roles are `floor`, `wall`, `door` and
+`decoration`; collection/family names have at most 80 characters. A family uses a
+single role. Artwork must be directly overhead; the required perspective value
+is `top-down`. Declaring this value does not automatically convert perspective.
+
+A package can declare at most 16 catalogs, each with 1–512 images. JSON is capped
+at 1 MiB, individual static images at 16 MiB/16 million pixels, and a catalog at
+256 million decoded pixels. Normal archive quotas still apply. `mapBuilder`
+cannot be combined with `system`, `content`, `locales` or `django` in one package.
+Paths, decoded formats, release integrity and campaign activation are validated
+on the server; remote image URLs and executable catalogs are not supported.
+
+The GM imports copies into the campaign library. Imports preserve author/license
+metadata and classification defaults, and retry safely without duplicating images.
+Disabling or removing the module does not remove copies already in use. Project
+classification is a separate revisioned edit; importing alone does not alter a
+scene. The built-in installer adds the classifications as one undo step.
+
+A module with browser code uses its supplied `api`:
+
+```js
+const {packs} = await api.mapBuilder.assetPacks();
+const pack = packs.find(pack => pack.moduleId === 'example.overhead-art');
+const requestId = crypto.randomUUID(); // Reuse only when retrying this import.
+const imported = await api.mapBuilder.importAssetPack(
+  {moduleId: pack.moduleId, packId: pack.id}, {requestId}
+);
+const {project} = await api.mapBuilder.read({projectId});
+const known = new Set(project.document.assets.map(asset => asset.assetId));
+project.document.assets.push(...imported.classifications.filter(asset => !known.has(asset.assetId)));
+await api.mapBuilder.save({
+  projectId, expectedVersion: project.version,
+  folderId: project.folderId, document: project.document
+});
+```
+
+Python callers use `api.map_builder.asset_packs(campaign_id, user_id)` and
+`api.map_builder.import_asset_pack(campaign_id, user_id, module_id, pack_id,
+request_id=uuid)`. Both require a campaign GM; mounted browser calls additionally
+retain their activation lease. Read the current project before saving; handle
+revision conflicts by refreshing instead of replacing the expected version.

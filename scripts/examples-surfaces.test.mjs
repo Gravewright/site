@@ -49,7 +49,7 @@ const document = { createElement:tag => new Element(tag, document) };
 Object.assign(globalThis, { document, location:{origin:'https://gravewright.example'} });
 const flush = () => new Promise(resolve => setTimeout(resolve, 0));
 const clone = value => structuredClone(value);
-const context = {tableId:'table',mountId:'initial',moduleSetRevision:'1',actorId:'actor',tokenId:'token',itemId:'item',journalId:'journal',sceneId:'scene',width:1200,height:800,grid:{size:64,distance:5,unit:'m',offsetX:0,offsetY:0},role:'gm',systemId:'example.system',actorType:'hero',canEdit:true};
+const context = {roll:{expression:'2d6',result:{total:7}},tableId:'table',mountId:'initial',moduleSetRevision:'1',actorId:'actor',tokenId:'token',itemId:'item',journalId:'journal',sceneId:'scene',width:1200,height:800,grid:{size:64,distance:5,unit:'m',offsetX:0,offsetY:0},role:'gm',systemId:'example.system',actorType:'hero',canEdit:true};
 const states = {
   actors:{actors:[{id:'actor',name:'Aster <img>',canOpen:true,canEdit:true,sheetVersion:3},{id:'limited',name:'Listed only',canOpen:false}]},
   tokens:{tokens:[{id:'token',name:'Snapshot',linkMode:'snapshot'}]},
@@ -116,7 +116,7 @@ test('downloaded sources parse, register their documented surface and match the 
     const registry = JSON.parse(await readFile(resolve(hostRoot,'gravewright/modules/contracts/registry.json'),'utf8'));
     assert.deepEqual(surfaceExamplePackages.map(example=>example.surface).sort(),Object.keys(registry.domains).sort());
   }
-  assert.equal(surfaceExampleArticles.length,13);
+  assert.equal(surfaceExampleArticles.length,14);
   const registered = new Set();
   for (const example of surfaceExamplePackages) {
     for (const [name,source] of Object.entries(example.files)) assert.equal(await readFile(new URL(name,assetUrl(example)),'utf8'),source);
@@ -137,7 +137,7 @@ test('downloaded sources parse, register their documented surface and match the 
     assert.ok(article.en.body.includes(example.files['main.mjs'].trimEnd()));
     assert.ok(article.pt.body.includes(example.files['main.mjs'].trimEnd()));
   }
-  assert.equal(registered.size,13);
+  assert.equal(registered.size,14);
 });
 
 for (const example of surfaceExamplePackages) integrationTest(`${example.surface} mounts through ModuleRuntime and disposes owned UI and styles`,async()=>{
@@ -150,6 +150,13 @@ for (const example of surfaceExamplePackages) integrationTest(`${example.surface
   assert.equal(fixtureState.root.children.length,0);
   assert.equal(fixtureState.styled,0);
   assert.ok([...fixtureState.events.values(),...fixtureState.mountEvents.values()].every(handlers=>handlers.size===0));
+});
+
+integrationTest('dice result renders confirmed totals without another roll or history request', async()=>{
+  const f=await fixture('dice.result');
+  assert.ok(f.root.textContent.includes('2d6 · Total: 7'));
+  assert.deepEqual(f.calls, []);
+  await f.runtime.close();
 });
 
 integrationTest('actor/item/chat summaries use projected readable documents and actual response shapes',async()=>{

@@ -34,6 +34,16 @@ async def boot(page, origin, query=''):
     await frame.locator('#table-workspace').wait_for(timeout=60000)
     await frame.wait_for_function("window.gravewrightRealtime && document.querySelector('[data-table-id]')")
     await page.wait_for_timeout(3000)
+    modal = frame.locator('.entry-preferences-modal')
+    if await modal.count():
+        await modal.locator('[name=interfaceMode]').select_option('classic')
+        await expect(frame.locator('body')).to_have_attribute('data-interface-mode', 'classic')
+        await expect(frame.locator('[data-classic-sidebar]')).to_be_visible()
+        await modal.locator('[name=interfaceMode]').select_option('gravewright')
+        await expect(frame.locator('body')).to_have_attribute('data-interface-mode', 'gravewright')
+        await modal.locator('[name=dismissed]').check()
+        await modal.locator('[type=submit]').click()
+        await expect(modal).to_have_count(0)
     return frame
 
 async def run(browser_path):
@@ -64,7 +74,8 @@ async def run(browser_path):
             frame = await boot(page,origin)
             campaign = await frame.locator('#table-workspace').get_attribute('data-table-id')
             print('Native campaign opened:',campaign,flush=True)
-            await frame.get_by_role('button',name='Chat',exact=True).click()
+            if not await frame.locator('#chat-form textarea').is_visible():
+                await frame.get_by_role('button',name='Chat',exact=True).click()
             entry = frame.get_by_role('textbox',name='Message… (/ for commands)')
             await entry.fill('LOCAL_ONLY_PERSISTENCE_123')
             await entry.press('Enter')
@@ -78,7 +89,7 @@ async def run(browser_path):
             await frame.locator('#actors-panel').get_by_role('button',name='Seraphina Vale Character',exact=True).click()
             await page.wait_for_timeout(4000)
             await frame.get_by_role('textbox',name='Expedition notes',exact=True).fill('LOCAL_SHEET_PERSISTENCE_456')
-            await frame.get_by_role('button',name='Close character sheet',exact=True).click()
+            await frame.locator('.actor-directory__sheet [data-window=close]').click()
             state = await frame.evaluate('window.gravewrightRealtime.initialContent("maps")')
             scene = state['activeMapId']
             tokens = await frame.evaluate("async path=>(await fetch(path)).json()",f'/api/containers/{campaign}/maps/{scene}/tokens')
@@ -125,7 +136,8 @@ async def run(browser_path):
             for extra in context.pages[1:]: await extra.close()
             frame = await boot(page,origin)
             assert await frame.locator('#table-workspace').get_attribute('data-table-id') == campaign
-            await frame.get_by_role('button',name='Chat',exact=True).click()
+            if not await frame.locator('#chat-form textarea').is_visible():
+                await frame.get_by_role('button',name='Chat',exact=True).click()
             await frame.locator('#chat-log article').filter(has_text='LOCAL_ONLY_PERSISTENCE_123').wait_for()
             actors = await frame.evaluate("async path=>(await fetch(path)).json()",f'/api/containers/{campaign}/actors')
             assert len(actors['actors'])==3

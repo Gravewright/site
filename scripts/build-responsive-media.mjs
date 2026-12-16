@@ -24,7 +24,7 @@ for(const item of media.filter(m=>['table','builder','campaign','procedural-040'
   }
 }
 const video=media.find(m=>m.id==='session');
-video.posterPreview='assets/images/responsive/map-builder-poster-040-1280.webp';
+video.posterPreview=`assets/images/responsive/${basename(video.poster,'.webp')}-1280.webp`;
 execFileSync('cwebp',['-quiet','-q','85','-m','6','-resize','1280','0',resolve(root,video.poster),'-o',resolve(root,video.posterPreview)]);
 const posterBytes=await readFile(resolve(root,video.posterPreview));
 records.push({file:video.posterPreview,source:video.poster,width:1280,height:720,bytes:posterBytes.length,sha256:createHash('sha256').update(posterBytes).digest('hex'),sourceSha256:createHash('sha256').update(await readFile(resolve(root,video.poster))).digest('hex')});

@@ -90,6 +90,33 @@ de imagens, reutilização de recursos, isolamento de mesas e limpeza após falh
 
 ## Cenários no navegador
 
+`tests/e2e/action_logging.py` usa dados descartáveis de campanha e a configuração
+de log do servidor de produção para verificar a opção de Diagnóstico, o padrão
+desligado, ativação/desativação na mesma conexão WebSocket, uma rolagem privada de
+`99d100` resumida sem resultados, registros de endpoints HTTP e rótulos do
+Translator em 1280px e 320px, em inglês, português e espanhol. Passe `--output`
+com uma pasta nova e, opcionalmente, `--browser-executable`. No Linux, use um
+caminho curto dentro da instalação, como `data/al-check`, para respeitar o limite
+do caminho de socket Unix do Chromium. As suítes Python focadas são
+`gravewright.realtime.tests.test_metrics`, `gravewright.realtime.tests.test_instrumentation`,
+`config.test_action_log`, `config.test_db_sqlite3` e
+`gravewright.administration.test_configuration`.
+
+`tests/e2e/map_builder_library_polish.py` verifica favoritos, uso recente,
+preferências persistentes de coleção e miniaturas, ampliação pelo mouse e teclado,
+tamanho inicial por asset, filtro de coleção procedural, painéis independentes e
+modo somente mapa. Exercita inglês, português e espanhol em desktop e celular
+com a fixture descartável do Map Builder. `library-preferences.test.mjs` cobre
+isolamento de preferências, ordem dos recentes, escala proporcional e dimensões
+dos objetos no spray.
+
+`tests/e2e/map_builder_rooms.py` verifica a ferramenta Sala pelos controles reais:
+as seis formas, contornos compartilhados entre chão e paredes, materiais separados,
+cancelamento da prévia, desfazer/refazer integral, rejeição fora dos limites, modo
+Pintura, salvamento/reabertura e controles traduzidos em desktop e celular. Usa a
+fixture descartável do Map Builder e aceita `--output` e `--browser-executable`.
+O teste `room-model.test.mjs` cobre geometria, restrições de camada e limites totais.
+
 `tests/e2e/dock_customization.py` verifica as configurações pessoais da dock da
 mesa: ordem de ferramentas e painéis, fixação, ocultação sem perder atalhos,
 ações reais dos painéis, restauração dos padrões, persistência ao recarregar e
@@ -99,6 +126,13 @@ Map Builder e aceita `--output` e `--browser-executable`; escolha um diretório
 de saída novo. O teste `dock-preferences-model.test.mjs`, junto ao código,
 também cobre preferências malformadas, entradas indisponíveis, controles novos
 e chaves de armazenamento por perfil/campanha.
+
+`tests/e2e/drawing_text.py` exercita o Mini Paint: escrita direta no mapa,
+edição com clique duplo, múltiplas linhas, formatação, cancelamento, ferramentas,
+seleção, copiar/colar, desfazer/refazer e confirmação de limpeza. Verifica a
+persistência após recarregar, os dois modos de interface e a barra de texto em
+390px, em inglês, português e espanhol, usando dados descartáveis. Informe
+`--output` com um caminho curto e novo e, opcionalmente, `--browser-executable`.
 
 `tests/e2e/shared_drawings.py` conecta um GM, quatro jogadores e um streamer à
 mesma fixture do Map Builder. Verifica que a medição de área e os desenhos de um
@@ -420,11 +454,49 @@ salvamentos pendentes e falha/nova tentativa com persistência real. Também ace
 | HTTPS, WSS e confiança em proxies | `https.py`; testes Django em `config` e `gravewright.realtime` |
 | Executor Windows local | `runner.py`; testes Django em `config.test_runner` e `config.test_frontend_preparation`; workflow do executor CMD Windows |
 | Tabuleiro, tokens e fichas PDF | `maps.py`, `tokens_pdf.py`, `token_routes.py`, `mixed_selection.py` |
-| Map Builder | `map_builder.py`, `map_builder_studio.py`, `map_builder_expansion.py`, `map_builder_dungeons.py`; Django `gravewright.maps.tests.test_builder_projects`, `test_dungeons`, `test_builder_expansion`, `test_builder_update`, `test_builder_render_expansion`, `test_builder_door_art` e `gravewright.administration.test_builder_archives` |
+| Map Builder | `map_builder.py`, `map_builder_studio.py`, `map_builder_expansion.py`, `map_builder_dungeons.py`, `map_builder_bundled_assets.py`, `map_builder_object_spray.py`, `map_builder_module_packs.py`; Django `gravewright.maps.tests.test_builder_projects`, `test_dungeons`, `test_builder_expansion`, `test_builder_update`, `test_builder_render_expansion`, `test_builder_door_art` e `gravewright.administration.test_builder_archives` |
 | Efeitos e renderização | `effects.py`, `effect_editor.py`, `effect_pixels.py`, `light_rendering.py` |
 | Diários e dados | `journals.py`, `journal_types.py`, `dice.py`, `dice_validation.py` |
 | SDK e módulos de mesa | `frontend_api.py`, `table_modules.py`, `management.py`, `marketplace.py`, `modal_flush.py` |
 | Áudio e chat | `audio_lifecycle.py`, `chat_controls.py` |
+
+`tests/e2e/map_builder_bundled_assets.py` usa uma campanha descartável para
+verificar o botão separado de instalação abaixo da importação de arquivos,
+prévias e créditos CC0/CC BY/CC BY-SA, falha parcial e nova tentativa após reabrir sem
+duplicação, tipos mistos de imagem, salvamento/reabertura e telas móveis em inglês,
+português e espanhol. Também instala as texturas JPEG de Poly Haven e ambientCG
+e os tocos Warlock, confere a atribuição longa em 320px e mostra objetos do Pirate
+Pack. Aceita as mesmas opções `--output` e `--browser-executable`
+do cenário de expansão. `builder/bundled-assets.test.mjs` verifica hashes das
+imagens e dos avisos, dimensões, tipos, tratamento PNG/JPEG e erros de carregamento;
+`builder/workspace-import.test.mjs` verifica registros de tentativas e reúso entre
+projetos. `test_procedural_settings` e
+`test_procedural_shapes`, em `gravewright.maps.tests`, cobrem persistência do
+fundo, opções de mapa-múndi, formatos de salas, passagem pelas portas e terrenos
+orgânicos; o cenário procedural no navegador também exercita os controles por
+tipo e as cores de fundo em três idiomas.
+Também verifica seletores de quantidade, ajuste ao redimensionar, uma prisão de
+15×15 no máximo e com uma sala, respostas antigas do cálculo e nova tentativa
+após falha de conexão. `test_procedural_capacity` valida os limites da API e força
+as posições alternativas para conferir mapas completos nas quantidades oferecidas.
+`test_curved_chamber_junctions` verifica entradas centrais e deslocadas de
+corredores, continuidade das paredes, concordância dos pisos e validação nativa
+do documento em salas circulares, ovais e octogonais. O cenário no navegador
+salva e reabre um mapa gerado com salas curvas e verifica as junções das paredes.
+
+O cenário procedural no navegador também percorre geração, edição de nós de
+parede, inserção de objeto, desfazer/refazer, salvar/reabrir, criação da cena e
+atualização da cena vinculada em sequência. A observação das requisições verifica
+o feedback acessível durante a geração. `test_procedural_polish` cobre castelos
+e templos compactos centralizados e preserva os formatos completos para mais
+salas. Os testes dos pacotes incluídos também cobrem busca, filtros de coleção/tipo,
+paginação, progresso de instalação, abertura da coleção instalada e tradução de
+rótulos e textos de acessibilidade.
+`map_builder_runtime_limits.py` configura limites isolados de 64 e 8 camadas,
+verifica adicionar/copiar além do antigo teto de 32 e a recusa no limite real
+sem alterar o documento salvo. Os testes de modelo cobrem limites maiores e
+menores de objetos, dimensões do chão, duplicação e inserção de objetos salvos
+sem alterações parciais.
 
 O cenário de expansão do Map Builder cria sua campanha sintética, banco e mídia
 num diretório de saída novo dentro da instalação e encerra seu servidor ao sair:
@@ -814,6 +886,8 @@ baixo. Furos, outras camadas, projetos salvos, prévias e pixels gerados mantêm
 a cobertura esperada. Testes unitários de modelo, pincel e geometria também
 cobrem a recusa atômica nos limites de geometria.
 
+`uv run --locked python tests/e2e/map_builder_tool_options.py` verifica o painel persistente e sua versão responsiva de 320 a 1920 px em inglês, português e espanhol, incluindo fechamento por teclado, sliders sincronizados, colocação de objetos, rolagem independente da galeria e gerenciamento de assets. Preenche uma campanha descartável com imagens de vista superior incluídas e captura imagens.
+
 `uv run --locked python tests/e2e/map_builder_editor_panels.py` verifica os seis
 painéis do editor, vínculos entre abas e painéis, navegação por setas, restauração
 do foco e posições independentes de rolagem sem alterar documento ou revisão.
@@ -849,7 +923,10 @@ Prévia com os tiles gerados. Gestos reais exercitam movimento de nó compartilh
 encaixe, bloqueio de camada, preservação das portas, divisão pelo meio, arraste de
 canto, prolongamento sobre outra parede e desfazer em um passo. Inclui foco de
 teclado, cancelamento com Escape, arraste por toque no celular com zoom,
-salvar/reabrir e gerar. Usa as mesmas opções isoladas de saída e navegador dos
+salvar/reabrir e gerar. O servidor descartável usa explicitamente o limite de
+8.000 objetos para cobrir edições com limites acima de 2.000; testes unitários
+também cobrem projetos já acima de 2.000 objetos e recusa no limite real.
+Usa as mesmas opções isoladas de saída e navegador dos
 outros cenários do Map Builder. A cobertura JavaScript focada fica em
 `builder/wall-edit.test.mjs` e `builder/wall-joins.test.mjs`, junto às fontes.
 
@@ -1075,33 +1152,24 @@ Alguns cenários aceitam `--original /caminho/da/referencia` para comparação o
 
 `tests/e2e/realtime_processes.py` inicia especificamente um contêiner Docker temporário `redis:7-alpine` e dois processos ASGI. Exige acesso ao Docker e disponibilidade de rede/imagem; remove seu próprio contêiner ao terminar. É separado das suítes padrão Django/Node.
 
-## Validação do executor Windows
+## Validação do runtime privado
 
-[`tests/e2e/runner.py`](../../tests/e2e/runner.py) inicia o executor Python real com dados pessoais temporários e sem Redis. Verifica configuração inicial, estáticos coletados, segurança HTTP, mensagens autenticadas entre duas sessões WebSocket, rejeição de porta ocupada e persistência de configuração, sessão, campanha, chat e mídia após reiniciar. Também confere que o `.env` do projeto é preservado após reiniciar e os dados de desenvolvimento existentes permanecem intactos. O cenário exige as dependências de desenvolvimento e o Chromium do Playwright acima; a inicialização comum do executor não exige isso.
+[`tests/e2e/runner.py`](../../tests/e2e/runner.py) testa o serviço Python interno
+com dados isolados: primeiro acesso, assets, HTTP, WebSockets, porta ocupada e
+persistência no reinício. O nome do arquivo é compatibilidade interna; ele não
+representa um launcher público. Não execute os cenários contra dados do operador.
 
-[`config/test_frontend_preparation.py`](../../config/test_frontend_preparation.py) cobre reaproveitamento/instalação de dependências, mudanças nos fontes e saídas, pacotes ausentes ou executável esbuild quebrado, novas tentativas após falha no build, estado corrompido e preparação concorrente. Também verifica a passagem entre os modos `--plan`/`--record` usados pelo arquivo em lote, dependências incompletas e manifestos inválidos, sem executar instalação/build npm nesses modos do helper. Esses testes com subprocessos controlados fazem parte da suíte Django normal e não substituem um build npm real. Execute a suíte específica com `uv run --locked python manage.py test config.test_frontend_preparation --noinput`.
+[`config/test_frontend_preparation.py`](../../config/test_frontend_preparation.py)
+cobre dependências, alterações de fontes/saídas, esbuild e preservação dos lockfiles.
+Execute `uv run --locked python manage.py test config.test_frontend_preparation --noinput`
+com banco de teste e armazenamento isolados. Testes controlados não substituem
+um build npm real nem um aplicativo nativo congelado.
 
-O [workflow Windows](../../.github/workflows/windows-runner.yml) usa CMD para executar [`tests/windows/runner.py`](../../tests/windows/runner.py). Em qualquer sistema operacional, sua verificação do código confere que scripts e referências do launcher antigo estão ausentes:
-
-```sh
-python tests/windows/runner.py --source-check
-```
-
-No Windows, execute o cenário nativo completo a partir da raiz do código:
-
-```bat
-python tests\windows\runner.py
-```
-
-O cenário cria um checkout temporário com espaços, pontuação e Unicode e executa o BAT real sem override de diretório de dados. uv, Python, Node/npm, caches e temporários gerenciados ficam em `data/runner/`; estado e logs ficam em `data/`. Um perfil AppData legado fictício contém o ponteiro de outra instalação, e snapshots comprovam que ele permanece intacto. A reinstalação offline também ignora ferramentas externas compatíveis no PATH. O teste lê o atalho pelo COM do Windows, confere falha sem pausa para porta inválida e verifica criação/reutilização do `.env`, preservação de `.venv`, locks Python/npm, configuração e `PATH` do usuário/máquina/processo pai. Assets gerados são preparados apenas no checkout descartável.
-
-O mesmo cenário executa os testes unitários de preparação do frontend e o cenário do servidor Python real no Chromium. `--skip-browser` omite a instalação das dependências de testes de navegador e o cenário no navegador, mantendo as verificações do arquivo em lote. Diagnósticos são salvos em `test-results/windows-runner/`. Código, ambiente e dados de campanha temporários são removidos ao terminar o cenário.
-
-Use `"Install Windows.bat" --check --no-pause --data-dir "<diretório-temporário-de-dados>"` para uma preparação manual pelo arquivo em lote que termina sem servir requisições. Isso ainda instala dependências ausentes, compila recursos quando necessário e aplica migrações. A existência do workflow não significa que seus jobs já passaram para uma versão; apenas `--source-check` não valida a execução nativa do arquivo em lote.
-
-Antes de publicar um pacote Windows, execute esse workflow e verifique a inicialização comum com dois cliques, abertura automática do navegador, Ctrl+C e fechamento do console em um computador Windows. O [guia do executor](windows-runner.md) descreve o modo de diagnóstico com diretório de dados isolado. Testes no Linux ou em outro sistema verificam o ambiente Python naquele sistema, não o CMD nem os atalhos nativos do Windows.
-
-Ao relatar resultados, informe comandos, versões e falhas. Um cenário que não conseguiu abrir o navegador não é um teste aprovado.
+A aceitação da instalação pública exige o aplicativo gráfico real em cada
+plataforma: preparo, configurações, início HTTP, encerramento, reparo, verificação,
+reuso offline e atualização/recuperação. Nenhum instalador shell/batch nem Runner
+gerado deve ser necessário. Use os cenários do launcher abaixo; a presença de um
+workflow não comprova que ele passou para uma release.
 
 ## Launcher gráfico
 

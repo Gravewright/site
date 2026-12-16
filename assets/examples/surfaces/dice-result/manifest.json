@@ -1,0 +1,13 @@
+{
+  "id": "example.surface-dice-result",
+  "name": "Confirmed roll summary",
+  "version": "1.0.0",
+  "sdk": {
+    "requires": ">=1.0.0 <2.0.0",
+    "tested": "1.0.0"
+  },
+  "description": "Add the confirmed formula and total to a visible roll without rolling again or fetching other messages.",
+  "author": "Gravewright documentation",
+  "license": "MIT",
+  "entry": "main.mjs"
+}

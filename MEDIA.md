@@ -4,7 +4,7 @@
 
 [English](MEDIA.md) · [Português (Brasil)](MEDIA.pt-BR.md)
 
-All paths below are relative to this repository root. This list derives from `content/media.json` and accompanies Gravewright **0.4.0 Alpha**. Dimensions, languages and duration must match the final files.
+All paths below are relative to this repository root. This list derives from `content/media.json` and accompanies Gravewright **0.4.2 Alpha**. Dimensions, languages and duration must match the final files.
 
 **To replace:** copy files using the exact names, run `npm run build` and refresh. No HTML changes are needed. The build renders existing media and retains placeholders for missing files. To change filenames or alternative text, edit `content/media.json` and rebuild.
 
@@ -34,25 +34,28 @@ Real Gravewright 0.4.0 interface captured from core 65c0469 in an isolated ficti
 
 Real Gravewright 0.4.0 interface captured from core 65c0469 in an isolated fictional campaign with the original approved artwork. Native controls, English and Brazilian Portuguese captures, lossless pixels; provenance in assets/demo/README.md.
 
-## Gravewright 0.4.0 · Procedural maps in action
+## Gravewright 0.4.2 · Your table in motion
 
-- Default / fallback file: `assets/videos/gravewright-040-showcase.mp4`
+- Default / fallback file: `assets/videos/gravewright-042-showcase.mp4`
 - Dimensions: **1920 × 1080**
-- English description / alt: Real 0.4.0 Map Builder: a dungeon with exterior stairs and lights, a door Smart Object editor, forest water coverage and undo/redo. English interface with English and Portuguese captions.
-- Portuguese description / alt: Map Builder real da 0.4.0: masmorra com escadas exteriores e luzes, editor de porta inteligente, água na floresta e desfazer/refazer. Interface em inglês com legendas em inglês e português.
-- Final edit duration: **54.64 s**
+- English description / alt: Real Gravewright and Classic interfaces, campaign and scene rolls, draggable light and sound radii, shared vision and proximity volume. English interface with bilingual captions and epic instrumental music.
+- Portuguese description / alt: Interfaces reais Gravewright e Classic, rolagens de campanha e cena, raios arrastáveis de luz e som, visão compartilhada e volume por proximidade. Interface em inglês com legendas bilíngues e música instrumental épica.
+- Final edit duration: **64.466 s**
 
 
-Real 0.4.0 interface recorded from commit 779b6d0 with isolated synthetic data, no operator configuration or private assets. Silent continuous recording, transcoded to H.264; no UI replacement or restyling. See assets/demo/scripts/media-040-provenance.json.
+Real 0.4.2 interface captured from commit 520a73a with isolated synthetic Moonfall data and authorized artwork. Continuous native interactions, no replacement UI. Epic soundtrack: Crusade by Kevin MacLeod, CC BY 4.0; excerpt, fades and volume adjusted. See assets/demo/scripts/media-042-video-provenance.json.
 
-- Video poster: `assets/images/map-builder-poster-040.webp`
-- English captions: `assets/videos/gravewright-040-showcase.en.vtt`
-- Portuguese captions: `assets/videos/gravewright-040-showcase.pt-BR.vtt`
-- English transcript: `assets/videos/gravewright-040-showcase.en.txt`
-- Portuguese transcript: `assets/videos/gravewright-040-showcase.pt-BR.txt`
+- Video poster: `assets/images/gravewright-042-showcase-poster.webp`
+- English captions: `assets/videos/gravewright-042-showcase.en.vtt`
+- Portuguese captions: `assets/videos/gravewright-042-showcase.pt-BR.vtt`
+- English transcript: `assets/videos/gravewright-042-showcase.en.txt`
+- Portuguese transcript: `assets/videos/gravewright-042-showcase.pt-BR.txt`
 
 
 Video uses an `aria-label` and visible title because `<video>` does not support image-style `alt`. Use the description above to guide the transcript. The poster appears inside the player and shares its accessible context.
+
+
+Soundtrack: [Crusade — Kevin MacLeod](https://www.incompetech.com/music/royalty-free/index.html?isrc=USUAN1100884), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Preserve attribution beside the player, in transcripts and third-party notices.
 
 ## Historical 0.2.1 · System sheet example · Seraphina Vale (DnD 5e SRD)
 

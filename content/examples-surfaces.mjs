@@ -2,6 +2,14 @@
 // checked against this source; importing this file performs no filesystem writes.
 const examples = [
   {
+    surface:'dice.result', target:'0.4.2', name:['Confirmed roll summary','Resumo da rolagem confirmada'],
+    goal:['Add the confirmed formula and total to a visible roll without rolling again or fetching other messages.','Acrescente fórmula e total confirmados a uma rolagem visível sem rolar novamente nem buscar outras mensagens.'],
+    trigger:['Send a dice roll in chat on Gravewright 0.4.2 or later.','Envie uma rolagem no chat do Gravewright 0.4.2 ou posterior.'],
+    context:['context.roll contains only this authorized message result. Preserve server visibility; presentation does not grant access.','context.roll contém somente o resultado desta mensagem autorizada. Preserve a visibilidade do servidor; apresentação não concede acesso.'],
+    verify:['Roll a single expression and a batch, then verify the totals, private audience and scene scope remain unchanged.','Role uma expressão e um lote; confira que totais, público privado e escopo de cena não mudam.'],
+    special:'dice', labels:{'Total':'Total'}
+  },
+  {
     surface:'actor.directory', name:['Readable actor counter','Contador de atores legíveis'],
     goal:['Count actors whose sheets the current member may open, and update after actor changes.','Conte atores cujas fichas o membro atual pode abrir e atualize após mudanças de atores.'],
     trigger:['Open the Actors directory.','Abra o diretório de Atores.'],
@@ -144,6 +152,8 @@ function stylesFor(example) {
 }
 
 const specialMounts = {
+  dice: `    const rows = context.roll.batch ?? [context.roll];
+    output.textContent = rows.map(row => (row.expression ?? context.roll.expression) + " · " + t("Total") + ": " + String(row.result?.total ?? row.total ?? "—")).join("\\n");`,
   controls: `    const button = el("button", t("Scene information"));
     button.type = "button";
     panel.append(button);
@@ -258,7 +268,7 @@ function source(example) {
     onDispose(api.events.on(${JSON.stringify(example.event)}, () => void refresh()));
     ${example.extraEvent ? `onDispose(api.events.on(${JSON.stringify(example.extraEvent)}, () => void refresh()));` : ''}
     await refresh();`;
-  return `// Original documentation example. License: MIT. Target: Gravewright 0.3.0, SDK 1.x.
+  return `// Original documentation example. License: MIT. Target: Gravewright ${example.target ?? "0.3.0"}, SDK 1.x.
 export default {
   start({ api, styles }) {
     styles.use("styles.css");
@@ -310,10 +320,10 @@ function article(example, language) {
   const body = [
     `## ${heading('What you will build','O que você vai construir')}`,
     example.goal[index],
-    `**${heading('Surface','Superfície')}:** \`${example.surface}\` · **${heading('Mode','Modo')}:** \`augment\` · Gravewright 0.3.0 / SDK 1.x.`,
+    `**${heading('Surface','Superfície')}:** \`${example.surface}\` · **${heading('Mode','Modo')}:** \`augment\` · Gravewright ${example.target ?? "0.3.0"} / SDK 1.x.`,
     `## ${heading('When it mounts and who can use it','Quando monta e quem pode usar')}`,
     example.trigger[index]+' '+example.context[index],
-    pt ? 'O dono instala o ZIP local em **Módulos → Instalar módulo → Instalar por ZIP**. Depois, o mestre ativa a versão na lista de extensões da mesa. O exemplo não pede permissões adicionais nem obtém um handle global; todas as leituras usam o `api` fornecido pela montagem. Mestre e jogador recebem somente os dados autorizados pelo servidor. Streamers não recebem esta montagem autenticada.' : 'The owner installs the local ZIP under **Modules → Install module → Install from ZIP**. The GM then activates the exact version in the table extension list. This example requests no extra permissions or global handle; all reads use the mount’s supplied `api`. GMs and players receive only server-authorized data. Streamers do not receive this authenticated mount.',
+    example.surface === 'dice.result' ? heading('Install and enable the package in the table. The host supplies only the confirmed result already visible to this viewer. This example reads no chat history and never rerolls. Verify the surface is available on your target host before enabling it.','Instale e ative o pacote na mesa. O host fornece apenas o resultado confirmado já visível a esta pessoa. O exemplo não lê histórico nem rola novamente. Confira se a superfície está disponível no host alvo antes de ativar.') : pt ? 'O dono instala o ZIP local em **Módulos → Instalar módulo → Instalar por ZIP**. Depois, o mestre ativa a versão na lista de extensões da mesa. O exemplo não pede permissões adicionais nem obtém um handle global; todas as leituras usam o `api` fornecido pela montagem. Mestre e jogador recebem somente os dados autorizados pelo servidor. Streamers não recebem esta montagem autenticada.' : 'The owner installs the local ZIP under **Modules → Install module → Install from ZIP**. The GM then activates the exact version in the table extension list. This example requests no extra permissions or global handle; all reads use the mount’s supplied `api`. GMs and players receive only server-authorized data. Streamers do not receive this authenticated mount.',
     `## ${heading('Download the complete package','Baixe o pacote completo')}`,
     `[${heading('Download source ZIP','Baixar ZIP dos fontes')}](${download(example.directory+'-source.zip')}) · `+['manifest.json','main.mjs','styles.css','LICENSE.txt'].map(file=>`[${file}](${download(file)})`).join(' · '),
     pt ? 'Salve os quatro arquivos na mesma pasta. Compacte **o conteúdo da pasta**, com `manifest.json` diretamente na raiz do ZIP. Não inclua uma pasta extra, estado local ou chaves privadas. O upload local é uma decisão de confiança do dono; para distribuição por catálogo, use o fluxo de assinatura da [referência de módulos](docs:modules).' : 'Save all four files in the same folder. ZIP **the folder contents**, with `manifest.json` directly at the archive root. Do not include a wrapper folder, local state or private keys. Local upload is the owner’s trust decision; for catalog distribution, use the signing workflow in the [module reference](docs:modules).',
@@ -330,7 +340,7 @@ function article(example, language) {
     `## ${heading('Validate on a disposable table','Valide em uma mesa descartável')}`,
     `1. ${example.verify[index]}\n2. ${heading('Open/close three times, then deactivate while a read or modal is pending. Check that no old panel or error appears after disposal.','Abra/feche três vezes e desative durante uma leitura ou modal pendente. Confira que nenhum painel ou erro antigo reaparece após o encerramento.')}\n3. ${heading('Test empty state, long document names, keyboard navigation and a narrow viewport. Compare GM and player accounts.','Teste estado vazio, nomes longos, teclado e janela estreita. Compare contas de mestre e jogador.')}\n4. ${heading('Check the browser console. These source examples have runtime contract tests; installation and visual behavior still require validation on the target host.','Confira o console. Estes exemplos têm testes do contrato de runtime; instalação e aparência ainda precisam ser validadas no host alvo.')}`,
     `## ${heading('How to use AI for this surface','Como usar a IA para esta superfície')}`,
-    '```text\n'+(pt ? `Adapte o exemplo ${example.surface} para [objetivo concreto] no Gravewright 0.3.0.\nLeia registry.json, o schema de contexto desta superfície, frontend.json e os serviços nativos usados.\nPreserve start/register/stop, api da montagem, signal, onDispose e os modais nativos.\nMostre manifesto e arquivos completos. Não use app.shell/inside.content em pacotes.\nNão invente campos de payload, regras de RPG no core, permissões ou APIs.\nTeste jogador/mestre, dados vazios, aborto, montagem repetida e o comportamento específico do exemplo.\nExplique limitações e o que foi realmente executado.` : `Adapt the ${example.surface} example for [concrete goal] on Gravewright 0.3.0.\nRead registry.json, this surface’s context schema, frontend.json and the native services used.\nKeep start/register/stop, mount-scoped api, signal, onDispose and native modals.\nProvide the complete manifest and files. Do not use app.shell/inside.content in packages.\nDo not invent payload fields, core RPG rules, permissions or APIs.\nTest player/GM, empty data, abort, repeated mounting and this example’s behavior.\nExplain limitations and which checks actually ran.`)+'\n```',
+    '```text\n'+(pt ? `Adapte o exemplo ${example.surface} para [objetivo concreto] no Gravewright ${example.target ?? "0.3.0"}.\nLeia registry.json, o schema de contexto desta superfície, frontend.json e os serviços nativos usados.\nPreserve start/register/stop, api da montagem, signal, onDispose e os modais nativos.\nMostre manifesto e arquivos completos. Não use app.shell/inside.content em pacotes.\nNão invente campos de payload, regras de RPG no core, permissões ou APIs.\nTeste jogador/mestre, dados vazios, aborto, montagem repetida e o comportamento específico do exemplo.\nExplique limitações e o que foi realmente executado.` : `Adapt the ${example.surface} example for [concrete goal] on Gravewright ${example.target ?? "0.3.0"}.\nRead registry.json, this surface’s context schema, frontend.json and the native services used.\nKeep start/register/stop, mount-scoped api, signal, onDispose and native modals.\nProvide the complete manifest and files. Do not use app.shell/inside.content in packages.\nDo not invent payload fields, core RPG rules, permissions or APIs.\nTest player/GM, empty data, abort, repeated mounting and this example’s behavior.\nExplain limitations and which checks actually ran.`)+'\n```',
     `## ${heading('Continue','Continue')}`,
     '[SDK](docs:modules) · [API](docs:api) · '+(pt ? '[Exemplos por kind](docs:examples-index)' : '[Examples by kind](docs:examples-index)')
   ].filter(Boolean).join('\n\n');

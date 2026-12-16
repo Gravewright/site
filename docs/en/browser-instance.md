@@ -84,14 +84,11 @@ All downloaded runtime files have pinned SHA-256 checksums. Included dependency
 licenses remain in their distributions; runtime licenses are under
 `play/runtime/`. `play/host-provenance.json` records source and archive hashes.
 
-The pinned host's Pixi renderer treats an explicit zero draw count as a missing
-count, which can draw beyond the index buffer during animated lighting.
-`scripts/browser-patches/pixi-zero-count.patch` fixes the native build source
-to preserve zero counts for indexed, non-indexed and instanced draws. The builder
-applies this checksummed patch in a temporary checkout and runs the original
-frontend build with the host's locked Pixi/esbuild dependencies. It records both
-original and patched hashes in `host-provenance.json`. No campaign data or seed
-changes are needed; reloading updates the renderer while keeping local saves.
+The 0.4.2 host includes the Pixi zero-count draw correction in its native build.
+The browser distribution uses those committed assets directly, without an
+additional source patch. The retained historical patch documents the earlier
+0.4.0 browser build; it is no longer applied. Source and archive hashes are
+recorded in `host-provenance.json`.
 The build also fingerprints the launcher, worker, Python adapters and archives.
 The launcher passes that version to the worker's application downloads so an
 existing visitor cannot keep using a cached host archive from an earlier build.

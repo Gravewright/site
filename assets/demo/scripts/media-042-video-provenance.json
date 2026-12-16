@@ -1,0 +1,173 @@
+{
+  "hostVersion": "0.4.2",
+  "capturedAt": "2026-12-16T17:18:50.568483+00:00",
+  "hostCommit": "520a73a423c86421741e93220749dd028aa3428c",
+  "pendingDiffSha256": "82ea228137a121f7ae0d5cd14bfc8034fe710a5772382f0059bf9bfc29cb7f94",
+  "durationSeconds": 64.45045902899945,
+  "browser": "151.0.7922.34",
+  "viewport": [
+    1920,
+    1080
+  ],
+  "presentation": "Continuous current application UI recording, trimmed only before the first scene; no injected styles, replaced UI or generated interface. Actual native clicks and drags. English interface with en/pt-BR captions. Original approved Moonfall assets, disposable database/media/modules; no operator data. Source code was the feature implementation committed as hostCommit; that hash and pendingDiffSha256 were recorded at encoding time. Later release CI/test-fixture changes do not affect the recorded UI.",
+  "scenes": [
+    {
+      "time": 0.0,
+      "scene": "Gravewright Mode"
+    },
+    {
+      "time": 5.267,
+      "scene": "Classic Mode"
+    },
+    {
+      "time": 9.605,
+      "scene": "Campaign rolls"
+    },
+    {
+      "time": 12.613,
+      "scene": "Scene rolls"
+    },
+    {
+      "time": 17.7,
+      "scene": "Light radius"
+    },
+    {
+      "time": 36.314,
+      "scene": "Resize light on the map"
+    },
+    {
+      "time": 40.669,
+      "scene": "Reveal vision"
+    },
+    {
+      "time": 44.506,
+      "scene": "Sound radius"
+    },
+    {
+      "time": 50.079,
+      "scene": "Resize sound on the map"
+    },
+    {
+      "time": 54.454,
+      "scene": "Volume follows proximity"
+    },
+    {
+      "time": 60.117,
+      "scene": "Your next story"
+    }
+  ],
+  "pageErrors": [],
+  "music": {
+    "title": "Crusade",
+    "artist": "Kevin MacLeod",
+    "license": "CC-BY-4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "sourceUrl": "https://www.incompetech.com/music/royalty-free/index.html?isrc=USUAN1100884",
+    "isrc": "USUAN1100884",
+    "sourceSha256": "863758365f6a03cd0cf85237d7d49448d5cb3c1af2e0858dc7c786bc9c0b981e",
+    "sourceExcerptStartSeconds": 20,
+    "changes": "Excerpt, -4 dB gain, 1.2-second opening and 3-second closing fades; synchronized with video"
+  },
+  "files": [
+    {
+      "name": "gravewright-042-showcase.mp4",
+      "bytes": 19235272,
+      "sha256": "36e46f5a0cf76e0d00c81b6fc5c9fe3380a95021ff0acefe6ed83423c7a55502"
+    },
+    {
+      "name": "gravewright-042-showcase-poster.webp",
+      "bytes": 2618330,
+      "sha256": "40d0a7b068f8a96eab9b4eff657f1c8f899f6e8a62c3b682f23ad5419cb916ef"
+    },
+    {
+      "name": "gravewright-042-showcase.pt-BR.vtt",
+      "bytes": 1121,
+      "sha256": "ce5d2e0eedb7fcae9277545692c7e1f13e8d767f6ccacf449b16ff776a924d3d"
+    },
+    {
+      "name": "gravewright-042-showcase.pt-BR.txt",
+      "bytes": 1310,
+      "sha256": "6475813c7d5596024a639321da50ab471539e8f641206ec0fe1e28331867edfe"
+    },
+    {
+      "name": "gravewright-042-showcase.en.txt",
+      "bytes": 1253,
+      "sha256": "afce9e8f7a65f94ab45cd629f496455cbee168ffa11dbed246dc2f02344884ab"
+    },
+    {
+      "name": "gravewright-042-showcase.en.vtt",
+      "bytes": 1070,
+      "sha256": "add3c821307df580489e9e8ec49ff4aa87bac82bb3648fd06d45ddee552f3382"
+    }
+  ],
+  "validation": {
+    "capturePageErrors": [],
+    "videoCodec": "h264",
+    "resolution": [
+      1920,
+      1080
+    ],
+    "audioCodec": "aac",
+    "audioChannels": 2,
+    "audioSampleRate": 48000,
+    "encodedDurationSeconds": 64.466341,
+    "meanVolumeDb": -20.5,
+    "peakVolumeDb": -5.1,
+    "visualReview": "Reviewed actual Classic screenshot, resized light ring, sound proximity editor and decoded H.264 frame at 30 seconds; readable current UI and no unintended overlays.",
+    "sourceIsolation": "Fresh disposable campaign, media and database; server stopped after capture.",
+    "captions": "Both WebVTT tracks subtract the 6.141-second initial trim; 11 monotonic cues from 0.000 to 64.450, within 64.466-second encoded duration."
+  },
+  "sourceRecordingTimeline": {
+    "unit": "seconds",
+    "clock": "Elapsed recording capture time before trimming",
+    "trimStartSeconds": 6.141,
+    "trimEndSeconds": 70.59145902899945,
+    "scenes": [
+      {
+        "time": 6.141,
+        "scene": "Gravewright Mode"
+      },
+      {
+        "time": 11.408,
+        "scene": "Classic Mode"
+      },
+      {
+        "time": 15.746,
+        "scene": "Campaign rolls"
+      },
+      {
+        "time": 18.754,
+        "scene": "Scene rolls"
+      },
+      {
+        "time": 23.841,
+        "scene": "Light radius"
+      },
+      {
+        "time": 42.455,
+        "scene": "Resize light on the map"
+      },
+      {
+        "time": 46.81,
+        "scene": "Reveal vision"
+      },
+      {
+        "time": 50.647,
+        "scene": "Sound radius"
+      },
+      {
+        "time": 56.22,
+        "scene": "Resize sound on the map"
+      },
+      {
+        "time": 60.595,
+        "scene": "Volume follows proximity"
+      },
+      {
+        "time": 66.258,
+        "scene": "Your next story"
+      }
+    ]
+  },
+  "timeline": "Published video seconds after trimming; scenes and both caption tracks start at 0.000. Raw timestamps are only in sourceRecordingTimeline."
+}

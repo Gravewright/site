@@ -1,17 +1,16 @@
 // Product copy and public download identity shared by both pages.
-// Update publicVersion only after the VTT release and its ZIP are published.
+// Publish a publicVersion change only after the matching VTT release and ZIPs are available.
 export const project = 'https://github.com/Gravewright/gravewright';
-export const publicVersion = '0.4.0';
+export const publicVersion = '0.4.2';
 export const release = `${project}/releases/tag/v${publicVersion}`;
 export const download = release;
-export const platformDownloads = [["Windows · x64", "windows-x64"], ["macOS · Apple Silicon", "macos-arm64"], ["macOS · Intel", "macos-x86_64"], ["Linux · x64 / AppImage", "linux-x86_64"], ["Source code", "django"]].map(([label, platform]) => [label, `${project}/releases/download/v${publicVersion}/Gravewright-${publicVersion}-${platform}.zip`]);
+export const platformDownloads = [["Windows · x64", "windows-x64"], ["macOS · Apple Silicon", "macos-arm64"], ["macOS · Intel", "macos-x86_64"], ["Linux · x64 / AppImage", "linux-x86_64"]].map(([label, platform]) => [label, `${project}/releases/download/v${publicVersion}/Gravewright-${publicVersion}-${platform}.zip`]);
 export const dndProject = 'https://github.com/Gravewright/dnd-srd-5e';
 export const dndRelease = 'https://github.com/Gravewright/marketplace/releases/tag/gravewright.5e-srd-v0.2.2';
 export const swadeProject = 'https://github.com/Gravewright/Savage-Worlds-Compatibility-Package-for-Gravewright';
 export const swadeName = 'Savage Worlds Compatibility Package for Gravewright';
 export const swadeVersion = '0.1.4';
 export const swadeRelease = `https://github.com/Gravewright/marketplace/releases/tag/gravewright.savage-worlds-v${swadeVersion}`;
-export const commands = "git clone https://github.com/Gravewright/gravewright.git\ncd gravewright\nuv sync --locked\ncp -n .env.example .env\nuv run --locked python manage.py migrate\nuv run --locked python main.py";
 
 export const locales = {
   "en": {
@@ -40,7 +39,7 @@ export const locales = {
     "explore": "Explore Map Builder",
     "notes": "Available release",
     "documentation": "Documentation",
-    "downloadHint": "0.4.0 Alpha · Graphical launcher for Windows, Linux and macOS",
+    "downloadHint": "0.4.2 Alpha · Graphical launcher for Windows, Linux and macOS",
     "systemHint": "Your game, your tools · Independent systems, modules and PDF sheets",
     "panelLabel": "Everything starts at your table",
     "panelAria": "Your campaign with Gravewright",
@@ -84,8 +83,8 @@ export const locales = {
       ]
     ],
     "experienceLabel": "Gravewright in action · Real application footage",
-    "experienceTitle": "From a seed to a playable map.",
-    "experienceCopy": "Watch a new recording of the real 0.4.0 Map Builder: choose an exterior entrance, preview a dungeon with lights, inspect a Smart Object, set forest water coverage and undo your changes. English interface, with English and Portuguese captions; fictional data only.",
+    "experienceTitle": "See your next session take shape.",
+    "experienceCopy": "Watch the real 0.4.2 tabletop switch between Gravewright and Classic, roll for a campaign or scene, and adjust light and sound directly on the map. English interface with English and Portuguese captions, fictional data and licensed epic music.",
     "galleryTitle": "Another world to explore",
     "galleryCopy": "Expand the preserved Dragon’s Legacy battle scene.",
     "roles": [
@@ -119,20 +118,24 @@ export const locales = {
       ]
     ],
     "releaseLabel": "The latest Alpha",
-    "releaseTitle": "Start simply. Build more of your world.",
-    "releaseCopy": "Gravewright 0.4.0 brings a graphical launcher, twelve procedural map types and an optional MCP assistant for map editing. Your installation, campaigns and tools remain together in their own folder.",
+    "releaseTitle": "Your table. Your way to play.",
+    "releaseCopy": "Gravewright 0.4.2 brings Classic Mode alongside floating windows, direct map tools and clearer scene visibility. Choose your layout without losing your campaign tools.",
     "releaseFeatures": [
       [
-        "A launcher for your table",
-        "Prepare, start and stop the VTT, check or repair the installation and open updates from one window."
+        "Two layouts, one table",
+        "Choose the fixed Classic sidebar or floating Gravewright windows. Preview your interface, condition style and rendering quality when entering a table."
       ],
       [
-        "Maps shaped by your choices",
-        "Choose from twelve map types. Keep only the features you need, add an exterior entrance and set the percentage of water, banks and crossings."
+        "Draw and adjust on the map",
+        "Write text directly on the scene. Drag the radius of a light or scene sound, with a live preview and Escape to cancel."
       ],
       [
-        "Assistance inside the editor",
-        "A configured MCP client can edit assets, lights, effects and Smart Objects using the catalog or nodes. Optional ComfyUI image generation imports new assets into your library."
+        "Sight, doors and sound",
+        "Doors follow player vision and reach. Choose whether a light or emitting shader reveals vision; let scene sounds grow louder as a token approaches."
+      ],
+      [
+        "Roll for the right audience",
+        "Use /roll for the campaign or /rs for the current scene. Compact cards show the formula and matching die, with details one click away."
       ]
     ],
     "installLabel": "Start your campaign",
@@ -157,10 +160,6 @@ export const locales = {
     "localCopy": "The launcher starts a table on your own computer. For players joining over your network or the internet, follow the hosting guide to configure access.",
     "deployment": "Set up a shared table",
     "runnerGuide": "Launcher and platform guides",
-    "sourceLabel": "More ways to host",
-    "sourceTitle": "Run Gravewright your way.",
-    "sourceCopy": "Prefer a server or a source checkout? Use Python 3.14 or newer and uv. The commands below use a POSIX shell and keep your existing configuration.",
-    "sourceHeader": "Terminal · source setup",
     "copy": "Copy",
     "copied": "Copied",
     "selected": "Selected",
@@ -215,7 +214,7 @@ export const locales = {
         "Translator",
         "0.1.4",
         "Choose English, Brazilian Portuguese or Spanish for your interface. Version 0.1.4 includes the new scene, token, Builder and shader controls. The official translation API also serves compatible systems and modules.",
-        "https://github.com/Gravewright/marketplace/releases/tag/gravewright.translator-v0.1.4"
+        "https://github.com/Gravewright/marketplace/releases/tag/gravewright.translator-v0.1.5"
       ],
       [
         "Gravewright 3D Dice",
@@ -252,15 +251,15 @@ export const locales = {
       ],
       [
         "Can I use the interface in Portuguese or Spanish?",
-        "Install Translator 0.1.4 from the Marketplace. On VTT 0.4.0, the GM enables it per table in Settings → Extensions; installed languages are available outside tables immediately. Each user can choose English, Brazilian Portuguese or Spanish; Marketplace categories, tags and tag searches follow that choice. Documents and text written by your group keep their original language."
+        "Install Translator from the Marketplace. Languages become available outside tables immediately; the GM enables Translator per table in Settings → Extensions. Each user chooses their language, including Marketplace categories, tags and search. User-authored content is not translated."
       ],
       [
         "Where are my campaigns stored?",
-        "Your campaigns stay on your host. The default portable installation stores the database and uploaded media in the application folder; you can configure other locations. Stop the Runner and back up the database, media, configuration and installed extensions before an upgrade."
+        "Your campaigns stay on your host. The default portable installation stores the database and uploaded media in the application folder; you can configure other locations. Stop the VTT in the graphical launcher and back up the database, media, configuration and installed extensions before an upgrade."
       ],
       [
-        "Is 0.4.0 available to download?",
-        "Yes. Gravewright 0.4.0 Alpha is available now. Platform ZIPs include the graphical launcher and the full application. Systems and modules are installed separately. Back up your installation and read the release notes before upgrading, especially if your installation reports the older, incorrectly numbered 3.0.1 version. This release migrates installation settings and adds assistant records. Follow the upgrade guide and reload connected tabs."
+        "Is 0.4.2 available to download?",
+        "Yes. Gravewright 0.4.2 Alpha is available as complete platform ZIPs with the graphical launcher. Back up .env, data and local extensions together before updating, preserve existing migrations and follow the upgrade guide. Migration 0016_mapasset_builder_metadata preserves imported image roles, collections, families and credits. Reload connected tabs after updating."
       ],
       [
         "What can I build with Map Builder?",
@@ -301,13 +300,13 @@ export const locales = {
     "transcript": "Read the transcript",
     "musicCredit": "Music",
     "systemDetails": "See this optional system in action",
-    "builderLabel": "Map Builder · Updated in 0.4.0",
+    "builderLabel": "Map Builder · Updated in 0.4.1",
     "builderTitle": "Make your world react.",
     "builderCopy": "Paint a map, import finished artwork or bring in Universal VTT geometry. Align and group objects, save reusable models and give your own artwork Smart Object behaviors, activation areas and shader controls. Rehearse as a player before generating or updating the linked scene; your project saves automatically as you prepare.",
     "builderSteps": [
       [
         "Build or generate your map",
-        "Paint floors or choose from twelve procedural map types. Select optional objects, an exterior entrance and water coverage, preview the result and apply it as one undoable change."
+        "Draw a room with floor and surrounding walls, paint terrain, or choose from twelve procedural map types. Set materials, dimensions and optional features, preview the result and apply it as one undoable change."
       ],
       [
         "Choose a model or connect the nodes",
@@ -385,7 +384,7 @@ export const locales = {
     "explore": "Explore o Map Builder",
     "notes": "Versão disponível",
     "documentation": "Documentação",
-    "downloadHint": "0.4.0 Alpha · Launcher gráfico para Windows, Linux e macOS",
+    "downloadHint": "0.4.2 Alpha · Launcher gráfico para Windows, Linux e macOS",
     "systemHint": "Seu jogo, suas ferramentas · Sistemas independentes, módulos e fichas PDF",
     "panelLabel": "Tudo começa na sua mesa",
     "panelAria": "Sua campanha com o Gravewright",
@@ -429,8 +428,8 @@ export const locales = {
       ]
     ],
     "experienceLabel": "Gravewright em ação · Capturas reais do aplicativo",
-    "experienceTitle": "Da semente a um mapa para jogar.",
-    "experienceCopy": "Veja uma nova gravação do Map Builder real da 0.4.0: escolha uma entrada exterior, visualize uma masmorra com luzes, inspecione um Objeto Inteligente, ajuste a cobertura de água da floresta e desfaça alterações. Interface em inglês, legendas em inglês e português e dados fictícios.",
+    "experienceTitle": "Veja sua próxima sessão ganhar forma.",
+    "experienceCopy": "Veja a mesa real da 0.4.2 alternar entre Gravewright e Classic, rolar para a campanha ou cena e ajustar luz e som diretamente no mapa. Interface em inglês com legendas em inglês e português, dados fictícios e música épica licenciada.",
     "galleryTitle": "Outro mundo para explorar",
     "galleryCopy": "Amplie a cena de batalha preservada de The Dragon’s Legacy.",
     "roles": [
@@ -464,20 +463,24 @@ export const locales = {
       ]
     ],
     "releaseLabel": "A nova Alpha",
-    "releaseTitle": "Comece com facilidade. Construa seu mundo.",
-    "releaseCopy": "O Gravewright 0.4.0 traz launcher gráfico, doze tipos de mapas procedurais e assistente MCP opcional para editar mapas. Instalação, campanhas e ferramentas continuam juntas na própria pasta.",
+    "releaseTitle": "Sua mesa. Seu jeito de jogar.",
+    "releaseCopy": "O Gravewright 0.4.2 traz Classic Mode junto das janelas flutuantes, ferramentas diretas no mapa e visibilidade mais precisa. Escolha seu layout sem perder as ferramentas da campanha.",
     "releaseFeatures": [
       [
-        "Um launcher para sua mesa",
-        "Prepare, inicie e pare o VTT, verifique ou repare a instalação e abra as atualizações numa única janela."
+        "Dois layouts, uma mesa",
+        "Escolha a lateral fixa do Classic ou as janelas flutuantes do Gravewright. Veja a prévia do modo, estilo de condições e qualidade ao entrar na mesa."
       ],
       [
-        "Mapas com suas escolhas",
-        "Escolha entre doze tipos de mapa. Mantenha só os recursos desejados, adicione uma entrada exterior e defina a porcentagem de água, margens e travessias."
+        "Desenhe e ajuste no mapa",
+        "Escreva diretamente na cena. Arraste o raio de uma luz ou som de cena, com prévia ao vivo e Escape para cancelar."
       ],
       [
-        "Assistência dentro do editor",
-        "Um cliente MCP configurado pode editar assets, luzes, efeitos e Objetos Inteligentes pelo catálogo ou pelos nodes. A geração opcional pelo ComfyUI importa novos assets para sua biblioteca."
+        "Visão, portas e som",
+        "Portas respeitam visão e alcance dos jogadores. Escolha se uma luz ou shader emissor revela visão; faça o som aumentar ao aproximar o token."
+      ],
+      [
+        "Role para o público certo",
+        "Use /roll para a campanha ou /rs para a cena atual. Cartões compactos exibem a fórmula e o dado correspondente, com detalhes a um clique."
       ]
     ],
     "installLabel": "Comece sua campanha",
@@ -502,10 +505,6 @@ export const locales = {
     "localCopy": "O launcher inicia a mesa no seu computador. Para jogadores pela rede ou internet, siga o guia de hospedagem para configurar o acesso.",
     "deployment": "Prepare uma mesa compartilhada",
     "runnerGuide": "Guias do launcher e das plataformas",
-    "sourceLabel": "Outras formas de hospedar",
-    "sourceTitle": "Execute do seu jeito.",
-    "sourceCopy": "Prefere um servidor ou uma cópia do código? Use Python 3.14 ou superior e uv. Os comandos abaixo usam um shell POSIX e preservam sua configuração existente.",
-    "sourceHeader": "Terminal · instalação pelo código",
     "copy": "Copiar",
     "copied": "Copiado",
     "selected": "Selecionado",
@@ -560,7 +559,7 @@ export const locales = {
         "Translator",
         "0.1.4",
         "Escolha inglês, português brasileiro ou espanhol para a interface. A versão 0.1.4 inclui os novos controles de cenas, tokens, Builder e shaders. A API oficial de tradução também atende sistemas e módulos compatíveis.",
-        "https://github.com/Gravewright/marketplace/releases/tag/gravewright.translator-v0.1.4"
+        "https://github.com/Gravewright/marketplace/releases/tag/gravewright.translator-v0.1.5"
       ],
       [
         "Gravewright 3D Dice",
@@ -597,15 +596,15 @@ export const locales = {
       ],
       [
         "Posso usar a interface em português ou espanhol?",
-        "Instale o Translator 0.1.4 pelo Marketplace. No VTT 0.4.0, o mestre o ativa em Configurações → Extensões de cada mesa; fora delas, os idiomas instalados ficam disponíveis imediatamente. Cada usuário pode escolher inglês, português brasileiro ou espanhol; categorias, tags e busca por tags do Marketplace seguem essa escolha. Documentos e textos escritos pelo grupo mantêm o idioma original."
+        "Instale o Translator pelo Marketplace. Os idiomas ficam disponíveis fora das mesas imediatamente; o GM ativa o Translator por mesa em Configurações → Extensões. Cada usuário escolhe seu idioma, incluindo as categorias, tags e busca do Marketplace. Textos escritos pelo grupo não são traduzidos."
       ],
       [
         "Onde ficam minhas campanhas?",
-        "As campanhas ficam no seu host. A instalação portátil padrão guarda o banco de dados e a mídia enviada na pasta do aplicativo; você pode configurar outros locais. Encerre o Runner e faça backup do banco, da mídia, das configurações e das extensões instaladas antes de atualizar."
+        "As campanhas ficam no seu host. A instalação portátil padrão guarda o banco de dados e a mídia enviada na pasta do aplicativo; você pode configurar outros locais. Encerre o VTT pelo launcher gráfico e faça backup do banco, da mídia, das configurações e das extensões instaladas antes de atualizar."
       ],
       [
-        "A 0.4.0 já está disponível para baixar?",
-        "Sim. O Gravewright 0.4.0 Alpha já está disponível. Os ZIPs por plataforma incluem launcher gráfico e a aplicação completa. Sistemas e módulos são instalados separadamente. Faça backup da instalação e leia as notas antes de atualizar, especialmente se sua instalação informa a antiga numeração incorreta 3.0.1. Esta versão migra configurações da instalação e acrescenta registros do assistente. Siga o guia de atualização e recarregue as abas conectadas."
+        "A 0.4.2 já está disponível para baixar?",
+        "Sim. O Gravewright 0.4.2 Alpha está disponível em ZIPs completos por plataforma, com launcher gráfico. Faça backup conjunto de .env, data e extensões locais, preserve as migrações existentes e siga o guia de atualização. A migração 0016_mapasset_builder_metadata preserva tipos, coleções, famílias e créditos das imagens importadas. Recarregue as abas conectadas após atualizar."
       ],
       [
         "O que posso criar com o Map Builder?",
@@ -646,13 +645,13 @@ export const locales = {
     "transcript": "Ler a transcrição",
     "musicCredit": "Música",
     "systemDetails": "Veja este sistema opcional em uso",
-    "builderLabel": "Map Builder · Novidades da 0.4.0",
+    "builderLabel": "Map Builder · Novidades da 0.4.1",
     "builderTitle": "Faça seu mundo reagir.",
     "builderCopy": "Pinte um mapa, importe uma imagem pronta ou traga a geometria de um Universal VTT. Alinhe e agrupe objetos, salve modelos reutilizáveis e dê às suas imagens comportamentos de Objetos Inteligentes, áreas de ativação e controle de shaders. Ensaie como jogador antes de gerar ou atualizar a cena vinculada; o projeto é salvo automaticamente durante a preparação.",
     "builderSteps": [
       [
         "Construa ou gere seu mapa",
-        "Pinte pisos ou escolha entre doze tipos de mapas procedurais. Selecione objetos opcionais, entrada exterior e cobertura de água, visualize o resultado e aplique numa alteração que pode ser desfeita."
+        "Desenhe uma sala com chão e paredes, pinte terrenos ou escolha entre doze tipos de mapas procedurais. Defina materiais, dimensões e recursos opcionais, visualize e aplique o resultado numa alteração que pode ser desfeita."
       ],
       [
         "Escolha um modelo ou conecte os nós",

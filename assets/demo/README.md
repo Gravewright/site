@@ -316,3 +316,14 @@ cópias, dimensões, versão do encoder e parâmetros. Reproduza com
 `node scripts/build-responsive-media.mjs` e `cwebp` local; o build normal usa os
 arquivos versionados e não exige ferramenta de imagem. `content/media.json`
 seleciona as cópias por idioma. A arte social original do dragão não foi alterada.
+
+## 0.4.2 tabletop walkthrough
+
+The current video records native Gravewright/Classic interfaces, campaign/scene
+rolls, light vision and directly adjustable light/sound radii, including proximity
+volume. It uses the authorized Moonfall artwork and disposable synthetic records.
+Source revision, actions, hashes and duration are recorded in
+[scripts/media-042-video-provenance.json](scripts/media-042-video-provenance.json).
+“Crusade” by Kevin MacLeod accompanies the footage under CC BY 4.0;
+[attribution and modifications](../videos/gravewright-042-music-license.md).
+English and Portuguese captions/transcripts describe actions and music.

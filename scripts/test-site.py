@@ -11,6 +11,7 @@ from pathlib import Path
 from playwright.async_api import async_playwright, expect
 
 ROOT = Path(__file__).resolve().parents[1]
+VERSION = json.loads((ROOT / 'package.json').read_text())['version']
 WIDTHS = [1920, 1440, 1280, 1024, 768, 390, 360]
 
 
@@ -18,7 +19,7 @@ async def run(args):
     output = ROOT / 'test-results' / 'redesign'
     output.mkdir(parents=True, exist_ok=True)
     # Chromium singleton sockets have a short path limit; keep temp files one level up.
-    os.environ['TMPDIR'] = str(output.parent)
+    os.environ.setdefault('TMPDIR', str(output.parent))
     results, errors, external = [], [], []
     async with async_playwright() as p:
         browser = await p.chromium.launch(executable_path=args.browser, headless=True,
@@ -178,7 +179,11 @@ async def run(args):
             await page.locator('[data-language]').click()
             assert page.url.endswith('#map-builder'), page.url
             await visit(home)
-            assert await page.locator('#downloads .download-link').count() == 5
+            links = await page.locator('#downloads .download-link').evaluate_all('(links) => links.map(link => link.href)')
+            assert len(links) == 4, links
+            for platform in ['windows-x64', 'linux-x86_64', 'macos-arm64', 'macos-x86_64']:
+                assert any(link.endswith(f'Gravewright-{VERSION}-{platform}.zip') for link in links), links
+            assert not await page.locator('#downloads [data-copy]').count(), 'Graphical installation must not offer terminal commands'
             assert await page.locator('#downloads [data-alpha-notice]').count() == 1
             await page.locator('.faq-list summary').first.click()
             await expect(page.locator('.faq-list details').first).to_have_attribute('open', '')

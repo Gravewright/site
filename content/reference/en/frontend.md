@@ -941,15 +941,28 @@ npm test --prefix gravewright/maps/frontend
 
 The build uses the locked PixiJS and esbuild dependencies in [`maps/frontend/package-lock.json`](../../gravewright/maps/frontend/package-lock.json), targets ES2022, and keeps `/static/*` imports external. A shared render-profile module stays external so all features use the same runtime profile. The build also collects package license/notice files and writes `vendor/packages.json`; retain those outputs when redistributing built assets. It explicitly rejects including Vue packages.
 
-### Windows runner preparation
+### Native launcher preparation
 
-The [Gravewright Runner](windows-runner.md) reuses verified Node.js/npm inside data/runner, or downloads its managed copy into that installation when necessary. Its CMD batch file calls [`scripts/prepare_frontend.py`](../../scripts/prepare_frontend.py) in `--plan` mode to check package versions, fingerprints and a real esbuild operation. A matching healthy dependency installation can be reused even on first launch. The batch file itself executes `npm ci --include=dev --include=optional` when dependencies need installation, and the existing `npm run build` for the first preparation or an invalidated build. It then calls the helper in `--record` mode to verify and save the completed output state. esbuild is required during preparation even though Python development dependencies are omitted from normal runner installation.
+The [launcher](launcher.md) calls its private Python bootstrap in
+[`scripts/launcher/bootstrap.py`](../../scripts/launcher/bootstrap.py). It reuses
+verified tools in `data/runner/` and calls
+[`scripts/prepare_frontend.py`](../../scripts/prepare_frontend.py) to validate
+Node/npm, dependencies, inputs and outputs. When needed, the helper installs
+npm dependencies and runs the existing build. No batch or shell entrypoint
+mediates this flow.
 
-The plan returns exit code `0` for current assets, `10` for npm installation plus build, or `11` for build only. The batch launcher handles these decisions explicitly. Both helper modes accept `--node`, `--npm-cli` and `--state-dir`; the helper's default mode remains available to perform complete preparation in developer scripts and regression tests.
+The helper's `--plan` and `--record` modes remain internal interfaces for tests
+and development tooling. The graphical application uses complete preparation;
+users see progress and errors in the window.
 
-The npm project remains `gravewright/maps/frontend`; its ignored `node_modules/` is installed there and generated static assets are written to the destinations above. These outputs are committed application assets, so a source change followed by runner preparation can produce a version-control diff. Review and include the appropriate generated outputs and notices when contributing frontend changes.
-
-Preparation state stays inside the extracted project under `data/runner/frontend/<source-location-hash>/state.json`. Managed tools and npm/uv caches are also local to this installation. Dependency checks include the package files and selected Node/npm versions. Build checks include editable sources, the build script and hashes of generated outputs. The batch file requests an output manifest, including vendor notices, from `build.cjs` through its optional `GRAVEWRIGHT_BUILD_MANIFEST` process variable. A later launch skips a valid unchanged build; changed inputs or missing/modified outputs cause preparation again. A failed build stops launcher startup instead of serving an unverified frontend. `collectstatic` then copies the prepared public assets to the project-local data/staticfiles directory.
+The npm project remains `gravewright/maps/frontend`, with ignored `node_modules/`.
+Static outputs and notices use the destinations described above; review and
+include generated files when contributing frontend changes. State stays in
+`data/runner/frontend/<source-location-hash>/state.json`. The
+`GRAVEWRIGHT_BUILD_MANIFEST` output manifest records assets and license notices.
+Valid unchanged inputs and outputs are reused; failures stop preparation rather
+than starting with unverified assets. `collectstatic` copies assets into the
+installation's `data/staticfiles/`.
 
 The module domain-method registry has its own generation command:
 
@@ -962,6 +975,12 @@ This generates only `modules/static/gravewright_modules/frontend-contract.js` fr
 ## Board layers and resource lifetimes
 
 `pixi-application.js` initializes the real board or builder-preview WebGL context directly. Shared empty/white textures use initialized, premultiplied pixels. After context restoration, the board rebuilds pooled text textures and schedules a repaint without waiting for user input. The build retains explicit compatibility adjustments for Pixi context detection and restored texture bindings; it fails if upstream source no longer matches those adjustments.
+
+The build also preserves explicit zero draw counts in Pixi's WebGL geometry
+system. Empty batches must not expand to the entire index/vertex buffer at a
+nonzero offset; that produces `GL_INVALID_OPERATION` during animated lighting.
+`node --test tests/effects/pixi-geometry.test.mjs` checks the shipped bundle's
+indexed, non-indexed and instanced draws, including omitted and positive counts.
 
 The standalone `tests/web/firefox_webgl_browser.py` scenario serves built assets and synthetic graphics without campaign data. It checks warning-free startup, transparency and opaque pixels, then deliberately loses/restores the GPU context and compares the complete rendered image. It requires Playwright Firefox.
 
@@ -1064,6 +1083,18 @@ restore only the author's own changed drawings. Drawings from peers that arrive
 during a gesture are shown when the gesture ends. The GM-only `drawings` `replace`
 command remains for whole-document callers and preserves authors and revisions.
 Drawings saved before 0.3.8 have no recorded author and only GMs can edit them.
+
+Map door controls identify open doors with a green open-door icon, closed doors
+with a gold door icon, and locked doors with a coral padlock. No caption appears
+below the icons; translated tooltips and accessible names identify the state.
+Click/Enter operates unlocked doors. A locked door stays locked even for the GM:
+right-click first to unlock it, then click/Enter to open it. The server also
+rejects a GM's ordinary door gesture if the door has since been locked.
+Explicit state edits and authored player interaction graphs retain their contracts.
+Locating an element from Automation smoothly centers it and brings zoom to at
+least 150%. A closer user-selected zoom is preserved; ordinary focus pings retain
+the current zoom. The GM can zoom out to 10% to see a wider map area; other roles
+retain the 35% minimum. All roles retain the 320% maximum.
 
 Dock actions that change shared scene data use the existing server projections:
 drawings, tokens, images, walls and doors, lighting, effects, cards and audio.
@@ -1263,9 +1294,23 @@ The bottom dock separates current-layer tools from labeled Chat, Actors and Comb
 
 The chat titlebar groups chat-specific actions separately from the shared Reset layout, Minimize/Restore and Close controls. Its own minimize button participates in the shared window contract, preventing a duplicate control. The chat header stays below the menubar on narrow screens; detached chat retains Clear history for the GM and Close.
 
-The table's Extensions panel lists ordinary installed modules, but only the
-active version of the campaign's selected system. Other installed systems remain
-available in the global Systems and Marketplace catalogs.
+The table menu is ordered as Table, System, Extensions, Preferences, Interface,
+Interaction, Dice tray and Shortcuts. The Dice tray settings tab is GM-only.
+System is read-only: it shows the selected system's name, identifier, version and
+availability, without switching, deactivating or customization controls. The old
+table system-switch endpoint rejects changes, and the table module endpoint
+preserves the selected system release. Campaign editing outside this menu retains
+its existing behavior. Other installed systems remain in the global catalogs.
+
+Extensions lists ordinary installed modules, including Translator, with activation
+controls for the GM. Marketplace setup also belongs there. Preferences contains
+visual quality, token condition display and module-provided settings. Interface
+contains language and dock setup; Interaction contains pings, pointers and camera
+focus preferences; Dice tray contains the shared dice palette. Each has its own
+tab with directly accessible controls. Tab navigation supports arrow
+keys, Home and End, and the selected tab exposes its state to assistive technology.
+`tests/e2e/house_menu.py` covers the menu with GM, player and streamer sessions,
+long system names, en/pt-BR/es and desktop/mobile viewports using disposable data.
 
 Inside includes a Theme section for owners and players, with Classic, Ocean,
 Forest and Amethyst palettes. Shared interface colors apply immediately, including
@@ -1277,3 +1322,309 @@ Creating a subfolder in Scenes, Actors, Journals or Items expands its parent aft
 the server confirms creation. The expanded state uses the directory's existing
 browser preference so the new folder remains visible after a reload. Failed
 creation does not change the parent's expanded state.
+
+### Table entry settings
+
+GMs and players see **Entry settings** when entering the table: interface mode,
+condition style and rendering quality, using the existing preference controls.
+**Do not show again when entering this table** is stored on the server for that
+participant's campaign membership, independently of the GM onboarding dismissal. It defaults to off; merely viewing or cancelling
+the modal does not suppress future visits. **Apply** saves the selected settings
+and the checkbox. Interface/conditions/quality retain their existing device
+storage scopes. The participant can reopen the modal from **Interface → Entry
+settings** (players can also use **Getting started**), and uncheck the option to show it on entry
+again. Streamers and detached chat windows do not receive the prompt.
+
+Selecting an interface mode previews the actual table immediately without reloading
+or saving the preview. **Apply** confirms it; Cancel, Escape or closing the modal
+restores the previous mode.
+
+The modal uses the shared form/window frame and Translator. Failed reads or
+writes show an error; failed saves keep the modal open. Page exit or access
+revocation cancels pending work. `tests/e2e/entry_preferences.py` covers repeat
+visits, opting out across browser contexts, reopening, keyboard dismissal,
+storage/network failure and en/pt-BR/es at desktop, 390px and 320px.
+
+### Dice tray preferences and composition
+
+In the table's **Dice tray** settings tab, a GM selects which dice shortcuts
+appear for every participant. All 18 types remain selected until the GM saves a
+choice; at least one must remain selected. This is campaign configuration stored
+on the server, with GM authorization, revision conflicts and request receipts.
+Connected clients refresh after commit and on reconnect. The palette does not
+restrict the dice grammar: **Other faces** and typed expressions remain available.
+Campaign exports that include settings carry this palette; restoring an older
+archive without it preserves the current selection. Merging content keeps the
+target campaign's palette.
+
+The tray preserves its draft when closed and reopened. **Keep open** is a personal
+browser preference scoped to profile and campaign. Quantity controls adjust each
+dice group directly, while selection/discard/explosion options expand for the
+selected group. Preset selection and edits update the final expression immediately;
+switching tabs alone preserves a manually edited expression. Invalid preset fields
+block submission until corrected or the final expression is edited explicitly.
+
+The window keeps its user-selected dimensions across tabs and uses two columns
+when its own width permits. A fixed action footer retains the explicit public and
+GM destinations. **More options** contains the roll name and independent repetitions,
+with a collapsed summary of active values. Favorites and recent expressions are
+available in either tab and retain their existing browser storage keys. New labels
+use Translator's host adapter and reviewed catalogs.
+
+`tests/e2e/dice_tray_ui.py` exercises the UI with disposable GM/player/streamer
+sessions, shared palette updates, denied writes, revision conflicts, preset/manual
+composition, favorites, public/private rolls, detached windows and English,
+Portuguese and Spanish at 1440, 390 and 320px. Use a short, fresh installation-local
+output path on Linux, for example `--output data/du-check`, together with
+`--browser-executable` pointing to an existing Chromium. Focused service and archive
+coverage lives in `gravewright.dice.tests.test_preferences`.
+
+### Shared window headers and dimensions
+
+Floating windows and application modals use the same header controls, ordered as
+**Reset window layout → Detach window → Minimize → Close**. Existing native close
+handlers and pending-save guards remain in effect. Shared chrome does not impose
+content-sized heights or disable vertical resizing. Each component keeps its
+normal dimensions, with scrollable content constrained by the viewport. The dice
+tray's form fills its chosen height and keeps its action footer at the bottom.
+
+This includes Measurement and Mini Paint: tool palettes do not bypass the common
+frame. Headers share their height, typography, control sizing, background and
+border treatment. Native widgets reconcile their content around frame-owned
+controls, preserving live handlers and minimized state. Detached widgets retain
+their portal identity so updates reach the same window in its current document.
+Escape cancels text edits or active tool gestures before closing the tool.
+`tests/e2e/tool_window_frames.py` exercises actual tools in both layouts,
+including redraws, reset, minimize, detach/return, close and translated narrow
+viewports; `tests/e2e/drawing_text.py` covers text editing and cancellation.
+
+Wall, light, particle and shader selectors and editors also use this frame,
+including editors embedded in Map Builder and the table asset library. Selector
+headers precede their previews and scrollable choices. Window movement belongs
+to the shared controller; preview updates must not overwrite window placement.
+Embedded editors contribute their header to the enclosing modal instead of
+creating a second frame. `tests/e2e/source_window_frames.py` checks these surfaces,
+their controls and their lifecycle in both interface modes.
+
+Chat, Actors, Combat and the other table directories retain their normal panel
+height and resizing on both axes. Collapsed panel dimensions saved by the earlier
+automatic-height implementation recover their native height once, retaining width
+and keeping the position within the screen. Subsequent manual sizes, including
+smaller ones, remain valid across closing, minimizing and reopening.
+
+Detached reactive windows dispose their bindings before returning to the host.
+Modal focus and background interaction follow the current document and minimized
+state. `tests/e2e/window_frames.py` checks dimensions, control order, native
+panels, form guards, popup return and reactive preferences with isolated data.
+Use a fresh short output path such as `--output data/f1` on Linux.
+
+### Table interface modes
+
+**Logo → Interface → Interface mode** selects **Gravewright Mode** (the default)
+without changing existing preferences, or **Classic Mode**. The choice and Classic
+sidebar width are personal browser preferences scoped to profile and campaign.
+Changing the layout keeps the board and native component instances alive.
+
+Classic retains the top menubar and the original layer-specific tool buttons on
+the left, centered vertically over the map without a background strip. Tool
+buttons also stay transparent, without shadows or underline markers. The active
+tool uses the layer color; keyboard focus brightens and enlarges the icon. The arrow
+below the tools collapses or expands them; that choice is saved with the personal
+layout preferences. Its right sidebar hosts the real Chat, Actors, Scenes,
+Journals, Items, Combat and Compendiums directories. Mind maps, Clues and Progress
+clocks retain their original modals, whether opened from a pinned button or Panels.
+Availability still follows native system capabilities, permissions and data. The single-row
+bar respects the user's dock placement and ordering. Pinned entries that do not
+fit move into Panels and return to the bar when space is available. The GM's
+default order is Chat, Scenes, Actors, Journals and Combat. In Classic, players
+start with Chat, Actors, Combat, Journals, Items and Search; Gravewright retains
+Chat, Actors and Combat. Items and Search follow their native availability.
+Saved customizations take precedence over these defaults.
+Tabs and controls share the full bar width in equal slots. Panels follows the
+last visible tab and contains overflow and entries assigned to the menu. A
+right-pointing chevron at the far right collapses the sidebar, matching the
+left tool rail's collapse control.
+Window reset, detach and close actions are not included. The GM's original clear-chat
+button sits beside Send in Classic and returns to the header in Gravewright.
+Hidden entries remain hidden. Search, assistant and settings retain their native
+actions wherever the user places them.
+Hiding a dock entry retains its keyboard shortcut. The logo opens the same settings modal
+in either mode, with System read-only.
+
+Only directory placement changes. Mini Paint, measurement, visibility, cards,
+audio, images, dice, sheets, scene configuration and mind-map editors retain their
+existing implementations and windows. Nested editors preserve modal focus and
+save guards. Pinned clocks and clues remain on the map. The sidebar has no window
+heading; minimize and restore retain its current panel and draft. Resize uses the
+divider or its keyboard arrows. Classic dimensions do not overwrite floating-window
+layout preferences, and returning to Gravewright restores floating presentation.
+
+`tests/e2e/classic_mode.py` exercises these paths using an isolated synthetic
+campaign and system, including persisted drawing commands, private player content,
+mode changes, draft preservation and localized mobile layouts. Run it with a fresh
+installation-local `--output` and `--browser-executable` as described in testing.
+The standalone `exemplo/` study is not imported by the application.
+
+### Shared table menubar
+
+Both interface modes use the same 36px menubar (`menubar.html`, `menubar.css`
+and `menubar.js`). Layer controls use normal-case labels and a subtle active
+indicator in the existing color of each layer; Edit Scene is a separate action. A single-row overflow menu retains
+the original controls and their configured shortcuts, always keeping the active
+layer visible. The campaign name truncates on desktop and yields on narrow
+screens. Library, personal audio, settings, participants and Leave remain
+available; overflow actions invoke their original permission-aware handlers.
+
+The audio popover hosts the existing native individual-audio widget, including
+its mute, volume and channel mixer persistence. The logo and Settings open the
+same House modal. Classic geometry derives its top offset from
+`--game-menubar-height`. `tests/e2e/menubar.py` exercises both layouts, GM/player
+permissions, real actions, long campaign names and responsive translated labels
+in a disposable campaign.
+
+Measurement and Mini Paint palettes can be dragged by their shared headers in
+both interface modes. Their positions use the shared per-profile, per-campaign
+window preferences and survive closing or reloading. Tool controls keep their
+native behavior; palette headings remain below the top menubar.
+
+Tool palettes keep the shared typography, icon sizing, spacing and window
+controls. Measurement uses direct manipulation: drag on the map to create,
+move the origin to reposition, drag the endpoint to resize, and use the side
+handle to change cone spread or width. The mouse wheel over a handle rotates
+by 5° (Shift: 15°); the wheel elsewhere still zooms. Arrow keys adjust a focused
+resize handle by one screen pixel (Shift: ten); Escape cancels a drag.
+Shift constrains creation/resizing, Alt bypasses grid snapping, and Ctrl adds
+waypoints while drawing a line. **Exact dimensions** is collapsed by default
+and retains numeric editing. Displayed angles are rounded to one decimal;
+changing color alone preserves the original geometry. Mini Paint keeps tool,
+color and stroke width visible, with opacity and shape fill under **Appearance**.
+These settings follow the current tool/selection; text is edited on the map.
+`tests/e2e/tool_gestures.py` covers gestures, cancellation, persistence, optional
+settings and compact layouts in English, Portuguese and Spanish.
+
+Table surfaces and controls share the Gravewright tabs’ 4px corner radius in
+both layouts, including floating tool palettes, menus and detached windows.
+The shared table stylesheet maps rectangular radius tokens to `--radius-sm`;
+circular indicators and handles retain their circle geometry.
+
+
+Measurement has one palette removal action, **Clear**, shown only when there
+are editable measurements. Delete/Backspace removes the selected measurement
+on the map. The palette has no New button, instruction banner or counter.
+Measurement and Mini Paint declare `data-window-sizing="content"`: their height
+follows the content, including when optional settings close. Saved positions and
+widths are restored, while legacy fixed heights are ignored. Only horizontal
+manual resizing is offered; other application windows retain their own sizing.
+
+### Mini Paint and text on the map
+
+Mini Paint keeps its movable palette in both interface modes and shows settings
+for the active tool or selection. Brush, line, arrow, rectangle, ellipse,
+selection and stroke eraser retain their drawing actions. Stroke and fill
+controls update selected drawings directly. **Delete selection** appears only
+when there is a selection; Delete removes those drawings. The stroke eraser
+removes individual editable strokes under the pointer.
+
+Choose Text and click the map to type directly at that position. Double-click
+existing editable text to reopen it. Enter inserts a new line; Ctrl+Enter,
+**Apply text** or clicking outside confirms the edit, and Escape cancels it.
+The contextual controls provide font family, size, color, bold, italic,
+alignment, wrapping width, rotation, outline and background with opacity.
+Handles move the text, resize its wrapping width and rotate it. Font choices
+use the system's available sans-serif, serif and monospace families, without
+network requests; their exact appearance can differ between devices.
+
+**Clear drawings** opens the application's confirmation modal with the number
+of editable drawings in the current layer. Confirming removes the snapshot
+listed when the modal opened, preserving drawings added meanwhile. Players
+clear only their own drawings; the GM can clear all drawings in the selected
+layer. Cancel leaves them intact, and Undo or Ctrl+Z restores a confirmed clear.
+Clearing affects drawings and text, never maps, tokens, walls or other scene
+objects. Server permissions and revisions still validate every change.
+
+### Tabletop icon selection
+
+The shared dock, Classic tabs and corresponding panels use the bundled
+Game-icons.net artwork: Poker Hand for cards, Dice Twenty Faces Twenty for dice
+actions, Treasure Map for scenes, Spell Book for journals, Crossed Swords for
+combat and Locked Chest for inventory. Generic editing and window controls keep
+their existing symbols; individual dice shortcuts retain their face-specific
+shapes. The semantic `Rpg*` template glyphs render the original SVG geometry
+with `currentColor`, preserving scoped styles and native widget cloning.
+JavaScript RPG icons use the same selections through the existing mask helper.
+Tabletop navigation uses shared 22px icon boxes and 24px dock/tool boxes.
+`table-icons.css` compensates for the measured empty space in each glyph;
+cards and journals receive additional optical compensation. Icon colors retain
+the layer/selection state, and keyboard emphasis composes with this scaling.
+The SVG controls elsewhere have a minimum size of 20px. Assets stay local,
+with their existing author credits and licenses.
+
+### Dice and door feedback sounds
+
+Both interface modes use the same bundled, sub-two-second effects in
+`table/static/gravewright_table/sounds/`. Each table visit starts with audio enabled,
+including after a reload or a previously muted visit. Positive master volume and
+channel levels are preserved; a zero master volume starts at 100%. The existing
+speaker control can mute the current visit, and the Effects mixer controls these
+sounds. Browser autoplay restrictions still apply until interaction. Playback
+does not contact an external audio service.
+
+Live roll messages play once per message, including private rolls only for their
+server-authorized recipients. History, duplicate broadcasts/acknowledgements and
+stale retry acknowledgements are silent. Door opening/closing follows confirmed
+state transitions of already visible doors in the current scene. Scene loads,
+newly revealed doors and the first projection after reconnect stay silent. Lock
+and unlock alone have no opening/closing sound; a blocked locked-door gesture
+plays only on the device attempting it. Existing permissions and authored door
+interactions remain authoritative.
+
+`sound-effects.js` bounds simultaneous effects, drops blocked autoplay without
+replaying it later, and releases media/timers on completion, mute, page exit or
+access revocation. The sound notices preserve upstream attribution and licenses.
+
+### Player door reach and locked feedback
+
+A direct player door gesture requires at least one visible token they control in
+that scene, within one grid cell of the door segment. Reach uses the nearest
+point of the token footprint, including snapshot size, grid scale and offsets;
+it also works with the grid hidden. Tokens outside the door's vertical bounds
+cannot supply reach. The server reads saved positions and actor ownership inside
+the command transaction. Selection and client-supplied coordinates grant no
+permission. GMs retain unrestricted distance; streamers remain read-only.
+
+The same gate applies before a player's authored door interaction, regardless of
+its requested state. Authored automation that operates a target door indirectly
+keeps its own behavior. Duplicate committed requests retain normal receipt rules.
+Out-of-reach attempts show a short translated status beside the board.
+
+A locked-door attempt gives local sound and a small 2px glyph shake using the
+shared 160ms motion token. The hit target and map placement do not move, repeated
+clicks do not stack animations, and reduced motion uses opacity only. Closing the
+scene cancels feedback animations and timers.
+
+### Chat roll cards
+
+`/roll 2d6+1` (or `/r 2d6+1`) publishes a campaign-wide roll, visible regardless
+of the map each participant is viewing. `/rs 2d6+1` publishes to the sender's
+current map and requires a selected, authorized map. Scene rolls follow that
+map's chat history; campaign rolls remain when navigating between maps. Both
+live delivery and history apply these scopes on the server. `/gmroll`, dice tray
+and existing API submissions keep their previous audience and scene behavior.
+Slash suggestions describe the two scopes through Translator.
+
+`tests/e2e/chat_roll_scope.py` exercises commands in two clients on different maps,
+navigation, reload, both interface modes and English/Portuguese/Spanish command
+descriptions with isolated data. `gravewright.dice.tests.test_scope` covers raw
+socket filtering, default destinations, scope validation and request retries.
+
+Dice messages use a single chat surface with a muted author, optional authored
+label, expression and prominent total. The shared result template keeps individual
+dice behind a keyboard-accessible disclosure; discarded and rerolled dice retain
+their markings. Batch results wrap into columns as space permits. Both interface
+modes share the presentation, including private-roll badges and translated details.
+
+Roll glyphs follow the confirmed dice plan: standard polyhedral dice use their
+matching bundled icon, repeated terms of the same size share that icon, and mixed
+or custom pools use a neutral dice group. A title that is itself a valid dice
+formula displays the actual expression; authored names remain intact. This also
+applies when rendering history, without editing saved messages or rerolling dice.

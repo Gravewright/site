@@ -82,14 +82,10 @@ banco, mídias ou extensões instaladas. Downloads do runtime têm SHA-256 fixad
 Licenças permanecem nas distribuições e em `play/runtime/`.
 `play/host-provenance.json` registra hashes do código e dos arquivos compactados.
 
-O renderer Pixi do host fixado interpreta uma contagem explícita de zero como
-contagem ausente, podendo desenhar além do buffer de índices durante a iluminação
-animada. `scripts/browser-patches/pixi-zero-count.patch` corrige o fonte do build
-nativo para preservar zero em desenhos indexados, não indexados e instanciados.
-O builder aplica esse patch com checksum em uma cópia temporária e executa o
-build original com as dependências Pixi/esbuild travadas do host. Os hashes
-originais e corrigidos ficam em `host-provenance.json`. A correção não modifica
-dados nem a campanha inicial; recarregar atualiza o renderer e mantém os saves.
+O host 0.4.2 já inclui a correção de contagem zero do Pixi no build nativo.
+A distribuição do navegador usa esses assets versionados diretamente, sem
+patch adicional. O patch histórico preservado documenta o build anterior da
+0.4.0 e não é mais aplicado. Os hashes ficam em `host-provenance.json`.
 O build também calcula uma versão a partir do launcher, worker, adaptadores
 Python e arquivos compactados. O launcher passa essa versão aos downloads do
 worker para que visitantes existentes recebam o pacote atualizado em vez de

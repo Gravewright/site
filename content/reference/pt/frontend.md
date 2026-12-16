@@ -1009,15 +1009,28 @@ npm test --prefix gravewright/maps/frontend
 
 O build usa PixiJS/esbuild fixados em [`maps/frontend/package-lock.json`](../../gravewright/maps/frontend/package-lock.json), gera ES2022 e mantém imports `/static/*` externos. O módulo compartilhado de perfil de renderização permanece externo para todos os recursos usarem a mesma instância. O build também copia licenças/avisos das dependências e escreve `vendor/packages.json`; preserve esses arquivos na redistribuição. Ele rejeita a inclusão de pacotes Vue.
 
-### Preparação pelo executor Windows
+### Preparação pelo launcher nativo
 
-O [Gravewright Runner](windows-runner.md) reutiliza Node.js/npm verificados dentro de `data/runner/` ou baixa sua cópia gerenciada nessa instalação quando necessário. Seu arquivo em lote CMD chama [`scripts/prepare_frontend.py`](../../scripts/prepare_frontend.py) no modo `--plan` para conferir versões dos pacotes, impressões dos arquivos e uma operação real do esbuild. Uma instalação correspondente e funcional das dependências pode ser reaproveitada já na primeira execução. O próprio arquivo em lote executa `npm ci --include=dev --include=optional` quando é necessário instalar dependências e o `npm run build` existente na primeira preparação ou em um build invalidado. Depois chama o helper no modo `--record` para verificar e salvar o estado das saídas concluídas. O esbuild é necessário durante a preparação, embora as dependências Python de desenvolvimento sejam omitidas da instalação normal do executor.
+O [launcher](launcher.md) chama seu bootstrap Python privado em
+[`scripts/launcher/bootstrap.py`](../../scripts/launcher/bootstrap.py). Ele
+reutiliza ferramentas verificadas em `data/runner/` e chama
+[`scripts/prepare_frontend.py`](../../scripts/prepare_frontend.py) para validar
+Node/npm, dependências, fontes e saídas. Quando necessário, o helper instala as
+dependências npm e executa o build existente. Nenhum arquivo em lote ou shell
+intermedeia esse fluxo.
 
-O plano retorna código de saída `0` para recursos atuais, `10` para instalação npm e build, ou `11` para somente build. O launcher em lote trata essas decisões explicitamente. Ambos os modos do helper aceitam `--node`, `--npm-cli` e `--state-dir`; o modo padrão do helper continua disponível para realizar a preparação completa em scripts de desenvolvimento e testes de regressão.
+Os modos `--plan` e `--record` continuam como interfaces internas do helper para
+testes e ferramentas de desenvolvimento. A aplicação gráfica usa o preparo
+completo; o usuário acompanha progresso e erros na janela.
 
-O projeto npm permanece em `gravewright/maps/frontend`; seu `node_modules/` ignorado é instalado ali e os recursos estáticos gerados são gravados nos destinos acima. Essas saídas são recursos versionados da aplicação; portanto, uma alteração nos fontes seguida da preparação pelo executor pode produzir um diff no controle de versão. Revise e inclua as saídas geradas e os avisos apropriados ao contribuir alterações de frontend.
-
-O estado da preparação fica dentro da pasta descompactada em `data/runner/frontend/<hash-local-do-código>/state.json`. Ferramentas gerenciadas e caches do npm/uv também ficam nesta instalação. A verificação das dependências inclui arquivos de pacotes e versões Node/npm selecionadas. A verificação do build inclui fontes editáveis, script de build e hashes das saídas geradas. O arquivo em lote solicita ao `build.cjs` um manifesto das saídas, incluindo avisos de terceiros, pela variável de processo opcional `GRAVEWRIGHT_BUILD_MANIFEST`. Uma próxima execução pula um build válido e inalterado; entradas modificadas ou saídas ausentes/modificadas provocam nova preparação. Um build com falha impede a inicialização, em vez de servir um frontend não verificado. Depois, `collectstatic` copia os recursos públicos preparados para o diretório `data/staticfiles/` dentro do projeto.
+O projeto npm continua em `gravewright/maps/frontend`, com `node_modules/`
+ignorado. Saídas estáticas e avisos são gravados nos destinos descritos acima;
+revise e inclua os arquivos gerados ao contribuir mudanças de frontend.
+O estado fica em `data/runner/frontend/<hash-local-do-código>/state.json`.
+O manifesto `GRAVEWRIGHT_BUILD_MANIFEST` registra as saídas, incluindo licenças.
+Entradas e saídas válidas são reutilizadas; falhas interrompem o preparo em vez
+de iniciar com recursos não verificados. `collectstatic` copia os assets para
+`data/staticfiles/` dentro da instalação.
 
 O registro de métodos de domínio possui geração própria:
 
@@ -1030,6 +1043,13 @@ O script gera somente `modules/static/gravewright_modules/frontend-contract.js` 
 ## Camadas do tabuleiro e ciclo dos recursos
 
 `pixi-application.js` inicializa diretamente o contexto WebGL real do tabuleiro ou da prévia do construtor. As texturas vazia/branca compartilhadas usam pixels inicializados e pré-multiplicados. Após a restauração do contexto, o tabuleiro recria texturas de texto reutilizadas e agenda uma renderização sem esperar interação do usuário. A compilação mantém ajustes explícitos de compatibilidade para a detecção de contexto e os vínculos de texturas restaurados do Pixi; ela falha se o código upstream deixar de corresponder aos ajustes.
+
+A compilação também preserva contagens explícitas de zero no sistema de
+geometria WebGL do Pixi. Lotes vazios não podem virar desenhos do buffer inteiro
+a partir de um deslocamento diferente de zero; isso causa `GL_INVALID_OPERATION`
+durante a iluminação animada. `node --test tests/effects/pixi-geometry.test.mjs`
+verifica desenhos indexados, não indexados e instanciados no bundle distribuído,
+incluindo contagens omitidas e positivas.
 
 O cenário independente `tests/web/firefox_webgl_browser.py` serve recursos compilados e gráficos sintéticos sem dados de campanha. Verifica inicialização sem avisos, transparência e pixels opacos; depois provoca perda/restauração do contexto da GPU e compara a imagem renderizada completa. Requer o Firefox do Playwright.
 
@@ -1136,6 +1156,20 @@ participantes recebidos durante um gesto aparecem quando ele termina. O comando
 `drawings` `replace`, exclusivo do GM, continua disponível para quem substitui o
 documento inteiro e preserva autores e revisões. Desenhos salvos antes da 0.3.8 não
 têm autor registrado e só GMs podem editá-los.
+
+Os controles de portas no mapa mostram uma porta aberta verde, uma porta fechada
+dourada ou um cadeado coral conforme o estado. Não há legenda abaixo dos ícones;
+tooltips e nomes acessíveis traduzidos identificam o estado. Clique/Enter continua
+operando portas destrancadas. Uma porta trancada permanece assim até para o mestre:
+primeiro clique com o botão direito para destrancar, depois clique ou Enter para
+abrir. O servidor também recusa o gesto comum do mestre se a porta tiver sido
+trancada nesse intervalo. Edições explícitas de estado e interações programadas
+para jogadores mantêm seus contratos.
+Localizar um elemento pela Automação centraliza-o suavemente e aproxima o zoom
+até pelo menos 150%. Um zoom maior escolhido pelo usuário é preservado; pings
+comuns de foco mantêm o zoom atual. O GM pode afastar até 10% para enxergar uma
+área maior do mapa; os demais perfis mantêm o mínimo de 35%. Todos mantêm o
+máximo de 320%.
 
 Ações da dock que alteram dados compartilhados usam as projeções existentes do
 servidor: desenhos, tokens, imagens, paredes e portas, iluminação, efeitos, cartas
@@ -1349,9 +1383,25 @@ A barra inferior separa, por padrão, as ferramentas da camada atual dos botões
 
 O cabeçalho do chat separa as ações próprias dos controles padrão de Restaurar disposição, Minimizar/Restaurar e Fechar. O botão de minimizar participa do contrato compartilhado de janelas, evitando a duplicação do controle. Em telas estreitas, o cabeçalho fica abaixo da barra superior; o chat destacado mantém Limpar histórico para o GM e Fechar.
 
-O painel Extensões da mesa lista os módulos comuns instalados, mas apenas a
-versão ativa do sistema selecionado na campanha. Os demais sistemas instalados
-continuam disponíveis nos catálogos globais de Sistemas e Marketplace.
+O menu da mesa segue a ordem Mesa, Sistema, Extensões, Preferências, Interface,
+Interação, Bandeja de dados e Atalhos. A aba de configuração da Bandeja de dados
+é exclusiva do mestre.
+Sistema é somente leitura: mostra nome, identificador, versão e disponibilidade
+do sistema selecionado, sem controles para trocar, desativar ou personalizar.
+A antiga rota de troca de sistema pela mesa rejeita mudanças, e a rota de módulos
+preserva a versão selecionada do sistema. A edição da campanha fora desse menu
+mantém o comportamento existente. Outros sistemas continuam nos catálogos globais.
+
+Extensões lista os módulos comuns instalados, incluindo Translator, com controles
+de ativação para o mestre. A configuração do Marketplace também fica nessa aba.
+Preferências reúne qualidade visual, exibição de condições e ajustes fornecidos
+por módulos. Interface contém idioma e configuração da dock; Interação contém
+pings, ponteiros e foco da câmera; Bandeja de dados contém a seleção de dados
+compartilhada. Cada seção tem uma aba própria com acesso direto aos controles.
+As abas aceitam setas, Home e End e informam
+a seleção às tecnologias assistivas. `tests/e2e/house_menu.py` cobre mestre,
+jogador e streamer, nomes longos, en/pt-BR/es e telas desktop/mobile com dados
+descartáveis.
 
 O Inside inclui a seção Tema para proprietários e jogadores, com as paletas
 Clássico, Oceano, Floresta e Ametista. As cores compartilhadas da interface mudam
@@ -1364,3 +1414,328 @@ Criar uma subpasta em Cenas, Personagens, Diários ou Itens abre a pasta-mãe ap
 confirmação do servidor. O estado aberto usa a preferência existente do diretório
 no navegador, mantendo a nova pasta visível após recarregar. Uma criação que falha
 não altera o estado aberto ou fechado da pasta-mãe.
+
+### Ajustes de entrada da mesa
+
+GMs e jogadores veem **Ajustes de entrada** ao entrar na mesa: modo de interface,
+estilo de condições e qualidade de renderização, usando os controles existentes.
+**Não mostrar novamente ao entrar na mesa** fica salvo no servidor para o vínculo
+daquele participante com a campanha, independentemente da ocultação dos primeiros passos do GM. Começa desmarcado; apenas abrir ou cancelar a
+modal não impede sua exibição nas próximas entradas. **Aplicar** salva as escolhas
+e o checkbox. Interface/condições/qualidade mantêm seus escopos atuais de
+armazenamento no dispositivo. O participante pode reabrir a modal em **Interface →
+Ajustes de entrada** (jogadores também podem usar **Primeiros passos**) e desmarcar a opção para voltar a
+exibi-la ao entrar. Streamers e janelas de chat destacadas não recebem a modal.
+
+Selecionar um modo de interface muda a mesa imediatamente, sem recarregar a
+página nem salvar a prévia. **Aplicar** confirma a escolha; Cancelar, Escape ou
+fechar a modal restaura o modo anterior.
+
+A modal usa o formulário e o cabeçalho compartilhados e o Translator. Falhas de
+leitura ou gravação exibem um erro; falhas ao salvar mantêm a modal aberta. Sair
+da página ou perder acesso cancela o trabalho pendente.
+`tests/e2e/entry_preferences.py` cobre novas entradas, ocultação em outro contexto
+de navegador, reabertura, fechamento pelo teclado, falhas de armazenamento/rede
+e en/pt-BR/es em desktop, 390px e 320px.
+
+### Preferências e composição da bandeja de dados
+
+Em **Bandeja de dados** da mesa, o mestre seleciona os atalhos de
+dados exibidos para todos os participantes. Os 18 tipos ficam selecionados até o
+mestre salvar uma escolha; pelo menos um deve permanecer selecionado. Essa é uma
+configuração da campanha armazenada no servidor, com autorização de mestre,
+conflitos de revisão e recibos de operações. Clientes conectados atualizam após a
+confirmação da transação e ao reconectar. A seleção não restringe a gramática de
+dados: **Outras faces** e expressões digitadas continuam disponíveis. Exportações
+de campanha que incluem configurações levam essa seleção; restaurar um arquivo
+antigo sem ela preserva a seleção atual. Mesclar conteúdo mantém a seleção da
+campanha de destino.
+
+A bandeja preserva o rascunho ao fechar e reabrir. **Manter aberta** é uma preferência
+pessoal do navegador, separada por perfil e campanha. Os controles de quantidade
+ajustam diretamente cada grupo de dados; as opções de seleção, descarte e explosão
+se expandem para o grupo selecionado. Selecionar ou ajustar uma fórmula pronta
+atualiza imediatamente a expressão final; apenas trocar de aba preserva uma
+expressão editada manualmente. Campos inválidos de uma fórmula pronta impedem a
+rolagem até serem corrigidos ou a expressão final ser editada explicitamente.
+
+A janela mantém as dimensões escolhidas entre abas e usa duas colunas quando sua
+própria largura permite. O rodapé fixo mantém explícitos os destinos público e
+mestre. **Mais opções** contém o nome da rolagem e as repetições independentes,
+com um resumo dos valores ativos quando recolhido. Favoritos e expressões recentes
+ficam disponíveis nas duas abas e mantêm as chaves existentes de armazenamento no
+navegador. Os novos textos usam a integração do Translator e os catálogos revisados.
+
+`tests/e2e/dice_tray_ui.py` verifica a interface com sessões descartáveis de mestre,
+jogador e streamer, atualização compartilhada da seleção, escritas negadas,
+conflitos de revisão, composição manual e por fórmulas, favoritos, rolagens públicas
+e privadas, janelas destacadas e inglês, português e espanhol em 1440, 390 e 320px.
+No Linux, use um caminho de saída curto e novo dentro da instalação, por exemplo
+`--output data/du-check`, junto de `--browser-executable` apontando para um Chromium
+existente. A cobertura específica de serviços e arquivos de campanha fica em
+`gravewright.dice.tests.test_preferences`.
+
+### Cabeçalhos compartilhados e dimensões
+
+Janelas flutuantes e modais da aplicação usam os mesmos controles no cabeçalho,
+na ordem **Restaurar layout → Destacar janela → Minimizar → Fechar**. Os fluxos
+nativos de fechamento e as proteções durante salvamentos continuam ativos. A
+moldura compartilhada não força a altura pelo conteúdo nem desativa o ajuste
+vertical. Cada componente mantém suas dimensões normais, com rolagem limitada
+pela tela. O formulário da bandeja ocupa a altura escolhida e mantém os botões
+de ação no rodapé.
+
+Isso inclui Medição e Mini Paint: as paletas usam a mesma moldura compartilhada.
+Os cabeçalhos têm altura, tipografia, dimensões dos controles, fundo e bordas
+padronizados. Os widgets nativos atualizam seu conteúdo preservando os controles
+da moldura, seus eventos e o estado minimizado. Widgets destacados mantêm a
+identidade de seu portal, para que as atualizações cheguem à mesma janela no
+documento atual. Escape cancela a edição de texto ou o gesto ativo antes de
+fechar a ferramenta. `tests/e2e/tool_window_frames.py` exercita as ferramentas
+reais nos dois modos, incluindo atualizações, restauração, minimização,
+destaque/retorno, fechamento e telas estreitas traduzidas;
+`tests/e2e/drawing_text.py` cobre edição e cancelamento de texto.
+
+Seletores e editores de paredes, luzes, partículas e shaders também usam essa
+moldura, incluindo os editores do construtor de mapas e a biblioteca da mesa.
+Os cabeçalhos dos seletores vêm antes das prévias e das opções com rolagem.
+A movimentação pertence ao controlador compartilhado; atualizar uma prévia não
+pode sobrescrever a posição da janela. Editores incorporados fornecem seu
+cabeçalho à modal que os contém, sem criar outra moldura.
+`tests/e2e/source_window_frames.py` verifica essas janelas, seus controles e
+seu ciclo de abertura e fechamento nos dois modos de interface.
+
+Chat, Personagens, Combate e os demais diretórios da mesa mantêm a altura normal
+dos painéis e redimensionamento nos dois eixos. As dimensões encolhidas salvas
+pela implementação anterior de altura automática recuperam a altura original
+uma vez, preservando a largura e mantendo a posição dentro da tela. Os tamanhos
+escolhidos depois, inclusive menores, persistem ao fechar, minimizar e reabrir.
+
+Janelas reativas destacadas liberam seus vínculos antes de voltar à aplicação.
+O foco da modal e a interação com o fundo acompanham o documento atual e o estado
+minimizado. `tests/e2e/window_frames.py` verifica dimensões, ordem dos
+controles, painéis nativos, proteção de salvamentos, retorno da janela destacada e
+Preferências reativas com dados isolados. No Linux, use um diretório novo e curto,
+como `--output data/f1`.
+
+### Modos de interface da mesa
+
+**Logo → Interface → Modo de interface** permite escolher **Gravewright Mode**
+(o padrão), preservando as preferências existentes, ou **Classic Mode**. A escolha
+e a largura da lateral Classic são preferências pessoais do navegador, separadas
+por perfil e campanha. Trocar o layout mantém o tabuleiro e os componentes nativos.
+
+Classic mantém o menu superior e os botões originais das ferramentas de cada
+camada à esquerda, centralizados verticalmente sobre o mapa, sem faixa de fundo.
+Os botões também ficam transparentes, sem sombras nem traços inferiores. A
+ferramenta ativa usa a cor da camada; o foco pelo teclado clareia e amplia o ícone.
+A seta abaixo das ferramentas recolhe ou expande a barra; essa escolha é salva
+nas preferências pessoais de layout. A lateral direita recebe os diretórios reais de Chat,
+Personagens, Cenas, Diários, Itens, Combate e Compêndios. Mapas mentais, Pistas e
+Relógios de progresso mantêm suas modais originais, tanto por botões fixados quanto
+pelo menu Painéis. A disponibilidade continua respeitando recursos do sistema,
+permissões e dados. A barra tem uma única linha e respeita a posição e a ordem
+escolhidas pelo usuário na dock. O padrão do GM é Chat, Cenas, Personagens, Diários
+e Combate. No Classic, jogadores começam com Chat, Personagens, Combate, Diários,
+Itens e Busca; no Gravewright, mantêm Chat, Personagens e Combate. Itens e Busca
+seguem a disponibilidade nativa. Personalizações salvas
+têm prioridade sobre esses padrões. Entradas fixadas que não couberem vão para
+Painéis e voltam à barra quando houver espaço. Abas e controles dividem toda a
+largura da barra em espaços iguais. Painéis vem logo após a última aba visível
+e reúne o excedente e as entradas configuradas para o menu. Uma seta para a direita
+na extremidade recolhe a lateral, usando o mesmo estilo do controle das ferramentas
+à esquerda. Restaurar, destacar e
+fechar janela não aparecem nesse menu. O botão original de limpar histórico do GM
+fica ao lado de Enviar no Classic e retorna ao cabeçalho no Gravewright.
+Entradas ocultas continuam ocultas. Pesquisa, assistente e configurações
+mantêm suas ações originais na posição escolhida. Ocultar uma entrada preserva
+seu atalho. A logo abre a mesma modal nos dois modos, com Sistema somente leitura.
+
+Muda apenas a posição dos diretórios. Mini Paint, medição, visibilidade, cartas,
+áudio, imagens, dados, fichas, configuração de cena e editores de mapa mental
+mantêm suas implementações e janelas. Editores internos preservam foco modal e
+proteções de salvamento. Relógios e pistas fixados continuam no mapa. A lateral
+não tem cabeçalho de janela; minimizar e restaurar preservam painel e rascunho.
+Arraste a divisória ou use as setas com ela focada para redimensionar. As dimensões
+Classic não sobrescrevem as posições salvas das janelas flutuantes, que reaparecem
+ao voltar ao Gravewright.
+
+`tests/e2e/classic_mode.py` verifica esses fluxos com campanha e sistema sintéticos
+isolados, incluindo desenhos salvos, conteúdo privado para jogadores, troca de
+modo, preservação de rascunhos e telas pequenas traduzidas. Use um `--output` novo
+dentro da instalação e `--browser-executable`, conforme a documentação de testes.
+O estudo independente em `exemplo/` não é importado pela aplicação.
+
+### Menu superior compartilhado da mesa
+
+Os dois modos de interface usam o mesmo menu superior de 36px (`menubar.html`,
+`menubar.css` e `menubar.js`). As camadas usam rótulos sem caixa alta forçada e
+um indicador discreto na cor existente de cada camada; Editar cena é uma ação separada. O menu de
+excedentes mantém uma única linha, os controles originais e seus atalhos
+configurados, sempre preservando a camada ativa visível. O nome da campanha
+é truncado no desktop e cede espaço em telas estreitas. Biblioteca, áudio
+individual, configurações, participantes e Sair continuam disponíveis; as ações
+excedentes acionam seus manipuladores originais com as mesmas permissões.
+
+O popover de áudio hospeda o componente nativo existente, incluindo a persistência
+de mudo, volume e mixer de canais. A logo e Configurações abrem a mesma modal
+House. A geometria do Classic deriva o deslocamento superior de
+`--game-menubar-height`. `tests/e2e/menubar.py` exercita os dois modos, permissões
+de GM/jogador, ações reais, nomes longos de campanha e rótulos traduzidos em
+diferentes larguras, usando uma campanha descartável.
+
+As paletas de Medição e Mini Paint podem ser arrastadas pelos cabeçalhos compartilhados
+nos dois modos de interface. Suas posições usam as preferências compartilhadas de
+janelas por perfil e campanha e persistem ao fechar ou recarregar. Os controles
+mantêm seu comportamento original; os cabeçalhos ficam abaixo do menu superior.
+
+As superfícies e os controles da mesa usam o raio de 4px das abas do Gravewright
+nos dois modos, incluindo ferramentas flutuantes, menus e janelas destacadas.
+O CSS compartilhado da mesa mapeia os raios retangulares para `--radius-sm`;
+indicadores e controles circulares mantêm sua geometria circular.
+
+As paletas mantêm a tipografia, os ícones, os espaçamentos e os controles de
+janela compartilhados. A medição usa manipulação direta: arraste no mapa para
+criar, mova a origem para reposicionar, arraste a extremidade para redimensionar
+e use a alça lateral para ajustar a abertura ou largura do cone. A roda do mouse
+sobre uma alça gira em passos de 5° (Shift: 15°); fora dela, continua controlando
+o zoom. As setas ajustam uma alça de tamanho focada em um pixel da tela
+(Shift: dez); Escape cancela o arrasto. Shift restringe criação/redimensionamento,
+Alt ignora o ajuste à grade e Ctrl adiciona pontos durante o desenho de uma linha.
+**Dimensões exatas** começa recolhida e preserva a edição numérica. Os ângulos
+exibidos são arredondados para uma casa decimal; mudar somente a cor preserva a
+geometria original. O Mini Paint mantém ferramenta, cor e espessura visíveis,
+com opacidade e preenchimento de formas em **Aparência**. As configurações
+acompanham a ferramenta/seleção; os textos são editados no mapa.
+`tests/e2e/tool_gestures.py` cobre gestos, cancelamento, persistência, ajustes
+opcionais e layouts compactos em inglês, português e espanhol.
+
+
+A Medição tem uma única ação de remoção na paleta, **Limpar**, exibida somente
+quando existem medições editáveis. Delete/Backspace remove a medição selecionada
+no mapa. A paleta não tem botão Nova, aviso de instrução nem contador.
+Medição e Mini Paint declaram `data-window-sizing="content"`: a altura acompanha
+o conteúdo, inclusive ao recolher ajustes opcionais. Posição e largura salvas
+são restauradas, mas alturas fixas antigas são ignoradas. O redimensionamento
+manual altera apenas a largura; as outras janelas mantêm seu dimensionamento.
+
+### Mini Paint e texto no mapa
+
+O Mini Paint mantém sua paleta móvel nos dois modos de interface e mostra as
+configurações da ferramenta ou seleção ativa. Pincel, linha, seta, retângulo,
+elipse, seleção e borracha de traços mantêm suas ações de desenho. Os controles
+de traço e preenchimento atualizam diretamente os desenhos selecionados.
+**Excluir seleção** aparece somente quando existe uma seleção; Delete remove
+esses desenhos. A borracha remove traços editáveis individualmente sob o cursor.
+
+Escolha Texto e clique no mapa para escrever diretamente nessa posição. Dê
+duplo clique em um texto editável para reabri-lo. Enter insere uma nova linha;
+Ctrl+Enter, **Aplicar texto** ou um clique fora confirmam a edição, e Escape a
+cancela. Os controles contextuais oferecem família de fonte, tamanho, cor,
+negrito, itálico, alinhamento, largura de quebra de linha, rotação, contorno e
+fundo com opacidade. As alças movem o texto, ajustam sua largura e o giram.
+As fontes usam as famílias sem serifa, com serifa e monoespaçada disponíveis no
+sistema, sem acesso à rede; sua aparência exata pode variar entre dispositivos.
+
+**Limpar desenhos** abre a modal de confirmação da aplicação com a quantidade
+de desenhos editáveis na camada atual. Confirmar remove o conjunto registrado
+ao abrir a modal, preservando desenhos adicionados enquanto ela estava aberta.
+Jogadores limpam somente seus próprios desenhos; o GM pode limpar todos os
+desenhos da camada selecionada. Cancelar os preserva, e Desfazer ou Ctrl+Z
+restaura uma limpeza confirmada. A limpeza afeta desenhos e textos, nunca
+mapas, tokens, paredes ou outros objetos da cena. Permissões e revisões
+continuam sendo validadas pelo servidor a cada alteração.
+
+### Seleção de ícones da mesa
+
+A dock compartilhada, as abas Classic e os painéis correspondentes usam os
+ícones Game-icons.net incluídos: Poker Hand para cartas, Dice Twenty Faces
+Twenty para ações de dados, Treasure Map para cenas, Spell Book para diários,
+Crossed Swords para combate e Locked Chest para inventário. Os controles gerais
+de edição e janelas mantêm seus símbolos; os atalhos de dados individuais
+preservam os formatos de cada dado. Os ícones semânticos `Rpg*` dos templates
+renderizam a geometria SVG original com `currentColor`, preservando estilos
+escopados e a clonagem dos componentes nativos. Os ícones RPG em JavaScript
+usam a mesma seleção pelo helper de máscaras existente. Os arquivos permanecem
+locais, com seus créditos e licenças já incluídos. A navegação da mesa usa caixas
+de ícones de 22px, e a dock/barra de ferramentas usa 24px. `table-icons.css`
+compensa o espaço vazio medido em cada desenho; cartas e diários recebem um
+ajuste óptico adicional. As cores preservam o estado de camada/seleção, e o
+destaque pelo teclado se combina com essa escala. Os controles SVG nas demais
+áreas mantêm o tamanho mínimo de 20px.
+
+### Sons de dados e portas
+
+Os dois modos de interface usam os mesmos efeitos locais, com menos de dois
+segundos, em `table/static/gravewright_table/sounds/`. Cada entrada na mesa começa
+com o áudio ligado, inclusive após recarregar ou sair com o som silenciado. Volume
+geral positivo e níveis dos canais são preservados; volume geral zerado começa em
+100%. O controle de alto-falante permite silenciar durante a visita, e o canal
+Efeitos do mixer controla esses sons. Restrições de reprodução automática do
+navegador continuam valendo até uma interação. A reprodução não acessa serviços externos.
+
+Mensagens de rolagens ao vivo tocam uma vez por mensagem; rolagens privadas tocam
+somente para os destinatários autorizados pelo servidor. Histórico, transmissões
+e confirmações duplicadas e confirmações antigas de retentativas ficam em silêncio.
+Abrir e fechar portas acompanha as transições confirmadas de portas já visíveis
+na cena atual. Carregamento de cena, portas recém-reveladas e a primeira projeção
+após reconectar ficam em silêncio. Trancar e destrancar não tocam abertura ou
+fechamento; uma tentativa bloqueada de abrir porta trancada toca somente no
+dispositivo de quem tentou. Permissões e interações configuradas continuam valendo.
+
+`sound-effects.js` limita efeitos simultâneos, descarta reprodução bloqueada pelo
+navegador sem repeti-la depois e libera áudio e temporizadores ao terminar,
+silenciar, sair da página ou perder acesso. Os avisos dos sons preservam créditos
+e licenças das fontes.
+
+### Alcance das portas e retorno de porta trancada
+
+Uma interação direta do jogador com uma porta exige pelo menos um token visível
+que ele controle na mesma cena, a até uma célula de distância do segmento da
+porta. O alcance usa o ponto mais próximo da área do token, considerando tamanho
+da cópia, escala e deslocamentos da grade; também funciona com a grade oculta.
+Tokens fora dos limites verticais da porta não concedem alcance. O servidor lê
+posições salvas e permissões do personagem dentro da transação do comando.
+Seleção e coordenadas enviadas pelo cliente não concedem permissão. O GM continua
+sem limite de distância; streamers continuam somente leitura.
+
+A mesma validação precede a interação configurada da porta para jogadores,
+independentemente do estado solicitado. Automações que operam outra porta
+indiretamente mantêm seu comportamento. Comandos já confirmados preservam as
+regras de repetição por recibo. Tentativas fora do alcance exibem um aviso curto
+traduzido junto ao mapa.
+
+Tentar abrir uma porta trancada produz som local e um tremor de apenas 2px no
+ícone, usando o token de movimento de 160ms. A área de clique e a posição no mapa
+não se movem, cliques repetidos não acumulam animações e movimento reduzido usa
+somente opacidade. Fechar a cena cancela animações e temporizadores desse retorno.
+
+### Cartões de rolagem no chat
+
+`/roll 2d6+1` (ou `/r 2d6+1`) publica uma rolagem para toda a campanha,
+independentemente do mapa que cada participante está vendo. `/rs 2d6+1` publica
+no mapa atual de quem enviou e exige um mapa selecionado e autorizado. Rolagens
+de cena acompanham o histórico daquele mapa; as da campanha permanecem ao trocar
+de mapa. O servidor aplica esses escopos no envio ao vivo e no histórico.
+`/gmroll`, a bandeja de dados e as chamadas existentes da API mantêm seu
+comportamento anterior de destinatários e cena. As sugestões dos comandos
+descrevem os dois escopos pelo Translator.
+
+`tests/e2e/chat_roll_scope.py` verifica os comandos em dois clientes em mapas
+diferentes, navegação, recarga, os dois modos de interface e descrições em
+inglês/português/espanhol com dados isolados. `gravewright.dice.tests.test_scope`
+cobre filtragem no socket, destinos padrão, validação e repetição de requisições.
+
+Mensagens de dados usam uma única superfície no chat, com autor discreto, nome
+opcional escrito pelo usuário, expressão e total em destaque. O template
+compartilhado mantém os dados individuais em detalhes expansíveis pelo teclado;
+dados descartados ou rerrolados preservam suas marcações. Resultados múltiplos
+se organizam em colunas conforme o espaço. Os dois modos de interface compartilham
+a apresentação, incluindo indicação de rolagem privada e detalhes traduzidos.
+
+Os ícones seguem o plano confirmado da rolagem: dados poliédricos comuns usam o
+ícone correspondente do pacote existente, termos repetidos do mesmo tipo usam
+esse mesmo ícone, e conjuntos mistos ou personalizados usam um grupo neutro de
+dados. Um título que seja uma fórmula válida mostra a expressão realmente usada;
+nomes personalizados são preservados. Isso também vale para o histórico, sem
+alterar mensagens salvas nem rolar os dados novamente.

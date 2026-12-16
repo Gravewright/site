@@ -242,7 +242,7 @@ export function lightingWorkspace(surface, board, map, gm, api) {
       editor.dataset.id = view.editing;
       editor.querySelector("header button").onclick = () =>
         controller.call("closeEditor");
-      for (const event of ["pointerdown", "wheel", "keydown"])
+      for (const event of ["pointerdown", "wheel", "keydown", "click"])
         editor.addEventListener(event, (e) => e.stopPropagation());
       editor.oninput = (e) => {
         const input = e.target;
@@ -667,11 +667,6 @@ export function lightingWorkspace(surface, board, map, gm, api) {
     }
   }
   function outside(e) {
-    if (
-      !e.target.closest(".light-picker,[data-effect-tool]") &&
-      controller.view.picker
-    )
-      controller.call("closePicker");
     if (!e.target.closest(".directory-context-menu") && controller.view.context)
       controller.call("closeMenu");
   }

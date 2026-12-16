@@ -85,6 +85,7 @@ or written, the screen reports its path.
 | Security | Sign-in attempts per address / attempt window | 30 / 300 s | 3–1000 / 10–86400 s |
 | Assistant | Time per assistant request | 600 s | 10–3600 s |
 | Diagnostics | Table renderer diagnostics | off | |
+| Diagnostics | Detailed action logging | off | Applies without restarting; use temporarily for diagnosis |
 | Diagnostics | Log slow realtime handlers / slow database writes | 500 / 250 ms | 0–60000 ms; 0 turns the warning off |
 
 Byte sizes use 1 MB = 1024 × 1024 bytes. The Map Builder work budgets (floor
@@ -97,6 +98,37 @@ and run time with SQL, frame and byte counts, never payloads. The slow-database
 warning (`gravewright.database`) names the realtime operation and the project
 code that opened the transaction, with lock, commit and SQL times; a statement
 appears only as its verb and table. SQLite lock errors are always logged.
+
+Enable **Settings → Diagnostics → Detailed action logging** to record fast and
+slow server operations while reproducing a problem. Saving takes effect on open
+connections too; disabling stops detailed output. The underlying setting is
+`GRAVEWRIGHT_ACTION_LOG_ENABLED`, off by default and independent of the slow-warning
+thresholds. In the native application, `data/logs/server.log` contains timestamped
+`INFO gravewright.actions: Action` lines with one JSON object per completed
+operation; console output also appears in the launcher log. The server log retains
+its 5 MiB rotation and three backups. Direct source hosting writes these entries
+to the server console.
+
+Entries include a unique diagnostic `trace_id`, start time, operation type,
+available table/user/connection/request/scene UUIDs, queue and processing time,
+SQL counts/time, outgoing frame sizes and outcome. HTTP entries identify the
+resolved endpoint and status; resource synchronization identifies the built-in
+resource; change deliveries identify the projections refreshed. Common native
+command actions are allowlisted; other action values are recorded as `unknown`.
+Slow database warnings carry the same trace ID when a diagnostic action is active.
+`completed` means the handler returned, not proof that the browser rendered it.
+Normal disconnects, rejected replies, failures and cancellation are distinguished.
+HTTP diagnostics preserve native synchronous and ASGI execution. Client
+disconnection propagates cancellation without converting it into a server error;
+SQL counts are collected on the database connection that executes each query.
+
+Dice entries summarize initial dice by number of sides, total generated dice,
+repeat count and whether the result was replayed. For `99d100`, `dice` is
+`{"100":99}`. Claim, evaluation and persistence timings separate engine work
+from database waits. Expressions, labels, die faces, totals, chat text, request
+bodies, URL parameters and credentials are excluded. This is server diagnosis,
+not a gameplay transcript or a measurement of browser animation/FPS. HTTP timing
+ends when the response is created, before any streaming body finishes sending.
 
 ## Server environment variables
 
@@ -272,24 +304,22 @@ The native installer installs and activates the official Translator when
 over the default language. Snapshot and audit retention are enforced by the
 operations that create them, not by a background scheduler.
 
-## Installation-local Runner storage
+## Installation-local runtime storage
 
 Default state remains inside the extracted project: `data/` for the database,
 Settings (`configuration.json`), logs, locks, collected assets and content
 collections; `data/runner/` for managed tools, environments, caches and
 temporary files; `data/updates/` for update transactions and recovery. The
-installer, Runner and `main.py` configure their child-process storage before
+native launcher and private Python services configure their child-process storage before
 launching tools. No default selects configuration or an active release from
 AppData, HOME, XDG or macOS Library directories.
 
-The [Windows](windows-runner.md), [Linux](linux-runner.md) and
-[macOS](macos-runner.md) Runner reads `.env` from the project root and never
-imports configuration from user-data directories. If `.env` is missing, it
-writes one from `.env.example` with a new private secret. Runner `--data-dir`
-selects its state directory, including `compendiums/` and `staticfiles/`; it
-does not relocate the database or uploaded media. Set their paths in `.env`. An
-explicit `GRAVEWRIGHT_RUNNER_ROOT` selects managed tool/cache storage. Relative
-overrides resolve from the installation root. A non-writable directory is an
-error rather than a request to fall back to a shared user directory. For manual
-shell commands, configure [local tool storage](upgrading.md#local-tool-storage)
-before invoking uv or npm.
+The native [Windows](windows-runner.md), [Linux](linux-runner.md) and
+[macOS](macos-runner.md) application prepares configuration inside the installation
+and preserves existing paths. If `.env` is missing, private preparation creates
+it with a new secret. Normal configuration uses launcher and VTT Settings.
+Explicit developer/maintenance overrides retain their semantics:
+`GRAVEWRIGHT_RUNNER_ROOT` selects tools/caches without relocating the database or
+uploads; relative paths start at the installation root. An unwritable directory
+is an error, never a fallback to shared user profiles. Internal uv/npm commands
+use [local tool storage](upgrading.md#local-tool-storage).
