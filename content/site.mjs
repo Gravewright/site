@@ -1,7 +1,7 @@
 // Product copy and public download identity shared by both pages.
 // Publish a publicVersion change only after the matching VTT release and ZIPs are available.
 export const project = 'https://github.com/Gravewright/gravewright';
-export const publicVersion = '0.4.3';
+export const publicVersion = '0.4.4';
 export const release = `${project}/releases/tag/v${publicVersion}`;
 export const download = release;
 export const platformDownloads = [["Windows · x64", "windows-x64"], ["macOS · Apple Silicon", "macos-arm64"], ["macOS · Intel", "macos-x86_64"], ["Linux · x64 / AppImage", "linux-x86_64"]].map(([label, platform]) => [label, `${project}/releases/download/v${publicVersion}/Gravewright-${publicVersion}-${platform}.zip`]);
@@ -39,7 +39,7 @@ export const locales = {
     "explore": "Explore Map Builder",
     "notes": "Available release",
     "documentation": "Documentation",
-    "downloadHint": "0.4.3 Alpha · Graphical launcher for Windows, Linux and macOS",
+    "downloadHint": "0.4.4 Alpha · Graphical launcher for Windows, Linux and macOS",
     "systemHint": "Your game, your tools · Independent systems, modules and PDF sheets",
     "panelLabel": "Everything starts at your table",
     "panelAria": "Your campaign with Gravewright",
@@ -119,7 +119,7 @@ export const locales = {
     ],
     "releaseLabel": "The latest Alpha",
     "releaseTitle": "Paint samples. Review your walls.",
-    "releaseCopy": "Gravewright 0.4.3 adds assisted wall detection and refinement, explored terrain and smoother token navigation. Mark examples on the map, review the suggested walls and confirm when ready.",
+    "releaseCopy": "Gravewright 0.4.4 fixes the sample limit that interrupted wall training. Mark as many examples as your map needs, review the suggested walls and confirm: the walls stay, and the temporary training data is discarded.",
     "releaseFeatures": [
       [
         "Teach the detector",
@@ -258,8 +258,8 @@ export const locales = {
         "Your campaigns stay on your host. The default portable installation stores the database and uploaded media in the application folder; you can configure other locations. Stop the VTT in the graphical launcher and back up the database, media, configuration and installed extensions before an upgrade."
       ],
       [
-        "Is 0.4.3 available to download?",
-        "Yes. Gravewright 0.4.3 Alpha is available as complete platform ZIPs with the native graphical launcher. Back up .env, data and local extensions together before updating. Additive map migrations 0017–0019 store wall-training samples without changing existing walls. Reload table tabs after updating."
+        "Is 0.4.4 available to download?",
+        "Yes. Gravewright 0.4.4 Alpha is available as complete platform ZIPs with the native graphical launcher. Back up .env, data and local extensions together before updating. There are no new migrations after 0.4.3; updates from 0.4.2 or earlier also apply additive map migrations 0017–0019 without changing existing walls. Reload table tabs after updating."
       ],
       [
         "What can I build with Map Builder?",
@@ -384,7 +384,7 @@ export const locales = {
     "explore": "Explore o Map Builder",
     "notes": "Versão disponível",
     "documentation": "Documentação",
-    "downloadHint": "0.4.3 Alpha · Launcher gráfico para Windows, Linux e macOS",
+    "downloadHint": "0.4.4 Alpha · Launcher gráfico para Windows, Linux e macOS",
     "systemHint": "Seu jogo, suas ferramentas · Sistemas independentes, módulos e fichas PDF",
     "panelLabel": "Tudo começa na sua mesa",
     "panelAria": "Sua campanha com o Gravewright",
@@ -464,7 +464,7 @@ export const locales = {
     ],
     "releaseLabel": "A nova Alpha",
     "releaseTitle": "Pinte amostras. Revise suas paredes.",
-    "releaseCopy": "O Gravewright 0.4.3 traz detecção assistida e refino de paredes, terreno explorado e navegação de tokens. Marque exemplos no mapa, revise as paredes sugeridas e confirme quando estiver pronto.",
+    "releaseCopy": "O Gravewright 0.4.4 corrige o limite de amostras que interrompia o treino de paredes. Marque quantos exemplos o mapa precisar, revise as paredes sugeridas e confirme: as paredes ficam e os dados temporários do treino são descartados.",
     "releaseFeatures": [
       [
         "Ensine o detector",
@@ -603,8 +603,8 @@ export const locales = {
         "As campanhas ficam no seu host. A instalação portátil padrão guarda o banco de dados e a mídia enviada na pasta do aplicativo; você pode configurar outros locais. Encerre o VTT pelo launcher gráfico e faça backup do banco, da mídia, das configurações e das extensões instaladas antes de atualizar."
       ],
       [
-        "A 0.4.3 já está disponível para baixar?",
-        "Sim. O Gravewright 0.4.3 Alpha está disponível em ZIPs completos por plataforma com launcher gráfico nativo. Faça backup conjunto de .env, data e extensões locais. As migrações aditivas de mapas 0017–0019 guardam amostras do treino sem alterar paredes existentes. Recarregue as abas da mesa após atualizar."
+        "A 0.4.4 já está disponível para baixar?",
+        "Sim. O Gravewright 0.4.4 Alpha está disponível em ZIPs completos por plataforma com launcher gráfico nativo. Faça backup conjunto de .env, data e extensões locais. Não há novas migrações depois da 0.4.3; atualizações da 0.4.2 ou anterior também aplicam as migrações aditivas de mapas 0017–0019 sem alterar paredes existentes. Recarregue as abas da mesa após atualizar."
       ],
       [
         "O que posso criar com o Map Builder?",

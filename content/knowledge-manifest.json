@@ -1,6 +1,6 @@
 {
-  "version": "0.4.3",
-  "sourceRevision": "1a682c2c0ea3e4be8cae48414936f3bbd4f57e64",
+  "version": "0.4.4",
+  "sourceRevision": "dabf353d24ed90da60c80a3471fb46fdb9a2e19a",
   "pages": [
     {
       "path": "wiki/en/index.html",
@@ -19,6 +19,13 @@
       "locale": "en",
       "area": "docs",
       "hub": true
+    },
+    {
+      "path": "wiki/en/release-0-4-4.html",
+      "locale": "en",
+      "area": "wiki",
+      "slug": "release-0-4-4",
+      "images": 0
     },
     {
       "path": "wiki/en/release-0-4-3.html",
@@ -919,6 +926,13 @@
       "locale": "pt",
       "area": "docs",
       "hub": true
+    },
+    {
+      "path": "wiki/pt-BR/release-0-4-4.html",
+      "locale": "pt",
+      "area": "wiki",
+      "slug": "release-0-4-4",
+      "images": 0
     },
     {
       "path": "wiki/pt-BR/release-0-4-3.html",

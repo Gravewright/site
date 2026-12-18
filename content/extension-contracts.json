@@ -1,6 +1,6 @@
 {
-  "hostVersion": "0.4.3",
-  "sourceRevision": "1a682c2c0ea3e4be8cae48414936f3bbd4f57e64",
+  "hostVersion": "0.4.4",
+  "sourceRevision": "dabf353d24ed90da60c80a3471fb46fdb9a2e19a",
   "frontend": {
     "version": "1.2.0",
     "domains": {
