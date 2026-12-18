@@ -1,7 +1,7 @@
 // Product copy and public download identity shared by both pages.
 // Publish a publicVersion change only after the matching VTT release and ZIPs are available.
 export const project = 'https://github.com/Gravewright/gravewright';
-export const publicVersion = '0.4.2';
+export const publicVersion = '0.4.3';
 export const release = `${project}/releases/tag/v${publicVersion}`;
 export const download = release;
 export const platformDownloads = [["Windows · x64", "windows-x64"], ["macOS · Apple Silicon", "macos-arm64"], ["macOS · Intel", "macos-x86_64"], ["Linux · x64 / AppImage", "linux-x86_64"]].map(([label, platform]) => [label, `${project}/releases/download/v${publicVersion}/Gravewright-${publicVersion}-${platform}.zip`]);
@@ -39,7 +39,7 @@ export const locales = {
     "explore": "Explore Map Builder",
     "notes": "Available release",
     "documentation": "Documentation",
-    "downloadHint": "0.4.2 Alpha · Graphical launcher for Windows, Linux and macOS",
+    "downloadHint": "0.4.3 Alpha · Graphical launcher for Windows, Linux and macOS",
     "systemHint": "Your game, your tools · Independent systems, modules and PDF sheets",
     "panelLabel": "Everything starts at your table",
     "panelAria": "Your campaign with Gravewright",
@@ -118,24 +118,24 @@ export const locales = {
       ]
     ],
     "releaseLabel": "The latest Alpha",
-    "releaseTitle": "Your table. Your way to play.",
-    "releaseCopy": "Gravewright 0.4.2 brings Classic Mode alongside floating windows, direct map tools and clearer scene visibility. Choose your layout without losing your campaign tools.",
+    "releaseTitle": "Paint samples. Review your walls.",
+    "releaseCopy": "Gravewright 0.4.3 adds assisted wall detection and refinement, explored terrain and smoother token navigation. Mark examples on the map, review the suggested walls and confirm when ready.",
     "releaseFeatures": [
       [
-        "Two layouts, one table",
-        "Choose the fixed Classic sidebar or floating Gravewright windows. Preview your interface, condition style and rendering quality when entering a table."
+        "Teach the detector",
+        "Paint walls, non-wall areas and optional ignored regions. Choose straight, organic or hybrid architecture and preview the result. Detection is an attempt, not a guarantee."
       ],
       [
-        "Draw and adjust on the map",
-        "Write text directly on the scene. Drag the radius of a light or scene sound, with a live preview and Escape to cancel."
+        "Refine and edit",
+        "Clean small fragments and attached loops, review centerlines and adjust individual wall nodes. The counter shows current samples against the minimum of 15."
       ],
       [
-        "Sight, doors and sound",
-        "Doors follow player vision and reach. Choose whether a light or emitting shader reveals vision; let scene sounds grow louder as a token approaches."
+        "Explore and move",
+        "Keep explored terrain visible in gray, test GM wall collisions and let the camera follow your token. Combine arrow keys for diagonal movement."
       ],
       [
-        "Roll for the right audience",
-        "Use /roll for the campaign or /rs for the current scene. Compact cards show the formula and matching die, with details one click away."
+        "Keep the table responsive",
+        "Training and refinement show progress and run expensive calculations outside the database write lock."
       ]
     ],
     "installLabel": "Start your campaign",
@@ -214,7 +214,7 @@ export const locales = {
         "Translator",
         "0.1.4",
         "Choose English, Brazilian Portuguese or Spanish for your interface. Version 0.1.4 includes the new scene, token, Builder and shader controls. The official translation API also serves compatible systems and modules.",
-        "https://github.com/Gravewright/marketplace/releases/tag/gravewright.translator-v0.1.5"
+        "https://github.com/Gravewright/marketplace/releases/tag/gravewright.translator-v0.1.6"
       ],
       [
         "Gravewright 3D Dice",
@@ -258,8 +258,8 @@ export const locales = {
         "Your campaigns stay on your host. The default portable installation stores the database and uploaded media in the application folder; you can configure other locations. Stop the VTT in the graphical launcher and back up the database, media, configuration and installed extensions before an upgrade."
       ],
       [
-        "Is 0.4.2 available to download?",
-        "Yes. Gravewright 0.4.2 Alpha is available as complete platform ZIPs with the graphical launcher. Back up .env, data and local extensions together before updating, preserve existing migrations and follow the upgrade guide. Migration 0016_mapasset_builder_metadata preserves imported image roles, collections, families and credits. Reload connected tabs after updating."
+        "Is 0.4.3 available to download?",
+        "Yes. Gravewright 0.4.3 Alpha is available as complete platform ZIPs with the native graphical launcher. Back up .env, data and local extensions together before updating. Additive map migrations 0017–0019 store wall-training samples without changing existing walls. Reload table tabs after updating."
       ],
       [
         "What can I build with Map Builder?",
@@ -384,7 +384,7 @@ export const locales = {
     "explore": "Explore o Map Builder",
     "notes": "Versão disponível",
     "documentation": "Documentação",
-    "downloadHint": "0.4.2 Alpha · Launcher gráfico para Windows, Linux e macOS",
+    "downloadHint": "0.4.3 Alpha · Launcher gráfico para Windows, Linux e macOS",
     "systemHint": "Seu jogo, suas ferramentas · Sistemas independentes, módulos e fichas PDF",
     "panelLabel": "Tudo começa na sua mesa",
     "panelAria": "Sua campanha com o Gravewright",
@@ -463,24 +463,24 @@ export const locales = {
       ]
     ],
     "releaseLabel": "A nova Alpha",
-    "releaseTitle": "Sua mesa. Seu jeito de jogar.",
-    "releaseCopy": "O Gravewright 0.4.2 traz Classic Mode junto das janelas flutuantes, ferramentas diretas no mapa e visibilidade mais precisa. Escolha seu layout sem perder as ferramentas da campanha.",
+    "releaseTitle": "Pinte amostras. Revise suas paredes.",
+    "releaseCopy": "O Gravewright 0.4.3 traz detecção assistida e refino de paredes, terreno explorado e navegação de tokens. Marque exemplos no mapa, revise as paredes sugeridas e confirme quando estiver pronto.",
     "releaseFeatures": [
       [
-        "Dois layouts, uma mesa",
-        "Escolha a lateral fixa do Classic ou as janelas flutuantes do Gravewright. Veja a prévia do modo, estilo de condições e qualidade ao entrar na mesa."
+        "Ensine o detector",
+        "Pinte paredes, áreas que não são parede e regiões ignoradas opcionais. Escolha arquitetura reta, orgânica ou híbrida e veja a prévia. A detecção é uma tentativa, não uma garantia."
       ],
       [
-        "Desenhe e ajuste no mapa",
-        "Escreva diretamente na cena. Arraste o raio de uma luz ou som de cena, com prévia ao vivo e Escape para cancelar."
+        "Refine e edite",
+        "Limpe fragmentos e elos presos, confira os traços centrais e ajuste nós individuais. O contador mostra as amostras atuais frente ao mínimo de 15."
       ],
       [
-        "Visão, portas e som",
-        "Portas respeitam visão e alcance dos jogadores. Escolha se uma luz ou shader emissor revela visão; faça o som aumentar ao aproximar o token."
+        "Explore e mova",
+        "Mantenha o terreno explorado em cinza, teste colisões do GM e deixe a câmera acompanhar o token. Combine as setas para mover na diagonal."
       ],
       [
-        "Role para o público certo",
-        "Use /roll para a campanha ou /rs para a cena atual. Cartões compactos exibem a fórmula e o dado correspondente, com detalhes a um clique."
+        "Mantenha a mesa responsiva",
+        "Treino e refino exibem progresso e fazem os cálculos pesados fora do bloqueio de escrita do banco."
       ]
     ],
     "installLabel": "Comece sua campanha",
@@ -559,7 +559,7 @@ export const locales = {
         "Translator",
         "0.1.4",
         "Escolha inglês, português brasileiro ou espanhol para a interface. A versão 0.1.4 inclui os novos controles de cenas, tokens, Builder e shaders. A API oficial de tradução também atende sistemas e módulos compatíveis.",
-        "https://github.com/Gravewright/marketplace/releases/tag/gravewright.translator-v0.1.5"
+        "https://github.com/Gravewright/marketplace/releases/tag/gravewright.translator-v0.1.6"
       ],
       [
         "Gravewright 3D Dice",
@@ -603,8 +603,8 @@ export const locales = {
         "As campanhas ficam no seu host. A instalação portátil padrão guarda o banco de dados e a mídia enviada na pasta do aplicativo; você pode configurar outros locais. Encerre o VTT pelo launcher gráfico e faça backup do banco, da mídia, das configurações e das extensões instaladas antes de atualizar."
       ],
       [
-        "A 0.4.2 já está disponível para baixar?",
-        "Sim. O Gravewright 0.4.2 Alpha está disponível em ZIPs completos por plataforma, com launcher gráfico. Faça backup conjunto de .env, data e extensões locais, preserve as migrações existentes e siga o guia de atualização. A migração 0016_mapasset_builder_metadata preserva tipos, coleções, famílias e créditos das imagens importadas. Recarregue as abas conectadas após atualizar."
+        "A 0.4.3 já está disponível para baixar?",
+        "Sim. O Gravewright 0.4.3 Alpha está disponível em ZIPs completos por plataforma com launcher gráfico nativo. Faça backup conjunto de .env, data e extensões locais. As migrações aditivas de mapas 0017–0019 guardam amostras do treino sem alterar paredes existentes. Recarregue as abas da mesa após atualizar."
       ],
       [
         "O que posso criar com o Map Builder?",

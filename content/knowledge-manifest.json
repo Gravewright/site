@@ -1,6 +1,6 @@
 {
-  "version": "0.4.2",
-  "sourceRevision": "64af2c88f9a44164e063499f1f2e202d6c6ccd4f",
+  "version": "0.4.3",
+  "sourceRevision": "1a682c2c0ea3e4be8cae48414936f3bbd4f57e64",
   "pages": [
     {
       "path": "wiki/en/index.html",
@@ -19,6 +19,13 @@
       "locale": "en",
       "area": "docs",
       "hub": true
+    },
+    {
+      "path": "wiki/en/release-0-4-3.html",
+      "locale": "en",
+      "area": "wiki",
+      "slug": "release-0-4-3",
+      "images": 0
     },
     {
       "path": "wiki/en/release-0-4-2.html",
@@ -735,6 +742,13 @@
       "images": 0
     },
     {
+      "path": "docs/en/wall-training.html",
+      "locale": "en",
+      "area": "docs",
+      "slug": "wall-training",
+      "images": 0
+    },
+    {
       "path": "docs/en/map-builder.html",
       "locale": "en",
       "area": "docs",
@@ -905,6 +919,13 @@
       "locale": "pt",
       "area": "docs",
       "hub": true
+    },
+    {
+      "path": "wiki/pt-BR/release-0-4-3.html",
+      "locale": "pt",
+      "area": "wiki",
+      "slug": "release-0-4-3",
+      "images": 0
     },
     {
       "path": "wiki/pt-BR/release-0-4-2.html",
@@ -1618,6 +1639,13 @@
       "locale": "pt",
       "area": "docs",
       "slug": "macos-runner",
+      "images": 0
+    },
+    {
+      "path": "docs/pt-BR/wall-training.html",
+      "locale": "pt",
+      "area": "docs",
+      "slug": "wall-training",
       "images": 0
     },
     {

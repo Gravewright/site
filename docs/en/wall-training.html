@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en" class="no-js"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Wall detection and refinement | Gravewright</title><meta name="description" content="Paint samples, preview architecture-specific detection and review wall centerlines."><meta name="theme-color" content="#0b0d10"><script>document.documentElement.classList.replace('no-js','js')</script><link rel="canonical" href="https://gravewright.com/docs/en/wall-training.html"><link rel="alternate" hreflang="en" href="https://gravewright.com/docs/en/wall-training.html"><link rel="alternate" hreflang="pt-BR" href="https://gravewright.com/docs/pt-BR/wall-training.html"><link rel="alternate" hreflang="x-default" href="https://gravewright.com/docs/en/wall-training.html"><meta property="og:type" content="article"><meta property="og:title" content="Wall detection and refinement | Gravewright"><meta property="og:description" content="Paint samples, preview architecture-specific detection and review wall centerlines."><meta property="og:url" content="https://gravewright.com/docs/en/wall-training.html"><meta property="og:image" content="https://gravewright.com/assets/images/gravewright-share-dragon.jpg"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="../../assets/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../styles.css?v=55d7d85559db"><link rel="stylesheet" href="../../knowledge.css?v=07b641639c8c"><script src="../../script.js?v=29e705be4942" defer></script><script src="../../knowledge.js?v=929bf849c9f4" defer></script><script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Wall detection and refinement","description":"Paint samples, preview architecture-specific detection and review wall centerlines.","inLanguage":"en","url":"https://gravewright.com/docs/en/wall-training.html","isPartOf":{"@type":"WebSite","name":"Gravewright","url":"https://gravewright.com"}}</script></head>
+<body class="knowledge-page" data-copy-label="Copy" data-copied-label="Copied" data-selected-label="Selected" data-copied-message="Copied to clipboard." data-selected-message="Text selected. Use your keyboard to copy."><a class="skip-link" href="#main-content">Skip to content</a><header class="site-header" data-header><div class="shell header-inner"><a class="brand" href="../../index.html"><span class="brand-icon"><img src="../../assets/icon.svg" width="34" height="34" alt=""></span><span>Gravewright</span></a><button class="menu-toggle" type="button" aria-controls="main-nav" aria-expanded="false" data-menu-toggle><span></span><span></span><span class="sr-only">Menu</span></button><nav class="main-nav" id="main-nav" data-nav aria-label="Main navigation"><a href="../../wiki/en/index.html">Product wiki</a><a href="index.html" aria-current="page">Developer docs</a><a href="ai.html">Build with AI</a><a class="language-link" data-language href="../pt-BR/wall-training.html" lang="pt-BR" hreflang="pt-BR" aria-label="Language: English. Switch to Brazilian Portuguese"><span aria-hidden="true">EN / </span>PT-BR</a><a href="https://github.com/Gravewright/gravewright" class="nav-button">GitHub ↗</a></nav></div></header>
+<div class="kb-shell"><aside class="kb-sidebar"><div class="kb-search" data-search data-index="../../knowledge-search.json" data-locale="en" data-results-label="results" data-empty-label="No matches. Try another term or browse the topics below." data-loading-label="Searching…" data-error-label="Search is unavailable. Browse the navigation below."><label for="knowledge-search">Search the wiki and docs</label><div class="kb-search-control"><span aria-hidden="true">⌕</span><input id="knowledge-search" type="search" placeholder="Try “tokens”, “API” or “AI”…" autocomplete="off" aria-controls="search-results"><button type="button" data-search-clear aria-label="Clear search" hidden>×</button></div><p class="kb-search-status" role="status" aria-live="polite"></p><ol id="search-results" class="kb-search-results" hidden></ol><noscript><p>You can browse every guide below without JavaScript. Search requires JavaScript.</p></noscript></div><details class="kb-topic-menu" open><summary>Browse topics</summary><nav aria-label="Browse topics"><a href="index.html" class="kb-all-topics">All topics</a><details class="kb-nav-group"><summary>Implementation tutorials<span>29</span></summary><ul><li><a href="tutorial-index.html">Learn to build modules and systems</a></li><li><a href="tutorial-first-module.html">Create, install and update your first module</a></li><li><a href="tutorial-capability-map.html">All extension capabilities and where to implement them</a></li><li><a href="tutorial-complete-system.html">How to create a complete original system package</a></li><li><a href="tutorial-journal-module.html">How to create a journal module</a></li><li><a href="tutorial-create-journal.html">Create a journal from a module, from scratch</a></li><li><a href="tutorial-sheet-module.html">How to create a module that acts on a sheet</a></li><li><a href="tutorial-system-sheet.html">How to build and replace a complete system sheet</a></li><li><a href="tutorial-compendium-module.html">How to create a compendium module</a></li><li><a href="tutorial-system-compendiums.html">How to include compendiums in a system</a></li><li><a href="tutorial-maps.html">How to create a scene tools module</a></li><li><a href="tutorial-tokens.html">How to create a token tools module</a></li><li><a href="tutorial-combat.html">How to create a combat tools module</a></li><li><a href="tutorial-items.html">How to build item and inventory tools</a></li><li><a href="tutorial-cards.html">How to build deck and card tools</a></li><li><a href="tutorial-audio.html">How to build scene audio and soundtrack tools</a></li><li><a href="tutorial-chat-dice.html">How to build chat, dice and ready-check tools</a></li><li><a href="tutorial-quests.html">How to create quest automation and quest-board actions</a></li><li><a href="tutorial-roll-tables.html">How to create, draw and reset weighted roll tables</a></li><li><a href="tutorial-journal-management.html">How to create, organize and share journal documents</a></li><li><a href="tutorial-actors.html">Build an actor-directory module</a></li><li><a href="tutorial-storage.html">Persist module settings safely</a></li><li><a href="tutorial-assets.html">Upload and use module and campaign files</a></li><li><a href="tutorial-localization-events.html">Translate a module and react to changes</a></li><li><a href="tutorial-sdk-operations.html">Maintain a module using the original host.call SDK</a></li><li><a href="tutorial-customize-ui.html">Build Customize forms and native module windows</a></li><li><a href="tutorial-server-integration.html">Create a trusted Django integration and server hooks</a></li><li><a href="tutorial-language-package.html">How to create and activate an installation language package</a></li><li><a href="tutorial-publish-module.html">How to version, sign and distribute a module</a></li></ul></details><details class="kb-nav-group"><summary>Examples by kind<span>30</span></summary><ul><li><a href="examples-index.html">Complete examples by kind</a></li><li><a href="example-package-browser.html">Browser module: a campaign summary</a></li><li><a href="example-package-system.html">System package: an editable character sheet</a></li><li><a href="example-package-language.html">Language package: Portuguese and Spanish catalogs</a></li><li><a href="example-package-django.html">Django package: an owner-only server endpoint</a></li><li><a href="example-surface-dice-result.html">dice.result: Confirmed roll summary</a></li><li><a href="example-surface-actor-directory.html">actor.directory: Readable actor counter</a></li><li><a href="example-surface-actor-sheet.html">actor.sheet: Actor sheet revision inspector</a></li><li><a href="example-surface-token-sheet.html">token.sheet: Linked or independent token inspector</a></li><li><a href="example-surface-item-directory.html">item.directory: Item counts by type</a></li><li><a href="example-surface-item-sheet.html">item.sheet: Item data inspector</a></li><li><a href="example-surface-scene-directory.html">scene.directory: Scene broadcast status</a></li><li><a href="example-surface-scene-controls.html">scene.controls: Scene information control</a></li><li><a href="example-surface-scene-overlay.html">scene.overlay: Scene center marker</a></li><li><a href="example-surface-chat-log.html">chat.log: Visible chat statistics</a></li><li><a href="example-surface-combat-tracker.html">combat.tracker: Current turn summary</a></li><li><a href="example-surface-journal-sheet.html">journal.sheet: Journal outline</a></li><li><a href="example-surface-preferences.html">preferences: Persistent personal density preference</a></li><li><a href="example-surface-table-interface.html">table.interface: Authorized document search</a></li><li><a href="examples-search-kinds.html">Search: all 7 kinds and the empty filter</a></li><li><a href="examples-actor-image-kinds.html">Actor images: portrait and token</a></li><li><a href="examples-compendium-entry-kinds.html">Compendium entries: all five kinds</a></li><li><a href="examples-compendium-pack-kinds.html">Compendium packs: 3 installed and 7 local types</a></li><li><a href="examples-blueprints.html">Blueprint examples for every object kind</a></li><li><a href="example-blueprint-door.html">Blueprint kind door: open, close and preserve a lock</a></li><li><a href="example-blueprint-lever.html">Blueprint kind lever: a two-state switch and an Empty Object</a></li><li><a href="example-blueprint-torch.html">Blueprint kind torch: turn the mechanism and set the flame</a></li><li><a href="example-blueprint-region.html">Blueprint kind region: a pressure plate with first/last occupancy</a></li><li><a href="example-blueprint-connections.html">Connection kinds: execution and data, a complete graph</a></li><li><a href="example-blueprint-nodes.html">All 49 Blueprint node types, with complete examples</a></li></ul></details><details class="kb-nav-group" open><summary>Project reference<span>29</span></summary><ul><li><a href="launcher.html">Graphical launcher</a></li><li><a href="mcp.html">MCP assistant and ComfyUI</a></li><li><a href="getting-started.html">Getting started</a></li><li><a href="architecture.html">Architecture</a></li><li><a href="code-map.html">Code map</a></li><li><a href="development.html">Development</a></li><li><a href="api.html">Public API reference</a></li><li><a href="modules.html">Systems and modules</a></li><li><a href="frontend.html">Frontend architecture</a></li><li><a href="testing.html">Testing</a></li><li><a href="configuration.html">Configuration</a></li><li><a href="deployment.html">Deployment</a></li><li><a href="windows-runner.html">Windows graphical installation</a></li><li><a href="linux-runner.html">Linux graphical installation</a></li><li><a href="macos-runner.html">macOS graphical installation</a></li><li><a href="wall-training.html" aria-current="page">Wall detection and refinement</a></li><li><a href="map-builder.html">Map Builder reference</a></li><li><a href="universal-vtt.html">Universal VTT import and export</a></li><li><a href="user-guide.html">Application workflow reference</a></li><li><a href="campaign-management.html">Campaign management</a></li><li><a href="journals.html">Journals and resource links</a></li><li><a href="clocks.html">Progress clocks</a></li><li><a href="clues.html">Staged clues</a></li><li><a href="mindmaps.html">Mind maps</a></li><li><a href="pdf-system.html">PDF System</a></li><li><a href="upgrading.html">Upgrade and recovery</a></li><li><a href="ethical-module-porting.html">Ethical module porting</a></li><li><a href="contributing.html">Contributing</a></li><li><a href="licensing.html">Licensing</a></li></ul></details><details class="kb-nav-group"><summary>How to use AI<span>9</span></summary><ul><li><a href="ai-create-system.html">How to use AI to create an RPG system</a></li><li><a href="ai-create-module.html">How to use AI to create a browser module</a></li><li><a href="ai-server-integration.html">How to use AI for a Python integration</a></li><li><a href="ai-map-blueprint.html">How to use AI to plan a Smart Object</a></li><li><a href="ai-debug-bug.html">How to use AI to investigate a bug</a></li><li><a href="ai-write-tests.html">How to use AI to write useful tests</a></li><li><a href="ai-translate-extension.html">How to use AI to translate an extension</a></li><li><a href="ai-contribute-core.html">How to use AI to contribute to the core</a></li><li><a href="ai-mcp-map.html">Use AI to edit a map through MCP</a></li></ul></details></nav></details></aside><main id="main-content" class="kb-main"><nav class="kb-breadcrumb" aria-label="Breadcrumb"><a href="../../index.html">Home</a><span aria-hidden="true">/</span><a href="index.html">Developer docs</a><span aria-hidden="true">/</span><span>Wall detection and refinement</span></nav><article><header class="kb-article-header"><span class="kb-eyebrow">Project reference <span aria-hidden="true">/</span> 12 min read</span><h1>Wall detection and refinement</h1><p class="kb-lead">Paint samples, preview architecture-specific detection and review wall centerlines.</p></header><details class="kb-mobile-toc"><summary>On this page</summary><nav aria-label="On this page"><ul><li><a href="#model-storage-and-consistency">Model, storage and consistency</a></li><li><a href="#the-70-target">The 70% target</a></li><li><a href="#database-transactions">Database transactions</a></li><li><a href="#interface-translations">Interface translations</a></li></ul></nav></details><div class="kb-prose"><p><a href="index.html">Documentation</a> · <a href="../pt-BR/wall-training.html">Português</a></p>
+<p>The magic wand in <strong>Walls</strong> opens compact controls in the shared system window
+(reset, detach, minimize, close). Painting remains directly on the tabletop.
+The window is at most 320 pixels wide, including restored layouts, with sample
+classes and brush size in two columns. Dragging the header leaves the map still;
+moving the brush cursor does not redraw the sample raster.</p>
+<p><strong>Architecture</strong> controls the centerlines: <strong>Straight</strong> favors longer segments and
+fits horizontal, vertical and 45° diagonal lines, <strong>Organic</strong> preserves more curve detail
+for caves, and <strong>Hybrid</strong> (default) balances both. The selection also chooses the
+training profile: Straight uses directional line descriptors at
+0°, 45°, 90° and 135°; Organic uses orientation-independent ridge, curvature and
+local-contrast descriptors; Hybrid combines both. Color and local texture are
+shared. These are learned cues, not rules that override painted labels. The
+selection is retained when returning to <strong>More samples</strong>; each new preview
+retrains from the existing samples using that profile, without relabeling them.
+It also chooses a distinct training algorithm: <strong>Straight → Extra Trees</strong>,
+<strong>Organic → Random Forest</strong>, <strong>Hybrid → Gradient Boosting</strong>. The feature profiles
+remain in place; changing architecture changes both the estimator and its input
+descriptors. These are default associations, not a proven ranking of algorithms
+for every map style. Compare results on representative held-out maps before
+assuming any model is more accurate for caves or mixed architecture.</p>
+<p>Detection requires at least <strong>15 separate green regions</strong> in the current map’s training samples, plus examples of <strong>Not wall</strong>. The counter counts connected painted regions, not pixels, storage cells or repeated strokes over the same region. Touching marks count as one. Each scene has its own marks, including scenes that use the same image. Evaluation and Ignore samples do not count. Erasing, relabeling and Undo/Redo update the count. This is a geometric diversity check; it cannot identify whether two marks belong to the same physical wall.</p>
+<p>Samples, the minimum count and model fitting are isolated by scene and current image. Opening another map starts with its own saved labels (zero on an unmarked map); returning restores the original labels. Switching scenes closes the tool and clears its preview and Undo/Redo history. Training labels from other maps never enter the current classifier. Only maps explicitly reserved for evaluation can contribute held-out metrics; they do not fit the model or unlock detection. Cached models are bound to their scene and image; older campaign-wide models require retraining, preserving saved annotations.</p>
+<ol><li><p>Paint <strong>Walls</strong> or <strong>Not wall</strong> examples. <strong>Eraser</strong> removes only the touched
+labels; repainting changes their class. Samples save after each stroke.</p></li><li><p><strong>Detect walls</strong> trains the selected classifier and previews wall segments
+on the current map. No scene walls change during this step.</p></li><li><p>Optionally, <strong>Refine</strong> cleans the current preview once, without retraining or
+saving walls. Review the updated lines on the map.</p></li><li><p><strong>More samples</strong> returns to painting. <strong>Confirm</strong> adds exactly the previewed
+segments as ordinary, editable walls. Existing walls are retained and exact
+duplicates are skipped. Closing the window discards an unconfirmed preview.</p></li></ol>
+<p>Refinement runs in this order: remove short isolated open strokes; collapse tiny
+solid loops attached to a wall into its centerline; prune short terminal branches;
+join nearby facing endpoints with wall evidence; then simplify segments using
+the selected architecture. Junctions are recomputed between stages. Independent
+closed loops, including small cave pillars, remain closed. A loop with a non-wall
+interior or explicit wall marks does not qualify for collapse. A loop attached
+at only one junction loses its tiny lobe; a substantial supported extension
+remains as a terminal centerline, leaving the wall intact.
+Green anchors and short pieces cut by exclusions are protected. Gap joins use
+the same conservative passage checks as detection. Straight alignment fits
+0°/45°/90° directions and intersects corners; Organic preserves curves and Hybrid
+uses intermediate simplification. Red and purple masks clip the finished lines
+last, without closing or outlining excluded areas. Refinement reuses the trained
+model, computes support in memory and writes no images. It replaces the signed
+preview; only <strong>Confirm</strong> changes scene walls. Retrying the same operation is
+idempotent, and an already refined preview cannot undergo cumulative cleanup.</p>
+<p>Refinement recognizes exact contacts in the middle of a segment and removes
+overlapping subdivisions before inspecting connectivity. Small solid polygon
+clusters with internal diagonals can collapse into a connected line or branch;
+their limits follow local wall thickness. Isolated open strokes use an 18–24
+classifier-pixel cutoff, while connected walls and marked or exclusion-cut pieces
+remain protected. An unsupported shortcut only prevents simplification locally,
+not along the entire wall. Collinear subdivisions merge without moving the wall,
+including painted stretches, reducing the number of saved wall objects. These
+checks preserve independent closed pillars and retain the final exclusion cut.</p>
+<p>Small disconnected trees are also removed when their extent is below 24
+classifier pixels and total length below 48, unless painted or cut by an
+exclusion. Terminal spurs are pruned repeatedly with a cumulative 12–18 pixel
+length budget based on local thickness, so exposing another branch does not
+allow pruning to advance indefinitely. A bent solid two-sided link can become
+a supported centerline following its bend when a straight shortcut is invalid.
+If that centerline is unsupported, the shorter existing side is retained;
+the fallback removes the redundant side without introducing a new shortcut.</p>
+<p>Curve simplification tolerates narrow uncertain texture defects next to an
+existing wall, while rejecting confident floor pixels. This support is used
+only for reducing detail and collapsing attached noise, never for detecting
+new walls or joining gaps. Refine uses bounded deviations of 4 classifier pixels
+for Organic, 4.5 for Hybrid and 5 for Straight, and still requires each shortcut
+to stay in supported wall pixels. Continuous green strokes retain their ends
+and junctions; their internal subdivisions can merge only within the painted
+stroke. Painted cycles retain a bend on each side so they cannot collapse into
+duplicate lines. Ignore clips the final result rather than creating extra
+vertices around its boundary. The initial preview also simplifies texture
+detail, with finer tolerances than Refine.</p>
+<p>Use <strong>W</strong> for walls, <strong>E</strong> for the eraser, <strong>G</strong> for not wall and <strong>I</strong> for ignore. <strong>A</strong> or <strong>−</strong>
+reduces thickness; <strong>D</strong> or <strong>+</strong> increases it. The slider adjusts brush and line
+thickness from 1 to 64 pixels. Keys work only while the tool is active, without
+intercepting text fields or other modals. The eraser always uses a round brush
+with its own size. Switching to it restores the eraser size and locks Shape to
+Brush; returning to Walls, Not wall or Ignore restores the painting shape and
+thickness. The slider and size shortcuts change only the active tool&#39;s size.</p>
+<p>The <strong>Undo</strong> and <strong>Redo</strong> icon buttons to the right of Architecture restore painting,
+relabeling, Ignore and erasing, up to 50 steps while the tool remains open. A new
+changed stroke discards redo. Buttons are disabled during strokes, requests and
+preview, or when their history is empty. Shape and size settings are unaffected.
+Closing or reloading clears the window&#39;s history, while saved labels remain.
+The server records compressed numeric changes in operation receipts, not image
+snapshots. Restoring checks ownership, scene, source, dataset revision and the
+current labels; retries reuse their receipt, and conflicting edits reload the
+latest labels instead of overwriting another GM&#39;s work. Undo does not remove
+confirmed scene walls.</p>
+<p>Training/detection and refinement display an indeterminate activity bar until
+the request completes or fails. The translated status identifies the operation;
+no percentage is estimated. Reduced-motion preferences disable the animation.</p>
+<p>Choose <strong>Brush</strong>, <strong>Rectangle</strong>, <strong>Polygon</strong> or <strong>Line</strong>. Drag to paint, fill a
+rectangle or draw a thick line. Click polygon vertices and finish with a double
+click, Enter or a click on its first vertex; Backspace removes its last vertex.
+Escape cancels an unfinished shape before closing the window. All shapes support
+both classes and ignoring; erasing always uses the brush. Right-drag pans; the wheel zooms. The GM&#39;s maximum zoom
+is 12.8×; the player ceiling remains 3.2×.</p>
+<h2 id="model-storage-and-consistency">Model, storage and consistency</h2>
+<p>The server uses scikit-learn&#39;s <code>ExtraTreesClassifier</code> for Straight and
+<code>RandomForestClassifier</code> for Organic: 64 trees, balanced class weights,
+deterministic seed, maximum depth 12 and 128 leaves per tree. Hybrid uses
+<code>GradientBoostingClassifier</code>: 64 sequential regression trees, depth 3, at most
+8 leaves per tree, learning rate 0.1 and the same deterministic seed. Its sample
+weights apply the same class balancing used by the forests. Detection multiplies
+the non-wall class weight by 1.25; larger negative
+areas do not overwhelm wall examples. Both training classes still need examples.
+Legacy training retains equal class weights. Numeric tree arrays are stored as JSON;
+no pickle files, sample image files, image crops or image caches are written.
+Models use the versioned <code>wall-ensemble-pixels-v4</code> schema and record their
+estimator, architecture and feature count (25 Straight, 26 Organic, 34 Hybrid). Training,
+held-out evaluation and inference all use the same profile on every map; readers
+reject incompatible descriptor dimensions. The common color/texture descriptors
+use stable variance calculations. Directional descriptors cover 9- and 17-pixel
+spans; organic descriptors use scale-normalized Hessian eigenvalues and local
+contrast at scales 1, 2 and 4. Forest inference averages leaf probabilities;
+boosting stores the initial log odds, learning rate and regression leaf values,
+then applies the logistic function to their accumulated score. Scalar evaluation
+and batched inference are tested against scikit-learn probabilities after JSON
+serialization. Existing Extra Trees v1 patch, v2 pixel and v3 profile models remain
+readable; the next detection trains the selected v4 model automatically.
+Labels, source fingerprints, coordinates, compact pixel runs and numerical
+descriptors are stored in the campaign database. The original map tiles are read
+in memory to compute color, contrast, edge and luminance features.</p>
+<p>Painted marks override inference after smoothing: red <strong>Not wall</strong> pixels are
+cleared and green <strong>Walls</strong> pixels are forced into the detection mask. Cleanup
+protects explicitly marked walls. The last stroke replaces any earlier label.</p>
+<p>Purple <strong>Ignore (I)</strong> is optional: it has no class label or feature descriptors
+and contributes neither training rows nor evaluation rows. It leaves the mask
+used to trace centerlines unchanged. After simplification and alignment, the
+finished lines are clipped at exact ignored-pixel boundaries. Crossing walls stop
+at the borders, without a closing edge or a detour around the ignored area. This
+does not teach the model that similar areas are negative: mark rock, logos and
+other unwanted textures with <strong>Not wall</strong> to teach that distinction. <strong>More
+samples</strong> handles ambiguous steps and changes in floor height. Ignore is stored
+as a nullable label in migration <code>0019</code>; existing boolean labels are preserved.</p>
+<p>Training uses a raster pyramid level of at most 1024 pixels on the longest side.
+Annotations are grouped by class in 32-pixel cells, with a limit of 2,000 samples
+per campaign. Detection samples up to 32 painted pixels per cell/class and uses
+the same per-pixel color, multiscale contrast, gradient and ridge descriptors for
+training and inference. Feature planes stay in memory. Existing annotations are
+reused; an older patch classifier is retrained automatically by <strong>Detect walls</strong>.
+The legacy train/preview endpoints retain their patch-format compatibility.</p>
+<p>The preview thins the predicted wall regions into single internal centerlines
+using <a href="https://doi.org/10.1145/357994.358023">Zhang–Suen thinning</a>, implemented with
+the existing NumPy/SciPy dependencies. Connected junctions share exact endpoints;
+room walls form one loop instead of an inner and outer outline. Small isolated
+fragments and short terminal spurs are removed. Component cleanup considers area,
+span, separation from substantial components and explicit wall marks; a short
+wall connected to a larger one is not treated as an isolated fragment. Spur pruning
+compares branch thickness with the attached wall, preserves substantial short
+branches and explicit green marks, and never removes a closed loop. Compact blobs
+that thin to a point do not generate a wall segment.</p>
+<p>Nearby free ends can be joined when both tangents face the gap, wall thicknesses
+are comparable and the classifier supports a short uncertain interruption. The
+search is bounded to 24 classifier pixels; unsupported portions total at most
+8 pixels, with stricter limits for thin walls. Confident non-wall pixels, longer
+openings, misaligned ends and any red or purple mark veto a join. No lone endpoint
+is extended towards a passage. Ambiguous larger gaps remain for green samples or
+manual walls; proximity alone is not evidence that a doorway should be closed.</p>
+<p>The preview has at most 1,024 segments. Simplification increases within the
+architecture&#39;s limits: 3–6 classifier pixels for Hybrid, 1.5–6 for Organic, and
+4–8 for Straight. Chords are checked against the predicted wall region so they
+do not cut through classified non-wall areas. Straight fits lines to multiples
+of 45° and recomputes corners at their intersections, moving coordinates by at
+most 6 classifier pixels per axis. A corner&#39;s movement must also stay inside the
+wall so snapping cannot jump across a classified passage. Shared junctions stay connected. Unsupported
+or excessive movements are rejected; painted exclusions take priority over
+alignment. The final clipping step cannot create border walls. Geometry still over budget is rejected before
+confirmation; it is never truncated to fit. Missed walls and false positives
+still require more examples or manual correction. Zoom does not increase the
+classifier&#39;s input resolution. No image files or feature caches are written.</p>
+<p>Sampling does not broadcast a scene reload or re-fetch the map. Confirmation
+uses a signed preview tied to the map image, training revision and scene state.
+A changed or expired preview requires detection again. Repeated delivery of the
+same operation cannot duplicate walls. Only confirmation broadcasts changed scene
+layers; it does not reload raster tiles. All operations remain GM-only.</p>
+<p>Legacy square annotations are retained. Whole-database backups include training
+data; portable campaign exports and campaign restore points do not include it yet.</p>
+<h2 id="the-70-target">The 70% target</h2>
+<p>The goal remains 70% mean balanced accuracy on held-out maps, not a guaranteed
+result. The backend retains independent evaluation partitions and averages both
+class recalls per map, then averages eligible maps equally. Exact duplicate images
+cannot belong to both training and evaluation. Maps with fewer than two examples
+of either class are excluded. The compact painting controls omit these diagnostics;
+the service evaluation remains available for tests and assessment. Synthetic tests
+verify behavior, not accuracy on representative real maps.</p>
+<p>Validation: <code>gravewright.maps.tests.test_wall_training</code>, the board-input and
+shortcut Node tests, and <code>tests/e2e/wall_training.py</code> cover the model, data isolation,
+review/confirmation, retry safety, lack of sample-image writes, absence of scene
+reloads during painting, zoom, shortcuts and the shared window in en/pt-BR/es.</p>
+<h2 id="database-transactions">Database transactions</h2>
+<p>Image decoding, annotation masks/descriptors, model fitting, prediction, refinement
+and response projection run before opening the write transaction. The final
+transaction rechecks GM access, the original dataset revision, scene/raster
+metadata for every input map, and the preview&#39;s scene revision. Only then does it
+save samples/model, confirmed walls and the operation receipt together. A stale
+candidate returns a conflict; it never overwrites newer samples or silently
+adopts their revision. Concurrent delivery of the same request replays its receipt
+without duplicating edits or walls. Receipt projection also runs outside the lock.
+This keeps lengthy classification work from holding SQLite&#39;s single-writer lock
+and delaying presence renewal. Computation time itself still depends on the map
+and selected model.</p>
+<p><code>gravewright.maps.tests.test_wall_training_transactions</code> exercises a presence
+write on a separate database connection during expensive stages, overlapping
+sample/scene/raster edits, revoked permissions and simultaneous request retries.</p>
+<h2 id="interface-translations">Interface translations</h2>
+<p>The tool uses the official Translator adapter for controls, guidance, progress,
+accessibility labels and server errors. <code>wall_training_messages.json</code> inventories
+English source keys for the Translator authoring workflow, not runtime translations.
+Reviewed translations live in Translator&#39;s <code>en</code>, <code>pt-BR</code> and <code>es</code> catalogs and its
+<code>scripts/reviewed.json</code>. Host corrections keep installed compatible Translator
+packages working without rewriting signed archives. Open errors and progress
+labels are translated again when the interface language changes. The guide
+describes an attempt to detect walls, not a guaranteed result.</p>
+<p><code>tests/e2e/wall_training_translations.py</code> exercises the translated controls, guide,
+progress, server errors and live language changes in en/pt-BR/es at 1440px and
+320px. It simulates detection/refinement responses to isolate interface states;
+the model itself is covered by the wall-training suites above.</p></div></article><nav class="kb-pagination" aria-label="Continue reading"><a href="macos-runner.html"><span>Previous ←</span><strong>macOS graphical installation</strong></a><a href="map-builder.html"><span>Next →</span><strong>Map Builder reference</strong></a></nav><aside class="kb-ai-callout"><span class="kb-eyebrow">Build with AI</span><h2>How to use AI for this task</h2><p>Give the assistant the relevant files, a concrete goal and the validation steps. These guides include prompts you can adapt.</p><div class="kb-ai-links"><a href="ai-debug-bug.html">How to use AI to investigate a bug</a><a href="ai-contribute-core.html">How to use AI to contribute to the core</a><a href="ai.html">Explore all AI guides →</a></div></aside><div class="kb-sources"><p>Source in the project</p><a href="https://github.com/Gravewright/gravewright/blob/1a682c2c0ea3e4be8cae48414936f3bbd4f57e64/docs/en/wall-training.md">docs/en/wall-training.md</a><a href="https://github.com/Gravewright/gravewright/blob/1a682c2c0ea3e4be8cae48414936f3bbd4f57e64/docs/pt-BR/wall-training.md">docs/pt-BR/wall-training.md</a></div><footer class="kb-page-footer"><p>Based on Gravewright <strong>0.4.3</strong> · <a href="https://github.com/Gravewright/gravewright/commit/1a682c2c0ea3e4be8cae48414936f3bbd4f57e64">1a682c2</a></p><a href="#main-content">Back to top ↑</a></footer></main><aside class="kb-toc"><nav aria-label="On this page"><p>On this page</p><ul><li><a href="#model-storage-and-consistency">Model, storage and consistency</a></li><li><a href="#the-70-target">The 70% target</a></li><li><a href="#database-transactions">Database transactions</a></li><li><a href="#interface-translations">Interface translations</a></li></ul></nav><div class="kb-reference-version"><span>Reference version</span><strong>0.4.3</strong><span>Developer docs</span></div></aside></div><div class="toast" role="status" aria-live="polite" data-toast></div></body></html>
