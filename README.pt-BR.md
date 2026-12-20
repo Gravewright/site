@@ -4,7 +4,7 @@ A referência técnica pública e os contratos da API estão sincronizados com o
 
 [English](README.md) · [Português (Brasil)](README.pt-BR.md)
 
-O botão **Demo** abre a mesa original da 0.4.2 com uma campanha Moonfall privada, inteiramente armazenada no navegador do visitante. Veja a [arquitetura e validação](docs/pt-BR/browser-instance.md).
+O botão **Demo** abre a mesa original da 0.4.5 com uma campanha Moonfall privada, inteiramente armazenada no navegador do visitante. Veja a [arquitetura e validação](docs/pt-BR/browser-instance.md).
 
 Site de apresentação do Gravewright, um **VTT universal**, com páginas em inglês (`index.html`) e português brasileiro (`pt-br.html`). O download público é a **0.4.5 Alpha**. Ela inclui o botão Revelar para documentos, permissões por jogador para relógios, pistas e mapas mentais, variantes de sistema para toda a mesa e avisos de atualização de pacotes. Launcher gráfico e fluxos opcionais MCP/ComfyUI continuam disponíveis. Preparação de campanha, relógios, pistas, mapas mentais, mapeamento PDF e fluxos Universal VTT continuam disponíveis das versões anteriores. O grupo escolhe pacotes de sistemas compatíveis ou fichas PDF; as regras pertencem ao sistema instalado. O GitHub Pages serve os arquivos gerados em `gravewright.com`; este repositório não inclui workflow de implantação.
 

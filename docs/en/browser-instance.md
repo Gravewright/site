@@ -2,7 +2,7 @@
 
 [Português](../pt-BR/browser-instance.md)
 
-The **Demo** link opens `/play/` with the original Gravewright tabletop and a
+The **Demo** link opens `/play/` with the original Gravewright 0.4.5 tabletop and a
 private Moonfall Vigil campaign. One visitor is the only participant and the
 GM. No registration, application server, shared campaign or installation is
 required. The website serves application files; it does not receive campaign
@@ -48,9 +48,21 @@ doors, walls, lights, a six-page field guide, a quest, a roll table, Lantern Wat
 and Trail to the archive. It is created on first use, never reset on ordinary
 reloads. All edits then use the native host's services and persistence.
 
-The official Translator 0.1.4 package is bundled with its MIT license and
+The official Translator 0.1.7 package is bundled with its MIT license and
 installed through the native package installer. `?lang=pt-BR` selects Portuguese
 on first use; later visits preserve the visitor’s saved language choice.
+
+A campaign saved by an earlier demo build opens in the current one. The native
+migrations run on the visitor's database, and an older bundled Translator is
+replaced through the same installer. A visitor who removed it keeps that choice.
+
+## Wall detection on first use
+
+Wall detection needs scikit-learn, SciPy and NumPy, about 22 MB. Opening the
+tabletop does not download them. The first click on **Detect walls** shows a
+download notice, keeps the tabletop usable and opens the native tool when the
+libraries are ready. The adapter defers only the import of that host service;
+its source, limits and results are unchanged. The files come from `play/runtime/`.
 
 ## Browser boundary
 
@@ -62,6 +74,9 @@ unconfigured in this local profile. These constraints do not replace the native
 interface with simulated tools. The browser needs WebAssembly, IndexedDB,
 Service Workers, Web Locks and WebGL, served over HTTPS (or localhost).
 
+Group messages use an in-memory channel layer that delivers without helper tasks,
+because synchronous host code cannot wait for other tasks in this worker.
+
 Daphne's TCP listener is unnecessary. The adapter runs synchronous Python work
 serially in the dedicated worker instead of a thread pool; the native durable
 automation-delay loop is started. `DJANGO_ALLOW_ASYNC_UNSAFE` is confined to this
@@ -71,8 +86,9 @@ endpoint. No host security setting is changed in the downloadable VTT.
 
 The current runtime uses CPython 3.14.2 / Pyodide 314.0.8. Pure-Python dependency
 versions match the locked host environment. Emscripten wheels supply Pillow
-12.2.0, cryptography 47.0.0, MarkupSafe 3.0.3 and rpds-py 0.30.0. Pillow and
-cryptography differ from the desktop environment's requirements; browser
+12.2.0, cryptography 47.0.0, MarkupSafe 3.0.3, rpds-py 0.30.0, scikit-learn 1.8.0,
+SciPy 1.18.0 and NumPy 2.4.6, plus the tzdata 2025.3 time zones. Pillow,
+cryptography and the analysis libraries differ from the desktop environment's versions; browser
 compatibility must be tested when updating either the host or runtime.
 
 ## Rebuild and verify
@@ -84,7 +100,7 @@ All downloaded runtime files have pinned SHA-256 checksums. Included dependency
 licenses remain in their distributions; runtime licenses are under
 `play/runtime/`. `play/host-provenance.json` records source and archive hashes.
 
-The 0.4.2 host includes the Pixi zero-count draw correction in its native build.
+The 0.4.5 host includes the Pixi zero-count draw correction in its native build.
 The browser distribution uses those committed assets directly, without an
 additional source patch. The retained historical patch documents the earlier
 0.4.0 browser build; it is no longer applied. Source and archive hashes are
@@ -98,6 +114,7 @@ existing visitor cannot keep using a cached host archive from an earlier build.
 npm test
 /path/to/python-with-playwright scripts/test-browser.py --browser /path/to/chromium
 /path/to/python-with-playwright scripts/test-browser-tokens.py --browser /path/to/chromium
+/path/to/python-with-playwright scripts/test-browser-upgrade.py --browser /path/to/chromium --previous /path/to/earlier-site
 ```
 
 The browser test starts a **static file server**, opens the native interface,
@@ -112,6 +129,12 @@ empty map and a dungeon generated through Map Builder's procedural controls.
 It checks rendered token targets, persisted records and restoration in a new
 browser process. `--origin https://gravewright.com` repeats it on the deployed
 demo using a disposable browser profile; its campaign stays local.
+
+The upgrade scenario creates a campaign with an earlier demo build, then opens the
+current build in the same browser profile. It checks the saved chat and tokens,
+uploads a map, downloads the analysis libraries on demand, detects and confirms
+walls, and opens a Portuguese table. Extract the earlier build with `git archive`
+into an ignored directory; omit `--previous` to test only the current build.
 
 Generated `play/host.zip`, `play/dependencies.zip`, `play/runtime/` and
 `play/static/` are public application artifacts, not user data. GitHub Pages must

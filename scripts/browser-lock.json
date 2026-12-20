@@ -1,13 +1,13 @@
 {
   "host": {
     "repository": "https://github.com/Gravewright/gravewright",
-    "revision": "64af2c88f9a44164e063499f1f2e202d6c6ccd4f",
+    "revision": "f3e246a8191e7808f34ed4d54d175e80db87fb30",
     "patches": []
   },
   "python": "3.14.2",
   "pyodide": "314.0.8",
   "dependencies": {
-    "django": "6.1.1",
+    "django": "6.1.4",
     "asgiref": "3.12.1",
     "channels": "4.3.2",
     "jinja2": "3.1.6",
@@ -23,16 +23,6 @@
   },
   "runtime": [
     {
-      "name": "LICENSE.pyodide.txt",
-      "url": "https://raw.githubusercontent.com/pyodide/pyodide/314.0.8/LICENSE",
-      "sha256": "1f256ecad192880510e84ad60474eab7589218784b9a50bc7ceee34c2b91f1d5"
-    },
-    {
-      "name": "LICENSE.python.txt",
-      "url": "https://raw.githubusercontent.com/python/cpython/v3.14.2/LICENSE",
-      "sha256": "b0e25a78cffb43f4d92de8b61ccfa1f1f98ecbc22330b54b5251e7b6ba010231"
-    },
-    {
       "name": "cffi-2.0.0-cp314-cp314-pyemscripten_2026_0_wasm32.whl",
       "url": "https://cdn.jsdelivr.net/pyodide/v314.0.8/full/cffi-2.0.0-cp314-cp314-pyemscripten_2026_0_wasm32.whl",
       "sha256": "9ae1a61096321cef7248e02293f42d000fa87b73a3e795705a2444290590459d"
@@ -43,9 +33,29 @@
       "sha256": "0b41491ced2cf85046559cac2502e875492cbef6d332addafa680e41be27f0ad"
     },
     {
+      "name": "joblib-1.5.3-py3-none-any.whl",
+      "url": "https://cdn.jsdelivr.net/pyodide/v314.0.8/full/joblib-1.5.3-py3-none-any.whl",
+      "sha256": "fb2860ff70d0b6b43a3df5e3ce52d3a938ad2fcacd80a3f2f3f37e930843e607"
+    },
+    {
+      "name": "LICENSE.pyodide.txt",
+      "url": "https://raw.githubusercontent.com/pyodide/pyodide/314.0.8/LICENSE",
+      "sha256": "1f256ecad192880510e84ad60474eab7589218784b9a50bc7ceee34c2b91f1d5"
+    },
+    {
+      "name": "LICENSE.python.txt",
+      "url": "https://raw.githubusercontent.com/python/cpython/v3.14.2/LICENSE",
+      "sha256": "b0e25a78cffb43f4d92de8b61ccfa1f1f98ecbc22330b54b5251e7b6ba010231"
+    },
+    {
       "name": "markupsafe-3.0.3-cp314-cp314-pyemscripten_2026_0_wasm32.whl",
       "url": "https://cdn.jsdelivr.net/pyodide/v314.0.8/full/markupsafe-3.0.3-cp314-cp314-pyemscripten_2026_0_wasm32.whl",
       "sha256": "b44c364dc0d19e4210ce68ab77833c2b5d608f78fe6966263add4fc1fa667d97"
+    },
+    {
+      "name": "numpy-2.4.6-cp314-cp314-pyemscripten_2026_0_wasm32.whl",
+      "url": "https://cdn.jsdelivr.net/pyodide/v314.0.8/full/numpy-2.4.6-cp314-cp314-pyemscripten_2026_0_wasm32.whl",
+      "sha256": "a292c1f5d7d8a2208cd5e94fc467604c131cabcd2fc14fed6eefde121e7fabdf"
     },
     {
       "name": "pillow-12.2.0-cp314-cp314-pyemscripten_2026_0_wasm32.whl",
@@ -88,16 +98,36 @@
       "sha256": "9997dcfaee4465d4e877397c0f95fb9ec1dddb0e9da6dac94e96ff9621cdcd05"
     },
     {
+      "name": "scikit_learn-1.8.0-cp314-cp314-pyemscripten_2026_0_wasm32.whl",
+      "url": "https://cdn.jsdelivr.net/pyodide/v314.0.8/full/scikit_learn-1.8.0-cp314-cp314-pyemscripten_2026_0_wasm32.whl",
+      "sha256": "432f560f54c5283d13e9d7c11dddc8bdf2f15aec326cc1d7314f600786154181"
+    },
+    {
+      "name": "scipy-1.18.0-cp314-cp314-pyemscripten_2026_0_wasm32.whl",
+      "url": "https://cdn.jsdelivr.net/pyodide/v314.0.8/full/scipy-1.18.0-cp314-cp314-pyemscripten_2026_0_wasm32.whl",
+      "sha256": "17ee329a957863516d1bb6a6aaa0c60576fac027e9cd3d43de27f58b5b599b50"
+    },
+    {
       "name": "six-1.17.0-py2.py3-none-any.whl",
       "url": "https://cdn.jsdelivr.net/pyodide/v314.0.8/full/six-1.17.0-py2.py3-none-any.whl",
       "sha256": "228c50f73aa7addf2c2ccf2979c256802a59ab69cad8152b31b9443cc8140f42"
+    },
+    {
+      "name": "threadpoolctl-3.6.0-py3-none-any.whl",
+      "url": "https://cdn.jsdelivr.net/pyodide/v314.0.8/full/threadpoolctl-3.6.0-py3-none-any.whl",
+      "sha256": "3521783ffb6bf212e03fb67ec1955af206d6ba7ea09ac21f200875077bbbe7c2"
+    },
+    {
+      "name": "tzdata-2025.3-py2.py3-none-any.whl",
+      "url": "https://cdn.jsdelivr.net/pyodide/v314.0.8/full/tzdata-2025.3-py2.py3-none-any.whl",
+      "sha256": "9ce669f4f075843c7ff6a3f3dc306ebafa504717ec7beb6aa2233693722ddcfc"
     }
   ],
   "packages": [
     {
-      "name": "translator-0.1.4.zip",
-      "url": "https://github.com/Gravewright/marketplace/releases/download/gravewright.translator-v0.1.4/translator-0.1.4.zip",
-      "sha256": "04771f5deb9b172827ccd861e5a96a6b9ca5cf4a3044011cb92cb4b8c9ab3470"
+      "name": "translator-0.1.7.zip",
+      "url": "https://github.com/Gravewright/marketplace/releases/download/gravewright.translator-v0.1.7/translator-0.1.7.zip",
+      "sha256": "01af6a888e474a3d1584362a31b72314cc347af5dc3a45184989eb6ba28bba88"
     }
   ]
 }

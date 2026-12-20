@@ -126,14 +126,15 @@ CPython 3.14.2 retains its PSF and bundled-component terms
 (`play/runtime/LICENSE.python.txt`). The compiled runtime and Emscripten wheels
 come from the pinned Pyodide distribution. Their filenames, origins and SHA-256
 hashes are recorded in `scripts/browser-lock.json`. Wheels retain their upstream
-licenses, including Pillow, cryptography, cffi, pycparser, six, MarkupSafe and
-rpds-py. Pure-Python dependencies in `play/dependencies.zip` retain their dist-info
+licenses, including Pillow, cryptography, cffi, pycparser, six, MarkupSafe,
+rpds-py, scikit-learn, SciPy, NumPy, joblib, threadpoolctl and tzdata. The
+analysis libraries are downloaded only when a visitor first uses wall detection. Pure-Python dependencies in `play/dependencies.zip` retain their dist-info
 license files. The builder and dependency versions are available in `scripts/`.
 Moonfall uses only the original artwork and PDF documented in
 `assets/demo/README.md`.
 
-The official Translator 0.1.4 package is bundled unchanged under MIT, with
-`LICENSE.txt` inside `play/packages/translator-0.1.4.zip`. Its release URL and
+The official Translator 0.1.7 package is bundled unchanged under MIT, with
+`LICENSE.txt` inside `play/packages/translator-0.1.7.zip`. Its release URL and
 SHA-256 are recorded in `scripts/browser-lock.json`.
 
 ## Editorial redesign and responsive copies

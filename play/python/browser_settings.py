@@ -34,6 +34,7 @@ INSTALLED_APPS = [app for app in INSTALLED_APPS if app != 'daphne']
 DATABASES['default']['OPTIONS']['init_command'] = 'PRAGMA journal_mode=DELETE'
 DATABASES['default']['CONN_MAX_AGE'] = None
 PASSWORD_HASHERS = ['django.contrib.auth.hashers.PBKDF2PasswordHasher']
+CHANNEL_LAYERS = {'default': {'BACKEND': 'browser_host.BrowserChannelLayer'}}
 GRAVEWRIGHT_MARKETPLACE_URL = ''
 GRAVEWRIGHT_RELEASES_REPOSITORY = ''
 GRAVEWRIGHT_ASSISTANT_CLI = ()

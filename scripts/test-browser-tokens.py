@@ -25,7 +25,17 @@ async def place_actor(page, frame, campaign):
     box = await actor.bounding_box()
     await page.mouse.move(box['x'] + box['width']/2, box['y'] + box['height']/2)
     await page.mouse.down()
-    await page.mouse.move(700, 400, steps=20)
+    # The actor panel opens over the board; release on a visible part of the map.
+    target = await frame.evaluate('''() => {
+        const board = document.querySelector('.game-board__surface').getBoundingClientRect();
+        for (const fx of [.3, .2, .4, .75, .85]) for (const fy of [.5, .4, .6]) {
+            const x = board.left + board.width * fx, y = board.top + board.height * fy;
+            if (document.elementFromPoint(x, y)?.closest('.game-board')) return [x, y];
+        }
+        return null;
+    }''')
+    assert target, 'No visible map area to drop the actor on'
+    await page.mouse.move(*target, steps=20)
     await page.wait_for_timeout(250)
     await page.mouse.up()
     targets = frame.get_by_role('button', name='Token: Seraphina Vale', exact=True)
@@ -81,8 +91,9 @@ async def run(browser_path, origin=None):
                 await frame.locator('[data-builder-dungeons]').click()
                 modal = frame.locator('[data-builder-dungeon-modal]')
                 await modal.locator('[name=type]').select_option('dungeon')
-                for key, value in [('columns','24'), ('rows','20'), ('rooms','5'), ('seed','Local token regression')]:
+                for key, value in [('columns','24'), ('rows','20'), ('seed','Local token regression')]:
                     await modal.locator(f'[name={key}]').fill(value)
+                await modal.locator('[name=rooms]').select_option('4')
                 await modal.locator('[data-builder-dungeon-submit]').click()
                 await frame.locator('[data-builder-dungeon-apply]').click(timeout=60000)
                 await expect(frame.locator('[data-builder-dungeon-bar]')).to_be_hidden()

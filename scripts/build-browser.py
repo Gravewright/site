@@ -13,6 +13,7 @@ import re
 from pathlib import Path, PurePosixPath
 import subprocess
 import runpy
+import shutil
 import tempfile
 from urllib.request import urlopen
 from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
@@ -81,6 +82,8 @@ def build(host, node):
     source = subprocess.check_output(['git','-C',str(host),'archive','--format=zip',revision,*roots])
     source, changes = patched_source(source, host, node)
     manifest = {**LOCK['host'], 'patched_files':changes, 'files':[], 'dependencies':LOCK['dependencies']}
+    # Files removed from the pinned host must not survive an earlier build.
+    shutil.rmtree(OUTPUT/'static', ignore_errors=True)
     with ZipFile(io.BytesIO(source)) as incoming, ZipFile(OUTPUT/'host.zip','w') as archive:
         for name in sorted(incoming.namelist()):
             path = PurePosixPath(name)
@@ -101,6 +104,11 @@ def build(host, node):
                     continue
                 put(archive,str(file),Path(dist.locate_file(file)).read_bytes())
     artifacts = [('runtime',artifact) for artifact in LOCK['runtime']] + [('packages',artifact) for artifact in LOCK.get('packages',[])]
+    for folder in ('runtime','packages'):
+        pinned = {artifact['name'] for kind, artifact in artifacts if kind == folder}
+        for path in (OUTPUT/folder).glob('*'):
+            if path.name not in pinned:
+                path.unlink()
     for folder, artifact in artifacts:
         target = OUTPUT/folder/artifact['name']
         if not target.exists() or digest(target.read_bytes()) != artifact['sha256']:

@@ -32,7 +32,7 @@ async function boot() {
   report('runtime');
   python = await loadPyodide({ indexURL:new URL('./runtime/',import.meta.url).href });
   report('tools');
-  await python.loadPackage(['pillow','cryptography','markupsafe','rpds-py']);
+  await python.loadPackage(['pillow','cryptography','markupsafe','rpds-py','tzdata']);
   report('application');
   for (const [name, target] of [['dependencies.zip','/deps'],['host.zip','/host']]) {
     const response = await fetch(applicationURL(name));
@@ -49,7 +49,7 @@ async function boot() {
   await new Promise((resolve,reject)=>python.FS.syncfs(true,error=>error?reject(error):resolve()));
   python.FS.mkdirTree('/host/data/media');
   const seedFiles=['moonfall-abbey-map.png','seraphina-vale.png','bram-ironwood.png','abbey-sentinel.png'].map(name=>['../assets/demo/'+name,name]);
-  seedFiles.push(['moonfall-record.pdf','moonfall-record.pdf'],['packages/translator-0.1.4.zip','translator.zip']);
+  seedFiles.push(['moonfall-record.pdf','moonfall-record.pdf'],['packages/translator-0.1.7.zip','translator.zip']);
   for (const [path,name] of seedFiles) {
     const response=await fetch(new URL(path,import.meta.url));
     if(!response.ok) throw new Error(`${name}: ${response.status}`);
@@ -65,9 +65,31 @@ async function boot() {
   setInterval(()=>persist().catch(()=>{}),2000);
   await persist();return info;
 }
+// Wall detection alone needs scikit-learn. Its wheels are served with the other
+// pinned runtime files and downloaded only when a visitor opens that tool.
+const analysisPath=/^\/api\/maps\/[^/]+\/wall-training(?:[/?]|$)/;
+let analysis;
+function loadAnalysis() {
+  analysis??=python.loadPackage(['scikit-learn']).then(()=>{
+    if(!python.loadedPackages['scikit-learn']) throw new Error('The wall detection files could not be downloaded.');
+  }).catch(error=>{analysis=undefined;throw error;});
+  return analysis;
+}
 const ready=boot(); ready.then(info=>self.postMessage({type:'ready',info})).catch(error=>self.postMessage({type:'fatal',error:String(error)}));
 let queue=Promise.resolve();
+// Download beside the queue so the tabletop keeps answering; only the import of
+// the libraries occupies Python.
+async function prepareAnalysis() {
+  await ready;await loadAnalysis();
+  const warm=queue.then(()=>python.runPython('browser_host.prepare_wall_detection()'));
+  queue=warm.catch(()=>{});
+  return warm;
+}
 self.onmessage=({data})=> {
+  if(data.type==='prepare') {
+    prepareAnalysis().then(()=>self.postMessage({id:data.id,result:true}),error=>self.postMessage({id:data.id,error:String(error)}));
+    return;
+  }
   queue=queue.then(async()=>{
     try {
       await ready;
@@ -75,6 +97,7 @@ self.onmessage=({data})=> {
       python.globals.set('browser_payload',JSON.stringify(data.payload));
       python.globals.set('browser_socket',data.socket || '');
       let result;
+      if(data.type==='http' && analysisPath.test(data.payload.path)) await loadAnalysis();
       if(data.type==='http') {result=JSON.parse(python.runPython('browser_host.http_request(browser_payload)'));await persist();}
       if(data.type==='open') await python.runPythonAsync('await browser_host.socket_open(browser_socket, browser_payload.strip(\'"\'))');
       if(data.type==='send') await python.runPythonAsync('await browser_host.socket_message(browser_socket, browser_payload)');

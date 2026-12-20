@@ -4,7 +4,7 @@ The public technical reference and API contracts are synchronized with Gravewrig
 
 [English](README.md) · [Português (Brasil)](README.pt-BR.md)
 
-The **Demo** button opens the original 0.4.2 tabletop with a private Moonfall campaign stored entirely in the visitor’s browser. See [browser architecture and validation](docs/en/browser-instance.md).
+The **Demo** button opens the original 0.4.5 tabletop with a private Moonfall campaign stored entirely in the visitor’s browser. See [browser architecture and validation](docs/en/browser-instance.md).
 
 Product website for Gravewright, a **universal virtual tabletop**, with English (`index.html`) and Brazilian Portuguese (`pt-br.html`) pages. The public download is **0.4.5 Alpha**. It includes Show Players for documents, per-player permissions for clocks, clues and mind maps, table-wide system variants and package update notifications. The graphical launcher and optional MCP/ComfyUI workflows remain available. Campaign preparation, clocks, clues, mind maps, PDF mapping and Universal VTT workflows remain available from earlier releases. Groups choose compatible system packages or PDF sheets; game rules belong to the installed system. GitHub Pages serves the generated files at `gravewright.com`; no deployment workflow is included in this repository.
 

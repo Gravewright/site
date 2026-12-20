@@ -2,7 +2,7 @@
 
 [English](../en/browser-instance.md)
 
-O botão **Demo** abre `/play/` com a mesa original do Gravewright e uma campanha
+O botão **Demo** abre `/play/` com a mesa original do Gravewright 0.4.5 e uma campanha
 Moonfall Vigil privada. O visitante é o único participante e o mestre. Não há
 cadastro, servidor de aplicação, campanha compartilhada ou instalação. O site
 entrega os arquivos do programa; não recebe comandos, fichas, chat, rolagens ou
@@ -47,9 +47,21 @@ paredes, luzes, guia de seis páginas, missão, tabela de rolagem, Lantern Watch
 Trail to the archive. Ela é criada no primeiro acesso e não é reiniciada ao
 recarregar. As alterações passam pelos serviços e pela persistência originais.
 
-O Translator oficial 0.1.4 acompanha a demo com sua licença MIT e é instalado
+O Translator oficial 0.1.7 acompanha a demo com sua licença MIT e é instalado
 pelo instalador nativo de pacotes. `?lang=pt-BR` escolhe português no primeiro
 acesso; depois é preservada a escolha de idioma salva pelo visitante.
+
+Uma campanha salva por uma versão anterior da demo abre na atual. As migrações
+nativas rodam no banco do visitante, e um Translator antigo que veio com a demo é
+substituído pelo mesmo instalador. Quem o removeu mantém essa escolha.
+
+## Detecção de paredes no primeiro uso
+
+A detecção de paredes precisa de scikit-learn, SciPy e NumPy, cerca de 22 MB. Abrir
+a mesa não baixa essas bibliotecas. O primeiro clique em **Detectar paredes** mostra
+um aviso de download, mantém a mesa utilizável e abre a ferramenta nativa quando
+tudo está pronto. O adaptador adia somente a importação desse serviço do host; o
+código, os limites e os resultados não mudam. Os arquivos vêm de `play/runtime/`.
 
 ## Limites do navegador
 
@@ -61,6 +73,9 @@ configurados nesse perfil local. Isso não substitui a interface por ferramentas
 simuladas. São necessários WebAssembly, IndexedDB, Service Workers, Web Locks e
 WebGL, com HTTPS (ou localhost).
 
+As mensagens de grupo usam uma camada de canais em memória que entrega sem tarefas
+auxiliares, pois o código síncrono do host não pode esperar outras tarefas nesse worker.
+
 Não há necessidade do listener TCP do Daphne. O adaptador executa Python síncrono
 sequencialmente no worker dedicado em vez de usar threads; o processamento nativo
 de automações com atraso é iniciado. `DJANGO_ALLOW_ASYNC_UNSAFE` fica restrito a
@@ -70,8 +85,9 @@ de segurança do VTT para download foi alterada.
 
 O runtime atual usa CPython 3.14.2 / Pyodide 314.0.8. Dependências Python puras
 mantêm as versões do ambiente travado do host. Wheels Emscripten fornecem Pillow
-12.2.0, cryptography 47.0.0, MarkupSafe 3.0.3 e rpds-py 0.30.0. Pillow e
-cryptography diferem dos requisitos desktop; mudanças no host ou runtime exigem
+12.2.0, cryptography 47.0.0, MarkupSafe 3.0.3, rpds-py 0.30.0, scikit-learn 1.8.0,
+SciPy 1.18.0 e NumPy 2.4.6, além dos fusos horários do tzdata 2025.3. Pillow,
+cryptography e as bibliotecas de análise diferem das versões desktop; mudanças no host ou runtime exigem
 novos testes de compatibilidade no navegador.
 
 ## Recriar e verificar
@@ -82,7 +98,7 @@ banco, mídias ou extensões instaladas. Downloads do runtime têm SHA-256 fixad
 Licenças permanecem nas distribuições e em `play/runtime/`.
 `play/host-provenance.json` registra hashes do código e dos arquivos compactados.
 
-O host 0.4.2 já inclui a correção de contagem zero do Pixi no build nativo.
+O host 0.4.5 já inclui a correção de contagem zero do Pixi no build nativo.
 A distribuição do navegador usa esses assets versionados diretamente, sem
 patch adicional. O patch histórico preservado documenta o build anterior da
 0.4.0 e não é mais aplicado. Os hashes ficam em `host-provenance.json`.
@@ -96,6 +112,7 @@ reutilizar o host de um build anterior no cache.
 npm test
 /caminho/python-com-playwright scripts/test-browser.py --browser /caminho/chromium
 /caminho/python-com-playwright scripts/test-browser-tokens.py --browser /caminho/chromium
+/caminho/python-com-playwright scripts/test-browser-upgrade.py --browser /caminho/chromium --previous /caminho/site-anterior
 ```
 
 O teste abre um **servidor de arquivos estáticos**, usa a interface original e
@@ -109,6 +126,12 @@ vazio novo e um dungeon gerado pelos controles procedurais do Construtor.
 Verifica os tokens renderizados, os registros persistidos e a restauração em
 outro processo do navegador. `--origin https://gravewright.com` repete o teste
 na demo publicada com um perfil descartável; a campanha continua local.
+
+O cenário de atualização cria uma campanha em uma versão anterior da demo e abre a
+atual no mesmo perfil de navegador. Confere o chat e os tokens salvos, envia um mapa,
+baixa as bibliotecas de análise sob demanda, detecta e confirma paredes e abre uma
+mesa em português. Extraia a versão anterior com `git archive` em uma pasta ignorada;
+sem `--previous`, o teste cobre somente a versão atual.
 
 `play/host.zip`, `play/dependencies.zip`, `play/runtime/` e `play/static/` são
 artefatos públicos do programa, sem dados de usuários. O GitHub Pages precisa

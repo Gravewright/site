@@ -90,6 +90,7 @@ export function lightingWorkspace(surface, board, map, gm, api) {
       paint();
     }
   }
+  const pendingLightingOptions = {};
   const fire = (...args) => void command(...args).catch(() => {});
   function closePanel() {
     panelText?.destroy();
@@ -110,6 +111,16 @@ export function lightingWorkspace(surface, board, map, gm, api) {
     }
     panel = clone("visibility");
     panelText = mountVisibilityPanelText(panel, { translator, getPopup: () => popup });
+    for (const input of panel.querySelectorAll("[data-lighting-option]")) {
+      input.onchange = async () => {
+        const key = input.dataset.lightingOption;
+        pendingLightingOptions[key] = input.checked;
+        try {
+          await command("lighting", "update", {...state.lighting, [key]: input.checked});
+        } catch { /* command presents the translated error and restores server state. */ }
+        finally { delete pendingLightingOptions[key]; paint(); }
+      };
+    }
     panel.querySelector("[data-visibility-action=close]").onclick = closePanel;
     panel.querySelector("[data-visibility-action=detach]").onclick = () => {
       if (popup && !popup.closed) {
@@ -316,7 +327,7 @@ export function lightingWorkspace(surface, board, map, gm, api) {
               transform: `translate(${e.x + (selected ? view.delta.x : 0)},${e.y + (selected ? view.delta.y : 0)}) scale(${1 / v.scale})`,
             });
           origin.append(
-            node("title", {}, `${e.data.animation} · double-click to edit`),
+            node("title", {}, e.data.animation),
             node("circle", { r: 13 }),
             node("path", {
               transform: `rotate(${e.data.rotation})`,
@@ -403,7 +414,11 @@ export function lightingWorkspace(surface, board, map, gm, api) {
       }
       if (panel) {
         const lighting = state.lighting;
-        panel.querySelector("fieldset").disabled = !gm;
+        panel.querySelector("fieldset").disabled = !gm || Object.keys(pendingLightingOptions).length > 0;
+        for (const input of panel.querySelectorAll("[data-lighting-option]")) {
+          input.checked = (pendingLightingOptions[input.dataset.lightingOption] ?? lighting[input.dataset.lightingOption]) === true;
+          input.disabled = busy;
+        }
         for (const button of panel.querySelectorAll("[data-mode],[data-fog-action]")) button.disabled = busy || (button.dataset.mode === 'dynamic' && state.capabilities?.dynamicLighting === false);
         panel.querySelector("[role=alert]").hidden = !error;
         panelText.update({ mode: lighting.mode, fogEnabled: state.fog.enabled, shape, error });
@@ -641,6 +656,8 @@ export function lightingWorkspace(surface, board, map, gm, api) {
     paint();
   }
   function click(e) {
+    // Native checkbox change fires after click bubbles; do not reset it first.
+    if (panel?.contains(e.target)) return;
     const b = e.target.closest("[data-map-visibility],[data-effect-tool]");
     if (b?.hasAttribute("data-map-visibility")) openPanel();
     if (b?.dataset.effectTool && gm)

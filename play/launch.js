@@ -19,13 +19,30 @@ function fail(error) {
   document.querySelector('#error').hidden = false;
   document.querySelector('#error').textContent = String(error);
 }
-function rpc(type, payload, socket) {
+function rpc(type, payload, socket, limit=120000) {
   return new Promise((resolve, reject) => {
     const id = crypto.randomUUID();
-    const timer = setTimeout(() => {pending.delete(id); reject(new Error('Local Python request timed out.'));},120000);
+    const timer = setTimeout(() => {pending.delete(id); reject(new Error('Local Python request timed out.'));},limit);
     pending.set(id, {resolve,reject,timer});
     worker.postMessage({id,type,payload,socket});
   });
+}
+const toolStatus=document.querySelector('#tool-status');
+const toolText={
+  en:['Downloading wall detection (22 MB)…','Wall detection could not be downloaded. Try again.'],
+  'pt-BR':['Baixando a detecção de paredes (22 MB)…','Não foi possível baixar a detecção de paredes. Tente novamente.'],
+  es:['Descargando la detección de paredes (22 MB)…','No se pudo descargar la detección de paredes. Inténtalo de nuevo.'],
+};
+async function prepare(port) {
+  const [loading,failed]=toolText[frame.contentDocument?.documentElement.lang] || toolText.en;
+  toolStatus.textContent=loading;toolStatus.hidden=false;
+  try {
+    await rpc('prepare',null,null,900000);
+    toolStatus.hidden=true;port.postMessage({});
+  } catch(error) {
+    console.warn(error);toolStatus.textContent=failed;port.postMessage({error:true});
+    setTimeout(()=>{if(toolStatus.textContent===failed)toolStatus.hidden=true;},8000);
+  }
 }
 async function start() {
   if (!navigator.serviceWorker || !navigator.locks) throw new Error('This browser needs Service Workers, Web Locks and IndexedDB. Open this site over HTTPS.');
@@ -106,6 +123,7 @@ navigator.serviceWorker?.addEventListener('message', async event => {
 window.addEventListener('message', event => {
   if (event.origin !== location.origin) return;
   if(event.source !== frame.contentWindow && event.source?.opener !== frame.contentWindow) return;
+  if (event.data?.type==='prepare' && event.ports[0]) void prepare(event.ports[0]);
   if (['open','send','close'].includes(event.data?.type)) {
     if(event.data.type==='open') socketWindows.set(event.data.socket,event.source);
     rpc(event.data.type,event.data.payload,event.data.socket).catch(fail);

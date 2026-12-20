@@ -35,4 +35,22 @@
     if(emitted){socket.dispatchEvent(emitted);socket['on'+emitted.type]?.(emitted);}
   });
   window.WebSocket=BrowserSocket;
+  // Wall detection downloads its analysis libraries on first use. The native tool
+  // allows ten seconds for its first request, so open it once they are ready.
+  const wallTool='[data-dock-tool="wall-training"]';
+  let analysis='idle';
+  window.addEventListener('click',event=>{
+    const tool=event.target.closest?.(wallTool);
+    if(!tool||analysis==='ready')return;
+    event.preventDefault();event.stopImmediatePropagation();
+    if(analysis==='loading')return;
+    analysis='loading';tool.setAttribute('aria-busy','true');
+    const channel=new MessageChannel();
+    channel.port1.onmessage=({data})=>{
+      channel.port1.close();tool.removeAttribute('aria-busy');
+      analysis=data.error?'idle':'ready';
+      if(!data.error)document.querySelector(wallTool)?.click();
+    };
+    bridge.postMessage({type:'prepare'},location.origin,[channel.port2]);
+  },true);
 })();
