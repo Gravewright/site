@@ -1,17 +1,19 @@
-// Product procedures derived from the public Gravewright 0.4.4 project.
+// Product procedures derived from the public Gravewright 0.4.5 project.
+import { release045 } from './release-045.mjs';
 import { release044 } from './release-044.mjs';
 import { release043 } from './release-043.mjs';
 import { release042 } from './release-042.mjs';
 import { release041 } from './release-041.mjs';
 const userGuide = ['docs/en/user-guide.md', 'docs/pt-BR/user-guide.md'];
 const builderGuide = ['docs/en/map-builder.md', 'docs/pt-BR/map-builder.md'];
-const releaseNotes = ['docs/releases/0.3.2.md', 'docs/releases/0.3.3.md', 'docs/releases/0.3.8.md', 'docs/releases/0.3.9.md', 'docs/releases/0.3.10.md', 'docs/releases/0.4.0.md', 'docs/releases/0.4.1.md', 'docs/releases/0.4.2.md', 'docs/releases/0.4.3.md', 'docs/releases/0.4.4.md'];
+const releaseNotes = ['docs/releases/0.3.2.md', 'docs/releases/0.3.3.md', 'docs/releases/0.3.8.md', 'docs/releases/0.3.9.md', 'docs/releases/0.3.10.md', 'docs/releases/0.4.0.md', 'docs/releases/0.4.1.md', 'docs/releases/0.4.2.md', 'docs/releases/0.4.3.md', 'docs/releases/0.4.4.md', 'docs/releases/0.4.5.md'];
 const article = (slug, group, sourcePaths, en, pt, related = [], mediaIds = []) => ({
   slug, group, sourcePaths, en, pt, related, mediaIds,
 });
 const text = (title, summary, body) => ({ title, summary, body });
 
 export const wikiArticles = [
+  release045,
   release044,
   release043,
   release042,
@@ -20,7 +22,7 @@ export const wikiArticles = [
     text('Your first session', 'Go from an installed Gravewright to a shared scene with characters, notes and dice.', `
 ## Choose your role
 
-Gravewright is a self-hosted virtual tabletop played in a browser. One person operates the installation; campaign game masters prepare the adventure; players join campaigns. These responsibilities are related but have different permissions. Version 0.4.4 is an alpha preview: plan a short rehearsal before relying on a new feature during play.
+Gravewright is a self-hosted virtual tabletop played in a browser. One person operates the installation; campaign game masters prepare the adventure; players join campaigns. These responsibilities are related but have different permissions. Version 0.4.5 is an alpha preview: plan a short rehearsal before relying on a new feature during play.
 
 If someone already hosts your game, ask for its address and invitation code. You do not need another server installation to join.
 
@@ -45,7 +47,7 @@ Check campaign membership, document permissions and the broadcast scene before r
     text('Sua primeira sessão', 'Da instalação a uma cena compartilhada com personagens, anotações e dados.', `
 ## Escolha seu papel
 
-Gravewright é uma mesa virtual hospedada por você e acessada pelo navegador. Uma pessoa opera a instalação; os mestres de cada campanha preparam a aventura; jogadores entram nas campanhas. Essas responsabilidades têm permissões diferentes. A versão 0.4.4 é uma prévia alpha: ensaie recursos novos antes de depender deles durante a partida.
+Gravewright é uma mesa virtual hospedada por você e acessada pelo navegador. Uma pessoa opera a instalação; os mestres de cada campanha preparam a aventura; jogadores entram nas campanhas. Essas responsabilidades têm permissões diferentes. A versão 0.4.5 é uma prévia alpha: ensaie recursos novos antes de depender deles durante a partida.
 
 Se alguém já hospeda sua mesa, peça o endereço e o código de convite. Não é necessário instalar outro servidor para participar.
 
@@ -71,7 +73,7 @@ Confira vínculo com a campanha, permissões dos documentos e cena transmitida a
   article('installation', 'setup', ['docs/en/launcher.md', 'docs/pt-BR/launcher.md', 'docs/en/windows-runner.md', 'docs/pt-BR/windows-runner.md', 'docs/en/linux-runner.md', 'docs/pt-BR/linux-runner.md', 'docs/en/macos-runner.md', 'docs/pt-BR/macos-runner.md'],
     text("Install and start Gravewright", "Choose your platform package and use the graphical launcher to prepare, start, stop and repair the VTT.", `## Choose your download
 
-Download the complete **Windows**, **Linux** or **macOS** package for your computer from the official 0.4.4 release. Extract the entire package into a writable folder; do not move the executable away from its application files.
+Download the complete **Windows**, **Linux** or **macOS** package for your computer from the official 0.4.5 release. Extract the entire package into a writable folder; do not move the executable away from its application files.
 
 | Platform | Graphical package | Open after extraction |
 | --- | --- | --- |
@@ -106,7 +108,7 @@ Network reachability follows the VTT's network settings. A working loopback addr
 `),
     text("Instalar e iniciar o Gravewright", "Escolha o pacote da plataforma e use o launcher gr\u00e1fico para preparar, iniciar, parar e reparar o VTT.", `## Escolha seu download
 
-Baixe o pacote completo **Windows**, **Linux** ou **macOS** para seu computador na release oficial 0.4.4. Extraia o pacote inteiro numa pasta gravável; mantenha o executável junto aos arquivos da aplicação.
+Baixe o pacote completo **Windows**, **Linux** ou **macOS** para seu computador na release oficial 0.4.5. Extraia o pacote inteiro numa pasta gravável; mantenha o executável junto aos arquivos da aplicação.
 
 | Plataforma | Pacote gráfico | Abra após extrair |
 | --- | --- | --- |
@@ -288,7 +290,7 @@ Cópias e exportações incluem a preparação e o histórico selecionados; snap
 
 Open **Clocks** from the lower table dock, or choose **Manage campaign → Clocks**. A GM names the clock, enters an optional description, chooses its color and sets 2–24 segments. Campaign scope follows the campaign across scenes; scene scope appears only with its associated scene. Both interfaces edit the same records.
 
-Choose **GM only** or **Players**. A public clock may optionally allow players to advance or reduce progress; this grants no configuration, reset or deletion rights. Streamers remain read-only. Pinned clocks show only a name and face on the table. Private clocks and out-of-scope records are filtered before delivery.
+Choose **GM only** or **Players**. A public clock may optionally allow players to advance or reduce progress; this grants no configuration, reset or deletion rights. Use **Permissions** in the directory to set the default access and individual player exceptions: no access, read only or progress editing. Saved permissions replace the general editing option, while clock visibility and scene access still apply. Streamers remain read-only. Pinned clocks show only a name and face on the table. Private clocks and out-of-scope records are filtered before delivery.
 
 ## Advance and inspect
 
@@ -307,7 +309,7 @@ Use MapBuilder's **Control clock** to bind a Smart Object to a specific GM-autho
 
 Abra **Relógios** no dock inferior da mesa ou **Gerenciar campanha → Relógios**. O mestre define nome, descrição opcional, cor e 2–24 segmentos. O escopo de campanha acompanha suas cenas; o escopo de cena aparece apenas na cena associada. As duas interfaces editam os mesmos registros.
 
-Escolha **Somente mestre** ou **Jogadores**. Um relógio público pode permitir que jogadores avancem ou reduzam o progresso; isso não concede configuração, reinício ou exclusão. Streamers permanecem somente leitura. Relógios fixados mostram apenas nome e mostrador na mesa. Registros privados e fora do contexto são filtrados antes da entrega.
+Escolha **Somente mestre** ou **Jogadores**. Um relógio público pode permitir que jogadores avancem ou reduzam o progresso; isso não concede configuração, reinício ou exclusão. Use **Permissões** no diretório para definir o acesso padrão e exceções por jogador: sem acesso, somente leitura ou edição do progresso. As permissões salvas substituem a opção geral de edição; a visibilidade do relógio e o acesso à cena continuam valendo. Streamers permanecem somente leitura. Relógios fixados mostram apenas nome e mostrador na mesa. Registros privados e fora do contexto são filtrados antes da entrega.
 
 ## Avance e consulte
 
@@ -328,7 +330,7 @@ Use **Controlar relógio** no MapBuilder para vincular um Objeto Inteligente a u
 
 Open **Clues** from the lower table dock or from **Manage campaign**. As GM, enter a name, player-facing **Content**, private **GM notes**, color and 1–24 progress segments. Use one segment for a single discovery or several for an investigation. Choose campaign or scene scope and whether to pin the clue.
 
-Players and streamers receive the record only when progress is complete and visibility is **Reveal when discovered**. Until then, they receive no name, identifier, unfinished progress or undiscovered count. GM notes remain private after revelation. This is the same saved clue in the table and manager, independent of RPG system.
+Players and streamers receive the record only when progress is complete and visibility is **Reveal when discovered**. Until then, they receive no name, identifier, unfinished progress or undiscovered count. GM notes remain private after revelation. This is the same saved clue in the table and manager, independent of RPG system. **Permissions** in the directory can hide a discovered clue from specific players; it never reveals an undiscovered one.
 
 ## Advance, reveal and hide
 
@@ -345,7 +347,7 @@ MapBuilder's **Control clue** delegates a configured advance, reduction, value, 
     text('Revelar pistas pela descoberta', 'Prepare uma descoberta em particular e revele apenas quando o progresso estiver concluído e o público permitir.', `
 ## Prepare a descoberta
 
-Abra **Pistas** no dock inferior da mesa ou em **Gerenciar campanha**. Como mestre, preencha nome, **Conteúdo** para jogadores, **Notas do mestre** privadas, cor e 1–24 segmentos. Use um segmento para uma descoberta única ou vários numa investigação. Escolha escopo de campanha ou cena e se deseja fixar a pista.
+Abra **Pistas** no dock inferior da mesa ou em **Gerenciar campanha**. Como mestre, preencha nome, **Conteúdo** para jogadores, **Notas do mestre** privadas, cor e 1–24 segmentos. Use um segmento para uma descoberta única ou vários numa investigação. Escolha escopo de campanha ou cena e se deseja fixar a pista. **Permissões**, no diretório, pode ocultar uma pista descoberta de jogadores específicos; nunca revela uma pista não descoberta.
 
 Jogadores e streamers só recebem o registro quando o progresso está completo e a visibilidade permite **Revelar quando descoberta**. Antes disso não recebem nome, identificador, progresso incompleto nem contagem de pistas desconhecidas. As notas continuam privadas após revelar. Mesa e gestor compartilham a mesma pista, independentemente do sistema de RPG.
 
@@ -372,7 +374,7 @@ Undo/redo affects the local draft. **Save mind map** sends the expected saved ve
 
 ## Grant the intended access
 
-All campaign GMs edit maps. **Visible to players** grants reading, while selected player editors can also read and edit a private map from the table. Those editors may rename the map and edit topics, but cannot change scope, visibility, the editor list or delete the map. Streamers remain read-only. Scene-scoped maps additionally require access to their scene. The campaign manager itself remains GM-only.
+All campaign GMs edit maps. **Visible to players** grants reading, while selected player editors can also read and edit a private map from the table. Those editors may rename the map and edit topics, but cannot change scope, visibility, the editor list or delete the map. Use **Permissions** in the directory for a default access level and individual player exceptions; once saved, they replace these general settings. Streamers remain read-only. Scene-scoped maps additionally require access to their scene. The campaign manager itself remains GM-only.
 
 Topic notes belong to the whole map's audience: keep private planning in a private map. A hidden link does not make the surrounding authored text private.
 
@@ -397,7 +399,7 @@ Desfazer/refazer altera o rascunho local. **Salvar mapa mental** envia a versão
 
 ## Conceda o acesso pretendido
 
-Todos os mestres editam mapas. **Visível para jogadores** concede leitura; jogadores escolhidos como editores também podem ler e editar um mapa privado pela mesa. Eles podem renomear o mapa e editar tópicos, mas não mudar escopo, visibilidade, lista de editores nem excluí-lo. Streamers permanecem somente leitura. Mapas de cena também exigem acesso à cena. O gestor continua exclusivo dos mestres.
+Todos os mestres editam mapas. **Visível para jogadores** concede leitura; jogadores escolhidos como editores também podem ler e editar um mapa privado pela mesa. Eles podem renomear o mapa e editar tópicos, mas não mudar escopo, visibilidade, lista de editores nem excluí-lo. Use **Permissões** no diretório para o acesso padrão e exceções por jogador; depois de salvas, elas substituem esses ajustes gerais. Streamers permanecem somente leitura. Mapas de cena também exigem acesso à cena. O gestor continua exclusivo dos mestres.
 
 Notas dos tópicos pertencem ao público de todo o mapa: mantenha preparação privada num mapa privado. Um vínculo oculto não torna privado o texto autoral ao redor.
 
@@ -440,6 +442,12 @@ Universal VTT omits GM-only images, but secret-door geometry may still be presen
 ## When access looks wrong
 
 Check the account, campaign role and explicit permission on the particular resource or page. Confirm that the intended scene is public and broadcast. Reconnect after permissions or memberships change to verify fresh authorized state. Grant the smallest access needed instead of making all documents public to diagnose one missing resource.
+
+## Show a document without changing access
+
+In a journal, character, token sheet, item, clock, clue or mind-map window, the GM can choose **Show Players** and select recipients. The document opens for them as a read-only view and closes after 90 seconds, or earlier if access is revoked. Saved permissions stay the same.
+
+Clocks, clues and mind maps are shown only to players who already have access. Undiscovered clues and GM notes stay hidden.
 `),
     text('Permissões e compartilhamento seguro', 'Confira o que o jogador pode ver, editar ou controlar antes de compartilhar sua preparação.', `
 ## Entenda os limites
@@ -466,6 +474,12 @@ Universal VTT omite imagens exclusivas do mestre, mas a geometria de portas secr
 ## Quando o acesso parecer incorreto
 
 Confira conta, papel na campanha e permissão explícita do recurso ou página. Confirme que a cena pretendida está pública e transmitida. Reconecte depois de alterações para verificar o estado autorizado atual. Conceda o acesso necessário ao recurso, em vez de tornar todos os documentos públicos para diagnosticar um único item ausente.
+
+## Revele um documento sem mudar o acesso
+
+Nas janelas de diários, personagens, fichas de token, itens, relógios, pistas e mapas mentais, o mestre pode escolher **Revelar** e selecionar os destinatários. O documento abre para eles somente para leitura e fecha após 90 segundos, ou antes, se o acesso for revogado. As permissões salvas não mudam.
+
+Relógios, pistas e mapas mentais só são mostrados a quem já tem acesso. Pistas não descobertas e notas do mestre continuam ocultas.
 `), ['campaigns', 'journals', 'tokens']),
 
   article('tabletop', 'table', [...userGuide, ...releaseNotes, 'docs/en/frontend.md', 'docs/pt-BR/frontend.md', 'gravewright/table/dock.json'],
@@ -1003,7 +1017,7 @@ Journals include structured notes, quests, quest boards and weighted roll tables
 2. Organize its pages or content sections and add authorized attachments.
 3. Put private preparation in GM sections rather than relying on an obscure page title.
 4. Set document and page access for the intended people. Read access and editing ownership are distinct.
-5. Use the available presentation/handout controls to show the intended material.
+5. Use **Show Players** in the window header to show the intended material to the players you choose.
 6. Check the result as a player; a shared document does not imply every private section becomes public.
 
 ## Organize independent chapters and pages
@@ -1045,7 +1059,7 @@ Diários incluem anotações estruturadas, missões, quadros de missões e tabel
 2. Organize páginas ou seções e adicione anexos autorizados.
 3. Coloque preparação privada em seções do mestre, em vez de depender de um título pouco visível.
 4. Configure acesso ao documento e às páginas para as pessoas pretendidas. Leitura e propriedade para editar são diferentes.
-5. Use os controles de apresentação/material disponíveis para mostrar o conteúdo pretendido.
+5. Use **Revelar** no cabeçalho da janela para mostrar o conteúdo aos jogadores que você escolher.
 6. Confira como jogador; compartilhar um documento não torna automaticamente públicas todas as seções privadas.
 
 ## Organize capítulos e páginas independentes
@@ -1267,7 +1281,7 @@ If the table later uses a system version outside a module's required range, that
 
 ## Browse collection folders
 
-Packages can group their compendiums into nested folders. Folders start closed; searches and filters open matching folders, and clearing the search restores your previous view. As GM, use a folder's **⋯** button to set player and streamer access for every pack beneath it, including subfolders. Roles left at **No change** retain each pack's access. These folders organize the catalog without changing imported documents or pack IDs.
+Packages can group their compendiums into nested folders. Folders start closed; searches and filters open matching folders, and clearing the search restores your previous view. As GM, use a folder's **⋯** button to set player and streamer access for every pack beneath it, including subfolders. Roles left at **No change** retain each pack's access. The list scrolls continuously, and selecting an entry loads its preview. These folders organize the catalog without changing imported documents or pack IDs.
 
 ## Build a campaign pack
 
@@ -1306,7 +1320,7 @@ Se a mesa passar a usar uma versão do sistema fora da faixa exigida por um mód
 
 ## Explore pastas de coleções
 
-Pacotes podem agrupar seus compêndios em pastas e subpastas. Elas começam fechadas; buscas e filtros abrem as pastas com resultados, e limpar a busca restaura a visão anterior. Como mestre, use o botão **⋯** da pasta para definir acesso de jogadores e streamers a todos os compêndios dentro dela, incluindo subpastas. Funções mantidas em **Não alterar** preservam o acesso de cada compêndio. As pastas organizam o catálogo sem modificar documentos importados ou IDs dos compêndios.
+Pacotes podem agrupar seus compêndios em pastas e subpastas. Elas começam fechadas; buscas e filtros abrem as pastas com resultados, e limpar a busca restaura a visão anterior. Como mestre, use o botão **⋯** da pasta para definir acesso de jogadores e streamers a todos os compêndios dentro dela, incluindo subpastas. Funções mantidas em **Não alterar** preservam o acesso de cada compêndio. A lista usa rolagem contínua, e selecionar uma entrada carrega sua prévia. As pastas organizam o catálogo sem modificar documentos importados ou IDs dos compêndios.
 
 ## Monte um pacote da campanha
 
@@ -1353,7 +1367,13 @@ The native PDF system remains available without a marketplace. Installing a syst
 5. Select the system for the campaign, or have its GM activate the browser module in **Settings → Extensions**.
 6. Reload existing clients when required and test with both GM and player accounts.
 
+## Choose the table's rules edition
+
+A system can offer rules editions for the whole table. The GM selects one under **Settings → System → Customize**. It applies to catalogs, imports, characters, items, journals, tokens and combat. Documents of the other edition are stored and hidden, not converted or deleted; they return when you select that edition again. Check this setting first when a document seems to be missing after a system update.
+
 ## Update an installed package
+
+The update bell on the owner's home page lists the VTT and the installed modules and systems that have a newer compatible version. It links to the right library and never installs anything by itself.
 
 Each package has one installed card. When a newer compatible catalog version is available, its card shows **Update available** and both versions. Installing another version from the catalog or a local ZIP replaces the installed one, moves tables to the new version and preserves interface replacements and saved module data. An active language stays active. Server apps switch versions after the supervised restart.
 
@@ -1401,7 +1421,13 @@ O sistema PDF nativo permanece disponível sem marketplace. Instalar um sistema 
 5. Selecione o sistema na campanha, ou peça ao mestre para ativar o módulo em **Configurações → Extensões**.
 6. Recarregue clientes existentes quando necessário e teste como mestre e jogador.
 
+## Escolha a edição de regras da mesa
+
+Um sistema pode oferecer edições de regras para a mesa inteira. O mestre seleciona uma em **Configurações → Sistema → Personalizar**. Ela vale para catálogos, importações, personagens, itens, diários, tokens e combate. Documentos da outra edição ficam guardados e ocultos, sem conversão nem exclusão, e voltam quando essa edição é selecionada de novo. Confira esse ajuste primeiro se um documento parecer ter sumido depois de atualizar o sistema.
+
 ## Atualize um pacote instalado
+
+O sino de atualizações, na página inicial do proprietário, lista o VTT e os módulos e sistemas instalados que têm versão compatível mais nova. Ele leva à biblioteca correspondente e nunca instala nada sozinho.
 
 Cada pacote tem um cartão instalado. Quando existe uma versão mais nova e compatível no catálogo, o cartão mostra **Atualização disponível** e as duas versões. Instalar outra versão pelo catálogo ou por ZIP local substitui a instalada, passa as mesas para a versão nova e preserva substituições de interface e dados salvos do módulo. Um idioma ativo continua ativo. Apps de servidor trocam de versão após o reinício supervisionado.
 

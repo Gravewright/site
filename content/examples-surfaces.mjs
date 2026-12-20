@@ -2,6 +2,16 @@
 // checked against this source; importing this file performs no filesystem writes.
 const examples = [
   {
+    surface:'token.conditions', target:'0.4.5', name:['Token marker summary','Resumo dos marcadores do token'],
+    goal:['Add a summary for each selected token inside the existing Conditions window, keeping the native marker controls.','Acrescente um resumo para cada token selecionado dentro da janela Condições existente, mantendo os controles nativos de marcadores.'],
+    trigger:['On Gravewright 0.4.5 or later, right-click a token and choose Conditions.','No Gravewright 0.4.5 ou posterior, clique com o botão direito em um token e escolha Condições.'],
+    context:['There is one mount per selected token. context.token carries only its visible identity; conditions come from tokens.get with current access. This surface accepts augment only.','Há uma montagem por token selecionado. context.token traz somente a identidade visível; as condições vêm de tokens.get com o acesso atual. Esta superfície aceita somente augment.'],
+    verify:['Select two tokens and open Conditions: each has its own summary. Add and remove a native marker, and confirm that a player does not count markers hidden by the GM.','Selecione dois tokens e abra Condições: cada um tem seu resumo. Acrescente e remova um marcador nativo e confira que um jogador não conta marcadores ocultos pelo mestre.'],
+    event:'tokens.changed', read:'api.tokens.get(context.tokenId, {}, { signal })',
+    render:'output.textContent = `${context.token.name || t("Unnamed token")} · ${t("Visible markers")}: ${(value.conditions ?? []).length} · ${context.canEdit ? t("Can edit") : t("Read only")}`;',
+    labels:{'Unnamed token':'Token sem nome','Visible markers':'Marcadores visíveis','Can edit':'Pode editar','Read only':'Somente leitura'}
+  },
+  {
     surface:'dice.result', target:'0.4.2', name:['Confirmed roll summary','Resumo da rolagem confirmada'],
     goal:['Add the confirmed formula and total to a visible roll without rolling again or fetching other messages.','Acrescente fórmula e total confirmados a uma rolagem visível sem rolar novamente nem buscar outras mensagens.'],
     trigger:['Send a dice roll in chat on Gravewright 0.4.2 or later.','Envie uma rolagem no chat do Gravewright 0.4.2 ou posterior.'],

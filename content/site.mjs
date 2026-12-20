@@ -1,12 +1,12 @@
 // Product copy and public download identity shared by both pages.
 // Publish a publicVersion change only after the matching VTT release and ZIPs are available.
 export const project = 'https://github.com/Gravewright/gravewright';
-export const publicVersion = '0.4.4';
+export const publicVersion = '0.4.5';
 export const release = `${project}/releases/tag/v${publicVersion}`;
 export const download = release;
 export const platformDownloads = [["Windows · x64", "windows-x64"], ["macOS · Apple Silicon", "macos-arm64"], ["macOS · Intel", "macos-x86_64"], ["Linux · x64 / AppImage", "linux-x86_64"]].map(([label, platform]) => [label, `${project}/releases/download/v${publicVersion}/Gravewright-${publicVersion}-${platform}.zip`]);
 export const dndProject = 'https://github.com/Gravewright/dnd-srd-5e';
-export const dndRelease = 'https://github.com/Gravewright/marketplace/releases/tag/gravewright.5e-srd-v0.2.2';
+export const dndRelease = 'https://github.com/Gravewright/marketplace/releases/tag/gravewright.5e-srd-v0.2.3';
 export const swadeProject = 'https://github.com/Gravewright/Savage-Worlds-Compatibility-Package-for-Gravewright';
 export const swadeName = 'Savage Worlds Compatibility Package for Gravewright';
 export const swadeVersion = '0.1.4';
@@ -39,7 +39,7 @@ export const locales = {
     "explore": "Explore Map Builder",
     "notes": "Available release",
     "documentation": "Documentation",
-    "downloadHint": "0.4.4 Alpha · Graphical launcher for Windows, Linux and macOS",
+    "downloadHint": "0.4.5 Alpha · Graphical launcher for Windows, Linux and macOS",
     "systemHint": "Your game, your tools · Independent systems, modules and PDF sheets",
     "panelLabel": "Everything starts at your table",
     "panelAria": "Your campaign with Gravewright",
@@ -118,24 +118,24 @@ export const locales = {
       ]
     ],
     "releaseLabel": "The latest Alpha",
-    "releaseTitle": "Paint samples. Review your walls.",
-    "releaseCopy": "Gravewright 0.4.4 fixes the sample limit that interrupted wall training. Mark as many examples as your map needs, review the suggested walls and confirm: the walls stay, and the temporary training data is discarded.",
+    "releaseTitle": "Show the right page to the right player.",
+    "releaseCopy": "Gravewright 0.4.5 lets you show a document to the players you choose, decide who can open each table tool and keep the whole table on one rules edition.",
     "releaseFeatures": [
       [
-        "Teach the detector",
-        "Paint walls, non-wall areas and optional ignored regions. Choose straight, organic or hybrid architecture and preview the result. Detection is an attempt, not a guarantee."
+        "Show Players",
+        "Open a journal, sheet, item, clock, clue or mind map for chosen players. The read-only view closes after 90 seconds and saved permissions stay the same."
       ],
       [
-        "Refine and edit",
-        "Clean small fragments and attached loops, review centerlines and adjust individual wall nodes. The counter shows current samples against the minimum of 15."
+        "Permissions per player",
+        "Set a default access level and individual exceptions for clocks, clues and mind maps."
       ],
       [
-        "Explore and move",
-        "Keep explored terrain visible in gray, test GM wall collisions and let the camera follow your token. Combine arrow keys for diagonal movement."
+        "One edition for the table",
+        "Compatible systems apply a rules edition to catalogs, sheets, tokens and combat. Documents of the other edition stay stored until you switch back."
       ],
       [
-        "Keep the table responsive",
-        "Training and refinement show progress and run expensive calculations outside the database write lock."
+        "Know what is new",
+        "The owner’s update bell also lists newer modules and systems from the Marketplace. Compendiums now scroll continuously."
       ]
     ],
     "installLabel": "Start your campaign",
@@ -170,7 +170,7 @@ export const locales = {
     "extensionsCopy": "Gravewright provides the tabletop. Independent systems bring game-specific sheets and rules; modules add tools such as translations and 3D dice. Use a compatible system or mapped PDFs for your group’s game, and build your own extensions through the documented API.",
     "systemLabel": "Optional system example · Available in the Marketplace",
     "systemTitle": "DnD 5e SRD",
-    "systemVersion": "0.2.2",
+    "systemVersion": "0.2.3",
     "systemCopy": "DnD 5e SRD is one independent system you can install in Gravewright. It adds dedicated sheets, licensed compendiums and supported automations for the 2014 and 2024 rules.",
     "systemFacts": [
       [
@@ -186,9 +186,9 @@ export const locales = {
         "Selectable rules"
       ]
     ],
-    "systemNote": "DnD 5e SRD 0.2.2 includes 2,535 item entries and 647 monsters in 22 packs. VTT 0.3.8 groups them by edition and supports initiative batches. This release also corrects armor, hit-point and equipment automation. Install 0.2.2 from Systems and select it in the table’s Extensions. Compatible with released VTT 0.2.3 and 0.3.7 through the existing workflows. Compendium content remains English; library imports remain GM-only.",
+    "systemNote": "DnD 5e SRD 0.2.3 includes 2,535 item entries and 647 monsters in 22 packs. It adds guided character creation and level up, item actions with per-target application and one rules edition for the whole table. It requires Gravewright 0.4.5 or newer. Install it from Systems, select it in the table’s Extensions and check the edition under Settings → System → Customize. Compendium content remains English; library imports remain GM-only.",
     "systemAction": "Explore DnD 5e SRD",
-    "systemDownload": "Get version 0.2.2",
+    "systemDownload": "Get version 0.2.3",
     "swadeLabel": "Optional compatibility package · Available in the Marketplace",
     "swadeDetails": "Explore sheets, item templates and automation",
     "swadeCopy": "Version 0.1.4 makes sheets more compact and names actor types Wild Card and Extra. The GM chooses the type when creating the actor; sheet setup no longer offers a type selector. The package retains its 13 empty item templates and SWADE automation.",
@@ -212,14 +212,14 @@ export const locales = {
     "extensionCards": [
       [
         "Translator",
-        "0.1.4",
-        "Choose English, Brazilian Portuguese or Spanish for your interface. Version 0.1.4 includes the new scene, token, Builder and shader controls. The official translation API also serves compatible systems and modules.",
-        "https://github.com/Gravewright/marketplace/releases/tag/gravewright.translator-v0.1.6"
+        "0.1.7",
+        "Choose English, Brazilian Portuguese or Spanish for your interface. Version 0.1.7 covers the 0.4.5 table tools, permissions and update notices. The official translation API also serves compatible systems and modules.",
+        "https://github.com/Gravewright/marketplace/releases/tag/gravewright.translator-v0.1.7"
       ],
       [
         "Gravewright 3D Dice",
-        "0.1.1",
-        "See supported rolls as 3D dice and customize their colors, text and appearance.",
+        "0.1.3",
+        "See supported rolls as 3D dice and customize their colors, text and appearance. Large rolls animate up to 10 dice, or 15 with explosions; every result stays in chat.",
         "https://github.com/Gravewright/Gravewright-3D-Dice"
       ]
     ],
@@ -258,8 +258,8 @@ export const locales = {
         "Your campaigns stay on your host. The default portable installation stores the database and uploaded media in the application folder; you can configure other locations. Stop the VTT in the graphical launcher and back up the database, media, configuration and installed extensions before an upgrade."
       ],
       [
-        "Is 0.4.4 available to download?",
-        "Yes. Gravewright 0.4.4 Alpha is available as complete platform ZIPs with the native graphical launcher. Back up .env, data and local extensions together before updating. There are no new migrations after 0.4.3; updates from 0.4.2 or earlier also apply additive map migrations 0017–0019 without changing existing walls. Reload table tabs after updating."
+        "Is 0.4.5 available to download?",
+        "Yes. Gravewright 0.4.5 Alpha is available as complete platform ZIPs with the native graphical launcher. Back up .env, data and local extensions together before updating. There are no new migrations after 0.4.3; updates from 0.4.2 or earlier also apply additive map migrations 0017–0019 without changing existing walls. Reload table tabs after updating."
       ],
       [
         "What can I build with Map Builder?",
@@ -271,7 +271,7 @@ export const locales = {
       ],
       [
         "Can I play with DnD 5e SRD?",
-        "DnD 5e SRD 0.2.2 includes 2,535 item entries and 647 monsters in 22 packs. VTT 0.3.8 groups them by edition and supports initiative batches. This release also corrects armor, hit-point and equipment automation. Install 0.2.2 from Systems and select it in the table’s Extensions. Compatible with released VTT 0.2.3 and 0.3.7 through the existing workflows. Compendium content remains English; library imports remain GM-only."
+        "DnD 5e SRD 0.2.3 includes 2,535 item entries and 647 monsters in 22 packs. It adds guided character creation and level up, item actions with per-target application and one rules edition for the whole table. It requires Gravewright 0.4.5 or newer. Install it from Systems, select it in the table’s Extensions and check the edition under Settings → System → Customize. Compendium content remains English; library imports remain GM-only."
       ],
       [
         "How do I install the Savage Worlds compatibility package?",
@@ -384,7 +384,7 @@ export const locales = {
     "explore": "Explore o Map Builder",
     "notes": "Versão disponível",
     "documentation": "Documentação",
-    "downloadHint": "0.4.4 Alpha · Launcher gráfico para Windows, Linux e macOS",
+    "downloadHint": "0.4.5 Alpha · Launcher gráfico para Windows, Linux e macOS",
     "systemHint": "Seu jogo, suas ferramentas · Sistemas independentes, módulos e fichas PDF",
     "panelLabel": "Tudo começa na sua mesa",
     "panelAria": "Sua campanha com o Gravewright",
@@ -463,24 +463,24 @@ export const locales = {
       ]
     ],
     "releaseLabel": "A nova Alpha",
-    "releaseTitle": "Pinte amostras. Revise suas paredes.",
-    "releaseCopy": "O Gravewright 0.4.4 corrige o limite de amostras que interrompia o treino de paredes. Marque quantos exemplos o mapa precisar, revise as paredes sugeridas e confirme: as paredes ficam e os dados temporários do treino são descartados.",
+    "releaseTitle": "Revele o que cada jogador precisa ver.",
+    "releaseCopy": "O Gravewright 0.4.5 permite revelar um documento para os jogadores que você escolher, definir quem abre cada ferramenta da mesa e manter todos na mesma edição de regras.",
     "releaseFeatures": [
       [
-        "Ensine o detector",
-        "Pinte paredes, áreas que não são parede e regiões ignoradas opcionais. Escolha arquitetura reta, orgânica ou híbrida e veja a prévia. A detecção é uma tentativa, não uma garantia."
+        "Revelar",
+        "Abra um diário, ficha, item, relógio, pista ou mapa mental para os jogadores escolhidos. A visualização fecha após 90 segundos e as permissões salvas não mudam."
       ],
       [
-        "Refine e edite",
-        "Limpe fragmentos e elos presos, confira os traços centrais e ajuste nós individuais. O contador mostra as amostras atuais frente ao mínimo de 15."
+        "Permissões por jogador",
+        "Defina o acesso padrão e exceções individuais para relógios, pistas e mapas mentais."
       ],
       [
-        "Explore e mova",
-        "Mantenha o terreno explorado em cinza, teste colisões do GM e deixe a câmera acompanhar o token. Combine as setas para mover na diagonal."
+        "Uma edição para a mesa",
+        "Sistemas compatíveis aplicam a edição de regras a catálogos, fichas, tokens e combate. Documentos da outra edição ficam guardados até você voltar a ela."
       ],
       [
-        "Mantenha a mesa responsiva",
-        "Treino e refino exibem progresso e fazem os cálculos pesados fora do bloqueio de escrita do banco."
+        "Saiba o que há de novo",
+        "O sino do proprietário também lista módulos e sistemas mais novos do Marketplace. Os compêndios agora usam rolagem contínua."
       ]
     ],
     "installLabel": "Comece sua campanha",
@@ -515,7 +515,7 @@ export const locales = {
     "extensionsCopy": "O Gravewright oferece a mesa virtual. Sistemas independentes trazem fichas e regras de cada jogo; módulos acrescentam ferramentas como traduções e dados 3D. Use um sistema compatível ou PDFs mapeados para o jogo do grupo e crie suas extensões com a API documentada.",
     "systemLabel": "Exemplo de sistema opcional · Disponível no Marketplace",
     "systemTitle": "DnD 5e SRD",
-    "systemVersion": "0.2.2",
+    "systemVersion": "0.2.3",
     "systemCopy": "DnD 5e SRD é um dos sistemas independentes que você pode instalar no Gravewright. Ele acrescenta fichas próprias, compêndios licenciados e automações compatíveis com as regras de 2014 e 2024.",
     "systemFacts": [
       [
@@ -531,9 +531,9 @@ export const locales = {
         "Regras selecionáveis"
       ]
     ],
-    "systemNote": "DnD 5e SRD 0.2.2 inclui 2.535 itens e 647 monstros em 22 compêndios. O VTT 0.3.8 organiza o conteúdo por edição e oferece iniciativa em lote. A versão também corrige automações de armadura, pontos de vida e equipamentos. Instale a 0.2.2 em Sistemas e selecione-a nas Extensões da mesa. Compatível com os VTTs publicados 0.2.3 e 0.3.7 pelos fluxos existentes. Os compêndios continuam em inglês; importações para a biblioteca são exclusivas do mestre.",
+    "systemNote": "DnD 5e SRD 0.2.3 inclui 2.535 itens e 647 monstros em 22 compêndios. Acrescenta criação guiada e evolução de personagens, ações de itens com aplicação por alvo e uma edição de regras para a mesa inteira. Exige o Gravewright 0.4.5 ou mais recente. Instale em Sistemas, selecione nas Extensões da mesa e confira a edição em Configurações → Sistema → Personalizar. Os compêndios continuam em inglês; importações para a biblioteca são exclusivas do mestre.",
     "systemAction": "Conheça o DnD 5e SRD",
-    "systemDownload": "Baixar a versão 0.2.2",
+    "systemDownload": "Baixar a versão 0.2.3",
     "swadeLabel": "Pacote de compatibilidade opcional · Disponível no Marketplace",
     "swadeDetails": "Conheça as fichas, os modelos de itens e as automações",
     "swadeCopy": "A versão 0.1.4 deixa as fichas mais compactas e usa os tipos Carta Selvagem e Extra. O mestre escolhe o tipo ao criar o personagem; o setup da ficha não oferece mais esse seletor. O pacote mantém seus 13 modelos vazios de itens e as automações de SWADE.",
@@ -557,14 +557,14 @@ export const locales = {
     "extensionCards": [
       [
         "Translator",
-        "0.1.4",
-        "Escolha inglês, português brasileiro ou espanhol para a interface. A versão 0.1.4 inclui os novos controles de cenas, tokens, Builder e shaders. A API oficial de tradução também atende sistemas e módulos compatíveis.",
-        "https://github.com/Gravewright/marketplace/releases/tag/gravewright.translator-v0.1.6"
+        "0.1.7",
+        "Escolha inglês, português brasileiro ou espanhol para a interface. A versão 0.1.7 cobre as ferramentas da mesa, permissões e avisos de atualização da 0.4.5. A API oficial de tradução também atende sistemas e módulos compatíveis.",
+        "https://github.com/Gravewright/marketplace/releases/tag/gravewright.translator-v0.1.7"
       ],
       [
         "Gravewright 3D Dice",
-        "0.1.1",
-        "Veja as rolagens compatíveis em dados 3D e personalize suas cores, textos e aparência.",
+        "0.1.3",
+        "Veja as rolagens compatíveis em dados 3D e personalize suas cores, textos e aparência. Rolagens grandes animam até 10 dados, ou 15 com explosões; todos os resultados ficam no chat.",
         "https://github.com/Gravewright/Gravewright-3D-Dice"
       ]
     ],
@@ -603,8 +603,8 @@ export const locales = {
         "As campanhas ficam no seu host. A instalação portátil padrão guarda o banco de dados e a mídia enviada na pasta do aplicativo; você pode configurar outros locais. Encerre o VTT pelo launcher gráfico e faça backup do banco, da mídia, das configurações e das extensões instaladas antes de atualizar."
       ],
       [
-        "A 0.4.4 já está disponível para baixar?",
-        "Sim. O Gravewright 0.4.4 Alpha está disponível em ZIPs completos por plataforma com launcher gráfico nativo. Faça backup conjunto de .env, data e extensões locais. Não há novas migrações depois da 0.4.3; atualizações da 0.4.2 ou anterior também aplicam as migrações aditivas de mapas 0017–0019 sem alterar paredes existentes. Recarregue as abas da mesa após atualizar."
+        "A 0.4.5 já está disponível para baixar?",
+        "Sim. O Gravewright 0.4.5 Alpha está disponível em ZIPs completos por plataforma com launcher gráfico nativo. Faça backup conjunto de .env, data e extensões locais. Não há novas migrações depois da 0.4.3; atualizações da 0.4.2 ou anterior também aplicam as migrações aditivas de mapas 0017–0019 sem alterar paredes existentes. Recarregue as abas da mesa após atualizar."
       ],
       [
         "O que posso criar com o Map Builder?",
@@ -616,7 +616,7 @@ export const locales = {
       ],
       [
         "Posso jogar com o DnD 5e SRD?",
-        "DnD 5e SRD 0.2.2 inclui 2.535 itens e 647 monstros em 22 compêndios. O VTT 0.3.8 organiza o conteúdo por edição e oferece iniciativa em lote. A versão também corrige automações de armadura, pontos de vida e equipamentos. Instale a 0.2.2 em Sistemas e selecione-a nas Extensões da mesa. Compatível com os VTTs publicados 0.2.3 e 0.3.7 pelos fluxos existentes. Os compêndios continuam em inglês; importações para a biblioteca são exclusivas do mestre."
+        "DnD 5e SRD 0.2.3 inclui 2.535 itens e 647 monstros em 22 compêndios. Acrescenta criação guiada e evolução de personagens, ações de itens com aplicação por alvo e uma edição de regras para a mesa inteira. Exige o Gravewright 0.4.5 ou mais recente. Instale em Sistemas, selecione nas Extensões da mesa e confira a edição em Configurações → Sistema → Personalizar. Os compêndios continuam em inglês; importações para a biblioteca são exclusivas do mestre."
       ],
       [
         "Como instalo o pacote de compatibilidade Savage Worlds?",

@@ -1,0 +1,13 @@
+{
+  "id": "example.surface-token-conditions",
+  "name": "Token marker summary",
+  "version": "1.0.0",
+  "sdk": {
+    "requires": ">=1.0.0 <2.0.0",
+    "tested": "1.0.0"
+  },
+  "description": "Add a summary for each selected token inside the existing Conditions window, keeping the native marker controls.",
+  "author": "Gravewright documentation",
+  "license": "MIT",
+  "entry": "main.mjs"
+}

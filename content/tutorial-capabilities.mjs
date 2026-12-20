@@ -29,6 +29,7 @@ for(const [domain,methods] of Object.entries(contracts.frontend.binary||{})){
 documentedDomainMethods.push({domain:'actors',method:'sheet',action:'sheet',slug:'tutorial-sheet-module'},{domain:'maps',method:'layers',action:'layers',slug:'tutorial-maps'});
 const specialMethods=[['chat','history'],['chat','send'],['chat','remove'],['chat','clear'],['dice','roll'],['table','search'],['table','lobby'],['table','updateLobby']];
 for(const [domain,method] of specialMethods)documentedDomainMethods.push({domain,method,action:method,slug:'tutorial-chat-dice'});
+for(const method of ['present','presentation'])documentedDomainMethods.push({domain:'table',method,action:method,slug:'api'});
 const operationGuide=name=>name.startsWith('asset.')||name==='actor.image.upload'||name==='card.asset.upload'?'tutorial-assets':name==='locale.apply'?'tutorial-localization-events':'tutorial-sdk-operations';
 const operations=Object.entries(contracts.operations);
 function body(locale){
@@ -73,7 +74,7 @@ ${sdkTable}
 
 ## Todas as superfícies de montagem
 
-augment acrescenta controles à interface existente. replace assume o corpo completo daquela superfície; você passa a fornecer a navegação e ações que quer oferecer. Para ficha de ator/token, [o sistema completo](docs:tutorial-complete-system) mostra substituição funcional; para agir na ficha existente, [use augment](docs:tutorial-sheet-module). As 13 páginas abaixo fornecem arquivos completos para experimentar cada superfície.
+augment acrescenta controles à interface existente. replace assume o corpo completo daquela superfície; você passa a fornecer a navegação e ações que quer oferecer. Para ficha de ator/token, [o sistema completo](docs:tutorial-complete-system) mostra substituição funcional; para agir na ficha existente, [use augment](docs:tutorial-sheet-module). As páginas abaixo fornecem arquivos completos para experimentar cada superfície.
 
 ${surfaceTable}
 

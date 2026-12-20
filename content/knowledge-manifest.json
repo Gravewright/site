@@ -1,6 +1,6 @@
 {
-  "version": "0.4.4",
-  "sourceRevision": "dabf353d24ed90da60c80a3471fb46fdb9a2e19a",
+  "version": "0.4.5",
+  "sourceRevision": "f3e246a8191e7808f34ed4d54d175e80db87fb30",
   "pages": [
     {
       "path": "wiki/en/index.html",
@@ -19,6 +19,13 @@
       "locale": "en",
       "area": "docs",
       "hub": true
+    },
+    {
+      "path": "wiki/en/release-0-4-5.html",
+      "locale": "en",
+      "area": "wiki",
+      "slug": "release-0-4-5",
+      "images": 0
     },
     {
       "path": "wiki/en/release-0-4-4.html",
@@ -466,6 +473,13 @@
       "locale": "en",
       "area": "docs",
       "slug": "example-package-django",
+      "images": 0
+    },
+    {
+      "path": "docs/en/example-surface-token-conditions.html",
+      "locale": "en",
+      "area": "docs",
+      "slug": "example-surface-token-conditions",
       "images": 0
     },
     {
@@ -928,6 +942,13 @@
       "hub": true
     },
     {
+      "path": "wiki/pt-BR/release-0-4-5.html",
+      "locale": "pt",
+      "area": "wiki",
+      "slug": "release-0-4-5",
+      "images": 0
+    },
+    {
       "path": "wiki/pt-BR/release-0-4-4.html",
       "locale": "pt",
       "area": "wiki",
@@ -1373,6 +1394,13 @@
       "locale": "pt",
       "area": "docs",
       "slug": "example-package-django",
+      "images": 0
+    },
+    {
+      "path": "docs/pt-BR/example-surface-token-conditions.html",
+      "locale": "pt",
+      "area": "docs",
+      "slug": "example-surface-token-conditions",
       "images": 0
     },
     {
