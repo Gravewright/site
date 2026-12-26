@@ -1,3 +1,4 @@
+import { publicVersion } from './site.mjs';
 // Editorial copy; technical reference and media provenance keep their own snapshots.
 export const presentation = {
   en: {
@@ -15,7 +16,7 @@ export const presentation = {
       'We recommend using it for experimentation, testing, one-shots, and exploring its available tools. Always back up your data before updating.',
     ],
     compatibility: 'Updates, backups & compatibility',
-    demoTitle: 'Step inside Moonfall.', demoCopy: 'Explore a real Gravewright table before you install. Moonfall Vigil is your private, single-player campaign: you are the GM, and changes stay in this browser. No account required. The demo runs 0.4.2, including Classic and Gravewright interface modes.',
+    demoTitle: 'Step inside Moonfall.', demoCopy: 'Explore a real Gravewright table before you install. Moonfall Vigil is your private, single-player campaign: you are the GM, and changes stay in this browser. No account required. The demo runs ' + publicVersion + ', including Classic and Gravewright interface modes.',
     demoFacts: [['A real tabletop', 'Open sheets, move tokens, roll dice and explore the native tools.'], ['Your own experiment', 'Saved in this browser. Clearing site data deletes the campaign; there is no cloud backup.'], ['A browser-sized preview', 'Multiplayer, external assistants, ComfyUI and native processes require the downloadable application.']],
     demoGuide: 'How the browser demo works',
     proceduralTabs: ['Watch the tabletop', 'Explore a generated forest'], proceduralLabel: 'Gravewright 0.4.2 · In action',
@@ -44,7 +45,7 @@ export const presentation = {
       'Recomendamos seu uso para experimentação, testes, one-shots e exploração das ferramentas disponíveis. Mantenha backups dos seus dados antes de realizar atualizações.',
     ],
     compatibility: 'Atualizações, backups e compatibilidade',
-    demoTitle: 'Entre em Moonfall.', demoCopy: 'Explore uma mesa real do Gravewright antes de instalar. Moonfall Vigil é sua campanha privada e individual: você é o mestre, e as alterações ficam neste navegador. Sem criar conta. A demonstração usa a 0.4.2, incluindo os modos de interface Classic e Gravewright.',
+    demoTitle: 'Entre em Moonfall.', demoCopy: 'Explore uma mesa real do Gravewright antes de instalar. Moonfall Vigil é sua campanha privada e individual: você é o mestre, e as alterações ficam neste navegador. Sem criar conta. A demonstração usa a ' + publicVersion + ', incluindo os modos de interface Classic e Gravewright.',
     demoFacts: [['Uma mesa de verdade', 'Abra fichas, mova tokens, role dados e explore as ferramentas nativas.'], ['Seu próprio experimento', 'Salvo neste navegador. Limpar os dados do site apaga a campanha; não há backup na nuvem.'], ['Uma prévia no navegador', 'Multiplayer, assistentes externos, ComfyUI e processos nativos exigem o aplicativo para download.']],
     demoGuide: 'Como funciona a demonstração',
     proceduralTabs: ['Veja a mesa em ação', 'Explore uma floresta gerada'], proceduralLabel: 'Gravewright 0.4.2 · Em ação',
