@@ -65,6 +65,17 @@ aberto durante a operação. Atualizações de código preservam o binário grá
 para substituí-lo, use o pacote completo da plataforma com aplicação e launcher
 fechados. Nenhum script ou comando é necessário para o uso normal.
 
+O launcher procura uma versão nova ao abrir, quando o VTT inicia e ao clicar em
+**Atualizações**, com o VTT no ar ou parado. Ele mostra ao lado do botão quantos
+módulos param, podem parar e mudam; **Ver mudanças** abre a lista. Em uma instalação
+que nunca foi preparada, **Atualizações** a prepara antes. A análise é a mesma da
+Administração: o launcher executa `manage.py check_updates`, que a grava em
+`data/launcher/update.json`.
+
+Esta parte do launcher pertence ao binário nativo. Uma atualização de código preserva
+o binário instalado; um launcher anterior só a mostra depois que o pacote completo
+da plataforma o substitui.
+
 ## Compilação e validação
 
 O workflow [Graphical launcher](../../.github/workflows/launcher.yml) gera Windows

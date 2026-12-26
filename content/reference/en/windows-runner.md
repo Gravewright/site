@@ -13,8 +13,8 @@ verify and repair Gravewright. No terminal is required.
   Prepared installations reuse verified downloads; new dependencies still need
   a connection.
 
-Download the **Windows x64** package (`Gravewright-0.4.5-windows-x64.zip`) and its SHA-256 checksum from the
-[0.4.5 release](https://github.com/Gravewright/gravewright/releases/tag/v0.4.5).
+Download the **Windows x64** package (`Gravewright-0.4.6-windows-x64.zip`) and its SHA-256 checksum from the
+[0.4.6 release](https://github.com/Gravewright/gravewright/releases/tag/v0.4.6).
 Extract the complete folder with your file manager. Keep the application beside
 `manage.py`, `pyproject.toml` and the other included files. Python and Node are
 prepared automatically inside the installation.
@@ -23,8 +23,11 @@ prepared automatically inside the installation.
 
 1. Open **`Gravewright.exe`** from your file manager.
 2. Use the launcher's **Settings** to choose its language, port and automatic
-   browser opening. Table configuration and VTT language are managed in their
-   own Settings after first access.
+   browser opening. A new VTT opens in that language: English is built in, and
+   Portuguese or Spanish installs the official Translator. Without a connection
+   the VTT opens in English and Translator is installed on a later start. Table
+   configuration and VTT language are managed in their own Settings after first
+   access.
 3. Click **Prepare and start**. The window shows progress and diagnostics.
    Wait until preparation finishes; the browser opens when the server is ready.
 4. Create the first owner account in the browser. The default address is

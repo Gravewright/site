@@ -49,8 +49,8 @@ flowchart TD
   own, so commands never wait behind them; each projection is read and sent under
   its own lock, which keeps a refresh and a subscription change of the same
   projection in order. Samples where only the newest value matters (cursor,
-  viewport and token drag, whether sent by this socket or relayed from another,
-  and the GM camera samples that guide prefetch) run in a third lane with a
+  viewport and token drag, whether sent by this socket or relayed from another)
+  run in a third lane with a
   thread of its own: a newer sample replaces an unprocessed one, and each drag
   stream keeps its own end or cancel. While deliveries wait, repeated presence
   and lobby reads collapse into the queued one, and consecutive commit envelopes
@@ -77,6 +77,13 @@ flowchart TD
   `gravewright.realtime.tests.test_dispatch_dependencies` suite compares real
   projections before and after commands to keep this table complete. Modules
   therefore receive `api.changed` hints only for domains a commit can change.
+  Mind maps show each recipient's own label and access for linked resources, so
+  `dispatch.linked_mindmaps` adds them to any envelope that may change a linked kind;
+  campaigns without links pay one small query. The browser does not read them after
+  other frames, only once per minute as a safety check.
+  Audio follows the same rule, with one addition: a playlist changes track by the
+  clock, without a commit, so the browser reads the state once per track, inside the
+  five seconds in which the server announces the next one (`score-timeline.js`).
   While one socket delivers an envelope, its member's membership and scene access
   are resolved once for all projections (`gravewright/campaigns/read_scope.py`)
   instead of once per projection; nothing is shared between members or kept after
@@ -167,7 +174,7 @@ services. See [stage 6 of the realtime direction](realtime-direction.md#stage-6-
 
 Samples reuse the answer to "may this member see this scene" under the same rule
 (`SceneStreamMixin.scene_answer` in `scene_stream.py`): relayed cursors, the sender's
-pointer identity, GM camera samples and the tile drain reuse an answer for at most
+pointer identity and the tile drain reuse an answer for at most
 `AUTHORIZATION_TTL`, while the access epoch is unchanged and until the socket receives
 its next server event other than samples, presence and lobby reads. Scene changes are
 announced after commit, so an answer read before the announcement is never stored
@@ -361,15 +368,67 @@ stores typed objects such as walls, lights, images, markers and zones.
 
 `maps/objects.py` coordinates object commands and layer projections. Specialized
 helpers cover drawings/effects/images, marker ownership and zone geometry. State is
-projected for the recipient: GM-layer images and private drawings are filtered;
-undiscovered secret/invisible barriers lose interactive door presentation. Wall
+projected for the recipient: GM-layer images, private drawings and switched-off
+lights, particles, shaders and zones are filtered;
+an undiscovered secret barrier reaches players as an ordinary wall, equal in every
+field but identity, position and version, and an undiscovered invisible barrier is
+omitted unless it also blocks sight or light. The server enforces both. Wall
 geometry is still transmitted when needed for visibility clipping, so do not
 describe the renderer as hiding all GM geometry from the client.
 
+Two hints are accepted as known limitations. An object's or encounter's `version`
+still advances when the GM changes something the recipient cannot see, because
+updates and conflict checks depend on it; it tells that something changed, not
+what. During a concealed combatant's turn, players keep seeing the last visible
+combatant as current. If that combatant is theirs, **Next** stays available and
+the server refuses it with "It is not your turn."
+
+#### Which tokens a player receives
+
+`tokens/visibility.py` is the only rule for tokens outside a player's sight. Token
+state, dragging, combat, search, token sheets, actor pictures and death markers all
+ask it. It repeats the board's own ray casting (`maps/sight.py`) with the geometry
+that player receives; `tests/modules/token-sight.test.mjs` generates scenarios from
+the browser code that the Python tests must match.
+
+| Scene | A player receives |
+| --- | --- |
+| No dynamic light, or darkness 0 | Every token the GM did not hide. **Walls hide nothing in a bright scene.** |
+| Partial darkness | Tokens in line of sight, at any distance; those beyond the token's range look dimmed |
+| Total darkness | Tokens in line of sight and inside the token's range |
+
+Lights and shaders with **Reveal vision** uncover their area for everyone. Members
+always receive tokens they control and never receive tokens the GM hid. A member who
+controls no token in the scene, streamers included, sees only what those lights
+uncover and, in partial darkness, also the players' characters. Manual fog is not part
+of this rule and **does not protect tokens yet**.
+
+While dragged, a token is followed only as long as its saved and its dragged
+places are both in sight. In combat, a participant enters a player's list when first
+seen and stays until combat ends, the GM hides it or removes it. Player characters
+are always listed. Out of sight, a participant keeps only its name (under the token
+label rule), portrait and initiative.
+
+If the calculation fails, a player receives only their own tokens and the GM sees a
+warning; the server log has the error. Walls and sight polygons are cached per scene
+within 32 MB per server process, keyed by wall revisions and by everything a polygon
+depends on.
+
+**Known cost under heavy load.** Measured on 2026-12-26 in a 435-wall scene with a GM,
+three players and a streamer, before and after this rule. At four times the normal
+load, the median time to accept a token move rose from 677 to 833 ms (about 23%) and
+p95 from 2,271 to 2,539 ms (12%). The median delay until the two moving players saw
+their own token's new place rose from 630 to 1,526 ms and from 546 to 2,202 ms, and
+refused moves from 39% to 47%. With one move at a time, another player in the same
+room saw it after 264–306 ms, against 301–318 ms before; the GM saw it after
+481–573 ms, against 382–390 ms.
+
 `realtime/scene_stream.py` validates viewport dimensions and generations, schedules
-tile hints with bounded budgets and rejects stale scene versions. GM viewport
-samples travel through Channels to per-player prefetch brokers. WebSocket messages
-schedule loading; the actual raster bytes remain authenticated HTTP resources.
+tile hints with bounded budgets and rejects stale scene versions. Each
+viewport stays between its own socket and the server: nothing derived from the GM's
+camera (region, tiles, speed or time spent looking) reaches another member, because it
+would reveal what the GM is preparing. WebSocket messages schedule loading; the actual
+raster bytes remain authenticated HTTP resources.
 
 ### Journals and handouts
 
@@ -460,9 +519,9 @@ external callers use the public wrappers or `api.resources`.
 | Domain | Responsibility and important boundary |
 | --- | --- |
 | Items | Versioned item documents with per-user grants. Players may create items and become their owner; filing, duplication, sharing and deletion remain GM-only. The native PDF implementation currently returns no item types, so ordinary item creation is unavailable until that capability is implemented. |
-| Combat | A scene's encounter, initiative, current turn and bounded turn history. Turn order changes preserve combatant identity; progression can advance effects on actor documents. |
+| Combat | A scene's encounter, initiative, current turn and bounded turn history. Turn order changes preserve combatant identity; progression can advance effects on actor documents. While a participant hidden from a player acts, that player keeps seeing the last visible turn and round. |
 | Cards | Reusable definitions and mutable deck instances; draw/hand/scene/discard zones, ownership and face visibility. A GM's control permission does not automatically expose another player's hidden face. |
-| Audio | Track uploads, playlists, playback transport and soundtrack scheduling. State projects positions using server time and spatial gain using controlled listener tokens and acoustic walls. HTTP file delivery remains separately authorized. |
+| Audio | Track uploads, playlists, playback transport and soundtrack scheduling. State projects positions using server time and spatial gain using controlled listener tokens and acoustic walls. Players receive only audible sources and the tracks behind them, and HTTP file delivery checks the same entitlement. |
 | Compendiums | Campaign packs and native content catalog access. Portable bundles capture an allowlisted dependency graph and import documents/assets into a compatible campaign system. Native item and spell packs are readable by players until the GM hides them; actor, journal, scene and card packs and campaign packs stay hidden until shared. Only the GM imports. |
 
 The older declarative formula helper in `combat/formula_engine.py` is distinct from

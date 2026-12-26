@@ -45,7 +45,7 @@ O registro do navegador é gerado de `gravewright/modules/contracts/frontend.jso
 uv run --locked python scripts/generate_frontend_api.py
 ```
 
-Inclua no mesmo commit o contrato-fonte e `gravewright/modules/static/gravewright_modules/frontend-contract.js`. O contrato separado do SDK usa [contracts/registry.json](../../gravewright/modules/contracts/registry.json), [contracts/api.json](../../gravewright/modules/contracts/api.json) e os arquivos de [contracts/schemas/](../../gravewright/modules/contracts/schemas/), inclusive `manifest.json`. Veja [módulos](modules.md) e [frontend](frontend.md) antes de alterá-los.
+Inclua no mesmo commit o contrato-fonte e `gravewright/modules/static/gravewright_modules/frontend-contract.js`. O restante do contrato do SDK usa [contracts/registry.json](../../gravewright/modules/contracts/registry.json), [contracts/api.json](../../gravewright/modules/contracts/api.json) e os arquivos de [contracts/schemas/](../../gravewright/modules/contracts/schemas/), inclusive `manifest.json`. Veja [módulos](modules.md) e [frontend](frontend.md) antes de alterá-los.
 
 O frontend usa módulos JavaScript nativos. Deixe explícita a limpeza de listeners, timers, objetos de renderização e tarefas assíncronas. Alguns bundles de terceiros têm metadados próprios de build; reconstruí-los é separado de iniciar o Django. Preserve avisos de licença e atualize os [avisos de terceiros](../../THIRD_PARTY_NOTICES.pt-BR.md) ao trocar um bundle.
 
@@ -59,30 +59,60 @@ Os documentos da gramática de dados são mantidos junto à implementação. Os 
 
 ## Identificadores da versão
 
-A versão atual do projeto é **0.4.5**. Os manifests da aplicação e a release usam estes identificadores, seguindo os formatos exigidos por cada ferramenta:
+A versão atual do projeto é **0.4.6**. Os manifests da aplicação e a release usam estes identificadores, seguindo os formatos exigidos por cada ferramenta:
 
 | Local | Identificador |
 | --- | --- |
-| Nome público completo | `Gravewright 0.4.5 — Alpha` |
-| Versão da aplicação e do runtime privado | `0.4.5` |
-| Projeto Python e `uv.lock` | `0.4.5` |
-| Pacote frontend, package lock e API de atualização | `0.4.5` |
-| Tag da release | `v0.4.5` |
-| Payload interno de atualização gerenciada | `Gravewright-0.4.5-django.zip` |
+| Nome público completo | `Gravewright 0.4.6 — Alpha` |
+| Versão da aplicação e do runtime privado | `0.4.6` |
+| Projeto Python e `uv.lock` | `0.4.6` |
+| Pacote frontend, package lock e API de atualização | `0.4.6` |
+| Tag da release | `v0.4.6` |
+| Payload interno de atualização gerenciada | `Gravewright-0.4.6-django.zip` |
 
 [`pyproject.toml`](../../pyproject.toml) é a fonte da versão instalada. [`gravewright/version.py`](../../gravewright/version.py) deriva o identificador público e o rótulo; mantenha os metadados do pacote frontend alinhados ao alterá-la. Versões dos contratos de API/SDK e de módulos de terceiros têm ciclos independentes.
 
-A versão `0.4.5` segue a convenção `stable` de descoberta para identificadores numéricos; o projeto permanece em Alpha. Administração mostra o nome completo da versão, sem seletor de canal. Preferências de canal existentes e compatibilidade da API são preservadas. A versão `0.4.5` é maior que `0.3.10`, mas menor que a antiga `3.0.1`, numerada incorretamente. Instalações que informam `3.0.1` precisam de instalação ou migração manual após backup conjunto de código, configuração, banco e mídias; confira primeiro a compatibilidade do esquema em uma cópia descartável. Não execute código antigo contra um banco mais novo para forçar uma redução de versão. Preserve as notas históricas como histórico. Veja as [notas da 0.4.5](../releases/0.4.5.md) e o [guia de atualização](upgrading.md) para mudanças e migrações necessárias.
+A versão `0.4.6` segue a convenção `stable` de descoberta para identificadores numéricos; o projeto permanece em Alpha. Administração mostra o nome completo da versão, sem seletor de canal. Preferências de canal existentes e compatibilidade da API são preservadas. A versão `0.4.6` é maior que `0.3.10`, mas menor que a antiga `3.0.1`, numerada incorretamente. Instalações que informam `3.0.1` precisam de instalação ou migração manual após backup conjunto de código, configuração, banco e mídias; confira primeiro a compatibilidade do esquema em uma cópia descartável. Não execute código antigo contra um banco mais novo para forçar uma redução de versão. Preserve as notas históricas como histórico. Veja as [notas da 0.4.6](../releases/0.4.6.md) e o [guia de atualização](upgrading.md) para mudanças e migrações necessárias.
 
-O SDK permanece em `1.0.0`; o registro aditivo do frontend do navegador tem
-versão própria em `gravewright/modules/contracts/frontend.json`. Os novos
-domínios de relógios/pistas e as operações do PDF System exigem um host que os
-implemente, independentemente da faixa de SDK da extensão. Regenere o registro
-do frontend ao alterar o contrato-fonte e revise o diff gerado:
+O SDK tem um número só: `version` em `gravewright/modules/contracts/frontend.json`.
+A API do navegador o informa em `api.version`, e a instalação de pacotes compara
+`sdk.requires` de cada manifesto com ele. Quando uma API usada por módulos é
+removida ou deixa de funcionar como documentada, muda o primeiro número (`1.x`
+para `2.0.0`), e pacotes que declaram `<2.0.0` param. Um acréscimo aumenta o
+segundo número. Regenere o registro do frontend ao alterar o contrato-fonte e revise o diff gerado:
 
 ```bash
 uv run --locked python scripts/generate_frontend_api.py
 git diff -- gravewright/modules/static/gravewright_modules/frontend-contract.js
+```
+
+### Lista de mudanças
+
+Cada release tem `docs/releases/<versão>.changes.json`, publicado como
+`Gravewright-<versão>-changes.json` ao lado do payload de atualização:
+
+| Campo | Conteúdo |
+| --- | --- |
+| `format`, `version`, `sdk` | `1`, a release e o número do SDK que ela traz |
+| `changes[]` | `id` fixo; `area` (`modules`, `campaign`, `game`, `settings`); `severity` (`breaks`, `changes`); `text` por idioma, inglês obrigatório, até 400 caracteres cada |
+| `api.removed`, `api.changed` | Nomes da API de módulos, como `maps.layers` |
+| `texts` | Textos em inglês que a release acrescenta à interface; os pacotes de idioma instalados são comparados com eles |
+
+O arquivo pode ter até 256 KiB. Antes de instalar, o VTT confere o SHA-256, junta
+as listas das versões puladas e as compara com os pacotes instalados. Uma quebra
+na API de módulos aparece pelos módulos que ela atinge. Os textos são mostrados
+como texto puro. Código que alcança uma API por nome calculado não é reconhecido.
+
+O `scripts/build_release.py` recusa uma release sem o arquivo. Ele também compara o
+contrato de módulos com `gravewright/modules/contracts/released.json`, a API da
+release anterior, e recusa uma API removida que não foi listada ou uma quebra sem
+novo primeiro número do SDK. Prepare os dois arquivos com:
+
+```bash
+# Logo depois de publicar uma release, registre a API de módulos dela.
+uv run --locked python scripts/release_changes.py baseline 0.4.6
+# Preencha `texts` a partir de dois pacotes do Translator.
+uv run --locked python scripts/release_changes.py texts 0.4.7 translator-antigo.zip translator-novo.zip
 ```
 
 ## Gerar o pacote de uma release

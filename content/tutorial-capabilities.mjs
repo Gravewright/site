@@ -26,7 +26,7 @@ export const documentedDomainMethods=entries.flatMap(([domain,methods])=>[
 for(const [domain,methods] of Object.entries(contracts.frontend.binary||{})){
   for(const method of Object.keys(methods))documentedDomainMethods.push({domain,method,action:'file '+methods[method],slug:guide(domain,method)});
 }
-documentedDomainMethods.push({domain:'actors',method:'sheet',action:'sheet',slug:'tutorial-sheet-module'},{domain:'maps',method:'layers',action:'layers',slug:'tutorial-maps'});
+documentedDomainMethods.push({domain:'actors',method:'sheet',action:'sheet',slug:'tutorial-sheet-module'},{domain:'maps',method:'layers',action:'layers',slug:'tutorial-maps'},{domain:'tokens',method:'deathMarkers',action:'deathMarkers',slug:'api'});
 const specialMethods=[['chat','history'],['chat','send'],['chat','remove'],['chat','clear'],['dice','roll'],['table','search'],['table','lobby'],['table','updateLobby']];
 for(const [domain,method] of specialMethods)documentedDomainMethods.push({domain,method,action:method,slug:'tutorial-chat-dice'});
 for(const method of ['present','presentation'])documentedDomainMethods.push({domain:'table',method,action:method,slug:'api'});

@@ -68,6 +68,7 @@ arquivo não puder ser lido ou gravado, a tela informa o caminho dele.
 | Mesas | Pontos de restauração / mantidos por campanha | ligado / 20 | 1–500 |
 | Mesas | Dias de histórico administrativo | 180 | 1–3650 |
 | Mesa e tempo real | Tokens criados de uma vez | 50 | 1–500 |
+| Mesa e tempo real | Manter no servidor os tokens que o jogador não vê | ligado | Desligado, tokens atrás de paredes ou no escuro chegam a todos os navegadores e o mestre vê um aviso. [Como a decisão é tomada](architecture.md#quais-tokens-um-jogador-recebe) |
 | Mesa e tempo real | Marcadores por cena | 500 | 1–10000 |
 | Mesa e tempo real | Medições salvas por jogador | 50 | 1–1000 |
 | Mesa e tempo real | Comandos por segundo / rajada por conexão | 20 / 40 | 1–1000 / 1–5000 |
@@ -311,10 +312,13 @@ Corpos de autenticação têm limite separado de 16 KiB no middleware. Importaç
 `gravewright.administration.preferences` guarda o nome da instalação, o idioma
 padrão, os canais de atualização e o conteúdo de privacidade no singleton
 `HostSettings`, editados em **Configurações → Geral** e **Privacidade**. Inglês é
-nativo; os idiomas disponíveis vêm dos pacotes de idioma compatíveis, instalados
-e ativos. O instalador nativo instala e ativa o Translator oficial quando `pt-BR`
-é escolhido. A escolha de idioma de cada usuário no Perfil tem prioridade sobre o
-idioma padrão. A retenção de pontos de restauração e de auditoria é aplicada
+nativo; os outros idiomas vêm apenas dos pacotes de idioma compatíveis e
+instalados. O instalador nativo instala o Translator oficial quando `pt-BR` ou
+`es` é escolhido; sem conexão, continua em inglês e tenta de novo na próxima
+inicialização. A escolha de idioma de cada usuário no Perfil tem prioridade sobre
+o idioma padrão. Uma escolha cujo pacote não está instalado mostra inglês e é
+mantida. Os textos de privacidade que ninguém editou acompanham o idioma de quem
+lê. A retenção de pontos de restauração e de auditoria é aplicada
 pelas operações que os criam, não por um agendador em segundo plano.
 
 ## Armazenamento do runtime dentro da instalação

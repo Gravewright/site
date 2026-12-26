@@ -167,6 +167,10 @@ for page destinations, unavailable references and player editing.
 
 Browser audio may require a user interaction before playback. If the table stops updating, check connection status and reconnect; refreshing a page reloads authorized state. Module activation changes may require clients to load the new module set before issuing extension calls.
 
+### Mark a token as dead
+
+The GM right-clicks a token and chooses **Mark as dead**, or uses the same action in the initiative list. The token turns grey under a mark, its turn is skipped, and the mark stays after combat ends until **Remove death marker**. Choose the campaign's mark under **Settings > Table > Death marker**.
+
 ## Preserve content
 
 Campaign export/import, cloning and snapshots are built-in features available to authorized users. Full campaign archives include preparation, clocks, clues, mind maps, PDF mapping templates and journal history/trash with their retained files. Portable exports remove user-specific permissions and omit chat; snapshots also preserve access/chat for restoration. Resource-only compendium exports omit preparation and history. These files are not full instance backups. Before restoring a snapshot or replacing campaign contents, use the recovery procedures in [deployment](deployment.md).
@@ -175,7 +179,7 @@ Maps, music, PDFs and other uploads retain their own licenses and ownership. The
 
 ## Current limits
 
-- Host catalogs include English, Portuguese (Brazil) and Spanish. English is the default when no preference is saved. Changing the interface language does not translate authored names, text or assets; installed systems provide their own translations.
+- The host includes English. The official Translator package adds Portuguese (Brazil) and Spanish, and other packages can add more languages. English is the default when no preference is saved. Changing the interface language does not translate authored names, text or assets; installed systems provide their own translations.
 - The native PDF ruleset does not provide item types; the generic item backend should not be read as a complete native item editor/catalog.
 - The provided extension loader runs JavaScript in the main page. Install code you trust; signatures do not provide isolation.
 - Online marketplace discovery requires a catalog and trusted publisher keys. Managed hosts install core updates from Administration after the owner requests them. Django packages in Modules activate for the entire server and restart it automatically; browser modules remain table-specific.

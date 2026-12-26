@@ -1013,7 +1013,10 @@ não contata um serviço de IA.
 
 Paredes e portas usam a janela **Configurar parede/porta** do jogo para
 aparência, bloqueios de movimento, visão, luz e som, limites de elevação e
-descoberta de portas secretas. Para uma porta, abra essa janela em **Seleção**;
+descoberta de portas secretas. Até ser descoberta, uma porta ou parede secreta
+aparece e se comporta como parede comum na tela dos jogadores, mesmo com passagem
+liberada. Abrir uma porta secreta a marca como descoberta, seja pelo mestre, por um
+grafo de comportamento ou pela API; fechá-la de novo não a esconde. Para uma porta, abra essa janela em **Seleção**;
 o clique duplo continua abrindo seu editor separado de comportamento de
 **Objeto inteligente**. Os ajustes da barreira física e os grafos de
 comportamento pertencem ao mesmo objeto e podem ser editados independentemente.

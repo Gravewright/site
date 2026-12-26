@@ -17,6 +17,7 @@ alterar a lógica atual dos serviços.
 | [`scripts/gravewright_launcher.py`](../../scripts/gravewright_launcher.py), [`scripts/launcher/`](../../scripts/launcher/) | Launcher gráfico nativo, preparo, progresso, preferências e controle normal do Runner. |
 | [`scripts/build_launcher.py`](../../scripts/build_launcher.py) | Pacotes por plataforma, compilados e testados pelo workflow do launcher no Actions. |
 | [`scripts/gravewright_runner.py`](../../scripts/gravewright_runner.py) | Prepara configuração pessoal, banco e recursos e executa o servidor Daphne local do Gravewright Runner. |
+| [`scripts/launcher/languages.py`](../../scripts/launcher/languages.py) | Textos do launcher e do Runner em inglês, português e espanhol, as únicas traduções fora dos pacotes de idioma. |
 | [`scripts/launcher/bootstrap.py`](../../scripts/launcher/bootstrap.py) | Bootstrap Python privado do launcher: ferramentas, dependências e frontend; sem instalador shell/batch ou Runner gerado. |
 | [`scripts/prepare_frontend.py`](../../scripts/prepare_frontend.py) | Planeja a preparação do frontend por impressões das dependências, fontes e saídas e registra os resultados verificados do build para o launcher em lote. |
 | [`scripts/windows/create_shortcut.py`](../../scripts/windows/create_shortcut.py) | Cria o atalho com ícone por ctypes da biblioteca padrão e COM do Windows. |
@@ -59,7 +60,7 @@ Os caminhos internos abaixo são relativos a `gravewright/`.
 | [`cards/`](../../gravewright/cards) | `Deck`, `Card`, `CardAsset`, `DeckDefinition` | `services.py` | Ciclo de vida de baralhos, compras, propriedade e visibilidade; rotas de arquivos ficam em `table/media.py`. |
 | [`audio/`](../../gravewright/audio) | `Track`, `Playlist`, `Playback` | `services.py`, `transport.py` | `metadata.py` inspeciona arquivos; `soundtrack.py` agenda música; `geometry.py` calcula atenuação pelas paredes. |
 | [`compendiums/`](../../gravewright/compendiums) | `Pack`, `Entry`, `EntryAsset`, `ContentAccess` | `services.py`, `catalog.py` | `graph.py` seleciona dependências portáteis; `assets.py` copia/restaura arquivos; `signals.py` limpa arquivos próprios. |
-| [`realtime/`](../../gravewright/realtime) | `PresenceConnection` | `consumers.py`, `services.py`, `dispatch.py` | `routing.py`, `security.py`, `scene_stream.py`, `gm_guided_prefetch.py` tratam sockets, origem e agendamento de viewport. |
+| [`realtime/`](../../gravewright/realtime) | `PresenceConnection` | `consumers.py`, `services.py`, `dispatch.py` | `routing.py`, `security.py`, `scene_stream.py` tratam sockets, origem e agendamento de viewport. |
 | [`administration/`](../../gravewright/administration) | `HostSettings`, `Snapshot`, `AuditEvent` | `views.py`, `archives.py`, `preparation_archives.py`, `mindmap_archives.py` | Arquivos de campanha, cópias, snapshots, preparação/histórico e remapeamento de vínculos tipados dos grafos; `preferences.py` controla preferências; `updates.py` e `release_metadata.py` consultam e validam releases. |
 | [`modules/`](../../gravewright/modules) | Estado de pacotes/catálogo | `packages.py`, `operations.py`, `contracts/` | Instalação de extensões, marketplace e contratos; consulte ao alterar capacidades de pacotes ou declarações geradas da API. |
 
@@ -97,9 +98,9 @@ Os caminhos internos abaixo são relativos a `gravewright/`.
 1. O socket recebe `scene.viewport`.
 2. `scene_stream.py:resolve` verifica acesso, nível de detalhe, coordenadas, geração
    e limites configurados do viewport.
-3. `SceneStreamMixin` alimenta `maps/render_scheduler.py` e, quando aplicável,
-   compartilha amostras do mestre por Channels.
-4. O consumidor emite avisos de blocos prontos ou de pré-carregamento. O navegador
+3. `SceneStreamMixin` alimenta `maps/render_scheduler.py` só com o viewport do
+   próprio socket.
+4. O consumidor emite avisos de blocos prontos. O navegador
    baixa as imagens pela rota autenticada de blocos em `maps/views.py`.
 
 ### Nova rolagem no chat

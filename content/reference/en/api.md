@@ -7,8 +7,8 @@ Gravewright has three related interfaces. They use the same native permission ch
 | Interface | Entry point | Current marker | Intended caller |
 | --- | --- | --- | --- |
 | Python | `from api import actors, ...` | `api.API_VERSION == "1.0"` | Trusted server integrations with initialized Django |
-| Browser domain API | `window.gravewright`, or a module context's `api` | `api.version == "1.2.0"` | Native frontend code and browser extensions |
-| Original module operations | Mount block's `host.call(name, payload, options)` | SDK `1.0.0` | Installed, active browser modules |
+| Browser domain API | `window.gravewright`, or a module context's `api` | `api.version == "1.3.0"` | Native frontend code and browser extensions |
+| Original module operations | Mount block's `host.call(name, payload, options)` | SDK `1.3.0` | Installed, active browser modules |
 
 The Python facade re-exports selected service functions; it does not discover plugins or register Django applications. The browser APIs send authenticated requests to those services. The SDK registry is narrower and has explicit JSON input/output schemas. Do not interchange `api.actors.update(...)` and `host.call("actor.update", ...)` payloads without checking their respective contracts. The project does not currently ship an npm SDK, OpenAPI specification, or automatic compatibility release checker. Treat the version markers as descriptions of this checkout, not a promise covering undocumented internals. See [licensing](../../LICENSING.md) for extension licensing.
 
@@ -50,7 +50,7 @@ Every domain below has `state(payload = {}, options)` and the listed command met
 | Domain | Command methods |
 | --- | --- |
 | `actors` | `create`, `update`, `delete`, `setPermissions`, `saveSheet`, `createFolder`, `updateFolder`, `deleteFolder`, `deleteAsset` |
-| `tokens` | `place`, `move`, `remove`, `duplicate`, `setHidden`, `setVision`, `configure`, `addCondition`, `removeCondition` |
+| `tokens` | `place`, `move`, `remove`, `duplicate`, `setHidden`, `setVision`, `configure`, `addCondition`, `removeCondition`, `setDeathMarker`, `clearDeathMarker` |
 | `maps` | `update`, `move`, `delete`, `activate`, `navigate`, `updateObjects`, `createFolder`, `updateFolder`, `deleteFolder`, `exportUniversalVtt` |
 | `journals` | `resources`, `resolve`, `create`, `update`, `delete`, `move`, `setAccess`, `present`, `createFolder`, `updateFolder`, `moveFolder`, `deleteFolder`, `setStatus`, `setObjective`, `assignCharacters`, `createBoardQuest`, `addQuest`, `removeQuest`, `pinQuest`, `reorderQuests`, `roll`, `reset`, `setPrerequisites`, `restoreRevision`, `restoreDeleted`, `purgeDeleted` |
 | `items` | `create`, `update`, `delete`, `duplicate`, `setPermissions`, `createFolder`, `updateFolder`, `deleteFolder` |
@@ -75,7 +75,7 @@ Additional forms:
 | `actors/tokens/maps/journals/items/clocks/clues/mindmaps.get(id, payload, options)` | Find an item in that projected collection, or `not_found` |
 | `actors.update(id, changes, options)` | Convenience overload; reads current version if `changes.version` is absent |
 | `actors.sheet(id, payload, options)` | Read a sheet; supports token context in payload |
-| `maps.layers(payload, options)` | Read authorized scene layers |
+| `maps.layers(payload, options)` | Read authorized scene layers. Only the GM receives the authored names of walls, lights, particles, shaders and images, and positional sound sources; players read audible sounds from `audio` |
 | `chat.history(payload, options)` | Read visible messages |
 | `chat.send(payload, options)` | Send `{text, sceneId?}` through native chat processing |
 | `chat.remove(id, options)` / `chat.clear(options)` | Delete one/all visible-domain messages under native moderation rules |
@@ -163,6 +163,47 @@ await table.actors.update(current.id, {
 Mutation methods send a generated UUID `requestId` unless supplied. Commands using native receipts deduplicate retries with the same ID; reuse it only when retrying the same logical command, and generate a new ID for a new change. A stale entity `version`/`expectedVersion` can still produce `conflict`. Do not assume every endpoint is idempotent: lobby updates and chat moderation, for example, have different service signatures.
 
 `options.signal` cancels pending work. A disposed context produces `stale_context`; explicit cancellation produces `cancelled` in scoped module operations. Error handling should inspect `error.code`, not translated text. Authorized native service failures can additionally provide a display message in `error.message`; render it as plain text through Translator. Global HTTP adapters can additionally expose transport/authentication errors from the underlying endpoint.
+
+### Death markers
+
+`api.tokens.deathMarker` shows a mark over scene tokens. The core never decides that somebody died: the GM, the system or a module does, by any rule. The marker is the only record of a token's defeat, so combat reports that token as `defeated` and skips its turn; it stays until removed, also after combat ends.
+
+| Call | Result |
+| --- | --- |
+| `get(tokenIds)` | `{[tokenId]: state or null}` for tokens the caller can see |
+| `set(tokenIds, options?)` | `{markers, changed}`; `changed` lists the tokens this call altered |
+| `clear(tokenIds)` | `{markers, changed}` |
+
+`tokenIds` is one ID or 1 to 100 IDs. A call applies to every token or to none. `set` replaces the whole state: an omitted option returns to its default. Repeating a call changes nothing and announces nothing. No version is sent: the last call wins.
+
+| Option | Accepts | Default |
+| --- | --- | --- |
+| `icon` | `"icon:<id>"` from the [icon catalog](../../gravewright/web/static/gravewright_web/vendor/rpg-icons/catalog.json) or `"icon:phosphor/skull-bold"`, or `"asset:<id>"` from the campaign's map library. URLs are refused. | The mark the GM chose for the campaign |
+| `scale` | 0.2 to 1, relative to the token | `0.6` |
+| `grayscale` | `true` or `false`; `false` also keeps the token's brightness | `true` |
+| `label` | 1 to 80 characters, shown as written | "Dead" in each reader's language; the state holds `null` |
+
+A state has `icon`, `iconUrl`, `scale`, `grayscale` and `label`; `tokens.state()` rows carry it as `deathMarker`. Players may read it for tokens they see and can never change it. Library images used as a mark are readable by players only while a visible token in their scene shows them. Errors are `invalid_data`, `not_found` (missing, hidden or foreign token), `permission_denied` and `stale_context` (inactive module or another scene).
+
+`tokens.deathMarker.changed` runs once per changed token with `{tokenId, sceneId, state, origin, tableId}`; `state` is `null` after a clear. `origin.type` is `gm`, `system` or `module`; the GM also receives `moduleId`. The origin is informative: code in the GM's browser can use the GM's own session. The event reaches only members who can read the token, is not replayed after a reconnection, and does not run when the GM changes the campaign's mark. Read `get` or `tokens.state()` for current state.
+
+A module acts with the permission of the member whose browser runs it, so it must be active at the table and mounted by the GM. The catalog methods behind these helpers are `deathMarkers`, `setDeathMarker` and `clearDeathMarker`.
+
+```javascript
+await api.tokens.deathMarker.set([tokenId], { label: 'Destroyed', scale: 0.5 });
+api.events.on('tokens.deathMarker.changed', ({ tokenId, state }) => console.log(tokenId, state));
+```
+
+Python uses `api.tokens.death_marker` with `get`, `set` and `clear`. A system passes `system_id` to act when a player's action caused the death; it must be the campaign's active system, and no browser route accepts it. The result of such a call can include tokens hidden from that player: do not return it to the browser unfiltered.
+
+```python
+from api import tokens
+
+tokens.death_marker.set(campaign_id, user_id, [token_id], {"label": "Destroyed"},
+                        request_id=request_id, system_id="example.system")
+```
+
+[example.wound-death](../examples/example.wound-death/main.js) is a complete module with its own rule. It is source only: nothing installs or activates it.
 
 ### Capability discovery and extended domains
 
@@ -546,10 +587,10 @@ maps.layersChanged   journals.changed     items.changed
 combat.changed       cards.changed        audio.changed
 compendiums.changed  chat.changed         chat.message
 table.presence       table.lobbyChanged   clocks.changed   clues.changed
-mindmaps.changed
+mindmaps.changed     tokens.deathMarker.changed
 ```
 
-Collection change subscriptions perform an authorized HTTP read initially, on matching socket invalidations, and on reconnect. Concurrent invalidations are coalesced; they do not carry every intermediate mutation. Actor/token/map/journal callbacks receive the projected state plus table/scene identity; item/combat/card/audio/compendium/clock/clue/mindmap callbacks receive `{module, state, tableId, sceneId?}`. `chat.changed`, `chat.message`, presence, and lobby callbacks forward matching socket payloads rather than automatically reading an initial snapshot. Read their initial state separately as needed. `chat.changed` carries the complete visible history when it differs from the last one the socket sent, after a chat scope change and after a live message; a scene refresh that leaves it unchanged sends nothing.
+Collection change subscriptions perform an authorized HTTP read initially, on matching socket invalidations, and on reconnect. For tokens, map layers and combat of the scene the page shows, an invalidation instead delivers a copy of the projection that same page just received, with the same shape; another scene, a document presentation or a page without a current projection still reads over HTTP. A token movement, a map object, combat, card or audio commit that left that projection equal for this member does not call the handler again. A player's page is not told that such a commit happened, nor that a token or actor this player cannot read was created, changed or deleted. Concurrent invalidations are coalesced; they do not carry every intermediate mutation. Actor/token/map/journal callbacks receive the projected state plus table/scene identity; item/combat/card/audio/compendium/clock/clue/mindmap callbacks receive `{module, state, tableId, sceneId?}`. `chat.changed`, `chat.message`, presence, and lobby callbacks forward matching socket payloads rather than automatically reading an initial snapshot. Read their initial state separately as needed. `chat.changed` carries the complete visible history when it differs from the last one the socket sent, after a chat scope change and after a live message; a scene refresh that leaves it unchanged sends nothing.
 
 Subscriptions use the current page's socket event source. A `forTable` handle on `/inside`, or one targeting another table, can make HTTP requests but does not create a socket for that table. Do not assume it receives ongoing changes. Callbacks should be synchronous; start async work explicitly with error handling. The older mount-level `events` interface has different names and delivery caveats documented in the [module guide](modules.md#assets-persistence-and-events).
 
@@ -628,7 +669,7 @@ Public imports and signatures, with `campaign_id`/`user_id` denoting identifiers
 
 | Import | Callable signatures |
 | --- | --- |
-| `api` | `API_VERSION == "1.0"`, `capabilities()`; the Python marker is independent of browser API `1.2.0` and SDK `1.0.0`. [Catalog implementation](../../api/__init__.py) |
+| `api` | `API_VERSION == "1.0"`, `capabilities()`; the Python marker is independent of SDK `1.3.0`. [Catalog implementation](../../api/__init__.py) |
 | `api.campaigns` | `management(campaign_id, user_id)`; [GM-only campaign overview](../../gravewright/campaigns/management.py) and [management guide](campaign-management.md) |
 | `api.actors` | `state(campaign_id, user_id)`, `command(campaign_id, user_id, action, data, request_id)`, `sheet(campaign_id, user_id, actor_id, token_id=None)` |
 | `api.tokens` | `state(campaign_id, user_id, map_id)`, `command(campaign_id, user_id, action, data, request_id)` |

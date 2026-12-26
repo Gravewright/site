@@ -51,8 +51,7 @@ flowchart TD
   e enviada sob uma trava própria, o que mantém em ordem a atualização e a mudança
   de inscrição de uma mesma projeção. Amostras em que só o valor mais novo importa (cursor,
   viewport e arrasto de token, enviadas pelo próprio socket ou repassadas de
-  outro, e as amostras de câmera do mestre que guiam a pré-carga) rodam numa
-  terceira faixa com thread própria: uma amostra mais nova substitui outra ainda
+  outro) rodam numa terceira faixa com thread própria: uma amostra mais nova substitui outra ainda
   não processada, e cada stream de arrasto mantém o seu fim ou cancelamento.
   Enquanto as entregas esperam, leituras repetidas de presença e lobby se juntam à
   que já está na fila, e envelopes de commit consecutivos viram uma só entrega com
@@ -81,6 +80,13 @@ flowchart TD
   suíte `gravewright.realtime.tests.test_dispatch_dependencies` compara projeções
   reais antes e depois dos comandos para manter essa tabela completa. Assim, os
   módulos só recebem avisos `api.changed` dos domínios que um commit pode alterar.
+  Os mapas mentais mostram a cada pessoa o próprio rótulo e acesso dos recursos
+  ligados, por isso `dispatch.linked_mindmaps` os inclui em todo envelope que possa
+  mudar um tipo ligado; campanhas sem ligações pagam uma consulta pequena. O navegador
+  não os relê depois de outros quadros, só uma vez por minuto, por segurança.
+  O áudio segue a mesma regra, com um acréscimo: uma playlist troca de faixa pelo
+  relógio, sem commit, por isso o navegador lê o estado uma vez por faixa, dentro dos
+  cinco segundos em que o servidor anuncia a próxima (`score-timeline.js`).
   Enquanto um socket entrega um envelope, a participação e o acesso à cena do seu
   membro são resolvidos uma vez para todas as projeções
   (`gravewright/campaigns/read_scope.py`), e não uma vez por projeção; nada é
@@ -175,7 +181,7 @@ serviços. Veja a [etapa 6 da direção do tempo real](realtime-direction.md#eta
 
 As amostras reaproveitam a resposta a "este membro pode ver esta cena" pela mesma
 regra (`SceneStreamMixin.scene_answer` em `scene_stream.py`): cursores repassados, a
-identidade do ponteiro de quem envia, as amostras de câmera do mestre e a drenagem de
+identidade do ponteiro de quem envia e a drenagem de
 tiles reaproveitam uma resposta por no máximo `AUTHORIZATION_TTL`, enquanto a época de
 acesso não muda e até o socket receber o próximo evento do servidor que não seja
 amostra, presença ou leitura do lobby. Mudanças de cena são anunciadas após o commit,
@@ -381,16 +387,67 @@ marcadores e zonas.
 `maps/objects.py` coordena comandos de objetos e projeções de camadas. Auxiliares
 especializados tratam desenhos, efeitos, imagens, propriedade de marcadores e
 geometria de zonas. O estado é preparado para cada destinatário: imagens na camada
-do mestre e desenhos privados são filtrados; barreiras secretas ou invisíveis ainda
-não descobertas perdem a apresentação de porta interativa. A geometria das paredes
+do mestre, desenhos privados e luzes, partículas, shaders e zonas desligados são
+filtrados; uma barreira secreta não descoberta chega aos jogadores como uma parede
+comum, igual em todos os campos exceto identidade, posição e versão, e uma barreira
+invisível não descoberta é omitida, salvo se também bloquear visão ou luz. O servidor
+aplica as duas. A geometria das paredes
 ainda é transmitida quando necessária ao recorte de visibilidade; portanto, o
 renderizador não esconde toda a geometria do mestre do cliente.
 
+Dois indícios são aceitos como limitações conhecidas. A `version` de um objeto ou
+de um combate continua avançando quando o mestre muda algo que o destinatário não
+vê, porque as atualizações e a verificação de conflitos dependem dela; ela indica
+que algo mudou, não o quê. Na vez de um combatente oculto, os jogadores continuam
+vendo o último visível como atual. Se ele for do jogador, **Próximo** permanece
+disponível e o servidor o recusa com "It is not your turn.".
+
+#### Quais tokens um jogador recebe
+
+`tokens/visibility.py` é a única regra para tokens fora da visão de um jogador. Estado
+dos tokens, arraste, combate, busca, fichas de token, imagens de atores e marcadores de
+morte a consultam. Ela repete o traçado de raios do tabuleiro (`maps/sight.py`) com a
+geometria que aquele jogador recebe; `tests/modules/token-sight.test.mjs` gera, com o
+código do navegador, cenários que os testes Python precisam reproduzir.
+
+| Cena | O jogador recebe |
+| --- | --- |
+| Sem luz dinâmica, ou escuridão 0 | Todo token que o mestre não ocultou. **Em cena clara, paredes não escondem nada.** |
+| Escuridão parcial | Tokens em linha de visão, a qualquer distância; os que estão além do alcance do token aparecem esmaecidos |
+| Escuridão total | Tokens em linha de visão e dentro do alcance do token |
+
+Luzes e shaders com **Revelar visão** revelam sua área para todos. Cada participante
+sempre recebe os tokens que controla e nunca recebe os que o mestre ocultou. Quem não
+controla nenhum token na cena, inclusive o streamer, vê apenas o que essas luzes
+revelam e, na escuridão parcial, também os personagens dos jogadores. A névoa manual
+não faz parte desta regra e **ainda não protege tokens**.
+
+Durante o arraste, um token só é acompanhado enquanto sua posição salva e a arrastada
+estão ambas à vista. No combate, um participante entra na lista do jogador ao ser visto
+pela primeira vez e permanece até o combate acabar ou o mestre ocultá-lo ou removê-lo.
+Personagens de jogadores sempre aparecem. Fora da visão, um participante mantém só o
+nome (pela regra do rótulo do token), o retrato e a iniciativa.
+
+Se o cálculo falhar, o jogador recebe apenas os próprios tokens e o mestre vê um aviso;
+o erro fica no log do servidor. Paredes e polígonos de visão ficam em cache por cena,
+até 32 MB por processo do servidor, com chave nas versões das paredes e em tudo de que
+um polígono depende.
+
+**Custo conhecido sob carga alta.** Medido em 26/12/2026 em uma cena de 435 paredes com
+mestre, três jogadores e um streamer, antes e depois desta regra. Com quatro vezes a
+carga normal, a mediana para aceitar o movimento de um token subiu de 677 para 833 ms
+(cerca de 23%) e o p95 de 2.271 para 2.539 ms (12%). O atraso mediano até os dois
+jogadores que se moviam verem a nova posição do próprio token subiu de 630 para
+1.526 ms e de 546 para 2.202 ms, e os movimentos recusados, de 39% para 47%. Com um
+movimento por vez, outro jogador na mesma sala o viu em 264–306 ms, contra
+301–318 ms antes; o mestre o viu em 481–573 ms, contra 382–390 ms.
+
 `realtime/scene_stream.py` valida dimensões e gerações do viewport, agenda sugestões
-de blocos com orçamentos limitados e rejeita versões de cena antigas. Amostras do
-viewport do mestre passam por Channels para preditores de pré-carregamento por
-jogador. WebSocket agenda o carregamento; os bytes das imagens continuam em recursos
-HTTP autenticados.
+de blocos com orçamentos limitados e rejeita versões de cena antigas. Cada
+viewport fica entre o próprio socket e o servidor: nada derivado da câmera do mestre
+(região, blocos, velocidade ou tempo olhando) chega a outro membro, porque revelaria o
+que o mestre está preparando. WebSocket agenda o carregamento; os bytes das imagens
+continuam em recursos HTTP autenticados.
 
 ### Diários e materiais apresentados
 
@@ -485,9 +542,9 @@ entrada; integrações usam os wrappers públicos ou `api.resources`.
 | Domínio | Responsabilidade e restrição relevante |
 | --- | --- |
 | Itens | Documentos versionados com permissões por usuário. Jogadores podem criar itens e se tornam donos deles; pastas, duplicação, compartilhamento e exclusão continuam exclusivos do mestre. A implementação PDF nativa atualmente não retorna tipos de item; a criação comum fica indisponível até que essa capacidade seja implementada. |
-| Combate | Encontro da cena, iniciativa, turno atual e histórico limitado. Mudanças de ordem preservam a identidade do combatente; a progressão pode avançar efeitos nos documentos dos atores. |
+| Combate | Encontro da cena, iniciativa, turno atual e histórico limitado. Mudanças de ordem preservam a identidade do combatente; a progressão pode avançar efeitos nos documentos dos atores. Enquanto age um participante oculto para um jogador, ele continua vendo o último turno e a última rodada visíveis. |
 | Cartas | Definições reutilizáveis e instâncias mutáveis; zonas de compra, mão, cena e descarte, propriedade e visibilidade. O controle do mestre não revela automaticamente a face oculta de outro jogador. |
-| Áudio | Uploads, playlists, reprodução e trilhas sonoras. O estado calcula posições pelo horário do servidor e ganho espacial pelos tokens controlados e paredes acústicas. A entrega HTTP do arquivo tem autorização própria. |
+| Áudio | Uploads, playlists, reprodução e trilhas sonoras. O estado calcula posições pelo horário do servidor e ganho espacial pelos tokens controlados e paredes acústicas. Jogadores recebem apenas fontes audíveis e as faixas ligadas a elas, e a entrega HTTP do arquivo confere a mesma permissão. |
 | Compêndios | Pacotes da campanha e acesso ao catálogo nativo. Arquivos portáteis capturam um grafo permitido de dependências e importam documentos e arquivos para uma campanha de sistema compatível. Pacotes nativos de itens e magias ficam legíveis para jogadores até o mestre ocultá-los; pacotes de atores, diários, cenas e cartas e pacotes da campanha ficam ocultos até serem compartilhados. Só o mestre importa. |
 
 O auxiliar declarativo de fórmulas em `combat/formula_engine.py` é distinto da

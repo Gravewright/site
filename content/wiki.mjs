@@ -1,4 +1,5 @@
-// Product procedures derived from the public Gravewright 0.4.5 project.
+// Product procedures derived from the public Gravewright 0.4.6 project.
+import { release046 } from './release-046.mjs';
 import { release045 } from './release-045.mjs';
 import { release044 } from './release-044.mjs';
 import { release043 } from './release-043.mjs';
@@ -6,13 +7,14 @@ import { release042 } from './release-042.mjs';
 import { release041 } from './release-041.mjs';
 const userGuide = ['docs/en/user-guide.md', 'docs/pt-BR/user-guide.md'];
 const builderGuide = ['docs/en/map-builder.md', 'docs/pt-BR/map-builder.md'];
-const releaseNotes = ['docs/releases/0.3.2.md', 'docs/releases/0.3.3.md', 'docs/releases/0.3.8.md', 'docs/releases/0.3.9.md', 'docs/releases/0.3.10.md', 'docs/releases/0.4.0.md', 'docs/releases/0.4.1.md', 'docs/releases/0.4.2.md', 'docs/releases/0.4.3.md', 'docs/releases/0.4.4.md', 'docs/releases/0.4.5.md'];
+const releaseNotes = ['docs/releases/0.3.2.md', 'docs/releases/0.3.3.md', 'docs/releases/0.3.8.md', 'docs/releases/0.3.9.md', 'docs/releases/0.3.10.md', 'docs/releases/0.4.0.md', 'docs/releases/0.4.1.md', 'docs/releases/0.4.2.md', 'docs/releases/0.4.3.md', 'docs/releases/0.4.4.md', 'docs/releases/0.4.5.md', 'docs/releases/0.4.6.md'];
 const article = (slug, group, sourcePaths, en, pt, related = [], mediaIds = []) => ({
   slug, group, sourcePaths, en, pt, related, mediaIds,
 });
 const text = (title, summary, body) => ({ title, summary, body });
 
 export const wikiArticles = [
+  release046,
   release045,
   release044,
   release043,
@@ -22,7 +24,7 @@ export const wikiArticles = [
     text('Your first session', 'Go from an installed Gravewright to a shared scene with characters, notes and dice.', `
 ## Choose your role
 
-Gravewright is a self-hosted virtual tabletop played in a browser. One person operates the installation; campaign game masters prepare the adventure; players join campaigns. These responsibilities are related but have different permissions. Version 0.4.5 is an alpha preview: plan a short rehearsal before relying on a new feature during play.
+Gravewright is a self-hosted virtual tabletop played in a browser. One person operates the installation; campaign game masters prepare the adventure; players join campaigns. These responsibilities are related but have different permissions. Version 0.4.6 is an alpha preview: plan a short rehearsal before relying on a new feature during play.
 
 If someone already hosts your game, ask for its address and invitation code. You do not need another server installation to join.
 
@@ -47,7 +49,7 @@ Check campaign membership, document permissions and the broadcast scene before r
     text('Sua primeira sessão', 'Da instalação a uma cena compartilhada com personagens, anotações e dados.', `
 ## Escolha seu papel
 
-Gravewright é uma mesa virtual hospedada por você e acessada pelo navegador. Uma pessoa opera a instalação; os mestres de cada campanha preparam a aventura; jogadores entram nas campanhas. Essas responsabilidades têm permissões diferentes. A versão 0.4.5 é uma prévia alpha: ensaie recursos novos antes de depender deles durante a partida.
+Gravewright é uma mesa virtual hospedada por você e acessada pelo navegador. Uma pessoa opera a instalação; os mestres de cada campanha preparam a aventura; jogadores entram nas campanhas. Essas responsabilidades têm permissões diferentes. A versão 0.4.6 é uma prévia alpha: ensaie recursos novos antes de depender deles durante a partida.
 
 Se alguém já hospeda sua mesa, peça o endereço e o código de convite. Não é necessário instalar outro servidor para participar.
 
@@ -73,7 +75,7 @@ Confira vínculo com a campanha, permissões dos documentos e cena transmitida a
   article('installation', 'setup', ['docs/en/launcher.md', 'docs/pt-BR/launcher.md', 'docs/en/windows-runner.md', 'docs/pt-BR/windows-runner.md', 'docs/en/linux-runner.md', 'docs/pt-BR/linux-runner.md', 'docs/en/macos-runner.md', 'docs/pt-BR/macos-runner.md'],
     text("Install and start Gravewright", "Choose your platform package and use the graphical launcher to prepare, start, stop and repair the VTT.", `## Choose your download
 
-Download the complete **Windows**, **Linux** or **macOS** package for your computer from the official 0.4.5 release. Extract the entire package into a writable folder; do not move the executable away from its application files.
+Download the complete **Windows**, **Linux** or **macOS** package for your computer from the official 0.4.6 release. Extract the entire package into a writable folder; do not move the executable away from its application files.
 
 | Platform | Graphical package | Open after extraction |
 | --- | --- | --- |
@@ -108,7 +110,7 @@ Network reachability follows the VTT's network settings. A working loopback addr
 `),
     text("Instalar e iniciar o Gravewright", "Escolha o pacote da plataforma e use o launcher gr\u00e1fico para preparar, iniciar, parar e reparar o VTT.", `## Escolha seu download
 
-Baixe o pacote completo **Windows**, **Linux** ou **macOS** para seu computador na release oficial 0.4.5. Extraia o pacote inteiro numa pasta gravável; mantenha o executável junto aos arquivos da aplicação.
+Baixe o pacote completo **Windows**, **Linux** ou **macOS** para seu computador na release oficial 0.4.6. Extraia o pacote inteiro numa pasta gravável; mantenha o executável junto aos arquivos da aplicação.
 
 | Plataforma | Pacote gráfico | Abra após extrair |
 | --- | --- | --- |
@@ -541,6 +543,14 @@ Use **Draw** (default shortcut **B**) to open Mini Paint. Players can edit, eras
 If updates stop, check the network and reconnect. Refreshing reloads authorized server state; it does not turn an unsaved browser draft into a saved project. Keep an interrupted Builder tab open until recovery is complete.
 
 At the end, stop audio, confirm important edits have saved and take a campaign snapshot or installation backup when appropriate. The host can click **Stop VTT** in the graphical launcher after the group has left.
+
+## Mark a token as dead
+
+Right-click a token, or use the initiative list, to mark it as dead. The token turns gray with a mark over it until you remove the mark. The mark used by the campaign is chosen in the game settings. Systems and modules can set the same mark with their own rule.
+
+## What players see
+
+With dynamic light, a player receives only the tokens their characters can see. In a bright scene (darkness 0), walls hide no token. Manual fog does not hide tokens.
 `),
     text('Navegar e conduzir a mesa', 'Encontre as ferramentas da cena e estabeleça uma rotina confiável para a sessão.', `
 ## Escolha sua interface
@@ -600,6 +610,14 @@ Use **Desenhar** (atalho padrão **B**) para abrir o Mini Paint. Jogadores edita
 Se as atualizações pararem, confira a rede e reconecte. Atualizar a página recarrega o estado autorizado do servidor; não transforma um rascunho local em projeto salvo. Mantenha aberta uma aba interrompida do Builder até concluir a recuperação.
 
 Ao terminar, pare o áudio, confirme o salvamento de edições importantes e faça um snapshot da campanha ou backup da instalação quando adequado. O responsável pode clicar em **Parar VTT** no launcher gráfico depois que o grupo sair.
+
+## Marque um token como morto
+
+Clique com o botão direito em um token, ou use a lista de iniciativa, para marcá-lo como morto. O token fica cinza, com uma marca por cima, até você retirá-la. A marca da campanha é escolhida nas configurações do jogo. Sistemas e módulos podem pôr a mesma marca com o próprio critério.
+
+## O que os jogadores veem
+
+Com luz dinâmica, um jogador recebe só os tokens que seus personagens enxergam. Numa cena clara (escuridão 0), paredes não escondem tokens. A névoa manual não esconde tokens.
 `), ['scenes', 'tokens', 'chat-dice']),
 
   article('scenes', 'table', [...userGuide, ...builderGuide, ...releaseNotes, 'gravewright/maps/services.py'],
@@ -2003,6 +2021,10 @@ Stop the VTT and close the launcher. Preserve **.env**, configured data/media, l
 If recovery fails, keep transaction and backup directories and inspect diagnostics. Do not delete them or restore old code over a newer migrated database. Restore matching code, database and media together.
 
 Pending Blueprint Delay/Timer jobs are excluded from exports, snapshots and copies but included in a full database backup. A restored database may resume expired work at startup. When inspecting a recovery copy, the operator can disable its automation worker until they intentionally resume it.
+
+## See what an update breaks
+
+From 0.4.6 on, **Administration → Updates** lists the modules that stop working, the ones that may stop and what changes, with the tables where each module is active. The launcher shows the same list with the VTT running or stopped. When something stops working, installing asks for confirmation.
 `),
     text('Backups, recuperação e atualizações', 'Proteja a instalação, diferencie exportação de backup e aplique releases intencionalmente.', `
 ## Escolha a proteção adequada
@@ -2045,6 +2067,10 @@ Pare o VTT e feche o launcher. Preserve **.env**, dados/mídias configurados, ex
 Se a recuperação falhar, preserve diretórios de transação e backup e confira diagnósticos. Não os exclua nem restaure código antigo sobre banco já migrado. Restaure código, banco e mídias correspondentes juntos.
 
 Trabalhos pendentes de Delay/Temporizador ficam fora de exportações, snapshots e cópias, mas entram no backup completo do banco. Um banco restaurado pode retomar trabalhos vencidos ao iniciar. Ao inspecionar uma cópia de recuperação, o operador pode desabilitar seu executor de automação até retomar intencionalmente.
+
+## Veja o que uma atualização quebra
+
+A partir da 0.4.6, **Administração → Atualizações** lista os módulos que param de funcionar, os que podem parar e o que muda, com as mesas em que cada módulo está ativo. O launcher mostra a mesma lista com o VTT no ar ou parado. Quando algo para de funcionar, a instalação pede confirmação.
 `), ['installation', 'compendiums', 'smart-objects']),
   {
   "slug": "procedural-maps",

@@ -16,6 +16,7 @@ schema history; they are not the place to document or change current service log
 | [`scripts/gravewright_launcher.py`](../../scripts/gravewright_launcher.py), [`scripts/launcher/`](../../scripts/launcher/) | Native graphical launcher, preparation, progress, preferences and orderly Runner control. |
 | [`scripts/build_launcher.py`](../../scripts/build_launcher.py) | Platform packages built and smoke-tested by the graphical launcher Actions workflow. |
 | [`scripts/gravewright_runner.py`](../../scripts/gravewright_runner.py) | Prepares the personal configuration/database/assets and runs the local Daphne server for Gravewright Runner. |
+| [`scripts/launcher/languages.py`](../../scripts/launcher/languages.py) | English, Portuguese and Spanish texts of the launcher and the Runner, the only translations outside language packages. |
 | [`scripts/launcher/bootstrap.py`](../../scripts/launcher/bootstrap.py) | Private launcher bootstrap: tools, dependencies and frontend, without shell/batch installers or generated Runners. |
 | [`scripts/prepare_frontend.py`](../../scripts/prepare_frontend.py) | Plans frontend preparation from dependency/source/output fingerprints and records verified build outputs for the batch launcher. |
 | [`scripts/windows/create_shortcut.py`](../../scripts/windows/create_shortcut.py) | Creates the Windows icon shortcut through standard-library ctypes and Windows COM. |
@@ -58,7 +59,7 @@ Paths below are relative to `gravewright/`.
 | [`cards/`](../../gravewright/cards) | `Deck`, `Card`, `CardAsset`, `DeckDefinition` | `services.py` | Controls deck lifecycle, draws, ownership and visibility; card file routes live in `table/media.py`. |
 | [`audio/`](../../gravewright/audio) | `Track`, `Playlist`, `Playback` | `services.py`, `transport.py` | `metadata.py` inspects audio; `soundtrack.py` schedules music; `geometry.py` calculates attenuation through walls. |
 | [`compendiums/`](../../gravewright/compendiums) | `Pack`, `Entry`, `EntryAsset`, `ContentAccess` | `services.py`, `catalog.py` | `graph.py` selects portable dependencies; `assets.py` copies/restores linked files; `signals.py` cleans owned files. |
-| [`realtime/`](../../gravewright/realtime) | `PresenceConnection` | `consumers.py`, `services.py`, `dispatch.py` | `routing.py`, `security.py`, `scene_stream.py`, `gm_guided_prefetch.py` own sockets, origin checks and viewport scheduling. |
+| [`realtime/`](../../gravewright/realtime) | `PresenceConnection` | `consumers.py`, `services.py`, `dispatch.py` | `routing.py`, `security.py`, `scene_stream.py` own sockets, origin checks and viewport scheduling. |
 | [`administration/`](../../gravewright/administration) | `HostSettings`, `Snapshot`, `AuditEvent` | `views.py`, `archives.py`, `preparation_archives.py`, `mindmap_archives.py` | Campaign files, copies, snapshots, preparation/history and typed graph-reference remapping; `preferences.py` owns settings; `updates.py` and `release_metadata.py` discover and validate releases. |
 | [`modules/`](../../gravewright/modules) | Package/catalog state | `packages.py`, `operations.py`, `contracts/` | Extension installation, marketplace and transport contracts; inspect this app when changing package capabilities or generated API declarations. |
 
@@ -96,9 +97,9 @@ Paths below are relative to `gravewright/`.
 1. The socket receives `scene.viewport`.
 2. `scene_stream.py:resolve` checks scene access, LOD, coordinates, generation and
    configured viewport bounds.
-3. `SceneStreamMixin` feeds `maps/render_scheduler.py` and, when appropriate,
-   exchanges GM samples through Channels.
-4. The consumer emits tile-ready/prefetch hints. The browser downloads raster bytes
+3. `SceneStreamMixin` feeds `maps/render_scheduler.py` with the socket's own viewport
+   only.
+4. The consumer emits tile-ready hints. The browser downloads raster bytes
    from the authenticated tile route in `maps/views.py`.
 
 ### A new chat roll

@@ -11,7 +11,10 @@ A licença de módulos de terceiros está descrita na [política de licenciament
 O VTT **0.2.1** é a primeira release pública com o contrato de provedores
 `system.combat`, `content.compendiums` instaláveis, `api.ui.openModal` nativo e
 o ciclo de salvamento assíncrono ao fechar fichas documentados abaixo. São
-recursos adicionais do host; o contrato do SDK continua na versão **1.0.0**.
+recursos adicionais do host. O SDK tem um número só, o `version` de
+[contracts/frontend.json](../../gravewright/modules/contracts/frontend.json), hoje
+**1.3.0**. Até o VTT 0.4.5, o host comparava os pacotes com outro número, fixo em
+1.0.0; um pacote que também precisa instalar lá mantém uma faixa que o inclua.
 A faixa de versão do SDK sozinha não distingue o VTT 0.2.0 do 0.2.1: pacotes
 que usam esses recursos devem documentar o VTT 0.2.1 como mínimo e verificar
 APIs opcionais do navegador antes de chamá-las. O VTT 0.2.0 já introduziu
@@ -485,7 +488,7 @@ Os testes de navegador precisam das dependências de desenvolvimento e do navega
 
 ### Pacotes de idioma para a instalação
 
-O manifesto pode declarar `locales`, associando cada idioma a `{ "name": "Português (Brasil)", "path": "locales/pt-BR.json" }`. Cada catálogo é um objeto JSON de textos originais e traduções, preservando marcadores como `{name}`. O inglês pertence ao host e não pode ser sobrescrito. Um pacote não pode combinar `system` e `locales`. Pacotes de idiomas não podem conter Python.
+O manifesto pode declarar `locales`, associando cada idioma a `{ "name": "Português (Brasil)", "path": "locales/pt-BR.json" }`. Cada catálogo é um objeto JSON de textos originais e traduções, preservando marcadores como `{name}`. O inglês pertence ao host e não pode ser sobrescrito; qualquer outro idioma, inclusive os que o host não conhece, vem do seu pacote sem mudança no host. Um pacote não pode combinar `system` e `locales`. Pacotes de idiomas não podem conter Python.
 
 Pacotes de idioma aparecem em Módulos instalados e, como qualquer módulo, na lista Configurações → Extensões de cada mesa, onde o mestre os liga ou desliga para aquela mesa. Um idioma instalado já fica disponível nas páginas fora das mesas, onde cada pessoa escolhe o seu idioma; a página de uma mesa só o oferece enquanto a mesa o mantém ligado. Mesas novas começam com os pacotes de idioma instalados ligados; uma migração liga, em todas as mesas existentes, o pacote de idioma que antes estava ativo para a instalação inteira, então atualizar não muda o idioma de nenhuma mesa. Ligar ou desligar recarrega a página do mestre; as outras pessoas veem a mudança ao recarregar. Não existe chave para a instalação inteira: `POST /api/module-packages/activation` continua só para apps Django e responde `invalid_data` para pacotes de idioma. Ligar um idioma numa mesa verifica o arquivo assinado instalado, como qualquer módulo.
 
@@ -532,7 +535,8 @@ Registros do catálogo aceitam `tags`: até 24 textos Unicode únicos, sem espa�
 
 Os rótulos das tags acompanham o idioma da interface selecionado pelo Translator.
 O host traduz sua apresentação e reconhece aliases para as tags em português
-já existentes no catálogo oficial, como `Tradução` e `Dados`. IDs de pacotes, valores
+já existentes no catálogo oficial, como `Tradução` e `Dados`. Esses aliases são
+dados que mantêm pacotes publicados funcionando, não texto de interface. IDs de pacotes, valores
 originais das tags, registros assinados e filtros de categoria mantêm suas
 identidades originais. A busca aceita tags originais e traduzidas.
 Tags desconhecidas sem tradução permanecem como fornecidas

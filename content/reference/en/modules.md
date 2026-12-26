@@ -11,7 +11,10 @@ Third-party module licensing is described in the [licensing policy](../../LICENS
 VTT **0.2.1** is the first public release with the `system.combat` provider
 contract, installed `content.compendiums`, native `api.ui.openModal`, and the
 asynchronous sheet-save closing lifecycle documented below. These are additive
-host features; the SDK contract version remains **1.0.0**. An SDK version range
+host features. The SDK has a single number, the `version` of
+[contracts/frontend.json](../../gravewright/modules/contracts/frontend.json), now
+**1.3.0**. Hosts up to VTT 0.4.5 compared packages with a separate, fixed 1.0.0,
+so a package that must also install there keeps a range that includes it. The range
 alone does not distinguish VTT 0.2.0 from 0.2.1: packages using these features
 must document VTT 0.2.1 as their minimum and check optional browser APIs before
 calling them. VTT 0.2.0 already introduced private `context.i18n` catalogs;
@@ -479,7 +482,7 @@ Browser tests require the development dependencies and installed Playwright brow
 
 ### Installation-wide language packages
 
-A manifest may declare `locales`, mapping locale IDs to `{ "name": "Português (Brasil)", "path": "locales/pt-BR.json" }`. Catalog files are nonempty JSON objects mapping original UI strings to translations, preserving `{name}`-style placeholders. English is built into the host and cannot be overridden; a package cannot combine `system` and `locales`. Language packages cannot contain Python.
+A manifest may declare `locales`, mapping locale IDs to `{ "name": "Português (Brasil)", "path": "locales/pt-BR.json" }`. Catalog files are nonempty JSON objects mapping original UI strings to translations, preserving `{name}`-style placeholders. English is built into the host and cannot be overridden; every other language, including ones the host has never seen, comes from its package without a host change. A package cannot combine `system` and `locales`. Language packages cannot contain Python.
 
 Language packages appear in Installed modules and, like every module, in each table's Settings → Extensions list, where the GM turns them on or off for that table. An installed language is offered at once on pages outside tables, where each person chooses their language; a table page offers it only while the table has it on. New tables start with the installed language packages on; a migration turns on the language package that was previously active installation-wide in every existing table, so updating does not change any table's language. Turning one on or off reloads the GM's page; other people see the change on their next page load. There is no installation-wide switch: `POST /api/module-packages/activation` remains only for Django apps and answers language packages with `invalid_data`. Turning a language on in a table verifies its installed signed archive like any module.
 
@@ -525,7 +528,8 @@ Catalog records may also declare `tags`: up to 24 unique, trimmed, nonempty Unic
 
 Tag labels follow the interface language selected through Translator. The host
 translates their presentation and recognizes aliases for Portuguese tags already
-in the official catalog, such as `Tradução` and `Dados`. Package IDs, original
+in the official catalog, such as `Tradução` and `Dados`. Those aliases are data
+that keeps published packages working, not interface text. Package IDs, original
 tag values, signed records and category filters retain their original identities.
 Search accepts both original and translated tags. Unknown tags without a
 translation remain as provided by the publisher. This host integration works

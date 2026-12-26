@@ -1,7 +1,7 @@
 // Product copy and public download identity shared by both pages.
 // Publish a publicVersion change only after the matching VTT release and ZIPs are available.
 export const project = 'https://github.com/Gravewright/gravewright';
-export const publicVersion = '0.4.5';
+export const publicVersion = '0.4.6';
 export const release = `${project}/releases/tag/v${publicVersion}`;
 export const download = release;
 export const platformDownloads = [["Windows · x64", "windows-x64"], ["macOS · Apple Silicon", "macos-arm64"], ["macOS · Intel", "macos-x86_64"], ["Linux · x64 / AppImage", "linux-x86_64"]].map(([label, platform]) => [label, `${project}/releases/download/v${publicVersion}/Gravewright-${publicVersion}-${platform}.zip`]);
@@ -39,7 +39,7 @@ export const locales = {
     "explore": "Explore Map Builder",
     "notes": "Available release",
     "documentation": "Documentation",
-    "downloadHint": "0.4.5 Alpha · Graphical launcher for Windows, Linux and macOS",
+    "downloadHint": "0.4.6 Alpha · Graphical launcher for Windows, Linux and macOS",
     "systemHint": "Your game, your tools · Independent systems, modules and PDF sheets",
     "panelLabel": "Everything starts at your table",
     "panelAria": "Your campaign with Gravewright",
@@ -118,24 +118,24 @@ export const locales = {
       ]
     ],
     "releaseLabel": "The latest Alpha",
-    "releaseTitle": "Show the right page to the right player.",
-    "releaseCopy": "Gravewright 0.4.5 lets you show a document to the players you choose, decide who can open each table tool and keep the whole table on one rules edition.",
+    "releaseTitle": "Your secrets stay with you.",
+    "releaseCopy": "Gravewright 0.4.6 sends each player only what that player may see, marks the fallen on the map and shows what an update breaks before you install it.",
     "releaseFeatures": [
       [
-        "Show Players",
-        "Open a journal, sheet, item, clock, clue or mind map for chosen players. The read-only view closes after 90 seconds and saved permissions stay the same."
+        "Only what they can see",
+        "Tokens out of sight, secret doors and hidden combatants no longer reach the player’s browser."
       ],
       [
-        "Permissions per player",
-        "Set a default access level and individual exceptions for clocks, clues and mind maps."
+        "Death marker",
+        "Mark a token as dead from its menu or the initiative list, with the mark you choose for the campaign."
       ],
       [
-        "One edition for the table",
-        "Compatible systems apply a rules edition to catalogs, sheets, tokens and combat. Documents of the other edition stay stored until you switch back."
+        "Updates without surprises",
+        "See which modules stop working, and at which tables, before you install."
       ],
       [
-        "Know what is new",
-        "The owner’s update bell also lists newer modules and systems from the Marketplace. Compendiums now scroll continuously."
+        "Any language",
+        "Languages come from packages. Translator brings Portuguese and Spanish."
       ]
     ],
     "installLabel": "Start your campaign",
@@ -212,9 +212,9 @@ export const locales = {
     "extensionCards": [
       [
         "Translator",
-        "0.1.7",
-        "Choose English, Brazilian Portuguese or Spanish for your interface. Version 0.1.7 covers the 0.4.5 table tools, permissions and update notices. The official translation API also serves compatible systems and modules.",
-        "https://github.com/Gravewright/marketplace/releases/tag/gravewright.translator-v0.1.7"
+        "0.1.8",
+        "Choose English, Brazilian Portuguese or Spanish for your interface. Version 0.1.8 covers the 0.4.6 interface. The official translation API also serves compatible systems and modules.",
+        "https://github.com/Gravewright/marketplace/releases/tag/gravewright.translator-v0.1.8"
       ],
       [
         "Gravewright 3D Dice",
@@ -258,8 +258,8 @@ export const locales = {
         "Your campaigns stay on your host. The default portable installation stores the database and uploaded media in the application folder; you can configure other locations. Stop the VTT in the graphical launcher and back up the database, media, configuration and installed extensions before an upgrade."
       ],
       [
-        "Is 0.4.5 available to download?",
-        "Yes. Gravewright 0.4.5 Alpha is available as complete platform ZIPs with the native graphical launcher. Back up .env, data and local extensions together before updating. There are no new migrations after 0.4.3; updates from 0.4.2 or earlier also apply additive map migrations 0017–0019 without changing existing walls. Reload table tabs after updating."
+        "Is 0.4.6 available to download?",
+        "Yes. Gravewright 0.4.6 Alpha is available as complete platform ZIPs with the native graphical launcher. Back up .env, data and local extensions together before updating. The update applies its database migrations by itself. Portuguese and Spanish now come only from the Translator package, version 0.1.8. Reload table tabs after updating."
       ],
       [
         "What can I build with Map Builder?",
@@ -384,7 +384,7 @@ export const locales = {
     "explore": "Explore o Map Builder",
     "notes": "Versão disponível",
     "documentation": "Documentação",
-    "downloadHint": "0.4.5 Alpha · Launcher gráfico para Windows, Linux e macOS",
+    "downloadHint": "0.4.6 Alpha · Launcher gráfico para Windows, Linux e macOS",
     "systemHint": "Seu jogo, suas ferramentas · Sistemas independentes, módulos e fichas PDF",
     "panelLabel": "Tudo começa na sua mesa",
     "panelAria": "Sua campanha com o Gravewright",
@@ -463,24 +463,24 @@ export const locales = {
       ]
     ],
     "releaseLabel": "A nova Alpha",
-    "releaseTitle": "Revele o que cada jogador precisa ver.",
-    "releaseCopy": "O Gravewright 0.4.5 permite revelar um documento para os jogadores que você escolher, definir quem abre cada ferramenta da mesa e manter todos na mesma edição de regras.",
+    "releaseTitle": "Seus segredos ficam com você.",
+    "releaseCopy": "O Gravewright 0.4.6 envia a cada jogador só o que ele pode ver, marca os caídos no mapa e mostra o que uma atualização quebra antes de você instalar.",
     "releaseFeatures": [
       [
-        "Revelar",
-        "Abra um diário, ficha, item, relógio, pista ou mapa mental para os jogadores escolhidos. A visualização fecha após 90 segundos e as permissões salvas não mudam."
+        "Só o que eles podem ver",
+        "Tokens fora da visão, portas secretas e combatentes ocultos não chegam mais ao navegador do jogador."
       ],
       [
-        "Permissões por jogador",
-        "Defina o acesso padrão e exceções individuais para relógios, pistas e mapas mentais."
+        "Marca de morte",
+        "Marque um token como morto pelo menu ou pela lista de iniciativa, com a marca que você escolher para a campanha."
       ],
       [
-        "Uma edição para a mesa",
-        "Sistemas compatíveis aplicam a edição de regras a catálogos, fichas, tokens e combate. Documentos da outra edição ficam guardados até você voltar a ela."
+        "Atualização sem surpresa",
+        "Veja quais módulos param de funcionar, e em quais mesas, antes de instalar."
       ],
       [
-        "Saiba o que há de novo",
-        "O sino do proprietário também lista módulos e sistemas mais novos do Marketplace. Os compêndios agora usam rolagem contínua."
+        "Qualquer idioma",
+        "Os idiomas vêm de pacotes. O Translator traz português e espanhol."
       ]
     ],
     "installLabel": "Comece sua campanha",
@@ -557,9 +557,9 @@ export const locales = {
     "extensionCards": [
       [
         "Translator",
-        "0.1.7",
-        "Escolha inglês, português brasileiro ou espanhol para a interface. A versão 0.1.7 cobre as ferramentas da mesa, permissões e avisos de atualização da 0.4.5. A API oficial de tradução também atende sistemas e módulos compatíveis.",
-        "https://github.com/Gravewright/marketplace/releases/tag/gravewright.translator-v0.1.7"
+        "0.1.8",
+        "Escolha inglês, português brasileiro ou espanhol para a interface. A versão 0.1.8 cobre a interface da 0.4.6. A API oficial de tradução também atende sistemas e módulos compatíveis.",
+        "https://github.com/Gravewright/marketplace/releases/tag/gravewright.translator-v0.1.8"
       ],
       [
         "Gravewright 3D Dice",
@@ -603,8 +603,8 @@ export const locales = {
         "As campanhas ficam no seu host. A instalação portátil padrão guarda o banco de dados e a mídia enviada na pasta do aplicativo; você pode configurar outros locais. Encerre o VTT pelo launcher gráfico e faça backup do banco, da mídia, das configurações e das extensões instaladas antes de atualizar."
       ],
       [
-        "A 0.4.5 já está disponível para baixar?",
-        "Sim. O Gravewright 0.4.5 Alpha está disponível em ZIPs completos por plataforma com launcher gráfico nativo. Faça backup conjunto de .env, data e extensões locais. Não há novas migrações depois da 0.4.3; atualizações da 0.4.2 ou anterior também aplicam as migrações aditivas de mapas 0017–0019 sem alterar paredes existentes. Recarregue as abas da mesa após atualizar."
+        "A 0.4.6 já está disponível para baixar?",
+        "Sim. O Gravewright 0.4.6 Alpha está disponível em ZIPs completos por plataforma com launcher gráfico nativo. Faça backup conjunto de .env, data e extensões locais. A atualização aplica sozinha as migrações do banco. Português e espanhol agora vêm só do pacote Translator, versão 0.1.8. Recarregue as abas da mesa após atualizar."
       ],
       [
         "O que posso criar com o Map Builder?",

@@ -173,6 +173,10 @@ pelos jogadores.
 
 Áudio no navegador pode exigir uma interação antes de tocar. Se a mesa parar de atualizar, confira a conexão e reconecte; atualizar a página recarrega o estado autorizado. Mudanças nos módulos ativos podem exigir que clientes carreguem o novo conjunto antes de chamar extensões.
 
+### Marcar um token como morto
+
+O mestre clica com o botão direito no token e escolhe **Marcar como morto**, ou usa a mesma ação na lista de iniciativa. O token fica cinza sob uma marca, seu turno é pulado e a marca permanece depois do combate, até **Remover marcador de morte**. Escolha a marca da campanha em **Configurações > Mesa > Marcador de morte**.
+
 ## Preservar conteúdo
 
 Exportação/importação, clonagem e snapshots são recursos nativos disponíveis a usuários autorizados. Arquivos completos de campanha incluem preparação, relógios, pistas, mapas mentais, modelos de mapeamento PDF e histórico/lixeira dos diários com seus arquivos retidos. Exportações portáteis removem permissões de usuários e omitem chat; snapshots também preservam acesso/chat para restauração. Exportações de recursos para compêndios omitem preparação e histórico. Esses arquivos não são backups completos da instância. Antes de restaurar snapshot ou substituir conteúdo, siga os procedimentos de [implantação](deployment.md).
@@ -181,7 +185,7 @@ Mapas, músicas, PDFs e outros uploads mantêm suas próprias licenças e titula
 
 ## Limitações atuais
 
-- Os catálogos do host incluem inglês, português do Brasil e espanhol. Inglês é o padrão quando não há preferência salva. Mudar o idioma da interface não traduz nomes, textos ou assets criados pelo usuário; sistemas instalados fornecem suas próprias traduções.
+- O host inclui o inglês. O pacote oficial Translator acrescenta português do Brasil e espanhol, e outros pacotes podem acrescentar mais idiomas. Inglês é o padrão quando não há preferência salva. Mudar o idioma da interface não traduz nomes, textos ou assets criados pelo usuário; sistemas instalados fornecem suas próprias traduções.
 - O sistema PDF nativo não fornece tipos de itens; o backend genérico de itens não representa um editor/catálogo nativo completo.
 - O carregador de extensões executa JavaScript na página principal. Instale código confiável; assinaturas não fornecem isolamento.
 - O marketplace online exige catálogo e chaves confiáveis. Hosts gerenciados instalam atualizações pela Administração mediante solicitação do proprietário. Apps Django da biblioteca de módulos são ativados para todo o servidor e exigem reinício automático; módulos de navegador continuam vinculados às mesas.
