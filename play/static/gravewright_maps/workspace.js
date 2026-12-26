@@ -147,7 +147,7 @@ function form(kind, onSubmit) {
   let saving = false;
   el.querySelector("header button").onclick = () => { if (!saving) el.close(); };
   const cancel = el.querySelector('[data-cancel]');
-  if (cancel) { cancel.textContent = modalText('Cancel','Cancelar'); cancel.onclick = () => { if (!saving) el.close(); }; }
+  if (cancel) { cancel.textContent = modalText('Cancel'); cancel.onclick = () => { if (!saving) el.close(); }; }
   el.onsubmit = async (e) => {
     e.preventDefault();
     if (saving) return;
@@ -370,7 +370,7 @@ function settings(map) {
   el.querySelector("[data-current-view]").onclick = () => {
     initialView = board?.viewport();
     const status = el.querySelector('[data-view-status]');
-    status.textContent = modalText('Current view captured. Save to apply.', 'Visão atual capturada. Salve para aplicar.');
+    status.textContent = modalText('Current view captured. Save to apply.');
     status.hidden = false;
   };
   el.querySelector('[data-current-view]').disabled = current?.id !== map.id;
@@ -974,9 +974,6 @@ window.addEventListener("gravewright:map-layers", (e) =>
 
 window.addEventListener('gravewright:scene.viewport.ready', ({detail}) => {
   board?.prioritize(detail.region, detail.tiles);
-});
-window.addEventListener('gravewright:scene.gm_prefetch.hint', ({detail}) => {
-  if (!state.is_gm && detail.expires_at_ms > Date.now()) board?.hint(detail);
 });
 
 window.addEventListener('gravewright:open-scene', ({detail}) => {

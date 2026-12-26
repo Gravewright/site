@@ -2,7 +2,7 @@
 
 [English](../en/browser-instance.md)
 
-O botão **Demo** abre `/play/` com a mesa original do Gravewright 0.4.5 e uma campanha
+O botão **Demo** abre `/play/` com a mesa original do Gravewright 0.4.6 e uma campanha
 Moonfall Vigil privada. O visitante é o único participante e o mestre. Não há
 cadastro, servidor de aplicação, campanha compartilhada ou instalação. O site
 entrega os arquivos do programa; não recebe comandos, fichas, chat, rolagens ou
@@ -47,7 +47,7 @@ paredes, luzes, guia de seis páginas, missão, tabela de rolagem, Lantern Watch
 Trail to the archive. Ela é criada no primeiro acesso e não é reiniciada ao
 recarregar. As alterações passam pelos serviços e pela persistência originais.
 
-O Translator oficial 0.1.7 acompanha a demo com sua licença MIT e é instalado
+O Translator oficial 0.1.8 acompanha a demo com sua licença MIT e é instalado
 pelo instalador nativo de pacotes. `?lang=pt-BR` escolhe português no primeiro
 acesso; depois é preservada a escolha de idioma salva pelo visitante.
 
@@ -57,7 +57,7 @@ substituído pelo mesmo instalador. Quem o removeu mantém essa escolha.
 
 ## Detecção de paredes no primeiro uso
 
-A detecção de paredes precisa de scikit-learn, SciPy e NumPy, cerca de 22 MB. Abrir
+A detecção de paredes precisa de scikit-learn e SciPy, cerca de 19 MB; o NumPy já é carregado com a mesa, que o usa na visão dos tokens. Abrir
 a mesa não baixa essas bibliotecas. O primeiro clique em **Detectar paredes** mostra
 um aviso de download, mantém a mesa utilizável e abre a ferramenta nativa quando
 tudo está pronto. O adaptador adia somente a importação desse serviço do host; o
@@ -98,7 +98,7 @@ banco, mídias ou extensões instaladas. Downloads do runtime têm SHA-256 fixad
 Licenças permanecem nas distribuições e em `play/runtime/`.
 `play/host-provenance.json` registra hashes do código e dos arquivos compactados.
 
-O host 0.4.5 já inclui a correção de contagem zero do Pixi no build nativo.
+O host 0.4.6 já inclui a correção de contagem zero do Pixi no build nativo.
 A distribuição do navegador usa esses assets versionados diretamente, sem
 patch adicional. O patch histórico preservado documenta o build anterior da
 0.4.0 e não é mais aplicado. Os hashes ficam em `host-provenance.json`.

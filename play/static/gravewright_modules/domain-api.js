@@ -45,6 +45,14 @@ export function createDomainApi(call, { events, ui, i18n, files, context = {} } 
     };
   }
   api.actors.sheet = (id, payload = {}, options) => request('actors', 'sheet', { ...payload, id }, options);
+  // One token ID or several; the server applies a call to every token or to none.
+  const markers = (method, tokenIds, payload, options) => request('tokens', method,
+    { ...payload, tokenIds: typeof tokenIds === 'string' ? [tokenIds] : tokenIds }, options);
+  api.tokens.deathMarker = Object.freeze({
+    get: async (tokenIds, options) => (await markers('deathMarkers', tokenIds, {}, options)).markers,
+    set: (tokenIds, marker = {}, options) => markers('setDeathMarker', tokenIds, { options: marker }, options),
+    clear: (tokenIds, options) => markers('clearDeathMarker', tokenIds, {}, options),
+  });
   api.maps.layers = (payload = {}, options) => request('maps', 'layers', payload, options);
   const systemCall = api.system.call;
   api.system.call = (operation, data = {}, options) => typeof operation === 'string'
@@ -88,6 +96,7 @@ export function executeNative(api, domain, action, payload, options) {
 
 const eventTypes = {
   'actors.changed': 'actors.state', 'tokens.changed': 'tokens.state',
+  'tokens.deathMarker.changed': 'tokens.deathMarker.changed',
   'maps.changed': 'maps.state', 'maps.layersChanged': 'maps.layers',
   'journals.changed': 'journals.state', 'chat.changed': 'chat.history',
   'chat.message': 'chat.message', 'table.presence': 'table.presence',
@@ -98,6 +107,9 @@ const eventTypes = {
 /**
  * Project socket invalidations through authenticated reads, coalescing overlapping
  * refreshes. Reconnect re-reads collection state; this is not a mutation log.
+ * An invalidation that names the scene this page just received hands the handler a copy
+ * of that same projection. Any other scene, a presentation ticket (which grants less than
+ * the page) and a page without a current projection use the authenticated read.
  * Chat/presence/lobby events instead forward their authorized socket payloads.
  */
 export function createEvents(target, life, identity = {}, read) {
@@ -105,35 +117,58 @@ export function createEvents(target, life, identity = {}, read) {
     life.check();
     if (!(name in eventTypes) || typeof handler !== 'function') throw new ModuleError('invalid_data');
     const domain = name === 'maps.layersChanged' ? 'maps.layers' : name.split('.')[0];
-    const projected = read && (name.endsWith('.changed') && domain !== 'chat' || name === 'maps.layersChanged');
-    let active = true, reading = false, dirty = false;
+    const projected = read && (name.endsWith('.changed') && domain !== 'chat' && name !== 'tokens.deathMarker.changed' || name === 'maps.layersChanged');
+    let active = true, reading = false, dirty = false, seen;
+    const received = change => change?.sceneId && change.sceneId === identity.sceneId && !identity.presentationTicket
+      ? target.gravewrightRealtime?.projection?.(domain, change.sceneId) : undefined;
+    const deliver = value => {
+      const payload = eventTypes[name] === 'resources.state' ? { module: domain, state: value } : value;
+      handler({ ...payload, tableId: identity.tableId, ...(identity.sceneId ? { sceneId: identity.sceneId } : {}) });
+    };
+    // A change that arrives during a read is applied after it, so older data never wins.
     const refresh = async () => {
       if (!active || life.signal.aborted) return;
-      if (reading) { dirty = true; return; }
+      if (reading) { dirty = {}; return; }
       reading = true;
       try {
         const value = await read(domain);
-        if (active && !life.signal.aborted) {
-          const payload = eventTypes[name] === 'resources.state'
-            ? { module: domain, state: value } : value;
-          handler({ ...payload, tableId: identity.tableId, ...(identity.sceneId ? { sceneId: identity.sceneId } : {}) });
-        }
+        if (active && !life.signal.aborted) { seen = undefined; deliver(value); }
       } catch (error) {
         if (active && !life.signal.aborted) console.error(error);
       } finally {
         reading = false;
-        if (dirty) { dirty = false; void refresh(); }
+        if (dirty) { const change = dirty; dirty = false; update(change); }
       }
+    };
+    const update = change => {
+      if (!active || life.signal.aborted) return;
+      if (reading) { dirty = change; return; }
+      const current = received(change);
+      if (!current) { void refresh(); return; }
+      // This commit changed nothing else, and this handler already has that projection.
+      if (change.stateOnly && current.revision === seen) return;
+      seen = current.revision;
+      try { deliver(current.state); } catch (error) { console.error(error); }
     };
     const callback = ({ detail }) => {
       if (life.signal.aborted) return;
       const payload = detail.payload;
       if (identity.tableId && payload.tableId !== identity.tableId) return;
       if (projected) {
-        if (detail.type === 'api.changed' && payload.domain === domain) void refresh();
+        if (detail.type === 'api.changed' && payload.domain === domain) update(payload);
         return;
       }
       if (detail.type !== eventTypes[name]) return;
+      if (name === 'tokens.deathMarker.changed') {
+        // One commit may mark several tokens; handlers receive them one by one.
+        for (const change of payload.changes) {
+          if (!active || life.signal.aborted) return;
+          if (identity.sceneId && change.sceneId !== identity.sceneId) continue;
+          try { handler(structuredClone({ ...change, origin: payload.origin, tableId: payload.tableId })); }
+          catch (error) { console.error(error); }
+        }
+        return;
+      }
       const scene = payload.sceneId ?? payload.mapId;
       if (identity.sceneId && scene && scene !== identity.sceneId) return;
       if (detail.type === 'resources.state' && name !== payload.module + '.changed') return;

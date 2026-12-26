@@ -2,7 +2,7 @@
 
 [Português](../pt-BR/browser-instance.md)
 
-The **Demo** link opens `/play/` with the original Gravewright 0.4.5 tabletop and a
+The **Demo** link opens `/play/` with the original Gravewright 0.4.6 tabletop and a
 private Moonfall Vigil campaign. One visitor is the only participant and the
 GM. No registration, application server, shared campaign or installation is
 required. The website serves application files; it does not receive campaign
@@ -48,7 +48,7 @@ doors, walls, lights, a six-page field guide, a quest, a roll table, Lantern Wat
 and Trail to the archive. It is created on first use, never reset on ordinary
 reloads. All edits then use the native host's services and persistence.
 
-The official Translator 0.1.7 package is bundled with its MIT license and
+The official Translator 0.1.8 package is bundled with its MIT license and
 installed through the native package installer. `?lang=pt-BR` selects Portuguese
 on first use; later visits preserve the visitor’s saved language choice.
 
@@ -58,7 +58,7 @@ replaced through the same installer. A visitor who removed it keeps that choice.
 
 ## Wall detection on first use
 
-Wall detection needs scikit-learn, SciPy and NumPy, about 22 MB. Opening the
+Wall detection needs scikit-learn and SciPy, about 19 MB; NumPy already loads with the tabletop, which uses it for token sight. Opening the
 tabletop does not download them. The first click on **Detect walls** shows a
 download notice, keeps the tabletop usable and opens the native tool when the
 libraries are ready. The adapter defers only the import of that host service;
@@ -100,7 +100,7 @@ All downloaded runtime files have pinned SHA-256 checksums. Included dependency
 licenses remain in their distributions; runtime licenses are under
 `play/runtime/`. `play/host-provenance.json` records source and archive hashes.
 
-The 0.4.5 host includes the Pixi zero-count draw correction in its native build.
+The 0.4.6 host includes the Pixi zero-count draw correction in its native build.
 The browser distribution uses those committed assets directly, without an
 additional source patch. The retained historical patch documents the earlier
 0.4.0 browser build; it is no longer applied. Source and archive hashes are

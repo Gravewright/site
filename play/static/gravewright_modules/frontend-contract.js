@@ -1,6 +1,6 @@
 // Generated from contracts/frontend.json; run scripts/generate_frontend_api.py.
 export const FRONTEND_CONTRACT = {
-  "version": "1.2.0",
+  "version": "1.3.0",
   "presentations": {
     "kinds": [
       "actor",
@@ -61,7 +61,9 @@ export const FRONTEND_CONTRACT = {
       "setVision": "vision",
       "configure": "configure",
       "addCondition": "condition-add",
-      "removeCondition": "condition-remove"
+      "removeCondition": "condition-remove",
+      "setDeathMarker": "death-marker-set",
+      "clearDeathMarker": "death-marker-clear"
     },
     "maps": {
       "update": "update",
@@ -228,6 +230,9 @@ export const FRONTEND_CONTRACT = {
     ],
     "maps": [
       "layers"
+    ],
+    "tokens": [
+      "deathMarkers"
     ],
     "ownership": [
       "read"

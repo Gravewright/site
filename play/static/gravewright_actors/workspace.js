@@ -94,6 +94,7 @@ window.addEventListener("click", () => menu?.remove());
 const panel = document.getElementById("actors-panel"),
   workspace = document.getElementById("table-workspace"),
   campaign = workspace.dataset.tableId;
+const translator = createTranslator();
 const typeTranslator = createTranslator(workspace.dataset.systemId || 'gravewright');
 const labels = JSON.parse(
   document.getElementById("map-text")?.textContent || "{}",
@@ -129,7 +130,7 @@ function form(id, title, save) {
   const footer = document.createElement('footer');
   const cancel = document.createElement('button');
   cancel.type = 'button';
-  cancel.textContent = modalText('Cancel', 'Cancelar');
+  cancel.textContent = modalText('Cancel');
   footer.append(cancel, el.querySelector('[type=submit]'));
   el.append(footer);
   let saving = false;
@@ -166,7 +167,7 @@ function renderActorTypeLabel(node, type) {
     ? state.actorTypes.find(entry => entry.id === type) : type;
   const label = descriptor?.label || descriptor?.id || type;
   const translated = descriptor?.labelKey && typeTranslator.has(descriptor.labelKey);
-  node.textContent = translated ? typeTranslator.t(descriptor.labelKey) : label;
+  node.textContent = translated ? typeTranslator.t(descriptor.labelKey) : translator.t(label);
   if (translated) node.setAttribute('translate', 'no');
   else node.removeAttribute('translate');
   return node;
@@ -258,9 +259,9 @@ async function open(actor, token) {
   });
 }
 function remove(actor) {
-  const el = openFormModal(modalText('Remove character','Remover personagem'), [], () => command('actor.delete', {id:actor.id}), {key:'actor-delete:'+actor.id,submitLabel:modalText('Delete','Excluir')});
+  const el = openFormModal(modalText('Remove character'), [], () => command('actor.delete', {id:actor.id}), {key:'actor-delete:'+actor.id,submitLabel:modalText('Delete')});
   const text = document.createElement('p');
-  text.textContent = modalText('Remove ','Remover ') + actor.name + '?';
+  text.textContent = modalText('Remove ') + actor.name + '?';
   el.querySelector('[data-fields]').append(text);
 }
 function paint() {

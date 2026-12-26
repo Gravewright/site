@@ -53,7 +53,7 @@ function context(event, items, cls = 'journal-context') {
 }
 document.addEventListener('click', dismiss);
 function confirm(text, action) {
-    const el = openFormModal(modalText('Confirm deletion', 'Confirmar exclusão'), [], action, {key:'journal-confirm',submitLabel:modalText('Delete','Excluir')});
+    const el = openFormModal(modalText('Confirm deletion'), [], action, {key:'journal-confirm',submitLabel:modalText('Delete')});
     const message = document.createElement('p'); message.textContent = text;
     el.querySelector('[data-fields]').append(message);
 }
@@ -68,7 +68,7 @@ function form(name, submit) {
     let cancel = el.querySelector('[data-cancel]');
     if (!cancel) {
         cancel = document.createElement('button'); cancel.type = 'button'; cancel.dataset.cancel = '';
-        cancel.textContent = modalText('Cancel','Cancelar');
+        cancel.textContent = modalText('Cancel');
     }
     footer.append(cancel, el.querySelector('[type=submit]')); el.append(footer);
     const close = () => { if (!el.querySelector('fieldset').disabled) el.close(); };
@@ -97,7 +97,7 @@ function form(name, submit) {
     el.querySelector('input')?.focus();
     return el;
 }
-function create(folderId = '') { const dialog = form('create', async (el) => { const result = await commands('create', { title: el.querySelector('[name=title]').value, folder_id: folderId, journal_type: el.querySelector('[name=type]').value }); open(result.journal_id); }); dialog.querySelector('select').onchange = e => dialog.querySelector('button[type=submit]').textContent = 'Create ' + typeLabels[e.target.value].toLocaleLowerCase(); }
+function create(folderId = '') { const dialog = form('create', async (el) => { const result = await commands('create', { title: el.querySelector('[name=title]').value, folder_id: folderId, journal_type: el.querySelector('[name=type]').value }); open(result.journal_id); }); dialog.querySelector('select').onchange = e => dialog.querySelector('button[type=submit]').textContent = t('Create ' + typeLabels[e.target.value].toLowerCase()); }
 function folderForm(parent = '', existing) {
     const el = form('folder-form', async (form) => {
         await commands(existing ? 'folder-update' : 'folder-create', { folder_id: existing?.id, parent_id: parent, name: form.querySelector('[name=name]').value, color: form.querySelector('[name=color]').value });
@@ -169,7 +169,7 @@ function tree() {
         for (const j of entries.filter(j => (j.folder_id || '') === parent)) {
             const el = clone('entry');
             el.querySelector('strong').textContent = j.title;
-            el.title = typeLabels[j.type];
+            el.title = t(typeLabels[j.type]);
             el.querySelector(':scope > svg').replaceWith(icon(typeIcons[j.type]));
             show(el.querySelector('.directory-entry__grip'), state.is_gm);
             el.addEventListener('click', () => open(j.id));
@@ -364,13 +364,13 @@ class JournalWindow {
         show(this.$('[data-action=edit]'), d.can_edit);
         const edit = this.$('[data-action=edit]');
         edit.querySelector('svg').replaceWith(icon(this.editing ? 'Eye' : 'PencilSimple'));
-        edit.querySelector('span').textContent = this.editing ? modalText('Read', 'Ler') : modalText('Edit', 'Editar');
+        edit.querySelector('span').textContent = this.editing ? modalText('Read') : modalText('Edit');
         show(this.$('[data-action=present]'), this.isGM && !d.presentation_ticket);
         show(this.$('[data-action=gm]'), this.isGM && this.editing);
         show(this.$('[data-filter=gm]'), this.isGM);
         show(this.$('.diary-workspace__create'), this.editing);
         show(this.$('.diary-workspace'), d.type === 'diary');
-        this.$('.journal-window__identity small').textContent = typeLabels[d.type];
+        this.$('.journal-window__identity small').textContent = t(typeLabels[d.type]);
         if (d.type === 'diary') {
             this.renderIndex();
             this.renderPage();
@@ -450,7 +450,7 @@ class JournalWindow {
         if (!count && !roots.length) {
             const p = document.createElement('p');
             p.className = 'diary-workspace__empty';
-            p.textContent = search || this.filter !== 'all' ? modalText('No pages match the search.', 'Nenhuma página corresponde à pesquisa.') : modalText('This journal has no pages yet.', 'Este diário ainda não tem páginas.');
+            p.textContent = search || this.filter !== 'all' ? modalText('No pages match the search.') : modalText('This journal has no pages yet.');
             nav.append(p);
         }
         for (const b of this.el.querySelectorAll('[data-add]'))

@@ -1,6 +1,6 @@
 {
   "repository": "https://github.com/Gravewright/gravewright",
-  "revision": "f3e246a8191e7808f34ed4d54d175e80db87fb30",
+  "revision": "d2173212f64d791de31df0c318019e0671b4c98b",
   "patches": [],
   "patched_files": [],
   "files": [
@@ -726,7 +726,7 @@
     },
     {
       "file": "THIRD_PARTY_NOTICES.md",
-      "sha256": "db92edd819cdd211df8982cd7e2c25f842f464267fffef54cbf0fcef338623cf"
+      "sha256": "af46756835319f3f89405f6788588415bb410d9c4d05784d21da1671454877db"
     },
     {
       "file": "api/__init__.py",
@@ -771,6 +771,10 @@
     {
       "file": "api/context.py",
       "sha256": "a872729d15dddfd5c442cdef5186ed3aa5482952f917a492c360a2b03fbf1825"
+    },
+    {
+      "file": "api/death_marker.py",
+      "sha256": "0123f5880110c73c544fdc42fa73da8dd5c004584b1199d87ab67774501b2f30"
     },
     {
       "file": "api/dice.py",
@@ -834,7 +838,7 @@
     },
     {
       "file": "api/tokens.py",
-      "sha256": "859de7c0426ada72c9b1de95612dfebde2a10db0146e668551f074d09406f0e7"
+      "sha256": "f74f77c8fc7c14819904b4c1f7d5926d6468e1a9d66629a5071ebd4261c34da8"
     },
     {
       "file": "api/universal_vtt.py",
@@ -862,7 +866,7 @@
     },
     {
       "file": "config/engine.py",
-      "sha256": "0fd1024c2381651e20f1514913f8316ca864252e4885480b1d8b5bb1ff75f486"
+      "sha256": "ec8a10f36595ab0531e4a744e3fc78c47c3a0c983825579f8a57466c87b7a1c1"
     },
     {
       "file": "config/env_cleanup.py",
@@ -886,7 +890,7 @@
     },
     {
       "file": "config/options.py",
-      "sha256": "2ac39b0c7b2924727fc4f195705632636aeb677c2e00671349d1d2095c4a1bee"
+      "sha256": "4c37ac4b6cd4313cdd03d38233f4867b6dd7ccaadf9fb0707d5779bfdc3e7fa7"
     },
     {
       "file": "config/proxy.py",
@@ -970,7 +974,7 @@
     },
     {
       "file": "gravewright/accounts/jinja2/gravewright_accounts/settings/account.html",
-      "sha256": "215209f80cc96702e5ce9919c29c714f9cb27bc0bf1b55d261cd3455658f9bd4"
+      "sha256": "80319c500db46bbc4addad76b2cbb8880f55c1f65ad80c21ea7ce0e5fc0b05d0"
     },
     {
       "file": "gravewright/accounts/managers.py",
@@ -1014,7 +1018,7 @@
     },
     {
       "file": "gravewright/accounts/views.py",
-      "sha256": "22014828e734cb3a50d088f8820645f87301fca004481a0942736da025fafc81"
+      "sha256": "b3be19b1f5d3a21d6618d7ff194e641cc5d06ce941b4b0fd071aacae6261698f"
     },
     {
       "file": "gravewright/actors/__init__.py",
@@ -1026,11 +1030,11 @@
     },
     {
       "file": "gravewright/actors/jinja2/gravewright_actors/sheet.html",
-      "sha256": "6616bdf415b9616b1f7155e8d7e034bf783e87480ec12e92e2c844d111db34f5"
+      "sha256": "27833d3c0abd5196a946576c0e882cdcc7edf0a2422c9c4a62bdc856174234ae"
     },
     {
       "file": "gravewright/actors/jinja2/gravewright_actors/workspace.html",
-      "sha256": "9766642c633a8874e8394b307332fd46e8378fbf478b54d39f0b4c1ad45bb564"
+      "sha256": "740b487df92887a4a94918d14c50ed0a077264479843814e27b1d1eba5e465a8"
     },
     {
       "file": "gravewright/actors/migrations/0001_initial.py",
@@ -1058,7 +1062,7 @@
     },
     {
       "file": "gravewright/actors/services.py",
-      "sha256": "6cabc09c111f80941682ffd7d100655ddee964a03c43acbdbbe46413e00b6220"
+      "sha256": "b0324f6e1d7569a3c71536b9f36201586c04fd5fba5c996dc2089a8ce6c14964"
     },
     {
       "file": "gravewright/actors/static/gravewright_actors/actors.css",
@@ -1066,7 +1070,7 @@
     },
     {
       "file": "gravewright/actors/static/gravewright_actors/sheet.js",
-      "sha256": "86d95d5a3265e04210ec8419cde5f0e35e06b2ce0364c0a8840b12ddc51c1407"
+      "sha256": "ddb8f5967e3937805eb45d229a7276faab583e04e8749ec483be5b9b92cd374e"
     },
     {
       "file": "gravewright/actors/static/gravewright_actors/tree-drag.js",
@@ -1074,7 +1078,7 @@
     },
     {
       "file": "gravewright/actors/static/gravewright_actors/workspace.js",
-      "sha256": "9ce2a2fea6a37f72e7e51bf01757b839ece9a849561e2f1d23d00ce6e5d4e160"
+      "sha256": "0cabf7c825a40ae31d847969c63fba20fe90b369e65a533f0ccdaba965ab82f7"
     },
     {
       "file": "gravewright/actors/tests.py",
@@ -1086,7 +1090,7 @@
     },
     {
       "file": "gravewright/actors/views.py",
-      "sha256": "6cdf7bf18521567867fd3aaad8d5704601fae62394e521651ad2413ddaa3e16b"
+      "sha256": "91b151b1cc5c612120c444ff02b285d503a35f065072acf27c2ce7c13ad98120"
     },
     {
       "file": "gravewright/administration/__init__.py",
@@ -1098,11 +1102,11 @@
     },
     {
       "file": "gravewright/administration/archives.py",
-      "sha256": "b4d3f3f8fb14d147aa12b907c4407d8f68c5db0f43ce1deaf1e5447e38b09d43"
+      "sha256": "53b4e4450fdb4805d3417037a8c5d7694223b154f76dc0611af3eca45712ebba"
     },
     {
       "file": "gravewright/administration/automatic_updates.py",
-      "sha256": "ec08926fdb00aa08770c0505e4e250f6aefd2f6dd9a95d29f85bd0996590a744"
+      "sha256": "ed7def9044d5870ca5996964301c6b5b5939d5796a3cc9b388e27a2a930a82e8"
     },
     {
       "file": "gravewright/administration/configuration.py",
@@ -1113,12 +1117,32 @@
       "sha256": "3cb0421503f522e0bb5243f4a67426a8505a3925cba535aa325b2a9c36716ca5"
     },
     {
+      "file": "gravewright/administration/management/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "gravewright/administration/management/commands/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "gravewright/administration/management/commands/check_updates.py",
+      "sha256": "d832bf2c62dc0bc3005ea75064629d825e5013c1773848648a5e49ef74b56dd7"
+    },
+    {
       "file": "gravewright/administration/migrations/0001_initial.py",
       "sha256": "282ee294346e94eeb379aa62b910bb763a8a28a877e2a29421498d6da633446b"
     },
     {
       "file": "gravewright/administration/migrations/0002_hostsettings_app_name_hostsettings_channels_linked_and_more.py",
       "sha256": "293b0217a9670c3b7e21d52b5805c0f80b8bb10799c0b8f3d1f4e904bfa567fc"
+    },
+    {
+      "file": "gravewright/administration/migrations/0003_untouched_privacy_defaults.py",
+      "sha256": "c0ad5a389d90669bf6a0b92d8dc2203711e52cb871aea8ad2961e00a9d2b2fc4"
+    },
+    {
+      "file": "gravewright/administration/migrations/0004_stopped_modules.py",
+      "sha256": "55a5f7c5a434abdcffa0764402a5962c15178fd0b1e9702752a53f06bd278f22"
     },
     {
       "file": "gravewright/administration/migrations/__init__.py",
@@ -1130,7 +1154,7 @@
     },
     {
       "file": "gravewright/administration/models.py",
-      "sha256": "719efafc0ec5d47b694fd76a880c33bbf6886798784ff5b752bee81519936ac3"
+      "sha256": "7612d60a02515c2cae3dd712301e1617908940ebccfb0d3798982b0686a02250"
     },
     {
       "file": "gravewright/administration/network.py",
@@ -1138,11 +1162,15 @@
     },
     {
       "file": "gravewright/administration/preferences.py",
-      "sha256": "afcdce7f9b09d0cdf1dcc4d5607d69a261172f2f5812b065c512952eb190635d"
+      "sha256": "c18fafdb66f975efee29d14f1b10a049a6dfe06100d14b335782e632f0d45d15"
     },
     {
       "file": "gravewright/administration/preparation_archives.py",
       "sha256": "72bd37def6219876c4d57d77906762133510b232b4eb415f46c8d4db95ab695f"
+    },
+    {
+      "file": "gravewright/administration/release_changes.py",
+      "sha256": "e06322016ec506381dc6e56724a5ea34390241971e3d8e9906f6667781fd8531"
     },
     {
       "file": "gravewright/administration/release_metadata.py",
@@ -1161,8 +1189,12 @@
       "sha256": "9b545fbaa12229e6a050a1991607822df429770b4cd314cd56d13455ec546e40"
     },
     {
+      "file": "gravewright/administration/update_impact.py",
+      "sha256": "b11e3547112f3b31375b60301a98c13fbc381fe45484e6ab8af46052f1b116ff"
+    },
+    {
       "file": "gravewright/administration/updates.py",
-      "sha256": "e87635a5ae316ff1eadfc66ca4433bcd69fd284fdb8798a1082564d6e0c1c0f9"
+      "sha256": "0eeb9aec6a6375143d290467eacacaf62ffdb28c042946f8e8e0f12ab744cfb5"
     },
     {
       "file": "gravewright/administration/urls.py",
@@ -1170,7 +1202,7 @@
     },
     {
       "file": "gravewright/administration/views.py",
-      "sha256": "17d99bb0f73df2d48e6df404f96189d0798865f814c09a7e405e61e400a2dcce"
+      "sha256": "66b99170c0c9d736a674032a940dd5217da34fa5c9b61e92a4a6dbff09a006f2"
     },
     {
       "file": "gravewright/assistant/__init__.py",
@@ -1258,7 +1290,7 @@
     },
     {
       "file": "gravewright/assistant/static/gravewright_assistant/assistant.js",
-      "sha256": "19f90c80b4b4d42934c1c5006bb064e01a4e6fd912d2db222eb5720a6ee19ebe"
+      "sha256": "a52208c08009f63ccc848f278ef4095da15d745fe46ec5b89a3d143fab0ced4e"
     },
     {
       "file": "gravewright/assistant/tokens.py",
@@ -1314,7 +1346,7 @@
     },
     {
       "file": "gravewright/audio/services.py",
-      "sha256": "ddb7e3757bd2733713accd5edad8785f1dbf77af01e3b557865b5d0f3a5a3b4b"
+      "sha256": "77ed6516502ce480eb6f26168798e32cfa9a4b09251caea30294753af3e24d4a"
     },
     {
       "file": "gravewright/audio/soundtrack.py",
@@ -1410,7 +1442,7 @@
     },
     {
       "file": "gravewright/campaigns/system_api.py",
-      "sha256": "23d3c9b952aaa1e17bfe05053bffe436b0942a7fdb9cf755b5b38df06bb92dd7"
+      "sha256": "42dc6dbd63ada288e09703776cf960e963e35e385207809626e507e910be0dd5"
     },
     {
       "file": "gravewright/campaigns/systems.py",
@@ -1422,7 +1454,7 @@
     },
     {
       "file": "gravewright/campaigns/variants.py",
-      "sha256": "fce3fd1e59bff10bd2d389c6603483767ac3913b6cdbd465af9013f3d5975eed"
+      "sha256": "7128fe6c03d01e6d639468d49de9cb27d85af4ecbdb07e78a148ccce68af3e49"
     },
     {
       "file": "gravewright/campaigns/views.py",
@@ -1565,12 +1597,16 @@
       "sha256": "66fa5f3c04c0aadf360084a8c0c2414da63fc5c373ae0d6b1d617f463e2664a3"
     },
     {
+      "file": "gravewright/combat/migrations/0003_sighting.py",
+      "sha256": "241f6e3517b771fc6db8114ab921e26d4d19d74b463c01ddc406f314d64c133b"
+    },
+    {
       "file": "gravewright/combat/migrations/__init__.py",
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
       "file": "gravewright/combat/models.py",
-      "sha256": "15bfae23f1553189f3ecc0e37445278b28e106fc14ebfd4e4ae97dedcb02b527"
+      "sha256": "071f677e3d21a1aaaf711e6df1ed0927e7f4abe7081b31137064876461ec3be1"
     },
     {
       "file": "gravewright/combat/providers.py",
@@ -1578,7 +1614,7 @@
     },
     {
       "file": "gravewright/combat/services.py",
-      "sha256": "56225df2c3275c4de9e278b48027e108d19721a87921baafae6b5166d7f5d41f"
+      "sha256": "ee0154ba7bd936255fac68216243646f9f9634a53f532ee9b95ab30ba932fac0"
     },
     {
       "file": "gravewright/combat/tests.py",
@@ -1806,11 +1842,11 @@
     },
     {
       "file": "gravewright/journals/jinja2/gravewright_journals/types.html",
-      "sha256": "1518681d526839d45d44a5f247f6cc24e8e47cb5af61f459d59b8f84b7ad3049"
+      "sha256": "3d4789a2cfdcfb8dd35293b49b8cacc8eb6d927208da311799025bf57674c7a7"
     },
     {
       "file": "gravewright/journals/jinja2/gravewright_journals/workspace.html",
-      "sha256": "405f2475be1c607a987d2418660f3cea044b137b73c0df27a146a1b4d58bd4bc"
+      "sha256": "20dc56219bbac926ec75181e7e948c137f60322faf8b7a1d3dd8739e9c4b81cf"
     },
     {
       "file": "gravewright/journals/links.py",
@@ -1894,7 +1930,7 @@
     },
     {
       "file": "gravewright/journals/static/gravewright_journals/quest-board.js",
-      "sha256": "c0c3cc4e10cb3490e79f84e013ac66b82806493118775ad43b391e4d4981a66b"
+      "sha256": "bffad05c9e37e904a0a4241d72037c5dee51f5cc25b2bcf9389a626c461f9a9a"
     },
     {
       "file": "gravewright/journals/static/gravewright_journals/reference-trigger.js",
@@ -1906,7 +1942,7 @@
     },
     {
       "file": "gravewright/journals/static/gravewright_journals/types.js",
-      "sha256": "ce33fc88a8cfe2d6eef7186ba36a04b0a61663f030271acf5dbdeee85df6dcf5"
+      "sha256": "094499f4539e6bf43d90f5f612d2ba61ce396f4c0e9d2873b0b4d15bfaf638e6"
     },
     {
       "file": "gravewright/journals/static/gravewright_journals/vendor/PDFJS-LICENSE",
@@ -1986,11 +2022,11 @@
     },
     {
       "file": "gravewright/journals/static/gravewright_journals/workspace.js",
-      "sha256": "a880d6579a9121fadba7061a53608100769a3a923049cb4822f1bdea37ac0812"
+      "sha256": "c0c85d3b54a155ef3d79970f993cdb64de4cfc5974e6967f9626bafcabb5709a"
     },
     {
       "file": "gravewright/journals/types.py",
-      "sha256": "23b2b4f2e7f2491bd498d9471e012fe5f1869c2ad6c200af9f2a24af2a0819c5"
+      "sha256": "e318bb9d9470f56fba8fab4b962de840a5bf8c79c1b8950f2d1331dfaa4326d4"
     },
     {
       "file": "gravewright/journals/urls.py",
@@ -2010,7 +2046,7 @@
     },
     {
       "file": "gravewright/maps/assets.py",
-      "sha256": "e715b5f7560f1b583d2843205d13d6cec3df911fc6df2b8abcb678198da037a5"
+      "sha256": "b355b3ca96cfef35d95fa0f1aaa512edff45931d6614956f03d7a06a2ad778f4"
     },
     {
       "file": "gravewright/maps/assistant_catalog.json",
@@ -2074,7 +2110,7 @@
     },
     {
       "file": "gravewright/maps/blueprint_runtime.py",
-      "sha256": "88442b777b61f21d52d322af14cde0c5999e25e96391eeded3c716ffb81a219b"
+      "sha256": "6210d6515266b52552e28c97280857b340d131dcfd13a84c9bc0aabdb83ef246"
     },
     {
       "file": "gravewright/maps/blueprint_templates.py",
@@ -2309,6 +2345,10 @@
       "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
     },
     {
+      "file": "gravewright/maps/frontend/features/audio/model/score-timeline.js",
+      "sha256": "4264f9f7875115ca3d644b7db640df17bf18e95d3954ee1086e1e26a9d74d945"
+    },
+    {
       "file": "gravewright/maps/frontend/features/audio/ui/AudioWorkspace.native.js",
       "sha256": "a080263a9481a9c80b904d7ac464c97ce6997f97b61e2941892ce6638dfd41ef"
     },
@@ -2422,7 +2462,7 @@
     },
     {
       "file": "gravewright/maps/frontend/features/images/ui/ImageWorkspace.native.js",
-      "sha256": "a260c31ff87d96d5beb051609bcb7b2c2ce9e39d0db2e870fd6fe13c81bc392f"
+      "sha256": "f3c4f4a449e4ea7586c9c98beb8c7c5b974e3d760ffc7799ddd5824a8f8dcb0f"
     },
     {
       "file": "gravewright/maps/frontend/features/images/ui/lever-controls.js",
@@ -2494,7 +2534,7 @@
     },
     {
       "file": "gravewright/maps/frontend/features/selection/ui/selection-workspace.js",
-      "sha256": "9e92fbe6c1ee9aae822eeff9bb0c5696b97446e6615cbf9ae088b11e3df54b0f"
+      "sha256": "c5d004bc570c3941cbab330486b4ddfdbe7ad93081a353777be43b305ef2a1e8"
     },
     {
       "file": "gravewright/maps/frontend/features/table-library/model/library-upload.js",
@@ -2554,7 +2594,7 @@
     },
     {
       "file": "gravewright/maps/frontend/features/walls/model/walls.js",
-      "sha256": "38deea25a39e6d6892b443acc12d4ba8270fc2b31e85b170fad2837e09e646eb"
+      "sha256": "00acf8953277e597ec4b57ca29774ba5f52f2e10799eb7375eb14f9dc44a744c"
     },
     {
       "file": "gravewright/maps/frontend/features/walls/ui/walls.js",
@@ -2586,7 +2626,7 @@
     },
     {
       "file": "gravewright/maps/frontend/native/table-modules.js",
-      "sha256": "84eb6e34f7f415eb712fe3e1d66599208a2fb4dc84630646a3f730e272312160"
+      "sha256": "2469f89082957be1812ffdfe26d379bcffb3d93cf2d0b920e5614a3481602214"
     },
     {
       "file": "gravewright/maps/frontend/native/tools.js",
@@ -2598,11 +2638,11 @@
     },
     {
       "file": "gravewright/maps/frontend/package-lock.json",
-      "sha256": "700e5443672174719ffb10df916faed1bda0425ec9d29e4e8777c9462c1cf551"
+      "sha256": "cc33225c9b662a06d8dd4d442cbfe1f7b0460b4fb8793ae76b7b000140cc907f"
     },
     {
       "file": "gravewright/maps/frontend/package.json",
-      "sha256": "d9d407e32e318350634a6627d560e756ab3e997c0429682185f6785f0f983c1d"
+      "sha256": "45fff67af723043c21f8db43ee8b7e33d758b8187452133d4558d735f6022bdc"
     },
     {
       "file": "gravewright/maps/frontend/shared/api/api-error.js",
@@ -2678,7 +2718,7 @@
     },
     {
       "file": "gravewright/maps/frontend/widgets/game-board/lib/pixi-board-renderer.js",
-      "sha256": "bf264e35e8bc7b17d0d8f2547b09d18350fd7a89ccb674342bf60bebd469dd73"
+      "sha256": "87bd53c8fea2eae1766fc92fb3b4adf503efe0bd6fc9cbfb9929268300baec78"
     },
     {
       "file": "gravewright/maps/frontend/widgets/game-board/lib/scene-layers.js",
@@ -2810,7 +2850,7 @@
     },
     {
       "file": "gravewright/maps/jinja2/gravewright_maps/builder.html",
-      "sha256": "ad861f1368d48025e2b361293cc2221969e11c1b82de664853d409fcad0500bd"
+      "sha256": "409e33aa1e4c0a5ae2edf58d1118832d3e7c5d091826cf12b23e41854700fdf7"
     },
     {
       "file": "gravewright/maps/jinja2/gravewright_maps/calibration.html",
@@ -2818,7 +2858,7 @@
     },
     {
       "file": "gravewright/maps/jinja2/gravewright_maps/forms.html",
-      "sha256": "6a9ff0c2399d3f2ff45c0686f7a0eb123fff674b67f1319a5b02fc39558d4762"
+      "sha256": "e757e4001865420801126541ea66a321918c3a88c734e7ac02a65459e8ee108e"
     },
     {
       "file": "gravewright/maps/jinja2/gravewright_maps/layers.html",
@@ -2826,7 +2866,7 @@
     },
     {
       "file": "gravewright/maps/jinja2/gravewright_maps/lighting.html",
-      "sha256": "f45c9efac3e783bb40b9b8958c51e1cff88540427f4194af84066ef5988da458"
+      "sha256": "8c414bbcad85bc8c541a03fb34271266ce2fae2aa68aad8d8d8f430c56f4cf09"
     },
     {
       "file": "gravewright/maps/jinja2/gravewright_maps/native.html",
@@ -2834,7 +2874,7 @@
     },
     {
       "file": "gravewright/maps/jinja2/gravewright_maps/wall_editor.html",
-      "sha256": "ee857f30c962a5fdfb83a4d2158c1a542c924f74b12933cd530cb27e5da2bc7b"
+      "sha256": "daa0a6dd39cd5f4aefc474a552847a32eb41a97bb83edd29fb6fab941b2f2eb7"
     },
     {
       "file": "gravewright/maps/jinja2/gravewright_maps/wall_training.html",
@@ -2842,7 +2882,7 @@
     },
     {
       "file": "gravewright/maps/jinja2/gravewright_maps/workspace.html",
-      "sha256": "ed9e6a592ea84e2f2257a2e65508cb172c81b9cb960d0f8b928605a43699173b"
+      "sha256": "21ca65e3ee6ca10508778e5324d65fbf6001cde7a9392755b0a3fc62d2aca239"
     },
     {
       "file": "gravewright/maps/journal_pins.py",
@@ -2854,7 +2894,7 @@
     },
     {
       "file": "gravewright/maps/markers.py",
-      "sha256": "ddc6f6f5163a80c570ae621424cbf3cd08aa97907b936c62beea818d17dbd212"
+      "sha256": "1886114bd52fe53071c81426da30f09ab2f642055d304ee892395fba40a0f63a"
     },
     {
       "file": "gravewright/maps/migrations/0001_initial.py",
@@ -2942,11 +2982,7 @@
     },
     {
       "file": "gravewright/maps/objects.py",
-      "sha256": "c45bc9c7380f0ce0be4d786b2468ee0164f3915f7ac6437c370bdc4bee3dba41"
-    },
-    {
-      "file": "gravewright/maps/prefetch.py",
-      "sha256": "eb9d4532ad5370aa954409ef90d540e215fde4fc5da234d5a3f1e074b4ceaa0b"
+      "sha256": "029583077b865fb7979f620bc4129e64fbe52888b6ab6afa0457cd48b876d70b"
     },
     {
       "file": "gravewright/maps/public.py",
@@ -2979,6 +3015,10 @@
     {
       "file": "gravewright/maps/shader_controls.py",
       "sha256": "31b610b3d4522ea92181743d5fbb08ef845fa16e0e26d1055da3619ae018ed35"
+    },
+    {
+      "file": "gravewright/maps/sight.py",
+      "sha256": "ced0e9bfb25ed263a1c26ff8b61426ba03e33802b1b5b45b45236c984454c068"
     },
     {
       "file": "gravewright/maps/static/gravewright_maps/automation-log.css",
@@ -3046,7 +3086,7 @@
     },
     {
       "file": "gravewright/maps/static/gravewright_maps/builder/bundled-assets/CREDITS.html",
-      "sha256": "dad04713832d89942a18c0bb563bcf23666d990b3e3cef31b5952414a666a0e4"
+      "sha256": "2e7d8247eb70a04f7bb0c1710bc475c7b81d2d11d9af5d0b47251c7a2c6625b8"
     },
     {
       "file": "gravewright/maps/static/gravewright_maps/builder/bundled-assets/ambientcg-textures/ice-004.jpg",
@@ -7390,7 +7430,7 @@
     },
     {
       "file": "gravewright/maps/static/gravewright_maps/journal-pins.js",
-      "sha256": "5b51e31f8685ffea09ec9b2862c4155ac39cc5d76b1dc27b4d8de349f5dadc12"
+      "sha256": "ae531c78c89d0985663d2a77a9a1eadb1359464d5c4dfc0cc59776774238ed83"
     },
     {
       "file": "gravewright/maps/static/gravewright_maps/layers.js",
@@ -7502,7 +7542,7 @@
     },
     {
       "file": "gravewright/maps/static/gravewright_maps/runtime/features/images/ui/ImageWorkspace.native.js",
-      "sha256": "f68eaf011dbc9987d7b82cf3c8ab0510d1dd304408c43d3c18054d7a40d976b7"
+      "sha256": "a3a9f5194022b757de580e5ed01ec678a7328b09a9ce88565ff4e3a14007cc70"
     },
     {
       "file": "gravewright/maps/static/gravewright_maps/runtime/features/images/ui/lever-controls.js",
@@ -7570,7 +7610,7 @@
     },
     {
       "file": "gravewright/maps/static/gravewright_maps/runtime/features/selection/ui/selection-workspace.js",
-      "sha256": "ca229e9549a1d8f37b1cb05a40263ae743d5d0d0589886739f1affc32e126b04"
+      "sha256": "2218db19bc9bb616890e7cf11b71daaca59473e3de66dbe45f32969028b2eac4"
     },
     {
       "file": "gravewright/maps/static/gravewright_maps/runtime/features/table-library/model/library-upload.js",
@@ -7630,7 +7670,7 @@
     },
     {
       "file": "gravewright/maps/static/gravewright_maps/runtime/widgets/game-board/lib/pixi-board-renderer.js",
-      "sha256": "fcbb924765f089c7549ac3f0a04a0ea16bd447a7fa4771e8d29abca9f8a300a4"
+      "sha256": "7739cca74f098aca4b81179f0217ca7de7cec053da149a8a8d132e2d6d732a8d"
     },
     {
       "file": "gravewright/maps/static/gravewright_maps/runtime/widgets/game-board/lib/scene-layers.js",
@@ -7846,11 +7886,11 @@
     },
     {
       "file": "gravewright/maps/static/gravewright_maps/walls/model/walls.js",
-      "sha256": "9434173082761af9a4bb101d60fa9e87f2656b74a198ab46dc8c190b38a6f50b"
+      "sha256": "2d00baef51734be3462635e4d16dc290fbc4739770be202c6ae7a0bf570911e6"
     },
     {
       "file": "gravewright/maps/static/gravewright_maps/walls/ui/walls.js",
-      "sha256": "01d429520e7ab413eeebdaa834d1e8dedb40f7ecbcf11c41de7927f4db3ae95c"
+      "sha256": "fcc35652ba6816917f6693870dd9e7f3c146c83c5928b0d88f7f9b703d711533"
     },
     {
       "file": "gravewright/maps/static/gravewright_maps/workspace.css",
@@ -7858,7 +7898,7 @@
     },
     {
       "file": "gravewright/maps/static/gravewright_maps/workspace.js",
-      "sha256": "874e21615fdda64992a8c4074e0e86f2fbf7f3f1438257e4e603e78f1bbbedee"
+      "sha256": "90cd5c7be2692519881d9df9cab6aa622839cc1bad5e7bc0fbe620c2a175e830"
     },
     {
       "file": "gravewright/maps/surface_validation.py",
@@ -7966,11 +8006,15 @@
     },
     {
       "file": "gravewright/modules/contracts/frontend.json",
-      "sha256": "65a75b4fc7f936b30f6b03d40d2b70ff7c474f6e9e10517ad52391d4018aa0b7"
+      "sha256": "b7f92aefdce6dcba60bab2780568a8a622c5aa533b8bdb64e9f72b3deda74cda"
     },
     {
       "file": "gravewright/modules/contracts/registry.json",
-      "sha256": "e55fddf4655acd2b9e15bd3b7a15575a6a0c76a5db2307873f3487f1aa4747f8"
+      "sha256": "94ecbf77d2d8d0875e651af4167e772dacd817c5542d29bf117941571e5fcb39"
+    },
+    {
+      "file": "gravewright/modules/contracts/released.json",
+      "sha256": "3722e073d09ad0f083f97e83f88c8ad51340057714ce15f2ef44cdc508326a1c"
     },
     {
       "file": "gravewright/modules/contracts/schemas/actor.create.input.json",
@@ -8206,27 +8250,15 @@
     },
     {
       "file": "gravewright/modules/frontend.py",
-      "sha256": "d613440c5b475a8875af2bf111ad663c07a4c5cebed3e23aec7515b7fdddc2eb"
+      "sha256": "d972ab74258757fdf522c34d08d89d2cf7bebc259ed64f14f8c4000f220d39b3"
     },
     {
       "file": "gravewright/modules/lifecycle.py",
       "sha256": "711d085b53b55b98b0dbc03538f700c3d03eba8c355abb6ad4734982865f906c"
     },
     {
-      "file": "gravewright/modules/locale_overrides/README.md",
-      "sha256": "c59f3b37d8a10421a973f080c6e0165e78390e5692d3b6804ec7858ad304f911"
-    },
-    {
-      "file": "gravewright/modules/locale_overrides/es.json",
-      "sha256": "aa9f74601443bb44138b6356f7719751912e6d050fbb496b8f88c4d4ba69b253"
-    },
-    {
-      "file": "gravewright/modules/locale_overrides/pt-BR.json",
-      "sha256": "e14bcd7b4d658916773fa7353d08abcf38945b0affe8451183798f498b05d5bc"
-    },
-    {
       "file": "gravewright/modules/localization.py",
-      "sha256": "4d5d95e60e89c17886f4586488cb15fe72bb491c72e7ba5c97c09e371206641a"
+      "sha256": "9403dc07b40722bd2bc0352b352ac09554e036f9e617678cd058f00dff3def9d"
     },
     {
       "file": "gravewright/modules/management/__init__.py",
@@ -8270,7 +8302,7 @@
     },
     {
       "file": "gravewright/modules/packages.py",
-      "sha256": "d7258b38d6f1e99635cc5c99e26cc716d1628fd3fba90a98736b21831ea5f4ea"
+      "sha256": "7f107b96d7f02987af7af1451fa3a9945052147aadc8157b722bd91acd3c6325"
     },
     {
       "file": "gravewright/modules/server_apps.py",
@@ -8286,7 +8318,7 @@
     },
     {
       "file": "gravewright/modules/static/gravewright_modules/domain-api.js",
-      "sha256": "4d1f9712b0ef7ccaa3212f5333c26fb7a7c3618c904ab5489d047d921311d30e"
+      "sha256": "ef0937d6949471866358e883a997818d5aac1603c6ddcd84bfd9622d010cc1fd"
     },
     {
       "file": "gravewright/modules/static/gravewright_modules/fetch-http-transport.js",
@@ -8302,7 +8334,7 @@
     },
     {
       "file": "gravewright/modules/static/gravewright_modules/frontend-contract.js",
-      "sha256": "8953a83b13938ef1183f453633298c9e2988faa67adbd750470338968de5c852"
+      "sha256": "ecc2fd0849a0f59035d9b3078d96e7d8c18e03233ad999f07216d7b00628b75d"
     },
     {
       "file": "gravewright/modules/static/gravewright_modules/generated.js",
@@ -8346,7 +8378,7 @@
     },
     {
       "file": "gravewright/modules/static/gravewright_modules/package-actions.js",
-      "sha256": "1cfe967ef3c98feaa3c6df91d255aba5646544604ccee5c81b17fed7aa936a29"
+      "sha256": "5706e56540311aa630e0693aab331b36045622cd607d7d87df65b7902480071f"
     },
     {
       "file": "gravewright/modules/static/gravewright_modules/presentation-api.js",
@@ -8362,11 +8394,11 @@
     },
     {
       "file": "gravewright/modules/static/gravewright_modules/table-packages.js",
-      "sha256": "886d36349a44284a356176d68d8f821f3b9e85bde64109fe926fae48b6444f9a"
+      "sha256": "75966cfb97e896ae3704002f7b1df8faedd766c94a77927c1b92b80d67d3f2d7"
     },
     {
       "file": "gravewright/modules/static/gravewright_modules/workspace.js",
-      "sha256": "4728bcd026589dcba030b2966aa81b91589a5cfda29a215a172ceca743a33135"
+      "sha256": "75bd409d8f908bc67c5a3c4288a9292ffc8a2e88234062a1d95608cdd924c082"
     },
     {
       "file": "gravewright/modules/tests.py",
@@ -8374,7 +8406,7 @@
     },
     {
       "file": "gravewright/modules/update_notifications.py",
-      "sha256": "9bbd9d530537c7dc0625f7a4f115a2b2b8b86facb1c9409e3578e2da3e6d964f"
+      "sha256": "270d57079ec11f275dfed3f95746cdeb358b06b881d210f6112523a1266b9e7e"
     },
     {
       "file": "gravewright/modules/urls.py",
@@ -8382,7 +8414,7 @@
     },
     {
       "file": "gravewright/modules/views.py",
-      "sha256": "c4972aca6c3934d27f8eef53e789bca9d05a3612a4418fdf9729cb8985d3788f"
+      "sha256": "acc5b2daad30582084092fc7843b1d27fb1e6d7d8686a2b599afcae4317bf75d"
     },
     {
       "file": "gravewright/pdf_system/__init__.py",
@@ -8470,7 +8502,7 @@
     },
     {
       "file": "gravewright/pdf_system/jinja2/gravewright_pdf_system/sheet.html",
-      "sha256": "9f1ba272eeac54324c82cac0dcaa20c46fbcd0266ec5f12a529c768f2ff76ed1"
+      "sha256": "b030761bf55feabc704ad9f439f00d7bd828d685ca0a33dd6a8efda5051949c1"
     },
     {
       "file": "gravewright/pdf_system/manual_fields.py",
@@ -8550,7 +8582,7 @@
     },
     {
       "file": "gravewright/pdf_system/static/gravewright_pdf_system/sheet.js",
-      "sha256": "d5db6f0364448af03c2ca9e3aa4e5d7a47d2ce3a1dbd9e325105513dc3a198ca"
+      "sha256": "cf9dab85afd98d58f1216ba26535313577c163e63e875226cb245535bb19386a"
     },
     {
       "file": "gravewright/pdf_system/system.py",
@@ -8582,19 +8614,15 @@
     },
     {
       "file": "gravewright/realtime/consumers.py",
-      "sha256": "064527130e04c375d96a217efe588de1d6a87f093149bbf8685b769bb70ae3be"
+      "sha256": "d75f7a027461fa9e1d57827e6ddf53b08c889c2d54883719e9893b4b682a83f7"
     },
     {
       "file": "gravewright/realtime/dispatch.py",
-      "sha256": "b4b0bc1e46d03d59885e524119c6cb6dc8ecb8f503d38787766d88be82527fa8"
+      "sha256": "d4f623888fa318274120e9b7b179151337db436f57a9644993f61085a6063b90"
     },
     {
       "file": "gravewright/realtime/errors.py",
       "sha256": "0dcaefd840310e6ff2b3b6dcbb921f4413b3a91044a2ff19b0f913553283ab3f"
-    },
-    {
-      "file": "gravewright/realtime/gm_guided_prefetch.py",
-      "sha256": "ceaf60b4c6de55abd9def329e27f64a27f75a98037c3933a5c18c96c4137d909"
     },
     {
       "file": "gravewright/realtime/metrics.py",
@@ -8622,7 +8650,7 @@
     },
     {
       "file": "gravewright/realtime/projections.py",
-      "sha256": "813e2dd62567f32f035b91485bde7607ea57d4819bbde17fce2f836a3fd7bf81"
+      "sha256": "254f530ba34af86fa4497f18246967275b28e6789e51102830d420b85c6dfc49"
     },
     {
       "file": "gravewright/realtime/routing.py",
@@ -8630,7 +8658,7 @@
     },
     {
       "file": "gravewright/realtime/scene_stream.py",
-      "sha256": "6ffe769c0c245c5e5577e17c387e0c759ab6b9e082b2d8258eddceccf9c498c7"
+      "sha256": "f7c4247381bde97cb99bcaeb326ffd3ccb0a92bf55aff0e8a8f787fa2cc3e02b"
     },
     {
       "file": "gravewright/realtime/security.py",
@@ -8682,7 +8710,7 @@
     },
     {
       "file": "gravewright/table/jinja2/gravewright_table/directories.html",
-      "sha256": "bf91884f0c3e7a4c414db2c6431e99ae6ae4a11d2907aa094af6e8dbbbddabf8"
+      "sha256": "92cca45a28d5b226c5c4f76a2afa9634b5e75de53d7ef13c264d9391454e4b19"
     },
     {
       "file": "gravewright/table/jinja2/gravewright_table/dock.html",
@@ -8690,7 +8718,7 @@
     },
     {
       "file": "gravewright/table/jinja2/gravewright_table/house.html",
-      "sha256": "8715206bbd85f4148e1eae30d6c3cad9f06a83b68ffbb42a44e63401aec288c3"
+      "sha256": "60d9e86b2e29e40d22bec43b70f6b36a396903f77dc81073225ee591384a7e07"
     },
     {
       "file": "gravewright/table/jinja2/gravewright_table/lobby.html",
@@ -8702,7 +8730,7 @@
     },
     {
       "file": "gravewright/table/jinja2/gravewright_table/page.html",
-      "sha256": "62a6992dcd67bfd6c2369d25e66b5431e04ea2b98b71f1117c76353d7157b0d4"
+      "sha256": "6981b1fee40b01e3fd3c0e6ed4aa297cd3c388d4d5f9fdee89f8f80a8086345f"
     },
     {
       "file": "gravewright/table/jinja2/gravewright_table/roster.html",
@@ -8710,7 +8738,7 @@
     },
     {
       "file": "gravewright/table/media.py",
-      "sha256": "b6d53aec21128274b6a1a9dccd50e734062323f8665127db8c4f85c709857701"
+      "sha256": "9fedcd3ef2a77965502ef891399044aa0a0f79e7b1fabc7f43111c375cfee967"
     },
     {
       "file": "gravewright/table/messages.json",
@@ -8770,7 +8798,7 @@
     },
     {
       "file": "gravewright/table/resource_links.py",
-      "sha256": "33f5af57738811d371e87d31256ea142a45a2917205638a15cdc10955f10aebb"
+      "sha256": "26333cb6129018e877822c838d654b74fd90b39871f841abb1c6ccc9335eff49"
     },
     {
       "file": "gravewright/table/services.py",
@@ -8782,7 +8810,7 @@
     },
     {
       "file": "gravewright/table/static/gravewright_table/campaign-controls.js",
-      "sha256": "725f02b7e4b5876302920723b700f3f789cfb8db3dfdf8f90c1a906f67c0acf0"
+      "sha256": "b15875215cfefd543068eb0c7a24dad5afa157d65eae930f636520174510a070"
     },
     {
       "file": "gravewright/table/static/gravewright_table/chat-moderation.js",
@@ -8818,11 +8846,11 @@
     },
     {
       "file": "gravewright/table/static/gravewright_table/combat-panel.js",
-      "sha256": "9422c9d9447b3bcb1a366c8fa2a8d6285ace22a6ebc539dfefd5735700006509"
+      "sha256": "e9fdfeee3955aa797aefaf4cbe012e14bf45a2b8e0c95615717c4a7356d8508c"
     },
     {
       "file": "gravewright/table/static/gravewright_table/command-palette.js",
-      "sha256": "8683f42a58201af9984b25383f9e6d4ccf89256f63b4f898b43692f28248cdc4"
+      "sha256": "3c18cac8cb73371b5874299972c64969ecfb8b8ce9cf5e086765b34bbaa9fa70"
     },
     {
       "file": "gravewright/table/static/gravewright_table/compendium-preview.js",
@@ -8834,7 +8862,7 @@
     },
     {
       "file": "gravewright/table/static/gravewright_table/compendiums.js",
-      "sha256": "7d9d0b77dcf56ddc407ef290ec5b5180089367986e6e3ad307f5c0e241c437e5"
+      "sha256": "6452655d69cb937b252c543e6d28f37dda669c76f85b7406d6ba3b2848d550dd"
     },
     {
       "file": "gravewright/table/static/gravewright_table/content-state.js",
@@ -8842,7 +8870,7 @@
     },
     {
       "file": "gravewright/table/static/gravewright_table/directories.js",
-      "sha256": "931fb08f9406989bd8f8238e67d4d83fe26339c84a26a89ebb6d9ae3e778384e"
+      "sha256": "e790142bceb307a8ba53d972876dcc5069f3ebcb204c0f1aebed49506e07fe26"
     },
     {
       "file": "gravewright/table/static/gravewright_table/dock-menu.js",
@@ -8866,7 +8894,7 @@
     },
     {
       "file": "gravewright/table/static/gravewright_table/form-modal.js",
-      "sha256": "18e869570b7111a6011804728d966ca8c6aa8ed3133f45e266501a220199adc7"
+      "sha256": "944fba4a7fc224c2517300716fd99fc9b45252ee0fa7dc24adcb7ef687920e37"
     },
     {
       "file": "gravewright/table/static/gravewright_table/game-page.css",
@@ -8874,7 +8902,7 @@
     },
     {
       "file": "gravewright/table/static/gravewright_table/house-menu.css",
-      "sha256": "c0c28530759178117d97832dc04b7c0bc6ab764f59cece0fcc9b6d78fc401d90"
+      "sha256": "a11b79b26574db06b7fe5bfa20e5e38447ea96b5257054fea76eedca71c50659"
     },
     {
       "file": "gravewright/table/static/gravewright_table/interface-mode.js",
@@ -8882,7 +8910,7 @@
     },
     {
       "file": "gravewright/table/static/gravewright_table/media-workspace.js",
-      "sha256": "8f58db74ee3003b73afa43998006bea625fff9950ceb13e03433ca57ad326625"
+      "sha256": "39242230c404cb581da4a815c69f31923d47f88d7a6156c18b31a3c3f6a35ddb"
     },
     {
       "file": "gravewright/table/static/gravewright_table/menubar.css",
@@ -8898,7 +8926,7 @@
     },
     {
       "file": "gravewright/table/static/gravewright_table/mindmap-workspace.js",
-      "sha256": "79757704f985d23af59fe770356c9d2eed4ff8e13f911716818ab7b4f7f2f61c"
+      "sha256": "b90ca200b58e9051c7a9320195a0b5f2ff89afbbc8d9ea86bef11e6ae5867d09"
     },
     {
       "file": "gravewright/table/static/gravewright_table/mindmaps.css",
@@ -8938,15 +8966,15 @@
     },
     {
       "file": "gravewright/table/static/gravewright_table/realtime-state.js",
-      "sha256": "0c62f3dc119067d376fcaeb1514b6a32b2b7ce6fd724f64512d5fa49a79e807e"
+      "sha256": "9b05071d4195ee3017b845a14634c7b232059dae1c0df1e813169d818d017733"
     },
     {
       "file": "gravewright/table/static/gravewright_table/realtime.js",
-      "sha256": "ad991be27c0e9d88be49f21e2a7148e46371d2df10db96770ae6364885b6a1e1"
+      "sha256": "64f6a4fdc609430093da844aba5f3c8aea25b430179171d88e5bec3fc8a58c01"
     },
     {
       "file": "gravewright/table/static/gravewright_table/references.js",
-      "sha256": "37738f88adaa92d0a71c4e1e6d38eb14aad7fabd215fdfc44d1b341046dd00f5"
+      "sha256": "9272a0bc1abe68c447c898ceb2f44a4f588c3935e961d6d474f59246d709e7fe"
     },
     {
       "file": "gravewright/table/static/gravewright_table/resource-links.js",
@@ -9026,7 +9054,7 @@
     },
     {
       "file": "gravewright/table/urls.py",
-      "sha256": "9e3f792080a578fbfdfeb72daf499317da839572f609023a4c57693ffb20e04c"
+      "sha256": "5e8d4f6c7945f0bf6bb05a9037d152d43d857389f22ff4f075181a911dbc1f6d"
     },
     {
       "file": "gravewright/table/variant_replays.py",
@@ -9034,7 +9062,7 @@
     },
     {
       "file": "gravewright/table/views.py",
-      "sha256": "e3e84476b2d04f7d0c104fd034dba0c13e12e8822b16df373b01afcc8f7e6708"
+      "sha256": "31751f6296a2f9df9ff19e8f6145980caa9f685d2f9c835bcfa8e38df7c6c9d2"
     },
     {
       "file": "gravewright/tokens/__init__.py",
@@ -9045,8 +9073,12 @@
       "sha256": "bffc8985b3dcfe80f4a926a6fa0a375f0244afdd3b5ee4cbb9ee69a6c6310479"
     },
     {
+      "file": "gravewright/tokens/death_markers.py",
+      "sha256": "b724c7ba61dd0f9e39f19bf05a0468da67060988b1bfdcfc6bcc217fe81a6a2b"
+    },
+    {
       "file": "gravewright/tokens/jinja2/gravewright_tokens/workspace.html",
-      "sha256": "e23d2840c7bf896ed07a8d69215addd1e6f91f7f205b00c0874753a683e1d032"
+      "sha256": "bb082092a2af7ff2a913270c7eb2de0cbfcf25506710354d3234ed5c0504ae9d"
     },
     {
       "file": "gravewright/tokens/migrations/0001_initial.py",
@@ -9057,16 +9089,20 @@
       "sha256": "cdc63bd0779dc368ba419399ddaaecefea58c11259649abc982bf4a199158ce3"
     },
     {
+      "file": "gravewright/tokens/migrations/0003_death_marker.py",
+      "sha256": "92c234f64df90adf9f39b15e751bbab2a044be3470f92e5f2e079069aa009458"
+    },
+    {
       "file": "gravewright/tokens/migrations/__init__.py",
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
       "file": "gravewright/tokens/models.py",
-      "sha256": "7b785ba9c60b33bba873b3d3c3c13e7c9e99bd759e12ead806b8cd9108bcd0c7"
+      "sha256": "e0ed3040672e3b33973c1ee85b8e08facd413367f3ad8e410692d6edfe4ea2cf"
     },
     {
       "file": "gravewright/tokens/services.py",
-      "sha256": "36c41dfe868083ca005868f933562906a7ea5d0999aa189e4bce2886176813d0"
+      "sha256": "d0d3400da937427b390358c49228139b1c8701675ef2fa2944dc5dda73d025e4"
     },
     {
       "file": "gravewright/tokens/static/gravewright_tokens/conditions-surface.js",
@@ -9077,16 +9113,32 @@
       "sha256": "231669ee1d0e86ffa233c31a3260cc51c3a1cf8b20333c5dfe4404422e76e705"
     },
     {
+      "file": "gravewright/tokens/static/gravewright_tokens/death-marker-art.js",
+      "sha256": "2556f3ef158aea46c21bbd064c76459ab9c69f8bbd35eedb6cb0ca4cffb56778"
+    },
+    {
+      "file": "gravewright/tokens/static/gravewright_tokens/death-marker-settings.js",
+      "sha256": "87ef542376026a01edf0552ad6e573530467048dfb221c112bef7dcba19155cb"
+    },
+    {
+      "file": "gravewright/tokens/static/gravewright_tokens/death-markers/LICENSE",
+      "sha256": "6918b72504641180600cbbd4a86b0dfa9dfccf788775694325b71b9a029f6eb4"
+    },
+    {
+      "file": "gravewright/tokens/static/gravewright_tokens/death-markers/skull-bold.svg",
+      "sha256": "5c78bb375b635483e4a9b14af89f905b854377f24406c7c8238393fa096b7f81"
+    },
+    {
       "file": "gravewright/tokens/static/gravewright_tokens/quick-controls.js",
-      "sha256": "aafd6ad9b74be45667ef1b35ba5b876e421da04a5b7808cbe1f227fe689648da"
+      "sha256": "10c7473be6f458c635ceeeae274b46bc5c960635189a0c3e6588ee4ad9500124"
     },
     {
       "file": "gravewright/tokens/static/gravewright_tokens/tokens.css",
-      "sha256": "f6ba30ada128a9950610ed0d6bc07036de4ba045c83bdba1192767ff3abcf3bd"
+      "sha256": "4bca96b6019e4538e2b7e6bf367899191903a8b80b32f7daa2d0e8c6291533bb"
     },
     {
       "file": "gravewright/tokens/static/gravewright_tokens/workspace.js",
-      "sha256": "5b77324482403591baa327e62bccde9c1be4bc873e92511ac32beb48b12ddcb2"
+      "sha256": "34b3b82db793bb1f034fff9ac72e6ab9a7f75693342e014adf21d180d43ab222"
     },
     {
       "file": "gravewright/tokens/tests.py",
@@ -9098,7 +9150,11 @@
     },
     {
       "file": "gravewright/tokens/views.py",
-      "sha256": "ec4b04940f72d815af04454b824e75aac8ab8626d9112c68af17c880ce42a35e"
+      "sha256": "04916609768e174b567293f841bf359a4b9ecdf5962176cd862de93712c092d7"
+    },
+    {
+      "file": "gravewright/tokens/visibility.py",
+      "sha256": "39a1ed09499c48223d351d1397582ddc08c258ac7cd850e6485b87176289eac1"
     },
     {
       "file": "gravewright/version.py",
@@ -10118,7 +10174,7 @@
     },
     {
       "file": "gravewright/web/inside.py",
-      "sha256": "706dd8141fc89df8479e5d26616825bdfbb2315f087d47de47003562600bfa7a"
+      "sha256": "79638b7bf9ba8253488855710e58d668de882692f34a48dd546189241c591096"
     },
     {
       "file": "gravewright/web/inside_messages.json",
@@ -10134,7 +10190,7 @@
     },
     {
       "file": "gravewright/web/jinja2/gravewright_web/inside/administration.html",
-      "sha256": "16f22612b565a89bc4adb0d4ec6200f145e0908baf4e8df5e62b2fe4d8ddc04f"
+      "sha256": "32d8854f61594def2c595da2a0acb3485744c65f951e236961e245b222f6ae9d"
     },
     {
       "file": "gravewright/web/jinja2/gravewright_web/inside/card.html",
@@ -10142,7 +10198,7 @@
     },
     {
       "file": "gravewright/web/jinja2/gravewright_web/inside/configuration.html",
-      "sha256": "7cc08cfe1f483102c5ea6f9e6de2e676bd3d71d53fa43117d4852a481dc432a8"
+      "sha256": "4b0322ab3dd367e8b5e8ed243b64393999b3edc89dc48e1b0cb3f0639a69e589"
     },
     {
       "file": "gravewright/web/jinja2/gravewright_web/inside/dialog.html",
@@ -10158,31 +10214,31 @@
     },
     {
       "file": "gravewright/web/jinja2/gravewright_web/inside/modules.html",
-      "sha256": "6d1977f861917fa8f962800170afed663a8872a8a87875e728866e6e0efdd5eb"
+      "sha256": "8ef62f42405956896874412d362a337b84c6c8c7d43482c5444b1653140d618e"
     },
     {
       "file": "gravewright/web/jinja2/gravewright_web/inside/page.html",
-      "sha256": "4f68c63e185ed60f7c55be9770162813c978708732b658a775c7065690599d05"
+      "sha256": "784413be344655a680e30ce479b4789f11bc0631feec1936e5f5d41336c97ea1"
     },
     {
       "file": "gravewright/web/jinja2/gravewright_web/inside/privacy-fields.html",
-      "sha256": "d5ee56ddd62e548904eadcaba0996bcb022f4f55acfe34604bfb3617efe7593b"
+      "sha256": "7853c45e7e969017d6ee96073974d3cf424618640b7eea3a07e0b028e4683b04"
     },
     {
       "file": "gravewright/web/jinja2/gravewright_web/inside/privacy-policy.html",
-      "sha256": "e78de9b1e3c03a0cb8f5f81c428d6729dda34c1d4e4dfbf2e6b838779a2e8123"
+      "sha256": "0389ad1016e162072b6d9be3b22bcbb1e7c4e112de28c13a7931706fd58d160e"
     },
     {
       "file": "gravewright/web/jinja2/gravewright_web/inside/privacy.html",
-      "sha256": "0c6caad6a03ca349c94ba211795829a8ab94c248e10ebd0c844874fa0ee35060"
+      "sha256": "235c45a4632f7c0ae60a5178e65cdcdd4ea2378072449fc675355ce0bfe46f2b"
     },
     {
       "file": "gravewright/web/jinja2/gravewright_web/inside/shell.html",
-      "sha256": "e58637f4e65d017ae1905498952c988287bd387c2e5e4a9e86bb9c1863b7ff1d"
+      "sha256": "bdef13d8f751350ac4db4e1f5f375ba65bcedce2d80fd590e85f11f4b041ad11"
     },
     {
       "file": "gravewright/web/jinja2/gravewright_web/inside/theme.html",
-      "sha256": "b588ce94cef60102ff1ea594cedb8f2cf78b59a7caab84cf980bf4d0a992bf50"
+      "sha256": "bd4dd7702c79f50f7afa969c83daf32cf3848fe1e315308fff83a331d2139bff"
     },
     {
       "file": "gravewright/web/jinja2/gravewright_web/inside/update-notification.html",
@@ -10190,11 +10246,11 @@
     },
     {
       "file": "gravewright/web/jinja2/gravewright_web/inside/updates.html",
-      "sha256": "df7a3adfd5cf8115ded475651866bc96340cfba5b97f39e11189e87c6552387b"
+      "sha256": "016e260672eeb08884b7a137834700611afee726fd5b16580166656faa9874bc"
     },
     {
       "file": "gravewright/web/localization.py",
-      "sha256": "b409aca742c7263d7d74429a4c00f59b3d24204ebdfc59ca9ea9381bc07d8bfe"
+      "sha256": "78e85726c63779fac66ba56ff389619d03eaf41f819117b66ae2ce503135668f"
     },
     {
       "file": "gravewright/web/responses.py",
@@ -10242,7 +10298,7 @@
     },
     {
       "file": "gravewright/web/static/gravewright_web/css/base.css",
-      "sha256": "1c2dd2015cb41e64305ff453593a6397d9e684941b95a3a1809315368ace9dc7"
+      "sha256": "458fe866fb3e667bf3808e1ceff136eab024fb20d7804f53f696c84d77420e5d"
     },
     {
       "file": "gravewright/web/static/gravewright_web/css/blocks/avatar.css",
@@ -10418,11 +10474,11 @@
     },
     {
       "file": "gravewright/web/static/gravewright_web/inside/installation-settings.js",
-      "sha256": "ebc5c89a080797dfd4ffb40a915f03fdbd7ec0994195d8221f108989b012c909"
+      "sha256": "9990c7063a2c8f7cc9bd87d6619c6aefc752912a3ffc36976abd3697cdba3b2f"
     },
     {
       "file": "gravewright/web/static/gravewright_web/inside/management.js",
-      "sha256": "11e3073559ec19022ad71e889baa29aa4a28745b7a036215071b9751152b9d77"
+      "sha256": "88b90fefa551dd3727a5632204bee8573cc3d510fde4465c8dfcb25327b368f0"
     },
     {
       "file": "gravewright/web/static/gravewright_web/inside/modules.css",
@@ -10434,7 +10490,7 @@
     },
     {
       "file": "gravewright/web/static/gravewright_web/inside/package-tags.js",
-      "sha256": "508b1e9ddea4659480ff7cca501784e68c4403037034f24cbbeb4f4e2babfec4"
+      "sha256": "002c5538c3d507c50473ee1f31e4a5e018f2a99eb2616d9c4be37141304a5f45"
     },
     {
       "file": "gravewright/web/static/gravewright_web/inside/ping-preferences.css",
@@ -10450,7 +10506,15 @@
     },
     {
       "file": "gravewright/web/static/gravewright_web/inside/release-notes.js",
-      "sha256": "82780d05b43b38edb3616b81b898e1094dd1222b6db090c8b9a4b83790f9ed04"
+      "sha256": "eae9816bc7be095b1a32c7998e7ae645fd3b4431fcc26e8fb24890c96b1fb2d6"
+    },
+    {
+      "file": "gravewright/web/static/gravewright_web/inside/update-impact.css",
+      "sha256": "6cf45bb32fa20d7276b5c430472be28fc2c4201838038a37bc0b72f653305bd7"
+    },
+    {
+      "file": "gravewright/web/static/gravewright_web/inside/update-impact.js",
+      "sha256": "8a0e8f316460d4ae66d12638bc7d63e76c3a7527875c053d1d3e211aaea803a8"
     },
     {
       "file": "gravewright/web/static/gravewright_web/inside/update-notification.css",
@@ -10458,7 +10522,7 @@
     },
     {
       "file": "gravewright/web/static/gravewright_web/inside/update-notification.js",
-      "sha256": "776fd21373aabca58303f30bd652e279a8077311bbf9f8fb905002e0319d0ae2"
+      "sha256": "07f70218e45a7939889995baf5c36b41177c06bffc32b6481dd20b0147015737"
     },
     {
       "file": "gravewright/web/static/gravewright_web/inside/update-progress.js",
@@ -10466,7 +10530,11 @@
     },
     {
       "file": "gravewright/web/static/gravewright_web/localization.js",
-      "sha256": "f34b06c77c8e6d9d69fb6994592b0e70ca2949c155dc41d3951e010e69797a0b"
+      "sha256": "83b7e5e81bf33f686810521737d12ced40711fa59ad8b732e6cd5f9dd349446e"
+    },
+    {
+      "file": "gravewright/web/static/gravewright_web/messages.js",
+      "sha256": "02f9b4428c6a6afafb2b539b550faf53b53f1848ab2c71a6a0bb635734c8d244"
     },
     {
       "file": "gravewright/web/static/gravewright_web/resource-cache.js",
@@ -28338,7 +28406,7 @@
     },
     {
       "file": "gravewright/web/static/gravewright_web/window-frame.js",
-      "sha256": "b48f57cbc1cf9e550c99ea9be76609f54cf27963e4c85d91a982858e0afa4925"
+      "sha256": "2ad8bc0ef4a1fab7543ec5af7538cef7103235793aed79e4978546900f215f74"
     },
     {
       "file": "gravewright/web/static/gravewright_web/windows.js",
@@ -28354,7 +28422,7 @@
     },
     {
       "file": "pyproject.toml",
-      "sha256": "9ff79c1202d2f6df3d701c0e053022a64885d564ecf53416037c8b8586419950"
+      "sha256": "e51e30bf9b5fec741049fe64027db0044afd5bf955714f5a3864fa324c9f65f1"
     },
     {
       "file": "scripts/audit_translations.py",
@@ -28362,11 +28430,11 @@
     },
     {
       "file": "scripts/build_launcher.py",
-      "sha256": "57d38f6f5daebd1a5382622feaaa33487cc7024d69a95e556c48686a142f0bf9"
+      "sha256": "a0505eb8cbfa8018932db72ac9217dd4589e7a8e6f57c2e504b54742b8ff64d7"
     },
     {
       "file": "scripts/build_release.py",
-      "sha256": "454b6914cd79d961abb1fae6ea586a9667800e829a3ca700b6e62a5af6e1e131"
+      "sha256": "d389fbd94d1e1db62072e8a5e92c42bda1910a4f01610c2877bb9040170fa845"
     },
     {
       "file": "scripts/generate_assistant_catalog.mjs",
@@ -28382,7 +28450,7 @@
     },
     {
       "file": "scripts/gravewright_runner.py",
-      "sha256": "8655507d72e985ae98ebacd08e87197456fe9ceb5012fefa62e2f27ec3d360dd"
+      "sha256": "35a90ca5071222c1a743a35b457b02d097e004faf83e19df3d67b7d2398655e7"
     },
     {
       "file": "scripts/launcher/__init__.py",
@@ -28390,11 +28458,15 @@
     },
     {
       "file": "scripts/launcher/bootstrap.py",
-      "sha256": "df8cdff865528a8aecaf6758e3731372cc4d8886ae086d76d460c832811f4732"
+      "sha256": "a4fb340b49a07c62363ddc40bae968e6be1817ffcadb43969bb984998397bb3c"
     },
     {
       "file": "scripts/launcher/core.py",
-      "sha256": "98605a82aadcc79389d84dfe998a3b9e9e5e428b541fcafd05d8d9bc45848fd3"
+      "sha256": "053f497fa9d7c4b1e6cf65ae6259d4fb016cf89114d20e5c340904ac2c480d7c"
+    },
+    {
+      "file": "scripts/launcher/languages.py",
+      "sha256": "38fcf28e7b28c7bb539016ccee6d11d2b318a7bcdad6aab2c9bb499e320ae786"
     },
     {
       "file": "scripts/launcher/recovery.py",
@@ -28406,7 +28478,11 @@
     },
     {
       "file": "scripts/launcher/ui.py",
-      "sha256": "3950e115090978f8c7980911a60ea468c31e422d4b5de680ffb71f39c286eac7"
+      "sha256": "81278848b2c458cfd52e975a3b9b62d2359f529d49876a0fa9520ff34be21b75"
+    },
+    {
+      "file": "scripts/launcher/update_notice.py",
+      "sha256": "d93238132cd538246484516a404bd7be36a8dd2845463da98cb1bf3e6af1644e"
     },
     {
       "file": "scripts/launcher_protocol.py",
@@ -28455,6 +28531,10 @@
     {
       "file": "scripts/project_files.py",
       "sha256": "2284a4c001a7c5b5e31a29db22ec789578dd76e887277cb17b44bc0080ecdc5e"
+    },
+    {
+      "file": "scripts/release_changes.py",
+      "sha256": "e9c9c71339438555b0a72152d8a5f5799fd58dc8c632092618eca2d099837ebb"
     },
     {
       "file": "scripts/rollback_update.py",
@@ -28517,8 +28597,8 @@
     "packaging": "26.3"
   },
   "archives": {
-    "host.zip": "7535f0e579c14c81ed50bcad597d861154726190a1ac854759be0bfa21ab784f",
+    "host.zip": "bcaec0c4e383fef7247070c2f86e5d963851525a1961e66421ec096de1bb8282",
     "dependencies.zip": "854d72d371ad64e6f55b96dbb8c21f12b7707ee100d61bf44a8a2c0268367be1"
   },
-  "browser_build": "355b7d8953a15474"
+  "browser_build": "f1f6cd87c3627c04"
 }

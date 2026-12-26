@@ -7,6 +7,7 @@ import { clone, icon, context } from "/static/gravewright_actors/workspace.js";
 import { openSheet } from "/static/gravewright_actors/sheet.js";
 import { openPermissions } from '/static/gravewright_table/permissions.js';
 import { quickControls, conditionLayout, conditionTooltip, conditionDurationFields } from './quick-controls.js';
+import { markerArt, markerLabel } from './death-marker-art.js';
 import { attachTokenConditionsSurfaces } from './conditions-surface.js';
 export function createTokens(surface, board, map, gm, initial) {
   const translator = createTranslator(), text = (key, params) => translator.t(key, params);
@@ -27,6 +28,19 @@ export function createTokens(surface, board, map, gm, initial) {
   conditionTip.setAttribute('role', 'tooltip');
   conditionTip.hidden = true;
   surface.append(svg, status, conditionTip);
+  const sightNotice = document.createElement('p');
+  sightNotice.className = 'game-notice game-notice--danger token-workspace__sight';
+  sightNotice.setAttribute('role', 'alert');
+  sightNotice.hidden = true;
+  if (gm) surface.append(sightNotice);
+  // Sent only to the GM, while players' sight is off or cannot be calculated.
+  const sightStatus = ({ detail }) => {
+    if (detail.mapId !== map.id) return;
+    sightNotice.textContent = detail.status === 'off' ? text('Players receive tokens they cannot see: the protection is off in Settings.')
+      : detail.status === 'failed' ? text('Could not calculate what players see. They receive only their own tokens.') : '';
+    sightNotice.hidden = !sightNotice.textContent;
+  };
+  window.addEventListener('gravewright:tokens.sight', sightStatus);
   let activeBadge;
   const hideConditionTip = () => { conditionTip.hidden = true; activeBadge = undefined; };
   const showConditionTip = event => {
@@ -402,13 +416,10 @@ export function createTokens(surface, board, map, gm, initial) {
             controller.call("openSheet", t),
           );
         if (v.selection.length === 1 && t.canControl)
-          item('Gear', document.documentElement.lang === 'pt-BR' ? 'Controles rápidos' : document.documentElement.lang === 'es' ? 'Controles rápidos' : 'Quick controls', () => quick.open(t.id));
+          item('Gear', text('Quick controls'), () => quick.open(t.id));
         if (gm) {
-          const locale = document.documentElement.lang;
-          const addLabel = window.gravewrightLocale?.messages?.text?.['Add to initiative']
-            || (locale.startsWith('pt') ? 'Adicionar à iniciativa' : locale.startsWith('es') ? 'Añadir a la iniciativa' : 'Add to initiative');
           const selectedIds = v.selection.map(token => token.id);
-          item('Sword', addLabel, async () => {
+          item('Sword', text('Add to initiative'), async () => {
             const {gravewright} = await import('/static/gravewright_modules/frontend-api.js');
             let encounter = await gravewright.combat.state({sceneId: map.id});
             for (const tokenId of new Set(selectedIds)) {
@@ -416,14 +427,19 @@ export function createTokens(surface, board, map, gm, initial) {
               encounter = await gravewright.combat.add({sceneId: map.id, tokenId, version: encounter.version});
             }
           }, v.busy);
+          const marked = v.selection.every(token => token.deathMarker);
+          item(marked ? 'ArrowCounterClockwise' : 'Skull', text(marked ? 'Remove death marker' : 'Mark as dead'), async () => {
+            const {gravewright} = await import('/static/gravewright_modules/frontend-api.js');
+            // Already marked tokens keep the mark a module or the GM gave them.
+            const ids = marked ? selectedIds : v.selection.filter(token => !token.deathMarker).map(token => token.id);
+            try { await gravewright.tokens.deathMarker[marked ? 'clear' : 'set'](ids); }
+            catch { setStatus('Could not change the death marker.', true); }
+          }, v.busy);
           if (v.selection.length === 1)
             item('UsersThree', 'Permissions', () => openPermissions('tokens', t.id));
           item(
             t.hidden ? "Eye" : "EyeSlash",
-            window.gravewrightLocale?.messages?.text?.[t.hidden ? 'Move to game layer' : 'Move to GM layer']
-              || (locale.startsWith('pt') ? (t.hidden ? 'Mover para camada de jogo' : 'Mover para camada GM')
-                : locale.startsWith('es') ? (t.hidden ? 'Mover a la capa de juego' : 'Mover a la capa GM')
-                : (t.hidden ? 'Move to game layer' : 'Move to GM layer')),
+            text(t.hidden ? 'Move to game layer' : 'Move to GM layer'),
             () => controller.call("command", "hidden", { hidden: !t.hidden }),
           );
           item("Eye", "Vision", () => controller.call("edit", "vision"));
@@ -536,7 +552,7 @@ export function createTokens(surface, board, map, gm, initial) {
         fill: "transparent",
         role: "button",
         tabindex: 0,
-        "aria-label": "Token: " + t.name,
+        "aria-label": "Token: " + t.name + (t.deathMarker ? ", " + markerLabel(t.deathMarker, text) : ""),
         "aria-pressed": String(v.selected.includes(t.id)),
       });
       r.onkeydown = (e) => {
@@ -762,6 +778,9 @@ export function createTokens(surface, board, map, gm, initial) {
       nameDisplay: t.nameDisplay,
       bars: t.bars,
       conditions: conditionLayout() === 'classic' ? t.conditions : [],
+      ...(t.deathMarker ? { deathMarker: { icon: t.deathMarker.iconUrl, scale: t.deathMarker.scale,
+        grayscale: t.deathMarker.grayscale, label: markerLabel(t.deathMarker, text),
+        ...markerArt(t.deathMarker, repaint) } } : {}),
     }));
     const preview =
       gm &&
@@ -936,6 +955,7 @@ export function createTokens(surface, board, map, gm, initial) {
         ["gravewright:focus-token", focusToken],
         ["gravewright:token.drag", motion],
         ["gravewright:tokens.state", snapshot],
+        ["gravewright:tokens.sight", sightStatus],
         ["gravewright:map-layers", layers],
         ["gravewright:map-viewport", viewport],
         ["click", click],
@@ -946,6 +966,7 @@ export function createTokens(surface, board, map, gm, initial) {
       svg.remove();
       conditionTip.remove();
       status.remove();
+      sightNotice.remove();
       editor?.remove();
       confirmation?.remove();
       menu?.remove();

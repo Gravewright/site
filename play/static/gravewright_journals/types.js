@@ -1,4 +1,5 @@
 import { renderBoard } from './quest-board.js';
+import { modalText } from '/static/gravewright_table/form-modal.js';
 // QuestSheet, QuestBoard and RollTable behavior ported from the original UI.
 import { richText, emptyDoc } from './editor.js';
 import { writeReference } from '/static/gravewright_table/references.js';
@@ -157,6 +158,14 @@ function quest(w, host, state, upload) {
 const board = renderBoard;
 function table(w, host, state) {
     const t = w.draft.roll_table, editing = w.editing;
+    // A player's copy of a GM-only table has no entries to show or edit.
+    const hidden = !t.entries;
+    show(host.querySelector('[data-table-gm]'), hidden);
+    if (hidden) {
+        for (const el of host.querySelectorAll('.roll-table > :not([data-table-gm])'))
+            el.remove();
+        return;
+    }
     for (const el of host.querySelectorAll('[data-table-edit]'))
         show(el, editing);
     show(host.querySelector('[data-replacement-label]'), !editing);
@@ -211,7 +220,7 @@ function table(w, host, state) {
             text(el, 'strong', entry.name);
             text(el, 'p', entry.result);
             show(el.querySelector('p'), !!entry.result);
-            text(el, 'small', `${entry.weight} · ${chance(entry)}${entry.drawn && !t.withReplacement ? ' · Sorteada' : !entry.active ? ' · Inativa' : ''}`);
+            text(el, 'small', [entry.weight, chance(entry), entry.drawn && !t.withReplacement ? modalText('Already drawn') : !entry.active ? modalText('Inactive entry') : ''].filter(Boolean).join(' · '));
             host.querySelector('.roll-table__results').append(el);
         }
     }

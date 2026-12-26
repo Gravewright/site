@@ -217,7 +217,11 @@ function receive(event) {
     send('session.pong');
   } else if (type === 'table.presence') {
     mergePatch({_onlineCount: payload.members.length});
-    if (roster && typeof payload.html === 'string') roster.innerHTML = payload.html;
+    if (roster && typeof payload.html === 'string') {
+      roster.innerHTML = payload.html;
+      // One broadcast serves every member, so each page names the roles itself.
+      for (const role of roster.querySelectorAll('.game-roster__member small, .game-roster__empty')) role.textContent = t(role.textContent);
+    }
       window.dispatchEvent(new CustomEvent('gravewright:presence', {detail:payload}));
   } else if (type === 'chat.history') {
     messages.clear(); log.replaceChildren(); renderMessages(payload.messages || []);
@@ -230,10 +234,10 @@ function receive(event) {
       pending = undefined;
       mergePatch({_chatPending: false, _chatError: ''});
     }
-  } else if (['scene.viewport.ready','scene.gm_prefetch.hint'].includes(type)) {
+  } else if (type === 'scene.viewport.ready') {
     if (streamRegion && payload.region?.generation === streamRegion.generation && payload.region?.mapId === streamRegion.mapId)
       window.dispatchEvent(new CustomEvent('gravewright:'+type,{detail:payload}));
-  } else if (['actors.state','tokens.state','token.drag','handout.presented','modules.updated'].includes(type)) {
+  } else if (['actors.state','tokens.state','tokens.sight','token.drag','handout.presented','modules.updated'].includes(type)) {
     if(type==='actors.state')contentStates.set('actors',payload);
     window.dispatchEvent(new CustomEvent('gravewright:'+type,{detail:payload}));
   } else if (['actors.ack','tokens.ack','actors.error','tokens.error'].includes(type)) {
@@ -348,11 +352,14 @@ function connect() {
 }
 window.gravewrightRealtime = {
   initialContent,
+  // What this page already received for a scene; modules get it instead of a new read.
+  projection: (domain, sceneId) => projections.read(domain, sceneId),
   subscribeModule(module,sceneId=null,previewTokenId=null){
     const subscription={sceneId,previewTokenId},previous=tableSubscriptions.get(module);
     if(previous?.sceneId===sceneId&&previous?.previewTokenId===previewTokenId)return;
     tableSubscriptions.set(module,subscription);
     projections.forgetResource(module);
+    projections.awaiting(module);
     if(contentReady())syncResource(module);
   },
   moduleCommand(module,action,data={}){
@@ -369,14 +376,14 @@ window.gravewrightRealtime = {
   },
   stopViewport() {streamRegion = undefined; send('scene.viewport.stop');},
   actorsSubscribe(refresh=false){if(!actorsSubscribed||refresh){actorsSubscribed=true;send('actors.sync');}},
-  tokensSubscribe(mapId){tokenMapId=mapId;send('tokens.sync',{mapId});},
+  tokensSubscribe(mapId){tokenMapId=mapId;projections.awaiting('tokens');send('tokens.sync',{mapId});},
   tokenDrag(payload){send('token.drag',payload);},
   resourceCommand(area,action,data){
     if(getPath('_presence')!=='seated')return Promise.reject(new Error('Connect to the table before saving.'));
     const requestId=crypto.randomUUID(),payload={action,data,requestId};
     return new Promise((resolve,reject)=>{resourceCommands.set(requestId,{area,payload,resolve,reject});if(!send(area+'.command',payload)){resourceCommands.delete(requestId);reject(new Error('Connect to the table before saving.'));}});
   },
-  mapLayers(mapId) { mapLayerId=mapId;send('maps.layers',{mapId}); },
+  mapLayers(mapId) { mapLayerId=mapId;projections.awaiting('maps.layers');send('maps.layers',{mapId}); },
   mapPing(payload) { send('maps.ping',payload); },
   mapCursor(payload) { return send('maps.cursor',payload); },
   mapsSubscribe() { if(!mapsSubscribed){mapsSubscribed = true; send('maps.sync');} },

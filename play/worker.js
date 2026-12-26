@@ -32,7 +32,7 @@ async function boot() {
   report('runtime');
   python = await loadPyodide({ indexURL:new URL('./runtime/',import.meta.url).href });
   report('tools');
-  await python.loadPackage(['pillow','cryptography','markupsafe','rpds-py','tzdata']);
+  await python.loadPackage(['pillow','cryptography','markupsafe','rpds-py','tzdata','numpy']);
   report('application');
   for (const [name, target] of [['dependencies.zip','/deps'],['host.zip','/host']]) {
     const response = await fetch(applicationURL(name));
@@ -49,7 +49,7 @@ async function boot() {
   await new Promise((resolve,reject)=>python.FS.syncfs(true,error=>error?reject(error):resolve()));
   python.FS.mkdirTree('/host/data/media');
   const seedFiles=['moonfall-abbey-map.png','seraphina-vale.png','bram-ironwood.png','abbey-sentinel.png'].map(name=>['../assets/demo/'+name,name]);
-  seedFiles.push(['moonfall-record.pdf','moonfall-record.pdf'],['packages/translator-0.1.7.zip','translator.zip']);
+  seedFiles.push(['moonfall-record.pdf','moonfall-record.pdf'],['packages/translator-0.1.8.zip','translator.zip']);
   for (const [path,name] of seedFiles) {
     const response=await fetch(new URL(path,import.meta.url));
     if(!response.ok) throw new Error(`${name}: ${response.status}`);
@@ -65,7 +65,7 @@ async function boot() {
   setInterval(()=>persist().catch(()=>{}),2000);
   await persist();return info;
 }
-// Wall detection alone needs scikit-learn. Its wheels are served with the other
+// Token sight uses NumPy from the start. Wall detection alone needs scikit-learn. Its wheels are served with the other
 // pinned runtime files and downloaded only when a visitor opens that tool.
 const analysisPath=/^\/api\/maps\/[^/]+\/wall-training(?:[/?]|$)/;
 let analysis;

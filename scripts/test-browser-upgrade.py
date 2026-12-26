@@ -52,7 +52,7 @@ def analysis_downloads():
     return [path for _, path, _ in smoke.requests if 'scikit_learn' in path or 'scipy' in path]
 
 
-async def synthetic_map(frame, campaign):
+async def synthetic_map(frame, campaign, errors):
     """Upload a two-tone map: its left half is the wall the classifier must find."""
     scene = await frame.evaluate("""async campaign => {
         const canvas=document.createElement('canvas');canvas.width=canvas.height=512;
@@ -63,8 +63,12 @@ async def synthetic_map(frame, campaign):
         if(!response.ok)throw new Error(await response.text());
         return (await response.json()).id;
     }""", campaign)
-    await frame.evaluate('path => {location.href = path}', f'/game/{campaign}')
-    await frame.wait_for_function('id => window.gravewrightMaps?.current?.id === id && !!window.gravewrightMaps.board', arg=scene, timeout=60000)
+    # The upload can open the new scene in this page too, so wait for the reload itself.
+    seen = len(errors)
+    await frame.evaluate('path => {window.beforeReload = true; location.href = path}', f'/game/{campaign}')
+    await frame.wait_for_function('id => !window.beforeReload && window.gravewrightMaps?.current?.id === id && !!window.gravewrightMaps.board', arg=scene, timeout=60000)
+    # Leaving a page interrupts the reads it had in progress.
+    errors[seen:] = [error for error in errors[seen:] if 'TransportError: unreachable' not in error]
     return scene
 
 
@@ -183,7 +187,7 @@ async def run(browser_path, previous):
             else:
                 campaign = await frame.locator('#table-workspace').get_attribute('data-table-id')
             assert await frame.evaluate("window.gravewright.capabilities().surfaces.includes('token.conditions')")
-            await detect_walls(page, frame, await synthetic_map(frame, campaign))
+            await detect_walls(page, frame, await synthetic_map(frame, campaign, errors))
             assert not await page.locator('#error').inner_text()
             assert not errors, errors
             await context.close()
