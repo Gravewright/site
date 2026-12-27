@@ -6,10 +6,10 @@ export const release = `${project}/releases/tag/v${publicVersion}`;
 export const download = release;
 export const platformDownloads = [["Windows · x64", "windows-x64"], ["macOS · Apple Silicon", "macos-arm64"], ["macOS · Intel", "macos-x86_64"], ["Linux · x64 / AppImage", "linux-x86_64"]].map(([label, platform]) => [label, `${project}/releases/download/v${publicVersion}/Gravewright-${publicVersion}-${platform}.zip`]);
 export const dndProject = 'https://github.com/Gravewright/dnd-srd-5e';
-export const dndRelease = 'https://github.com/Gravewright/marketplace/releases/tag/gravewright.5e-srd-v0.2.3';
+export const dndRelease = 'https://github.com/Gravewright/marketplace/releases/tag/gravewright.5e-srd-v0.3.0';
 export const swadeProject = 'https://github.com/Gravewright/Savage-Worlds-Compatibility-Package-for-Gravewright';
 export const swadeName = 'Savage Worlds Compatibility Package for Gravewright';
-export const swadeVersion = '0.1.4';
+export const swadeVersion = '0.2.0';
 export const swadeRelease = `https://github.com/Gravewright/marketplace/releases/tag/gravewright.savage-worlds-v${swadeVersion}`;
 
 export const locales = {
@@ -170,11 +170,11 @@ export const locales = {
     "extensionsCopy": "Gravewright provides the tabletop. Independent systems bring game-specific sheets and rules; modules add tools such as translations and 3D dice. Use a compatible system or mapped PDFs for your group’s game, and build your own extensions through the documented API.",
     "systemLabel": "Optional system example · Available in the Marketplace",
     "systemTitle": "DnD 5e SRD",
-    "systemVersion": "0.2.3",
+    "systemVersion": "0.3.0",
     "systemCopy": "DnD 5e SRD is one independent system you can install in Gravewright. It adds dedicated sheets, licensed compendiums and supported automations for the 2014 and 2024 rules.",
     "systemFacts": [
       [
-        "2,535 + 647",
+        "2,536 + 647",
         "Items and monsters"
       ],
       [
@@ -186,12 +186,12 @@ export const locales = {
         "Selectable rules"
       ]
     ],
-    "systemNote": "DnD 5e SRD 0.2.3 includes 2,535 item entries and 647 monsters in 22 packs. It adds guided character creation and level up, item actions with per-target application and one rules edition for the whole table. It requires Gravewright 0.4.5 or newer. Install it from Systems, select it in the table’s Extensions and check the edition under Settings → System → Customize. Compendium content remains English; library imports remain GM-only.",
+    "systemNote": "DnD 5e SRD 0.3.0 includes 2,536 item entries and 647 monsters. It brings new character, monster and item sheets, monsters with action buttons, spell areas on the map and one rules edition for the whole table. It requires Gravewright 0.4.6 or newer. Install it from Systems, select it in the table’s Extensions and check the edition under Settings → System → Customize. Compendium content is in English.",
     "systemAction": "Explore DnD 5e SRD",
-    "systemDownload": "Get version 0.2.3",
+    "systemDownload": "Get version 0.3.0",
     "swadeLabel": "Optional compatibility package · Available in the Marketplace",
     "swadeDetails": "Explore sheets, item templates and automation",
-    "swadeCopy": "Version 0.1.4 makes sheets more compact and names actor types Wild Card and Extra. The GM chooses the type when creating the actor; sheet setup no longer offers a type selector. The package retains its 13 empty item templates and SWADE automation.",
+    "swadeCopy": "Version 0.2.0 brings new sheets for Wild Cards, Extras and 13 item types. A window sets up the deck and the rules the first time the table opens, and the turn order shows each Action Card whole.",
     "swadeFacts": [
       [
         "13",
@@ -206,9 +206,9 @@ export const locales = {
         "Interface languages"
       ]
     ],
-    "swadeNote": "No compendiums or rulebook text are included. Install version 0.1.4 as one package from Systems and select it for your table. The GM runs its combat automation from the table. English is built in; Portuguese and Spanish use Translator. Check the package’s installation guide for host requirements; its setup currently documents VTT 0.2.3.",
+    "swadeNote": "No compendiums or rulebook text are included. It requires Gravewright 0.4.6 or newer. Install version 0.2.0 as one package from Systems and select it for your table. The GM runs its combat automation from the table. English is built in; Portuguese and Spanish use Translator.",
     "swadeAction": "Explore the SWADE package",
-    "swadeDownload": "Get version 0.1.4",
+    "swadeDownload": "Get version 0.2.0",
     "extensionCards": [
       [
         "Translator",
@@ -271,11 +271,11 @@ export const locales = {
       ],
       [
         "Can I play with DnD 5e SRD?",
-        "DnD 5e SRD 0.2.3 includes 2,535 item entries and 647 monsters in 22 packs. It adds guided character creation and level up, item actions with per-target application and one rules edition for the whole table. It requires Gravewright 0.4.5 or newer. Install it from Systems, select it in the table’s Extensions and check the edition under Settings → System → Customize. Compendium content remains English; library imports remain GM-only."
+        "DnD 5e SRD 0.3.0 includes 2,536 item entries and 647 monsters. It brings new character, monster and item sheets, monsters with action buttons, spell areas on the map and one rules edition for the whole table. It requires Gravewright 0.4.6 or newer. Install it from Systems, select it in the table’s Extensions and check the edition under Settings → System → Customize. Compendium content is in English."
       ],
       [
         "How do I install the Savage Worlds compatibility package?",
-        "Get version 0.1.4 from Systems and select it for your table, following the package’s installation guide and host requirements. That guide currently documents VTT 0.2.3. Sheets, item templates, assets and automation belong to the same system package; no separate rules module is required."
+        "Get version 0.2.0 from Systems and select it for your table. It requires Gravewright 0.4.6 or newer. When the GM first opens the table, a window asks for the Action deck and the table rules. Sheets, item templates, assets and automation belong to the same system package; no separate rules module is required."
       ],
       [
         "Can I add my own systems and modules?",
@@ -515,11 +515,11 @@ export const locales = {
     "extensionsCopy": "O Gravewright oferece a mesa virtual. Sistemas independentes trazem fichas e regras de cada jogo; módulos acrescentam ferramentas como traduções e dados 3D. Use um sistema compatível ou PDFs mapeados para o jogo do grupo e crie suas extensões com a API documentada.",
     "systemLabel": "Exemplo de sistema opcional · Disponível no Marketplace",
     "systemTitle": "DnD 5e SRD",
-    "systemVersion": "0.2.3",
+    "systemVersion": "0.3.0",
     "systemCopy": "DnD 5e SRD é um dos sistemas independentes que você pode instalar no Gravewright. Ele acrescenta fichas próprias, compêndios licenciados e automações compatíveis com as regras de 2014 e 2024.",
     "systemFacts": [
       [
-        "2.535 + 647",
+        "2.536 + 647",
         "Itens e monstros"
       ],
       [
@@ -531,12 +531,12 @@ export const locales = {
         "Regras selecionáveis"
       ]
     ],
-    "systemNote": "DnD 5e SRD 0.2.3 inclui 2.535 itens e 647 monstros em 22 compêndios. Acrescenta criação guiada e evolução de personagens, ações de itens com aplicação por alvo e uma edição de regras para a mesa inteira. Exige o Gravewright 0.4.5 ou mais recente. Instale em Sistemas, selecione nas Extensões da mesa e confira a edição em Configurações → Sistema → Personalizar. Os compêndios continuam em inglês; importações para a biblioteca são exclusivas do mestre.",
+    "systemNote": "DnD 5e SRD 0.3.0 inclui 2.536 itens e 647 monstros. Traz novas fichas de personagem, monstro e item, monstros com botões de ação, áreas de magia no mapa e uma edição de regras para a mesa inteira. Exige o Gravewright 0.4.6 ou mais recente. Instale em Sistemas, selecione nas Extensões da mesa e confira a edição em Configurações → Sistema → Personalizar. O conteúdo dos compêndios é em inglês.",
     "systemAction": "Conheça o DnD 5e SRD",
-    "systemDownload": "Baixar a versão 0.2.3",
+    "systemDownload": "Baixar a versão 0.3.0",
     "swadeLabel": "Pacote de compatibilidade opcional · Disponível no Marketplace",
     "swadeDetails": "Conheça as fichas, os modelos de itens e as automações",
-    "swadeCopy": "A versão 0.1.4 deixa as fichas mais compactas e usa os tipos Carta Selvagem e Extra. O mestre escolhe o tipo ao criar o personagem; o setup da ficha não oferece mais esse seletor. O pacote mantém seus 13 modelos vazios de itens e as automações de SWADE.",
+    "swadeCopy": "A versão 0.2.0 traz novas fichas de Carta Selvagem, de Extra e de 13 tipos de item. Uma janela configura o baralho e as regras na primeira vez que a mesa abre, e a ordem de turnos mostra cada Carta de Ação inteira.",
     "swadeFacts": [
       [
         "13",
@@ -551,9 +551,9 @@ export const locales = {
         "Idiomas da interface"
       ]
     ],
-    "swadeNote": "O pacote não inclui compêndios nem textos do livro. Instale a versão 0.1.4 como um único pacote em Sistemas e selecione-o para a mesa. O mestre conduz as automações de combate pela mesa. Inglês está disponível por padrão; português e espanhol usam o Translator. Confira os requisitos do host no guia de instalação do pacote; sua configuração ainda documenta o VTT 0.2.3.",
+    "swadeNote": "O pacote não inclui compêndios nem textos do livro. Exige o Gravewright 0.4.6 ou mais recente. Instale a versão 0.2.0 como um único pacote em Sistemas e selecione-o para a mesa. O mestre conduz as automações de combate pela mesa. Inglês está disponível por padrão; português e espanhol usam o Translator.",
     "swadeAction": "Conheça o pacote SWADE",
-    "swadeDownload": "Baixar a versão 0.1.4",
+    "swadeDownload": "Baixar a versão 0.2.0",
     "extensionCards": [
       [
         "Translator",
@@ -616,11 +616,11 @@ export const locales = {
       ],
       [
         "Posso jogar com o DnD 5e SRD?",
-        "DnD 5e SRD 0.2.3 inclui 2.535 itens e 647 monstros em 22 compêndios. Acrescenta criação guiada e evolução de personagens, ações de itens com aplicação por alvo e uma edição de regras para a mesa inteira. Exige o Gravewright 0.4.5 ou mais recente. Instale em Sistemas, selecione nas Extensões da mesa e confira a edição em Configurações → Sistema → Personalizar. Os compêndios continuam em inglês; importações para a biblioteca são exclusivas do mestre."
+        "DnD 5e SRD 0.3.0 inclui 2.536 itens e 647 monstros. Traz novas fichas de personagem, monstro e item, monstros com botões de ação, áreas de magia no mapa e uma edição de regras para a mesa inteira. Exige o Gravewright 0.4.6 ou mais recente. Instale em Sistemas, selecione nas Extensões da mesa e confira a edição em Configurações → Sistema → Personalizar. O conteúdo dos compêndios é em inglês."
       ],
       [
         "Como instalo o pacote de compatibilidade Savage Worlds?",
-        "Obtenha a versão 0.1.4 em Sistemas e selecione-a para sua mesa, seguindo o guia de instalação e os requisitos do host do pacote. Esse guia ainda documenta o VTT 0.2.3. Fichas, modelos de itens, arquivos e automações pertencem ao mesmo pacote de sistema; não há módulo separado de regras."
+        "Obtenha a versão 0.2.0 em Sistemas e selecione-a para sua mesa. Ela exige o Gravewright 0.4.6 ou mais recente. Quando o mestre abre a mesa pela primeira vez, uma janela pede o baralho de ação e as regras. Fichas, modelos de itens, arquivos e automações pertencem ao mesmo pacote de sistema; não há módulo separado de regras."
       ],
       [
         "Posso adicionar meus próprios sistemas e módulos?",
