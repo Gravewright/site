@@ -57,17 +57,17 @@ Video uses an `aria-label` and visible title because `<video>` does not support 
 
 Soundtrack: [Crusade — Kevin MacLeod](https://www.incompetech.com/music/royalty-free/index.html?isrc=USUAN1100884), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Preserve attribution beside the player, in transcripts and third-party notices.
 
-## Historical 0.2.1 · System sheet example · Seraphina Vale (DnD 5e SRD)
+## Character sheet · DnD 5e SRD 0.3.0
 
-- Default / fallback file: `assets/images/dnd-character-sheet-010.webp`
-- Localized file (English): `assets/images/dnd-character-sheet-010.webp`
-- Localized file (Português (Brasil)): `assets/images/dnd-character-sheet-010.pt-BR.webp`
-- Dimensions: **1050 × 1120**
-- English description / alt: Seraphina Vale's real DnD 5e SRD 0.1.0 character sheet with an original ranger portrait, abilities, skills, health, equipment and rest controls.
-- Portuguese description / alt: Ficha real de Seraphina Vale no DnD 5e SRD 0.1.0, com retrato original de patrulheira, atributos, perícias, vida, equipamento e descansos.
+- Default / fallback file: `assets/images/dnd-character-sheet-030.webp`
+- Localized file (English): `assets/images/dnd-character-sheet-030.webp`
+- Localized file (Português (Brasil)): `assets/images/dnd-character-sheet-030.pt-BR.webp`
+- Dimensions: **1680 × 1440**
+- English description / alt: Seraphina Vale's DnD 5e SRD 0.3.0 character sheet, with her portrait in the banner, abilities in one row, skills on the left and favorite actions first.
+- Portuguese description / alt: Ficha de Seraphina Vale no DnD 5e SRD 0.3.0, com o retrato na faixa do topo, atributos em uma linha, perícias à esquerda e as ações favoritas em primeiro.
 
 
-Native character window captured from the signed DnD 5e SRD 0.1.0 system in published VTT 0.2.1. Portuguese interface uses Translator 0.1.2.
+Unmodified capture of the published packages in VTT 0.4.6, in an isolated fictional campaign with the original approved artwork. Portuguese interface uses Translator 0.1.8.
 
 ## Your campaigns, together · 0.4.0
 
@@ -81,17 +81,29 @@ Native character window captured from the signed DnD 5e SRD 0.1.0 system in publ
 
 Real Gravewright 0.4.0 interface captured from core 65c0469 in an isolated fictional campaign with the original approved artwork. Native controls, English and Brazilian Portuguese captures, lossless pixels; provenance in assets/demo/README.md.
 
-## Historical 0.2.1 · Optional system example · DnD 5e SRD compendium
+## Monster sheet and compendium · DnD 5e SRD 0.3.0
 
-- Default / fallback file: `assets/images/srd-compendium-universal-010.webp`
-- Localized file (English): `assets/images/srd-compendium-universal-010.webp`
-- Localized file (Português (Brasil)): `assets/images/srd-compendium-universal-010.pt-BR.webp`
+- Default / fallback file: `assets/images/dnd-monster-compendium-030.webp`
+- Localized file (English): `assets/images/dnd-monster-compendium-030.webp`
+- Localized file (Português (Brasil)): `assets/images/dnd-monster-compendium-030.pt-BR.webp`
 - Dimensions: **1920 × 1080**
-- English description / alt: DnD 5e SRD compendium beside Seraphina's character sheet, with searchable licensed entries ready to drag onto the sheet.
-- Portuguese description / alt: Compêndio DnD 5e SRD ao lado da ficha de Seraphina, com entradas licenciadas pesquisáveis prontas para arrastar para a ficha.
+- English description / alt: Adult Red Dragon sheet with attacks, breath and legendary actions, beside the SRD compendium filtered by the word dragon.
+- Portuguese description / alt: Ficha do Adult Red Dragon com ataques, sopro e ações lendárias, ao lado do compêndio do SRD filtrado pela palavra dragon.
 
 
-Real native compendium and system sheet. SRD entries remain in English; interface controls are captured in both English and Portuguese.
+Unmodified capture of the published packages in VTT 0.4.6, in an isolated fictional campaign with the original approved artwork. Portuguese interface uses Translator 0.1.8. SRD entries remain in English.
+
+## Wild Card sheet and turn order · Savage Worlds 0.2.0
+
+- Default / fallback file: `assets/images/savage-worlds-table-020.webp`
+- Localized file (English): `assets/images/savage-worlds-table-020.webp`
+- Localized file (Português (Brasil)): `assets/images/savage-worlds-table-020.pt-BR.webp`
+- Dimensions: **1920 × 1080**
+- English description / alt: Bram Ironwood’s Wild Card sheet beside a turn order where three combatants show their Action Cards, over the Moonfall Abbey map.
+- Portuguese description / alt: Ficha de Carta Selvagem de Bram Ironwood ao lado da ordem de turnos, em que três combatentes mostram suas Cartas de Ação, sobre o mapa da abadia de Moonfall.
+
+
+Unmodified capture of the published packages in VTT 0.4.6, in an isolated fictional campaign with the original approved artwork. Portuguese interface uses Translator 0.1.8. Character, gear and card artwork are original.
 
 ## The Dragon’s Legacy · A world to explore
 

@@ -15,7 +15,7 @@ Product website for Gravewright, a **universal virtual tabletop**, with English 
 | Savage Worlds Compatibility Package for Gravewright | [0.2.0](https://github.com/Gravewright/Savage-Worlds-Compatibility-Package-for-Gravewright/releases/tag/v0.2.0) | One free system package with Wild Card, Extra and item sheets, table setup, SWADE automation and three action-deck styles; no compendiums or rulebook text; requires VTT 0.4.6 |
 | Translator | [0.1.8](https://github.com/Gravewright/marketplace/releases/tag/gravewright.translator-v0.1.8) | English, Brazilian Portuguese and Spanish interface catalogs, plus an API for extension translations |
 
-The main page leads with the universal VTT and its shared tools. The DnD sheet and compendium images remain in an optional system example, collapsed by default near the extensions section. PDF and system sheets are presented as choices; no particular ruleset is required by the platform.
+The main page leads with the universal VTT and its shared tools. The DnD and Savage Worlds images are in optional system examples, collapsed by default near the extensions section. PDF and system sheets are presented as choices; no particular ruleset is required by the platform.
 
 The [Savage Worlds compatibility package](https://github.com/Gravewright/Savage-Worlds-Compatibility-Package-for-Gravewright) appears alongside the DnD example, with repository and **0.2.0** release links in both website languages. Install the complete package from **Systems** and select it for your table. Sheets, templates, assets and automation stay together in the system package; the GM advances combat from the table. Users create their own campaign content; English is built in, and Portuguese/Spanish use the official Translator module.
 

@@ -88,6 +88,19 @@ ficam na galeria do produto. A antiga prévia JPEG da mesa está arquivada,
 inalterada, como `tabletop-preview-032.jpg`, com hash e caminho anterior
 preservados no registro de procedência.
 
+## System examples / Exemplos de sistemas
+
+Captured on 27 December 2026 from the published packages in VTT 0.4.6 (`d217321`)
+with Translator 0.1.8, in English and Brazilian Portuguese. The interface is
+unmodified. Seraphina was built with the system's own character creation, and the
+token uses a square crop of her portrait.
+
+| Media | English file | Portuguese file |
+| --- | --- | --- |
+| DnD 5e SRD 0.3.0 character sheet | `../images/dnd-character-sheet-030.webp` | `../images/dnd-character-sheet-030.pt-BR.webp` |
+| DnD 5e SRD 0.3.0 monster and compendium | `../images/dnd-monster-compendium-030.webp` | `../images/dnd-monster-compendium-030.pt-BR.webp` |
+| Savage Worlds 0.2.0 sheet and turn order | `../images/savage-worlds-table-020.webp` | `../images/savage-worlds-table-020.pt-BR.webp` |
+
 ## Historical 0.2.1 capture record / Registro histórico da 0.2.1
 
 These historical captures and the former walkthrough show the real **Gravewright VTT 0.2.1** interface and **Translator 0.1.2**. That recording presented maps, tokens, measurement, journals and combat. The published **DnD 5e SRD 0.1.0** system appeared briefly as an optional extension example; its sheet and compendium screenshots remain historical examples. They were captured in a browser using an isolated local database, fictional campaigns and demonstration accounts. Original map and portrait assets were loaded into the application before recording; the interface itself was not generated.

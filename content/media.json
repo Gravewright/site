@@ -150,22 +150,22 @@
   {
     "id": "sheet",
     "type": "image",
-    "file": "assets/images/dnd-character-sheet-010.webp",
+    "file": "assets/images/dnd-character-sheet-030.webp",
     "files": {
-      "en": "assets/images/dnd-character-sheet-010.webp",
-      "pt": "assets/images/dnd-character-sheet-010.pt-BR.webp"
+      "en": "assets/images/dnd-character-sheet-030.webp",
+      "pt": "assets/images/dnd-character-sheet-030.pt-BR.webp"
     },
-    "width": 1050,
-    "height": 1120,
+    "width": 1680,
+    "height": 1440,
     "title": {
-      "en": "Historical 0.2.1 · System sheet example · Seraphina Vale (DnD 5e SRD)",
-      "pt": "Histórico 0.2.1 · Exemplo de ficha de sistema · Seraphina Vale (DnD 5e SRD)"
+      "en": "Character sheet · DnD 5e SRD 0.3.0",
+      "pt": "Ficha de personagem · DnD 5e SRD 0.3.0"
     },
     "alt": {
-      "en": "Seraphina Vale's real DnD 5e SRD 0.1.0 character sheet with an original ranger portrait, abilities, skills, health, equipment and rest controls.",
-      "pt": "Ficha real de Seraphina Vale no DnD 5e SRD 0.1.0, com retrato original de patrulheira, atributos, perícias, vida, equipamento e descansos."
+      "en": "Seraphina Vale's DnD 5e SRD 0.3.0 character sheet, with her portrait in the banner, abilities in one row, skills on the left and favorite actions first.",
+      "pt": "Ficha de Seraphina Vale no DnD 5e SRD 0.3.0, com o retrato na faixa do topo, atributos em uma linha, perícias à esquerda e as ações favoritas em primeiro."
     },
-    "brief": "Native character window captured from the signed DnD 5e SRD 0.1.0 system in published VTT 0.2.1. Portuguese interface uses Translator 0.1.2."
+    "brief": "Unmodified capture of the published packages in VTT 0.4.6, in an isolated fictional campaign with the original approved artwork. Portuguese interface uses Translator 0.1.8."
   },
   {
     "id": "campaign",
@@ -223,22 +223,42 @@
   {
     "id": "compendium",
     "type": "image",
-    "file": "assets/images/srd-compendium-universal-010.webp",
+    "file": "assets/images/dnd-monster-compendium-030.webp",
     "files": {
-      "en": "assets/images/srd-compendium-universal-010.webp",
-      "pt": "assets/images/srd-compendium-universal-010.pt-BR.webp"
+      "en": "assets/images/dnd-monster-compendium-030.webp",
+      "pt": "assets/images/dnd-monster-compendium-030.pt-BR.webp"
     },
     "width": 1920,
     "height": 1080,
     "title": {
-      "en": "Historical 0.2.1 · Optional system example · DnD 5e SRD compendium",
-      "pt": "Histórico 0.2.1 · Exemplo de sistema opcional · Compêndio DnD 5e SRD"
+      "en": "Monster sheet and compendium · DnD 5e SRD 0.3.0",
+      "pt": "Ficha de monstro e compêndio · DnD 5e SRD 0.3.0"
     },
     "alt": {
-      "en": "DnD 5e SRD compendium beside Seraphina's character sheet, with searchable licensed entries ready to drag onto the sheet.",
-      "pt": "Compêndio DnD 5e SRD ao lado da ficha de Seraphina, com entradas licenciadas pesquisáveis prontas para arrastar para a ficha."
+      "en": "Adult Red Dragon sheet with attacks, breath and legendary actions, beside the SRD compendium filtered by the word dragon.",
+      "pt": "Ficha do Adult Red Dragon com ataques, sopro e ações lendárias, ao lado do compêndio do SRD filtrado pela palavra dragon."
     },
-    "brief": "Real native compendium and system sheet. SRD entries remain in English; interface controls are captured in both English and Portuguese."
+    "brief": "Unmodified capture of the published packages in VTT 0.4.6, in an isolated fictional campaign with the original approved artwork. Portuguese interface uses Translator 0.1.8. SRD entries remain in English."
+  },
+  {
+    "id": "savage-worlds",
+    "type": "image",
+    "file": "assets/images/savage-worlds-table-020.webp",
+    "files": {
+      "en": "assets/images/savage-worlds-table-020.webp",
+      "pt": "assets/images/savage-worlds-table-020.pt-BR.webp"
+    },
+    "width": 1920,
+    "height": 1080,
+    "title": {
+      "en": "Wild Card sheet and turn order · Savage Worlds 0.2.0",
+      "pt": "Ficha de Carta Selvagem e ordem de turnos · Savage Worlds 0.2.0"
+    },
+    "alt": {
+      "en": "Bram Ironwood’s Wild Card sheet beside a turn order where three combatants show their Action Cards, over the Moonfall Abbey map.",
+      "pt": "Ficha de Carta Selvagem de Bram Ironwood ao lado da ordem de turnos, em que três combatentes mostram suas Cartas de Ação, sobre o mapa da abadia de Moonfall."
+    },
+    "brief": "Unmodified capture of the published packages in VTT 0.4.6, in an isolated fictional campaign with the original approved artwork. Portuguese interface uses Translator 0.1.8. Character, gear and card artwork are original."
   },
   {
     "id": "dragon",

@@ -9,6 +9,8 @@ export const dndProject = 'https://github.com/Gravewright/dnd-srd-5e';
 export const dndRelease = 'https://github.com/Gravewright/marketplace/releases/tag/gravewright.5e-srd-v0.3.0';
 export const swadeProject = 'https://github.com/Gravewright/Savage-Worlds-Compatibility-Package-for-Gravewright';
 export const swadeName = 'Savage Worlds Compatibility Package for Gravewright';
+// Exact wording supplied by Pinnacle; never translate or shorten it.
+export const swadeNotice = 'This game references the Savage Worlds game system, available from Pinnacle Entertainment Group at www.peginc.com. Savage Worlds and all associated logos and trademarks are copyrights of Pinnacle Entertainment Group. Used with permission. Pinnacle makes no representation or warranty as to the quality, viability, or suitability for purpose of this product.';
 export const swadeVersion = '0.2.0';
 export const swadeRelease = `https://github.com/Gravewright/marketplace/releases/tag/gravewright.savage-worlds-v${swadeVersion}`;
 

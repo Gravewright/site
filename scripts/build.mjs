@@ -3,7 +3,7 @@ import { readFile, writeFile, access } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { resolve, dirname } from 'node:path';
-import { locales, project, release, download, publicVersion, dndProject, dndRelease, swadeProject, swadeName, swadeVersion, swadeRelease, platformDownloads } from '../content/site.mjs';
+import { locales, project, release, download, publicVersion, dndProject, dndRelease, swadeProject, swadeName, swadeNotice, swadeVersion, swadeRelease, platformDownloads } from '../content/site.mjs';
 import { presentation } from '../content/presentation.mjs';
 import { alphaNotice } from './components.mjs';
 import { tabletopScene } from './tabletop-scene.mjs';
@@ -172,6 +172,8 @@ for (const [locale, t] of Object.entries(locales)) {
       <dl class="system-facts">${t.swadeFacts.map(([value, label]) => `<div><dt>${escape(label)}</dt><dd>${escape(value)}</dd></div>`).join('')}</dl>
       <p class="system-note">${escape(t.swadeNote)}</p>
     </article>
+    ${await figure('savage-worlds', locale)}
+    <p class="system-note" lang="en" translate="no">${escape(swadeNotice)}</p>
     </details>
     <div class="license-card"><span class="license-mark" aria-hidden="true">&lt;/&gt;</span><div><h3>${t.licenseTitle}</h3><p>${t.licenseCopy}</p>${link(file('LICENSING'), t.licensing + ' ↗', 'text-link')}</div></div>
   </section>
