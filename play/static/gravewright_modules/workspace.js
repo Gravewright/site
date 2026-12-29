@@ -142,6 +142,9 @@ if (table) {
       const context = tokenConditionsContext(element);
       if (context && context.sceneId === window.gravewrightMaps?.current?.id) attach(element, 'token.conditions', { ...context, role: table.dataset.role || 'player' });
     });
+    const travel = document.querySelector('[data-travel-surface]');
+    if (travel && travel.dataset.sceneId === window.gravewrightMaps?.current?.id) attach(travel, 'scene.travel', { sceneId: travel.dataset.sceneId,
+      role: table.dataset.role || 'player', systemId: table.dataset.systemId || '', canManage: travel.dataset.canManage === 'true' });
     document.querySelectorAll(".item-sheet[data-item-id]").forEach(el=>attach(el,"item.sheet",{itemId:el.dataset.itemId,...el.dataset.presentationTicket?{presentationTicket:el.dataset.presentationTicket}:{}}));
     const combat=document.querySelector("#combat-panel .game-directory");
     if(combat){
@@ -173,7 +176,7 @@ if (table) {
     const map = window.gravewrightMaps?.current;
     if (!map) return {};
     const scale = map.imageScale ?? 1;
-    return { sceneId: map.id, width: map.width * scale, height: map.height * scale, grid: { size: map.gridSize * scale, distance: map.measureValue, unit: map.measureUnit || "m", offsetX: (map.gridOffsetX || 0) * scale, offsetY: (map.gridOffsetY || 0) * scale } };
+    return { sceneId: map.id, width: map.width * scale, height: map.height * scale, grid: { type: map.gridType || "square", size: map.gridSize * scale, distance: map.measureValue, unit: map.measureUnit || "m", offsetX: (map.gridOffsetX || 0) * scale, offsetY: (map.gridOffsetY || 0) * scale } };
   }, scene = function() {
     const map = window.gravewrightMaps?.current, board = window.gravewrightMaps?.board, surface = document.querySelector(".game-board__surface");
     const key = JSON.stringify(sceneContext());
@@ -199,6 +202,17 @@ if (table) {
   const pane = document.querySelector("[data-table-modules]"), manage = pane?.dataset.manage === "true";
   const systemCustomization = document.querySelector('[data-system-customization]');
   let state, packages = [], timer, fetching = false, again = false, activationError = "";
+  // The revision being started, and whether an event closed what was running or starting.
+  let starting, invalidated = false;
+  /** The page is rendered with one release of the table's system; an update replaces it. */
+  function showSystemRelease({ modules }) {
+    const pkg = activeSystemPackage(packages, table.dataset.systemId, modules);
+    if (!pkg) return;
+    for (const [selector, value] of [['[data-table-system-name]', pkg.name], ['[data-table-system-version]', pkg.version]]) {
+      const shown = document.querySelector(selector);
+      if (shown && shown.textContent !== value) shown.textContent = value;
+    }
+  }
   const report = (error) => {
     if (error?.code === "stale_context" || scope.signal.aborted) return;
     if (error?.status === 401 || error?.code === "authentication_required") {
@@ -242,8 +256,11 @@ if (table) {
       if (scope.signal.aborted) return;
       // Keep package controls available even when a package fails to start.
       render(next);
-      if (force || next.moduleSetRevision !== state?.moduleSetRevision) {
-        await runtime.reconcile(next);
+      showSystemRelease(next);
+      if (force || invalidated || next.moduleSetRevision !== state?.moduleSetRevision) {
+        invalidated = false;
+        starting = next.moduleSetRevision;
+        try { await runtime.reconcile(next); } finally { starting = undefined; }
         state = next;
       }
       render();
@@ -282,7 +299,9 @@ if (table) {
   observer.observe(document.body, { subtree: true, childList: true, attributes: true, attributeFilter: ["data-actor-id"] });
   scan();
   window.addEventListener("gravewright:modules.updated", (event) => {
-    if (event.detail.moduleSetRevision !== state?.moduleSetRevision) {
+    // One update may be announced more than once: a repeat must not close the release it started.
+    if (![state?.moduleSetRevision, starting].includes(event.detail.moduleSetRevision)) {
+      invalidated = true;
       runtime.invalidate();
     }
     void refresh();

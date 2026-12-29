@@ -575,7 +575,9 @@ atualizado como um trabalho feito à mão.
    segue o tipo: cavernas, clareiras numa floresta e os maiores edifícios numa
    cidade. Os controles usam esses nomes e aparecem apenas nos tipos que os
    utilizam. Mapas-múndi não têm opções de salas ou corredores; suas províncias
-   são geradas automaticamente. Castelos e templos aceitam uma única sala e
+   são geradas automaticamente. **Tipo de grade** faz biomas, costas, rios e
+   fronteiras seguirem hexágonos, e aplicar o mapa dá essa grade ao projeto; os
+   outros tipos são quadrados. Castelos e templos aceitam uma única sala e
    usam disposições compactas em mapas pequenos. Contornos de
    floresta e biomas de mapas-múndi mantêm as curvas, inclusive quando você
    define uma porcentagem específica de água.
@@ -960,6 +962,47 @@ ocupa uma etapa de desfazer. **Escape** cancela o gesto em andamento.
 
 O encaixe alinha à grade os pontos que delimitam a sala, preservando as curvas
 dos círculos e ovais. Sem encaixe, os limites acompanham o ponteiro livremente.
+
+### Projetos hexagonais
+
+**Tipo de grade**, em **Configuração do mapa**, oferece **Quadrada**, **Hexágonos
+verticais** (uma ponta para cima) e **Hexágonos horizontais** (um lado reto para cima). A
+largura e a altura continuam em células: uma célula é a largura do hexágono entre dois
+lados retos. A cena gerada recebe a mesma grade.
+
+Com **Encaixar na grade** ativado:
+
+- Pincel, retângulo, círculo, polígono, balde e borracha de piso trabalham com hexágonos
+  inteiros. Uma forma pega os hexágonos cujo centro ela cobre. O pincel é sempre redondo:
+  o tamanho 1 pinta um hexágono e o tamanho 3 pinta sete.
+- Paredes e portas encaixam nos cantos dos hexágonos, e objetos colocados, nos centros.
+- Arrastar uma seleção a move por hexágonos inteiros.
+
+Uma imagem de piso recortada como tile, com os cantos vazios, aparece inteira em cada
+hexágono de qualquer piso, inclusive nos biomas de um mapa-múndi. Imagens que preenchem o
+retângulo continuam sendo texturas contínuas.
+
+Trocar o tipo de grade mantém o que já está desenhado no lugar, sem converter.
+
+### Terreno automático
+
+O botão de mapa na barra de ferramentas preenche uma área com o terreno de um mapa-múndi:
+água, praias, planícies, bosques, desertos, pântanos, colinas, montanhas e neve. Ele funciona
+em **Tiles**, em projetos quadrados e hexagonais.
+
+- **Área.** Desenhe com qualquer pincel: livre, retângulo, círculo, polígono ou balde. A área
+  sempre pega células inteiras e é uma única etapa de desfazer.
+- **Um só mundo.** O projeto inteiro segue um mapa-múndi, definido por **Variante**,
+  **Cobertura de água (%)** e **Semente**. Por isso, áreas preenchidas em momentos diferentes
+  se encaixam, e a mesma semente dá o mesmo terreno. Mudar o tamanho do mapa muda o mundo.
+- **Materiais.** Cada terreno pode ter uma imagem ou família; sem isso, tem uma cor lisa.
+- **Depois.** O que foi pintado são pisos comuns na camada ativa, unidos por terreno.
+  Qualquer ferramenta pode mudá-los. As configurações são salvas com o projeto.
+- **Viagem.** A cena gerada sabe o tipo de cada um desses terrenos. Veja
+  [Viagem](hexcrawl-direction.md#viagem).
+
+Preencher uma área muito grande pode passar dos [limites](#limites-práticos) do mapa; nesse
+caso, nada é pintado.
 
 ### Tamanho e spray de objetos
 
@@ -2596,6 +2639,9 @@ dimensões do raster nativo também, pois exigem um fundo novo em vez de esticar
 silenciosamente a imagem salva no projeto.
 Portas e decorações podem guardar `interactionEnabled` booleano estrito;
 ausência mantém o padrão habilitado sem reescrever documentos antigos.
+`gridType: "hex-vertical" | "hex-horizontal"` opcional torna a grade hexagonal; a
+ausência significa quadrada. A [direção do hexcrawl](hexcrawl-direction.md#map-builder)
+registra a geometria.
 `editingMode: "tiles" | "paint"` opcional escolhe a área de trabalho; a ausência
 usa Tiles sem reescrever projetos antigos. Traços de terreno podem armazenar
 `floor.brush: {operation, points, radius, hardness}`. Cada ponto contém

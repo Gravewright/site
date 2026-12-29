@@ -7,8 +7,8 @@ O Gravewright possui três interfaces relacionadas. Elas usam as mesmas verifica
 | Interface | Entrada | Marcador atual | Uso previsto |
 | --- | --- | --- | --- |
 | Python | `from api import actors, ...` | `api.API_VERSION == "1.0"` | Integrações confiáveis no servidor com Django inicializado |
-| API de domínio no navegador | `window.gravewright` ou `api` do contexto do módulo | `api.version == "1.3.0"` | Frontend nativo e extensões de navegador |
-| Operações originais de módulos | `host.call(name, payload, options)` do bloco montado | SDK `1.3.0` | Módulos de navegador instalados e ativos |
+| API de domínio no navegador | `window.gravewright` ou `api` do contexto do módulo | `api.version == "1.4.0"` | Frontend nativo e extensões de navegador |
+| Operações originais de módulos | `host.call(name, payload, options)` do bloco montado | SDK `1.4.0` | Módulos de navegador instalados e ativos |
 
 A fachada Python reexporta funções selecionadas dos serviços; não descobre plugins nem registra apps Django. As APIs do navegador fazem requisições autenticadas a esses serviços. O registro original do SDK é menor e possui schemas JSON explícitos. Não reutilize payloads entre `api.actors.update(...)` e `host.call("actor.update", ...)` sem conferir seus contratos. O projeto não distribui atualmente SDK npm, especificação OpenAPI nem verificador automático de compatibilidade entre versões. Os marcadores descrevem este checkout, sem garantir estabilidade de detalhes internos não documentados. Consulte o [licenciamento](../../LICENSING.pt-BR.md).
 
@@ -51,11 +51,12 @@ Todo domínio abaixo possui `state(payload = {}, options)` e os métodos listado
 | --- | --- |
 | `actors` | `create`, `update`, `delete`, `setPermissions`, `saveSheet`, `createFolder`, `updateFolder`, `deleteFolder`, `deleteAsset` |
 | `tokens` | `place`, `move`, `remove`, `duplicate`, `setHidden`, `setVision`, `configure`, `addCondition`, `removeCondition`, `setDeathMarker`, `clearDeathMarker` |
-| `maps` | `update`, `move`, `delete`, `activate`, `navigate`, `updateObjects`, `createFolder`, `updateFolder`, `deleteFolder`, `exportUniversalVtt` |
+| `maps` | `update`, `move`, `delete`, `activate`, `navigate`, `updateObjects`, `updateTravel`, `createFolder`, `updateFolder`, `deleteFolder`, `exportUniversalVtt` |
 | `journals` | `resources`, `resolve`, `create`, `update`, `delete`, `move`, `setAccess`, `present`, `createFolder`, `updateFolder`, `moveFolder`, `deleteFolder`, `setStatus`, `setObjective`, `assignCharacters`, `createBoardQuest`, `addQuest`, `removeQuest`, `pinQuest`, `reorderQuests`, `roll`, `reset`, `setPrerequisites`, `restoreRevision`, `restoreDeleted`, `purgeDeleted` |
 | `items` | `create`, `update`, `delete`, `duplicate`, `setPermissions`, `createFolder`, `updateFolder`, `deleteFolder` |
 | `combat` | `add`, `remove`, `configure`, `setInitiative`, `rollInitiative`, `rollInitiativeBatch`, `toggle`, `moveUp`, `moveDown`, `setTurn`, `nextRound`, `previousRound`, `start`, `stop`, `nextTurn`, `previousTurn` |
 | `clocks` | `create`, `update`, `advance`, `reset`, `delete` |
+| `trade` | `create`, `update`, `delete`, `addEntries`, `updateEntry`, `removeEntry`, `buy`, `sell`, `take`, `takeMoney`, `split`; leitura `goods` |
 | `clues` | `create`, `update`, `advance`, `reset`, `reveal`, `hide`, `delete` |
 | `mindmaps` | `read`, `resources`, `resolve`, `create`, `update`, `node`, `delete` |
 | `cards` | `define`, `instantiate`, `create`, `draw`, `shuffle`, `reset`, `deleteDeck`, `discard`, `return`, `give`, `place`, `take`, `flip`, `move` |
@@ -67,15 +68,32 @@ Todo domínio abaixo possui `state(payload = {}, options)` e os métodos listado
 | `ownership` | `read`, `update`; `state`/`read` exigem `{kind, id}` |
 | `system` | `call(operation, data, options)`; `state` descreve as operações do sistema da campanha |
 
+O ID de uma carta muda quando ela muda de zona, dono ou cena: depois de `draw`,
+`discard`, `return`, `give`, `place` e `take`, continue com a carta do resultado ou do
+novo estado. `library.state` entrega aos jogadores as imagens da cena deles com o nome
+`Image`, sem pastas.
+
+Jogadores e streamers recebem menos que o mestre nestes campos:
+
+| Campo | O que eles recebem |
+| --- | --- |
+| `actorId` em `tokens.state`, `actor_id` em `combat.state` | `null` quando o token esconde o nome deles, eles não o controlam e não podem abrir a ficha. Identifique tokens por `id` |
+| `visionEnabled`, `visionRange` em `tokens.state` | Só nos tokens que controlam |
+| `name` da cena em `maps.state` | `Scene`. O `sceneName` de um marcador de missão fica vazio |
+| `tracks`, `score` em `audio.state` | Todo som e toda composição têm o nome `Sound` |
+| `spatialSounds` em `audio.state` | `id`, `version`, `trackId`, `enabled`, `loop` e o `effectiveGain` calculado; sem posição, raio nem atenuação |
+
 Formas adicionais:
 
 | Método | Comportamento |
 | --- | --- |
-| `actors/tokens/maps/journals/items/clocks/clues/mindmaps.list(payload, options)` | Retorna a coleção da resposta autorizada de `state` |
-| `actors/tokens/maps/journals/items/clocks/clues/mindmaps.get(id, payload, options)` | Procura na coleção projetada ou gera `not_found` |
+| `actors/tokens/maps/journals/items/clocks/clues/mindmaps/trade.list(payload, options)` | Retorna a coleção da resposta autorizada de `state` |
+| `actors/tokens/maps/journals/items/clocks/clues/mindmaps/trade.get(id, payload, options)` | Procura na coleção projetada ou gera `not_found` |
 | `actors.update(id, changes, options)` | Atalho que lê a versão atual se `changes.version` não foi fornecido |
 | `actors.sheet(id, payload, options)` | Lê ficha, inclusive com contexto de token no payload |
 | `maps.layers(payload, options)` | Lê camadas autorizadas da cena. Só o mestre recebe os nomes de paredes, luzes, partículas, shaders e imagens e as fontes de som posicional; jogadores leem os sons audíveis em `audio` |
+| `maps.travel(payload, options)` | Lê a viagem de uma cena: `{enabled, version, day, turn, pace, turns, cell, costs, route, log}`, com o que o membro conhece. As entradas de `log` têm `terrains` (`{tipo: células em que entrou}`) e `notes`. Só o mestre recebe o token do grupo, os terrenos e as tabelas de encontro |
+| `maps.updateTravel({op, ...}, options)` | Mesmas operações da ferramenta **Viagem**: `configure`, `terrain`, `clock`, `propose`, `cancel`, `go`, `rest`, `encounter`, `note`, `forget`. Jogadores só podem usar `propose` e `cancel`. Veja [regras de viagem](modules.md#regras-de-viagem) |
 | `chat.history(payload, options)` | Lê mensagens visíveis |
 | `chat.send(payload, options)` | Envia `{text, sceneId?}` pelo processamento nativo |
 | `chat.remove(id, options)` / `chat.clear(options)` | Exclui uma/todas as mensagens conforme regras nativas de moderação |
@@ -263,6 +281,63 @@ Geração, atualização de cenas, exportação UVTT e ensaios começam sem praz
 artificial no cliente. `options.timeoutMs` define um prazo; `null` o desativa.
 As coleções do Builder usam as invalidações existentes de mapas. Relógios e
 pistas possuem os eventos de coleção descritos abaixo.
+
+### Mercadores e baús
+
+O domínio `trade`, adicionado no SDK 1.4.0, fornece os [mercadores](merchants.md) e os
+[baús](treasure.md). `state()` retorna `{stocks, types, sheets, isGM}`; todo estoque tem `kind`:
+`"merchant"`, `"chest"`, `"drops"` (a lista de uma ficha, só para o mestre) ou `"loot"` (o que um token
+morto deixou).
+`sheets` é `{actorTypes}` quando o sistema declara [regras de
+comércio](modules.md#regras-de-comércio), ou `null`. Os valores são centésimos inteiros de uma unidade de moeda: `1250` é 12,5.
+`quantity: null` nunca acaba. Jogadores recebem estoques abertos, sem entradas
+escondidas, `assetId` ou `version`. Um baú tem `open`, não tem `rate` e tem `split`, `{count, each}` ou
+`null`; os jogadores não recebem os preços das suas entradas. O que está `shown`, mas fechado, chega a
+eles somente como `{id, kind, name, image, open}`.
+
+| Método | Dados |
+| --- | --- |
+| `create` | `name` e qualquer um de `kind`, `description`, `assetId`, `money`, `currency`, `open`; `kind` é `merchant` ou `chest`; `rate` para um mercador, `shown` e `actorId` para um baú |
+| `update` | `id`, `version` e os campos a alterar |
+| `delete` | `id`, `version` |
+| `addEntries` | `id`, `sources` (1 a 100 de `{itemId}` ou `{packId, id}`) e, opcionais, `price`, `quantity`, `hidden` |
+| `updateEntry` | `id`, `entryId`, a `version` da entrada e qualquer um de `price`, `quantity`, `hidden` |
+| `removeEntry` | `id`, `entryId`, `version` |
+| `buy` | `id`, `entryId`, `quantity`, `price` e `actorId` |
+| `sell` | `id`, `quantity`, `price` e, com regras de comércio, `actorId` e `itemId`; sem elas, `name` e um `actorId` opcional |
+| `take` | `id`, `entryId`, `quantity` e `actorId`, para um baú |
+| `takeMoney` | `id`, `amount` e `actorId`, para um baú |
+| `split` | `id` e os `count` e `each` que o baú mostrou |
+| `goods` | `id`, `actorId`; leitura |
+
+`buy`, `sell`, `take` e `takeMoney` valem para todo membro que pode editar o personagem e alcança o
+estoque aberto, e `split` para todo membro que o alcança. `actorId` é opcional em `take` e `takeMoney`
+sem regras de comércio. `split` retorna `conflict` quando as partes agora são outras. As
+outras alterações são exclusivas do mestre. Sem `price`, `addEntries` usa o preço do próprio
+item quando o sistema o declara. As alterações retornam identificadores, versões e, em uma
+troca, `quantity` e `total`, nunca o estoque.
+
+`goods` exige regras de comércio e retorna `{id, actorId, money, step, items}`. Cada item tem
+`{id, name, type, quantity, lot, price}`: `quantity` conta lotes completos de `lot` unidades,
+e `price` é o valor sobre o qual o mercador paga a sua parte, ou `null` quando não pode ser
+vendido. Em uma troca, `price` é sempre o preço de um, como o membro o viu: se o preço atual
+for outro, retorna `conflict`. `actorId` é opcional em `buy` sem regras de comércio. O
+mercador paga `price × quantity × rate / 100`, arredondado para baixo até um múltiplo de
+`step`.
+
+`actorId` transforma um baú nos `drops` daquela ficha, e `null` o devolve a um baú fechado. Uma ficha
+que já tem drops retorna `conflict`. Colocar uma [marca de morto](#marcadores-de-morte) cria o `loot` do
+token, e a projeção do próprio token passa a ter `loot: {stockId, look}`, para o mestre também com
+`open` e `shown`. `take`, `takeMoney` e `split` funcionam nele como em um baú.
+
+Assine com `trade.changed`.
+
+Os mercadores e baús em um mapa são os `stockPins` de `maps.layers()`: `{id, kind, stockId, x, y, size,
+label, image}`, com `size` em células da grade, `look` (`closed`, `open` ou `empty`) em um baú, e para o
+mestre também `version`, `open`, `shown` e `covered`. O mestre os altera com `maps.updateObjects({area: "stockPins", action, data})`: `create`
+recebe `{stockId, x, y, size?}`, `update` recebe `{id, version}` com qualquer um de `x`, `y` e
+`size`, e `delete` recebe `{id, version}`. Para jogadores, `state()`, `goods` e todas as
+trocas deixam de fora um estoque com lugar que eles não veem.
 
 ### Relógios de progresso
 
@@ -552,8 +627,8 @@ seus valores atuais.
 
 | Ação | Payload |
 | --- | --- |
-| `session-create` / `session-update` | `{title, scheduledFor?, steps?, checklist?, notes?}`; atualizar também exige `{id, revision}` |
-| `session-finish` | `{id, revision, summary, pending?}`; pendências usam itens de checklist |
+| `session-create` / `session-update` | `{title, scheduledFor?, steps?, checklist?, notes?, summaryPublic?}`; atualizar também exige `{id, revision}` |
+| `session-finish` | `{id, revision, summary, summaryPublic?, pending?}`; pendências usam itens de checklist; `summaryPublic` (padrão `false`) mostra título, data e resumo aos jogadores |
 | `session-reopen` / `session-delete` | `{id, revision}` |
 | `event-create` / `event-update` | `{title, worldDate?, position?, date?, upcoming?, description?, links?}`; atualizar também exige `{id, revision}` |
 | `event-delete` | `{id, revision}` |
@@ -599,7 +674,7 @@ maps.layersChanged   journals.changed     items.changed
 combat.changed       cards.changed        audio.changed
 compendiums.changed  chat.changed         chat.message
 table.presence       table.lobbyChanged   clocks.changed   clues.changed
-mindmaps.changed     tokens.deathMarker.changed
+mindmaps.changed     tokens.deathMarker.changed                trade.changed
 ```
 
 Assinaturas de mudanças em coleções fazem leitura HTTP autorizada inicialmente, após invalidações correspondentes do socket e na reconexão. Para tokens, camadas do mapa e combate da cena que a página mostra, a invalidação entrega uma cópia da projeção que essa mesma página acabou de receber, no mesmo formato; outra cena, uma apresentação de documento ou uma página sem projeção atual continuam lendo por HTTP. Um movimento de token ou uma mudança de objeto do mapa, combate, carta ou áudio que deixou essa projeção igual para este membro não chama o callback de novo. A página de um jogador não é avisada de que ela aconteceu, nem de que um token ou ator que esse jogador não pode ler foi criado, alterado ou apagado. Invalidações concorrentes são agrupadas; não representam todas as mutações intermediárias. Callbacks de ator/token/mapa/documento recebem o estado projetado e a identidade da mesa/cena; callbacks de item/combate/cartas/áudio/compêndio/relógio/pista/mapa mental recebem `{module, state, tableId, sceneId?}`. `chat.changed`, `chat.message`, presença e sala de espera encaminham payloads do socket sem ler automaticamente o estado inicial. Consulte esse estado separadamente quando necessário. `chat.changed` traz o histórico visível completo quando ele difere do último que o socket enviou, após uma troca de escopo do chat e após uma mensagem ao vivo; uma atualização de cena que não o altera não envia nada.
@@ -617,7 +692,7 @@ Use `host.call` do bloco montado ou do contexto de ciclo de vida/personalizaçã
 | `actor.data.read`, `actor.data.update` | Mesa | Ler/substituir todos os dados do sistema |
 | `token.read`, `token.move` | Cena | Ler token ou mover seu centro em pixels da cena |
 | `token.data.read`, `token.data.update` | Cena | Ler/substituir dados do ator vinculado ou snapshot do token |
-| `asset.list`, `asset.upload`, `asset.download` | Mesa | Listar/enviar/baixar modelos PDF do sistema atual |
+| `asset.list`, `asset.upload`, `asset.download` | Mesa | Listar/enviar/baixar modelos PDF do sistema atual; jogadores só alcançam os usados por uma ficha que podem ler |
 | `actor.image.upload` | Mesa | Enviar retrato/imagem do ator com validação nativa |
 | `card.asset.upload` | Mesa | Enviar imagem reutilizável de frente/verso de carta; apenas mestre |
 | `locale.apply` | Local | Aplicar catálogo de idioma durante a montagem |
@@ -681,7 +756,7 @@ Imports e assinaturas públicas; `campaign_id`/`user_id` representam identificad
 
 | Import | Assinaturas |
 | --- | --- |
-| `api` | `API_VERSION == "1.0"`, `capabilities()`; o marcador Python é independente do SDK `1.3.0`. [Implementação do catálogo](../../api/__init__.py) |
+| `api` | `API_VERSION == "1.0"`, `capabilities()`; o marcador Python é independente do SDK `1.4.0`. [Implementação do catálogo](../../api/__init__.py) |
 | `api.campaigns` | `management(campaign_id, user_id)`; [resumo da campanha exclusivo do mestre](../../gravewright/campaigns/management.py) e [guia de gerenciamento](campaign-management.md) |
 | `api.actors` | `state(campaign_id, user_id)`, `command(campaign_id, user_id, action, data, request_id)`, `sheet(campaign_id, user_id, actor_id, token_id=None)` |
 | `api.tokens` | `state(campaign_id, user_id, map_id)`, `command(campaign_id, user_id, action, data, request_id)` |
@@ -695,6 +770,7 @@ Imports e assinaturas públicas; `campaign_id`/`user_id` representam identificad
 | `api.ownership` | `state(campaign_id, user_id, kind, resource_id)`, `command(campaign_id, user_id, kind, resource_id, payload, request_id)`; [serviço do mestre para documentos, pastas e páginas](../../gravewright/table/permission_services.py) |
 | `api.journals` | `state(campaign_id, user_id)`, `command(campaign_id, user_id, action, data, request_id)`, `resources(campaign_id, user_id, **search)`, `resolve(campaign_id, user_id, reference)` |
 | `api.clocks` | `state(campaign_id, user_id, scene_id=None)`, `command(campaign_id, user_id, action, data, request_id)`; ações `create`, `update`, `advance`, `reset`, `delete` |
+| `api.trade` | `state(campaign_id, user_id, scene_id=None)`, `command(campaign_id, user_id, action, data, request_id)`; ações `create`, `update`, `delete`, `entry-add`, `entry-update`, `entry-remove`, `buy`, `sell`, `take`, `take-money`, `split`; `goods(campaign_id, user_id, stock_id, actor_id)` |
 | `api.clues` | `state(campaign_id, user_id, scene_id=None)`, `command(campaign_id, user_id, action, data, request_id)`; ações `create`, `update`, `advance`, `reset`, `reveal`, `hide`, `delete` |
 | `api.mindmaps` | `state(campaign_id, user_id, scene_id=None)`, `read(campaign_id, user_id, mindmap_id, scene_id=None)`, `resources(campaign_id, user_id, *, query='', kinds=None, limit=80, scene_id=None)`, `resolve(campaign_id, user_id, reference)`, `command(campaign_id, user_id, action, data, request_id)`; ações `create`, `update`, `node`, `delete` |
 | `api.items`, `api.combat`, `api.cards`, `api.audio`, `api.compendiums` | `state(campaign_id, user_id, scene_id=None)`, `command(campaign_id, user_id, action, data, request_id)` |
@@ -716,7 +792,7 @@ preservam as proporções dentro dos limites nativos e do mapa; posicionamentos
 impossíveis são omitidos. O projeto retornado mantém o catálogo completo de
 assets. Veja o [guia do Map Builder](map-builder.md).
 
-Use argumentos posicionais como no exemplo quando nomes de parâmetros diferirem. `resources` seleciona `items`, `combat`, `cards`, `audio`, `compendiums`, `clocks`, `clues` ou `mindmaps` pelo nome. `dice.evaluate` calcula localmente; `dice.roll` salva/publica uma rolagem. Exceções Python preservam tipos/códigos dos serviços originais, sem a normalização de sete códigos do navegador.
+Use argumentos posicionais como no exemplo quando nomes de parâmetros diferirem. `resources` seleciona `items`, `combat`, `cards`, `audio`, `compendiums`, `clocks`, `clues`, `mindmaps` ou `trade` pelo nome. `dice.evaluate` calcula localmente; `dice.roll` salva/publica uma rolagem. Exceções Python preservam tipos/códigos dos serviços originais, sem a normalização de sete códigos do navegador.
 
 ### Transações e hooks do servidor
 

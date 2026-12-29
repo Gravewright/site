@@ -870,10 +870,10 @@ The former `--space-9` value of 34px is replaced by `--space-8` at 32px. Border 
 | Token | Value |
 | --- | --- |
 | `--radius-sm` | `4px` |
-| `--radius-md` | `8px` |
-| `--radius-lg` | `12px` |
-| `--radius-xl` | `16px` |
-| `--radius-pill` | `999px` |
+| `--radius-md` | `4px` |
+| `--radius-lg` | `4px` |
+| `--radius-xl` | `4px` |
+| `--radius-pill` | `4px` |
 | `--radius-circle` | `50%` |
 
 Host interface CSS must render text at **12px or larger**. Check effective sizes from inherited styles, relative units and font shorthands as well as explicit `font-size`. The existing `--text-3xs`, `--text-2xs` and `--text-xs` names remain available at 12px. Authored text in PDFs and drawings, and scene labels scaled by the camera, retain their authored sizes.
@@ -1017,7 +1017,8 @@ The standalone `tests/web/firefox_webgl_browser.py` scenario serves built assets
 
 The **New scene** chooser includes **Empty map**. Its form asks for the scene
 name, background color and width and height in pixels. It also offers the same
-creation settings as an uploaded map: grid size, scale, distance per cell, unit,
+creation settings as an uploaded map: grid type (square, vertical or horizontal
+hexagons), grid size, scale, distance per cell, unit,
 grid visibility/color/opacity, folder and player/GM visibility. The current
 folder is preselected; it can be changed or cleared. Both paths use the shared
 scene-settings validation. Activation after creation remains optional.
@@ -1293,8 +1294,10 @@ The worker keeps one active job and the latest pending snapshot, transferring
 coordinate buffers. Native observers carry a `sourceId` so movement can retain
 the last completed view while the next calculation runs. Selection, range,
 elevation, cone and preview changes revoke that view immediately. A wall change
-sends the new walls to the same worker, revokes answers computed with the old
-walls and closes the restricted veil until the new view arrives; a scene change
+sends the new walls to the same worker and revokes answers computed with the old
+walls. It closes the restricted veil until the new view arrives only when something new
+blocks sight (`model/sight-walls.js`): a door that enters or leaves sight does not, although
+the server then sends it as a door or as a plain wall. A scene change
 terminates the worker. While the worker still owes light polygons, the GM's
 unrestricted veil keeps its current pixels and is repainted once when they arrive. Never reuse visibility across those boundaries
 or quantize the configured vision range or token positions.
@@ -1452,6 +1455,16 @@ Escape cancels text edits or active tool gestures before closing the tool.
 including redraws, reset, minimize, detach/return, close and translated narrow
 viewports; `tests/e2e/drawing_text.py` covers text editing and cancellation.
 
+The home pages under `/inside` set `data-window-controls="close"` on the document:
+their windows keep the same title bar with **Close** as the only control and cannot
+be resized. The campaign window, invitation, removal and join code share one server-rendered
+layout in `inside/dialog.html`; `tests/e2e/inside_windows.py` compares them.
+
+Removals in the table go through `confirmRemoval({title, name, text, action})` or
+`confirmSelectionRemoval(count, action)` from `gravewright_table/form-modal.js`.
+Both open the same window: Cancel holds the focus and the red button on the right
+performs the removal. `tests/e2e/removal_confirmation.py` walks through them.
+
 Wall, light, particle and shader selectors and editors also use this frame,
 including editors embedded in Map Builder and the table asset library. Selector
 headers precede their previews and scrollable choices. Window movement belongs
@@ -1557,10 +1570,10 @@ These settings follow the current tool/selection; text is edited on the map.
 `tests/e2e/tool_gestures.py` covers gestures, cancellation, persistence, optional
 settings and compact layouts in English, Portuguese and Spanish.
 
-Table surfaces and controls share the Gravewright tabs’ 4px corner radius in
-both layouts, including floating tool palettes, menus and detached windows.
-The shared table stylesheet maps rectangular radius tokens to `--radius-sm`;
-circular indicators and handles retain their circle geometry.
+Every rectangular surface and control uses a 4px corner radius, on the home pages
+and in both table layouts, including floating tool palettes, menus and detached
+windows. All rectangular radius tokens in `css/tokens.css` hold that value; circular
+indicators and handles retain their circle geometry.
 
 
 Measurement has one palette removal action, **Clear**, shown only when there
@@ -1643,7 +1656,8 @@ A direct player door gesture requires at least one visible token they control in
 that scene, within one grid cell of the door segment. Reach uses the nearest
 point of the token footprint, including snapshot size, grid scale and offsets;
 it also works with the grid hidden. Tokens outside the door's vertical bounds
-cannot supply reach. The server reads saved positions and actor ownership inside
+cannot supply reach. On a hexagonal grid, reach covers the doors on the sides of the
+token's hexagons and of their neighbors. The server reads saved positions and actor ownership inside
 the command transaction. Selection and client-supplied coordinates grant no
 permission. GMs retain unrestricted distance; streamers remain read-only.
 
@@ -1698,6 +1712,12 @@ sources, respecting walls. The unrestricted GM view never reveals exploration;
 GM token-vision preview has its own memory. Turning scene light on temporarily
 hides the fog without adding the whole map to exploration.
 
+In total darkness the server stops sending images out of sight. `model/remembered-images.js`
+keeps the ones already seen, as last seen, and only the gray terrain draws them. An image
+is forgotten when its place is seen again without it. This memory lasts until the page
+reloads or the scene changes; afterwards an explored area shows its images again once they
+are back in sight.
+
 Exploration is personal browser state, isolated by account, campaign, map,
 dimensions and preview role. A numeric coverage mask (at most 1024 pixels along
 its longest side, one bit per cell) survives reloads in local storage; no map
@@ -1744,6 +1764,9 @@ and door collision checks as dragging. Opposite arrows cancel their axis; key
 repeat uses the arrows still held. Releasing one arrow continues along the other
 axis on the next repeat. Mouse dragging and Ctrl-click routes accept diagonal
 segments, with the usual grid snapping and Alt override.
+
+On a hexagonal grid the same keys reach the six neighbors, and routes and the ruler
+count hexagons: see the [hexcrawl direction](hexcrawl-direction.md#tokens-and-distance).
 
 Keyboard input coalesces each frame and buffers at most one repeat while a save
 is in flight. Blur, editor focus, tool/selection changes and disposal clear held

@@ -6,7 +6,6 @@ import { aiArticles } from '../content/ai-guides.mjs';
 import { exampleArticles } from '../content/examples.mjs';
 import { tutorialArticles } from '../content/tutorials.mjs';
 import { blueprintExampleArticles } from '../content/examples-blueprints.mjs';
-import { alphaNotice } from './components.mjs';
 import { renderMarkdown } from './markdown.mjs';
 import { project, publicVersion, locales } from '../content/site.mjs';
 import { origin, socialImage } from './seo.mjs';
@@ -173,8 +172,7 @@ export async function buildKnowledge(root) {
       const exampleCallout=exampleLinks.length?`<aside class="kb-example-callout"><p class="kb-eyebrow">${locale==='pt'?'Exemplos para este contrato':'Examples for this contract'}</p><ul>${exampleLinks.slice(0,4).map(a=>`<li>${link(relative(current,articlePath(a,locale)),a[locale].title)}</li>`).join('')}</ul>${link(relative(current,`docs/${localePath(locale)}/examples-index.html`),locale==='pt'?'Ver todos os exemplos por kind →':'Explore all examples by kind →')}</aside>`:'';
       const additionalScreenshots=screenshots.length>1?`<details class="kb-more-screenshots"><summary>${locale==='pt'?'Mais capturas deste guia':'More screenshots for this guide'} (${screenshots.length-1})</summary>${screenshots.slice(1).join('')}</details>`:'';
       const pager=`<nav class="kb-pagination" aria-label="${t.related}">${[siblings[index-1],siblings[index+1]].map((a,i)=>a?`<a href="${relative(current,articlePath(a,locale))}"><span>${i?t.next:t.previous} ${i?'→':'←'}</span><strong>${esc(a[locale].title)}</strong></a>`:'<span></span>').join('')}</nav>`;
-      const warning = ['getting-started','installation','upgrading','updates','backups-updates','launcher'].includes(article.slug) ? alphaNotice(locale, relative(current, `docs/${localePath(locale)}/upgrading.html`), 'article-alpha') : '';
-      const body=`<article><header class="kb-article-header"><span class="kb-eyebrow">${esc(titleForGroup(locale,article.group))} <span aria-hidden="true">/</span> ${minutes} ${t.reading}</span><h1>${esc(data.title)}</h1><p class="kb-lead">${esc(data.summary)}</p></header>${warning}${exampleCallout}${screenshots[0]||''}<div class="kb-prose">${rendered.html}</div>${additionalScreenshots}${related.length?`<section class="kb-related"><h2>${t.related}</h2><ul>${related.map(a=>`<li>${link(relative(current,articlePath(a,locale)),a[locale].title)}</li>`).join('')}</ul></section>`:''}</article>${pager}`;
+      const body=`<article><header class="kb-article-header"><span class="kb-eyebrow">${esc(titleForGroup(locale,article.group))} <span aria-hidden="true">/</span> ${minutes} ${t.reading}</span><h1>${esc(data.title)}</h1><p class="kb-lead">${esc(data.summary)}</p></header>${exampleCallout}${screenshots[0]||''}<div class="kb-prose">${rendered.html}</div>${additionalScreenshots}${related.length?`<section class="kb-related"><h2>${t.related}</h2><ul>${related.map(a=>`<li>${link(relative(current,articlePath(a,locale)),a[locale].title)}</li>`).join('')}</ul></section>`:''}</article>${pager}`;
       await emit(current,shell({locale,area:article.area,current,title:data.title,description:data.summary,active:article.slug,body,headings:rendered.headings,article}),{locale,area:article.area,slug:article.slug,images:(body.match(/<img /g)||[]).length});
       search.push({locale,area:article.area,title:data.title,summary:data.summary,url:current,group:titleForGroup(locale,article.group),text:clean.replace(/[`#*|>\[\]]/g,' ').replace(/\s+/g,' ').trim()});
     }

@@ -78,6 +78,7 @@ async function fixture(surface, {read, store} = {}) {
       calls.push({domain,method,payload});
       if (read) { const value = await read(domain,method,payload,signal); if (value !== undefined) return value; }
       if (domain === 'actors' && method === 'sheet') return {name:payload.tokenId ? 'Snapshot' : 'Aster',sheetVersion:payload.tokenId ? 8 : 3,data:{stamina:7}};
+      if (domain === 'maps' && method === 'travel') return {enabled:true,day:3,log:[{days:1.5},{days:.5}]};
       if (domain === 'table' && method === 'search') return clone(states.search);
       if (domain === 'chat') return clone(states.chat);
       return clone(states[domain]);
@@ -116,7 +117,7 @@ test('downloaded sources parse, register their documented surface and match the 
     const registry = JSON.parse(await readFile(resolve(hostRoot,'gravewright/modules/contracts/registry.json'),'utf8'));
     assert.deepEqual(surfaceExamplePackages.map(example=>example.surface).sort(),Object.keys(registry.domains).sort());
   }
-  assert.equal(surfaceExampleArticles.length,15);
+  assert.equal(surfaceExampleArticles.length,16);
   const registered = new Set();
   for (const example of surfaceExamplePackages) {
     for (const [name,source] of Object.entries(example.files)) assert.equal(await readFile(new URL(name,assetUrl(example)),'utf8'),source);
@@ -137,7 +138,7 @@ test('downloaded sources parse, register their documented surface and match the 
     assert.ok(article.en.body.includes(example.files['main.mjs'].trimEnd()));
     assert.ok(article.pt.body.includes(example.files['main.mjs'].trimEnd()));
   }
-  assert.equal(registered.size,15);
+  assert.equal(registered.size,16);
 });
 
 for (const example of surfaceExamplePackages) integrationTest(`${example.surface} mounts through ModuleRuntime and disposes owned UI and styles`,async()=>{

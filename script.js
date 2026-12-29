@@ -1,4 +1,4 @@
-// Progressive enhancement: content, language links and FAQ work without JavaScript.
+// Progressive enhancement: content, captures and language links work without JavaScript.
 document.documentElement.classList.replace('no-js', 'js');
 const header = document.querySelector('[data-header]');
 const toggle = document.querySelector('[data-menu-toggle]');
@@ -42,42 +42,30 @@ document.querySelector('[data-language]').addEventListener('click', event => {
 document.addEventListener('pointerdown', () => { document.documentElement.dataset.input = 'pointer'; }, {passive:true});
 document.addEventListener('keydown', () => { document.documentElement.dataset.input = 'keyboard'; }, {capture:true});
 
-// Both genuine demonstrations remain visible without JavaScript.
-document.querySelectorAll('[data-media-switcher]').forEach(switcher => {
-  const tablist = switcher.querySelector('[data-media-tabs]');
-  const tabs = [...switcher.querySelectorAll('[data-media-tab]')];
-  const panels = [...switcher.querySelectorAll('[data-media-panel]')];
+// Each text of a showcase links to its capture. Wide screens show the capture in
+// place; without JavaScript and on narrow screens the link opens the full image.
+const wide = matchMedia('(min-width: 901px)');
+document.querySelectorAll('[data-showcase]').forEach(showcase => {
+  const links = [...showcase.querySelectorAll('[data-shot]')];
+  const frames = [...showcase.querySelectorAll('.media-frame')];
   let animation;
   function select(index, animate = false) {
     animation?.cancel();
-    tabs.forEach((tab, i) => {
-      tab.setAttribute('aria-selected', String(i === index));
-      tab.tabIndex = i === index ? 0 : -1;
-      panels[i].hidden = i !== index;
-      if (i !== index) panels[i].querySelector('video')?.pause();
+    links.forEach((link, i) => {
+      link.closest('.shot-item').classList.toggle('is-active', i === index);
+      if (i === index) link.setAttribute('aria-current', 'true');
+      else link.removeAttribute('aria-current');
+      frames[i].classList.toggle('is-idle', i !== index);
     });
-    if (animate && !motion.matches && panels[index].animate) {
-      animation = panels[index].animate([
-        {opacity:0, transform:'translateY(4px)'}, {opacity:1, transform:'translateY(0)'},
-      ], {duration:180, easing:'cubic-bezier(.23,1,.32,1)'});
+    if (animate && !motion.matches) {
+      animation = frames[index].animate([{opacity:0}, {opacity:1}], {duration:180, easing:'cubic-bezier(.23,1,.32,1)'});
     }
   }
-  tablist.hidden = false;
-  tablist.setAttribute('role','tablist');
-  tabs.forEach((tab,i) => {
-    tab.setAttribute('role','tab');
-    panels[i].setAttribute('role','tabpanel');
-    panels[i].setAttribute('aria-labelledby',tab.id);
-    panels[i].tabIndex = 0;
-    tab.addEventListener('click',event=>select(i,event.detail>0));
-    tab.addEventListener('keydown',event=>{
-      if (!['ArrowLeft','ArrowRight','Home','End'].includes(event.key)) return;
-      event.preventDefault();
-      const target=event.key==='Home'?0:event.key==='End'?tabs.length-1:(i+(event.key==='ArrowRight'?1:-1)+tabs.length)%tabs.length;
-      select(target); tabs[target].focus();
-    });
-  });
-  motion.addEventListener('change',()=>{if(motion.matches) animation?.cancel();});
+  links.forEach((link, i) => link.addEventListener('click', event => {
+    if (!wide.matches || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    event.preventDefault();
+    select(i, event.detail > 0);
+  }));
   select(0);
 });
 
@@ -134,56 +122,6 @@ if (atmospheres.length) {
 }
 
 let toastTimer;
-// One finite illustration on arrival, then explicit turns. CSS transitions
-// retarget from their current positions even when a turn interrupts another.
-document.querySelectorAll('[data-tabletop]').forEach(scene => {
-  const button = scene.querySelector('[data-play-turn]');
-  const die = scene.querySelector('[data-die-shape]');
-  let turn = 0;
-  let rotation = 0;
-  let entered = false;
-  scene.querySelector('.tabletop-controls').hidden = false;
-  function play(instant, announce) {
-    scene.toggleAttribute('data-instant', instant);
-    scene.dataset.formation = scene.dataset.formation === 'advance' ? 'return' : 'advance';
-    rotation += 360;
-    die.style.transform = `rotate(${rotation}deg)`;
-    if (announce) {
-      const roll = Math.floor(Math.random() * 20) + 1;
-      scene.querySelector('[data-die-value]').textContent = roll;
-      scene.querySelector('[data-turn-result]').textContent = scene.dataset.result
-        .replace('{turn}', ++turn).replace('{roll}', roll);
-    }
-  }
-  const observer = new IntersectionObserver(entries => {
-    const visible = entries.some(entry => entry.isIntersecting);
-    if (visible && !entered) {
-      entered = true;
-      play(motion.matches || document.documentElement.dataset.input === 'keyboard', false);
-    } else if (!visible) {
-      // Finish ongoing movement outside the viewport; never restart on re-entry.
-      scene.setAttribute('data-instant', '');
-    }
-  }, {threshold: .45});
-  observer.observe(scene);
-  button.addEventListener('click', event => {
-    entered = true;
-    play(event.detail === 0 || motion.matches, true);
-  });
-  const settle = () => { if (document.hidden) scene.setAttribute('data-instant', ''); };
-  document.addEventListener('visibilitychange', settle);
-  addEventListener('pagehide', () => {
-    observer.disconnect();
-    document.removeEventListener('visibilitychange', settle);
-  });
-  addEventListener('pageshow', event => {
-    if (event.persisted) {
-      observer.observe(scene);
-      document.addEventListener('visibilitychange', settle);
-    }
-  });
-});
-
 const labels = document.body.dataset;
 document.querySelectorAll('[data-copy]').forEach(button => {
   let resetTimer;

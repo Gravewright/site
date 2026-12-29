@@ -8,10 +8,12 @@ import * as engine from "/static/gravewright_maps/vendor/pixi.js";
 import { BOARD_STACK } from "../model/board-renderer.js";
 import { AssetReferencePool } from "../model/asset-reference-pool.js";
 import { pieceDisc } from "../model/piece-disc.js";
+import { hexCount, hexLines, isHex } from "/static/gravewright_maps/hex-grid.js";
 var MAX_RESOLUTION = 2;
 var PIECE_GROUND = "#181d23";
 Assets.setPreferences({ preferWorkers: false });
 var pieceAssets = new AssetReferencePool(async (url) => await Assets.load({ src: url, parser: "loadTextures" }), async (url) => await Assets.unload(url));
+var MAX_GRID_HEXES = 2e5;
 function initials(label) {
   const words = label.trim().split(/\s+/).filter(Boolean);
   if (!words.length)
@@ -44,6 +46,7 @@ var PixiBoardRenderer = class {
   #destroyed = false;
   #renderFrame = 0;
   #exploredTerrain;
+  #rememberedImages;
   #contextRestored = () => {
     const pending = [this.#application.stage];
     while (pending.length) {
@@ -60,7 +63,7 @@ var PixiBoardRenderer = class {
     this.#renderFrame = requestAnimationFrame(() => {
       this.#renderFrame = 0;
       if (!this.#destroyed) {
-        this.#exploredTerrain?.sync(this.#tiles, this.#layers.get("native:images")?.container);
+        this.#exploredTerrain?.sync(this.#tiles, this.#layers.get("native:images")?.container, this.#rememberedImages);
         this.#application.render();
       }
     });
@@ -87,12 +90,24 @@ var PixiBoardRenderer = class {
   viewport() {
     return { x: this.#world.x, y: this.#world.y, scale: this.#world.scale.x };
   }
+  /** A copy of what is on the canvas, which survives this renderer. */
+  still() {
+    if (this.#destroyed) return void 0;
+    this.#application.render();
+    const { canvas } = this.#application, copy = document.createElement("canvas");
+    copy.width = canvas.width;
+    copy.height = canvas.height;
+    copy.getContext("2d").drawImage(canvas, 0, 0);
+    return copy;
+  }
   /** Internal scene effects reuse the board's GPU without exposing it through the SDK. */
   renderToTexture(container, target) {
     if (this.#destroyed) return;
     this.#application.renderer.render({ container, target, clear: true, clearColor: [0, 0, 0, 0] });
   }
-  exploredTerrain(texture, scale, width, height) {
+  /** `remembered` holds images out of sight, which only this gray copy shows. */
+  exploredTerrain(texture, scale, width, height, remembered) {
+    this.#rememberedImages = remembered;
     if (!texture) {
       this.#exploredTerrain?.destroy();
       this.#exploredTerrain = void 0;
@@ -174,6 +189,15 @@ var PixiBoardRenderer = class {
     this.invalidate();
     if (!grid.visible || grid.cellSize <= 0 || grid.opacity <= 0)
       return;
+    const stroke = { width: Math.max(0.5, grid.cellSize / 140), color: grid.color, alpha: grid.opacity };
+    if (isHex(grid.type)) {
+      if (hexCount(grid) > MAX_GRID_HEXES)
+        return;
+      for (const line of hexLines(grid))
+        this.#grid.poly(line, false);
+      this.#grid.stroke(stroke);
+      return;
+    }
     const columns = Math.floor(grid.width / grid.cellSize);
     const rows = Math.floor(grid.height / grid.cellSize);
     if (columns + rows > 2e4)
@@ -182,7 +206,7 @@ var PixiBoardRenderer = class {
       this.#grid.moveTo(x, 0).lineTo(x, grid.height);
     for (let y = (grid.offsetY ?? 0) % grid.cellSize; y <= grid.height; y += grid.cellSize)
       this.#grid.moveTo(0, y).lineTo(grid.width, y);
-    this.#grid.stroke({ width: Math.max(0.5, grid.cellSize / 140), color: grid.color, alpha: grid.opacity });
+    this.#grid.stroke(stroke);
   }
   createLayer(id, order) {
     const existing = this.#layers.get(id);

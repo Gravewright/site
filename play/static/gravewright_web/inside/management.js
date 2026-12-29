@@ -234,7 +234,7 @@ function modules(root) {
     const grid = root.querySelector(".module-catalog__grid");
     grid.replaceChildren();
     for (const row of rows.slice((page - 1) * size, page * size)) {
-      const local = localOf(row), upgrade = upgradeOf(row), card = root.querySelector("template").content.firstElementChild.cloneNode(true);
+      const local = localOf(row), upgrade = upgradeOf(row), card = root.querySelector("template:not([data-power-icon])").content.firstElementChild.cloneNode(true);
       text(card, "h3", local?.name ?? row.name ?? row.id);
       text(card, '[data-card-description]', row.description ?? local?.description ?? '');
       const tags = card.querySelector('[data-tags]');
@@ -307,7 +307,7 @@ function modules(root) {
         const button = document.createElement('button');
         button.type = 'button';
         button.dataset.action = 'global-activation';
-        button.textContent = '⏻';
+        button.append(root.querySelector('[data-power-icon]').content.firstElementChild.cloneNode(true));
         button.title = local.globalEnabled ? t('Deactivate languages') : t('Activate languages');
         button.setAttribute('aria-label', button.title);
         if (local.django) {
@@ -747,7 +747,7 @@ function administration(root) {
         return;
       }
       if (form.dataset.form === "clone") {
-        const options = Object.fromEntries(["scenes", "actors", "items", "journals", "settings", "clocks", "clues", "mindmaps", "preparation"].map((k) => [k, data.has(k)]));
+        const options = Object.fromEntries(["scenes", "actors", "items", "journals", "settings", "clocks", "clues", "mindmaps", "trade", "preparation"].map((k) => [k, data.has(k)]));
         const result = await http.post(`/api/admin/campaigns/${data.get("source")}/clone/${preview ? "create" : "preview"}`, { title: data.get("title"), options }, { timeoutMs: null });
         if (preview) {
           location.assign("/inside");

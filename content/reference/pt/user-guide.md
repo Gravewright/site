@@ -20,7 +20,8 @@ A aba de atualizações destaca o nome completo da versão instalada e carrega i
 
 ## Preparar a mesa
 
-Antes de entrar na partida, escolha **Gerenciar campanha** no cartão da campanha.
+Antes de entrar na partida, escolha **Abrir** no cartão da campanha e depois
+**Gerenciar campanha**.
 O [espaço do mestre](campaign-management.md) edita os mesmos registros sem iniciar
 a conexão da mesa ou criar presença. Prepare painel, planos de sessão,
 cronologia/calendário, colunas de missões e pré-requisitos, conexões, prévias de
@@ -28,7 +29,7 @@ jogadores e histórico/lixeira de diários. Cenas, fichas, arquivos e outras
 ferramentas nativas continuam disponíveis nesse espaço.
 
 1. Crie uma campanha e abra sua mesa.
-2. Crie/importe uma cena de mapa e configure grade e visão inicial. **Ativar para jogadores** torna a cena visível e a transmite. Abrir uma cena em particular não a compartilha.
+2. Crie/importe uma cena de mapa e configure grade e visão inicial. **Tipo de grade** oferece quadrados, hexágonos verticais (uma ponta para cima) e hexágonos horizontais (um lado reto para cima). Nos hexágonos, o **Tamanho da grade** é a largura entre dois lados retos opostos. Para acompanhar uma grade impressa, abra **Mapear grade** nas configurações da cena e desenhe uma caixa em volta de três células em linhas e colunas diferentes. Nos hexágonos, os tokens encaixam nos centros, e as rotas e a régua contam hexágonos. **Ativar para jogadores** torna a cena visível e a transmite. Abrir uma cena em particular não a compartilha.
 3. Crie atores, anexe fichas PDF quando necessário e coloque seus tokens na cena. Dados do ator e estado do token são relacionados, mas distintos; o token representa o ator em um mapa específico.
 4. Prepare diários, materiais e recursos, concedendo acesso intencionalmente. Confira em uma sessão separada de jogador antes de compartilhar.
 5. Convide os jogadores, use controles de lobby/prontidão quando habilitados e transmita a cena desejada.
@@ -125,6 +126,15 @@ ou sua emissão remove essa visão compartilhada; a névoa manual continua valen
 Portas nessa área tornam-se visíveis, mas o alcance para operá-las ainda exige
 um token do jogador.
 
+Com a névoa manual, os jogadores não recebem nada do que está sob ela: tokens
+(inclusive os próprios), portas, imagens, mapa e participantes do combate. O GM
+continua vendo tudo, e um participante coberto aparece esmaecido na ordem de turnos.
+O ponteiro do GM também some do tabuleiro dos jogadores enquanto está sobre a névoa.
+
+Na escuridão total, os jogadores só recebem as portas, luzes, imagens e cartas que seus
+tokens ou uma luz compartilhada conseguem ver. Enquanto um jogador arrasta um token,
+os objetos novos aparecem quando ele o solta.
+
 Como GM, selecione uma luz na camada Iluminação para ver seu raio no mapa.
 Arraste a borda do círculo ou sua alça para redimensionar com prévia em tempo
 real; soltar salva o raio e Escape cancela. Os alcances de luz forte e fraca
@@ -150,6 +160,8 @@ essas ferramentas na barra lateral.
 | Atores e tokens | Dados de personagem, mapeamento PDF, posicionamento, movimento e estado visual |
 | [PDF System](pdf-system.md) | Campos manuais em PDFs não editáveis, ações, fórmulas, modelos de mapeamento e exportação preenchida |
 | [Relógios](clocks.md) e [pistas](clues.md) | Progresso e descobertas de campanha/cena, compartilhados com o gestor e mecanismos do MapBuilder |
+| [Mercadores](merchants.md) | Uma loja com itens, preços e dinheiro, onde os jogadores compram e vendem |
+| [Baús de tesouro](treasure.md) | Itens e dinheiro que os jogadores pegam ou dividem, em baús ou de criaturas mortas |
 | [Mapas mentais](mindmaps.md) | Grafos de tópicos móveis, notas, conclusão e vínculos tipados; jogadores editores colaboram na mesa enquanto o mestre controla o acesso |
 | Chat e dados | Mensagens, projeções privadas/do mestre suportadas, rolagens e presets |
 | [Diários](journals.md) | Diários, missões, quadros de missões, tabelas ponderadas, anexos de imagem/PDF e referências a recursos da campanha |

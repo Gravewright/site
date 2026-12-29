@@ -1,6 +1,6 @@
 {
-  "sourceRevision": "d2173212f64d791de31df0c318019e0671b4c98b",
-  "version": "0.4.6",
+  "sourceRevision": "c8fabc60c7cf922d9f9cd5066a6db815c7ba94ab",
+  "version": "0.5.0",
   "articles": [
     {
       "slug": "launcher",
@@ -432,6 +432,42 @@
         "title": "Mapas mentais",
         "summary": "Grafos colaborativos, jogadores autorizados a editar e 37 tipos de vínculos de recursos.",
         "file": "content/reference/pt/mindmaps.md"
+      }
+    },
+    {
+      "slug": "merchants",
+      "group": "reference",
+      "sourcePaths": [
+        "docs/en/merchants.md",
+        "docs/pt-BR/merchants.md"
+      ],
+      "en": {
+        "title": "Merchants",
+        "summary": "Shops with linked items, prices and limited money, in a window or on the map.",
+        "file": "content/reference/en/merchants.md"
+      },
+      "pt": {
+        "title": "Mercadores",
+        "summary": "Lojas com itens vinculados, preços e dinheiro limitado, em janela ou no mapa.",
+        "file": "content/reference/pt/merchants.md"
+      }
+    },
+    {
+      "slug": "treasure",
+      "group": "reference",
+      "sourcePaths": [
+        "docs/en/treasure.md",
+        "docs/pt-BR/treasure.md"
+      ],
+      "en": {
+        "title": "Treasure chests and loot",
+        "summary": "Chests, hidden items, equal shares and the loot of fallen creatures.",
+        "file": "content/reference/en/treasure.md"
+      },
+      "pt": {
+        "title": "Baús de tesouro e saque",
+        "summary": "Baús, itens escondidos, divisão igual e o saque das criaturas caídas.",
+        "file": "content/reference/pt/treasure.md"
       }
     },
     {

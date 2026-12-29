@@ -1,16 +1,75 @@
 """Original Moonfall campaign, seeded through the host's native data schemas."""
 from copy import deepcopy
+from io import BytesIO
 from pathlib import Path
 from uuid import uuid4
 import os
 from django.core.files.base import ContentFile, File
 from django.db import transaction
+from PIL import Image
+
+
+def face(art):
+    """A token is round: a wide portrait is cut to a square around the face."""
+    picture = Image.open(BytesIO(art))
+    if picture.width == picture.height:
+        return art
+    side = round(picture.height * .61)
+    left = round(picture.width * .585)
+    result = BytesIO()
+    picture.crop((left, 0, left + side, side)).save(result, 'PNG')
+    return result.getvalue()
 
 
 def document(*paragraphs):
     return {'format': 'gw-journal-doc-v1', 'version': 1, 'doc': {
         'type': 'doc', 'content': [{'type': 'paragraph', 'content': [
             {'type': 'text', 'text': text}]} for text in paragraphs]}}
+
+
+# Cells of the isle, one run per line of hexagons: line, first and last hexagon.
+ISLE_REGIONS = [
+    ('Eastwood', '#4f8a4b', 2, [[7, 18, 18], [8, 17, 20], [9, 15, 18], [10, 15, 17], [11, 15, 15]]),
+    ('Ashwood', '#5b7f3f', 2, [[4, 7, 7], [5, 1, 1], [5, 6, 6], [6, 0, 5], [7, -1, 4], [8, -2, 0], [9, -1, -1]]),
+    ('Stoneback Mountains', '#a39a92', 3, [[4, 11, 11], [5, 10, 11], [6, 10, 12], [7, 10, 13], [8, 11, 13], [9, 11, 12], [9, 14, 14], [10, 11, 14], [11, 12, 14], [12, 12, 12]]),
+    ('Tawny Downs', '#b09a55', 1.5, [[8, 10, 10], [9, 9, 10], [10, 5, 6], [10, 10, 10], [11, 4, 9], [12, 3, 7], [13, -1, 6], [14, -2, 5], [15, -3, -1]]),
+    # A cost of zero cannot be crossed.
+    ('The Still Sea', '#3d6a96', 0, [[0, 0, 10], [0, 12, 15], [0, 17, 25], [1, 0, 8], [1, 11, 13], [1, 17, 24], [2, -1, 8], [2, 13, 13], [2, 17, 17], [2, 19, 24], [3, -1, -1], [3, 1, 4], [3, 16, 16], [3, 18, 23], [4, -2, -1], [4, 4, 5], [4, 16, 16], [4, 20, 23], [5, -2, -2], [5, 3, 4], [5, 19, 22], [6, -3, -2], [6, 15, 15], [6, 20, 22], [7, -3, -3], [7, 7, 8], [7, 14, 14], [7, 20, 21], [8, -4, -4], [8, 7, 9], [8, 14, 14], [8, 21, 21], [9, 5, 8], [9, 13, 13], [9, 20, 20], [10, -2, -2], [10, 7, 9], [10, 19, 20], [11, -3, -2], [11, 17, 19], [12, -6, -6], [12, -3, -2], [12, 8, 8], [12, 17, 19], [13, -6, -3], [13, 14, 18], [14, -7, -3], [14, 7, 7], [14, 14, 18], [15, -7, -4], [15, 5, 7], [15, 13, 17], [16, -8, -2], [16, 5, 5], [16, 13, 17], [17, -8, 0], [17, 2, 4], [17, 12, 16], [18, -9, 6], [18, 12, 16], [19, -9, 15]]),
+]
+
+
+def create_isle(campaign, member, abbey, traveller, road, tile_scene):
+    """The hexagonal map around the abbey, with places, exploration and a journey to continue."""
+    from gravewright.maps import hexcrawl, travel
+    from gravewright.maps.models import Scene, SceneState
+    from gravewright.maps.services import DEFAULTS
+    from gravewright.tokens.models import Token
+
+    isle = Scene.objects.create(campaign=campaign, name='Isle of Lanterns', width=1820, height=1260,
+        settings={**deepcopy(DEFAULTS), 'gridType':'hex-vertical', 'gridSize':70, 'gridOpacity':0.25,
+                  'gridColor':'#ffffff'})
+    tile_scene(isle, 'moonfall-isle-map.png')
+    SceneState.objects.create(scene=isle)
+    for name, color, cost, cells in ISLE_REGIONS:
+        region = hexcrawl.apply(isle, member, {'op':'region-create','name':name,'color':color,'cells':cells})['region']
+        hexcrawl.apply(isle, member, {'op':'region-update','regionId':region['id'],'version':region['version'],
+            'cost':cost,'shown':True})
+    places = [
+        (17, 9, 'Moonfall Abbey', 'The lanterns can be seen from the shore. Open the map to walk through the southern gate.', 'The abbey'),
+        (10, 12, 'Harrow’s Rest', 'The last inn before the forest. Seraphina left the letter here for one night.', None),
+        (6, 8, 'The drowned chapel', 'At low tide its bell answers the one beneath the abbey.', None),
+    ]
+    for q, r, name, notes, point in places:
+        hexcrawl.apply(isle, member, {'op':'place-save','q':q,'r':r,'version':0,'name':name,'notes':notes,'shown':True,
+            'points':[{'name':point,'shown':True,'sceneId':str(abbey.pk)}] if point else []})
+    # The abbey is a map inside the isle: the trail above the board moves between them.
+    abbey.parent = isle
+    abbey.save(update_fields=['parent'])
+    x, y = travel._stand(isle, 1, (12, 13))
+    party = Token.objects.create(scene=isle, actor=traveller, grid_x=x, grid_y=y, appearance={'nameDisplay':'always'})
+    travel.apply(isle, member, {'op':'configure','enabled':True,'pace':4,'tokenId':str(party.pk),
+        'table':str(road.pk),'chance':20})
+    return isle
 
 
 @transaction.atomic
@@ -40,16 +99,17 @@ def create():
     member = Membership.objects.create(campaign=campaign, user=user, role='gm')
     Onboarding.objects.create(membership=member, dismissed=True, player_shown_at=timezone.now())
     scene = Scene.objects.create(campaign=campaign, name='Moonfall Abbey', width=1672, height=941,
-        settings={**deepcopy(DEFAULTS), 'gridSize':70, 'gridVisible':False,
-                  'initialView':{'x':0,'y':0,'scale':0.75}})
-    def tile(lod, x, y, content):
-        row = Tile(scene=scene, lod=lod, x=x, y=y)
-        row.file.save(f'{scene.pk}-{lod}-{x}-{y}.webp', content, save=False)
-        row.byte_size = content.size
-        row.save()
-    with open('/host/seed/moonfall-abbey-map.png', 'rb') as incoming:
-        _, _, scene.max_lod = generate_pyramid(File(incoming), tile)
-    scene.save()
+        settings={**deepcopy(DEFAULTS), 'gridSize':70, 'gridVisible':False})
+    def tile_scene(target, filename):
+        def tile(lod, x, y, content):
+            row = Tile(scene=target, lod=lod, x=x, y=y)
+            row.file.save(f'{target.pk}-{lod}-{x}-{y}.webp', content, save=False)
+            row.byte_size = content.size
+            row.save()
+        with open('/host/seed/' + filename, 'rb') as incoming:
+            _, _, target.max_lod = generate_pyramid(File(incoming), tile)
+        target.save()
+    tile_scene(scene, 'moonfall-abbey-map.png')
     Broadcast.objects.create(campaign=campaign, scene=scene)
     SceneNavigation.objects.create(membership=member, scene=scene)
     SceneState.objects.create(scene=scene, lighting={'mode':'dynamic','darkness':0.16,'lights_out':True})
@@ -68,18 +128,20 @@ def create():
             'name':name,'kind':kind, **dict(zip(('x1','y1','x2','y2'),coords))}))
 
     records = [
-        ('Seraphina Vale','seraphina-vale.png',11,9,12,8,
+        ('Seraphina Vale','seraphina-vale.png',11,11,12,8,
          'A lantern keeper following a trail of blue ash. She carries a brass lantern and a letter addressed to someone who vanished a century ago.'),
-        ('Bram Ironwood','bram-ironwood.png',12,10,18,6,
+        ('Bram Ironwood','bram-ironwood.png',12,9,18,6,
          'A patient trail warden who knows every bridge in this valley. He carries rope, chalk and the iron key his grandmother asked him to return.'),
         ('Abbey Sentinel','abbey-sentinel.png',11,3,24,10,
          'An ancient guardian bound to protect travellers. The sentinel has forgotten the words that end its watch; it remembers every person it failed to save.'),
     ]
+    actors = {}
     for name, filename, x, y, vitality, resolve, biography in records:
         actor = Actor.objects.create(campaign=campaign, name=name, data={})
         for kind in ('portrait','token'):
             asset = Asset(campaign=campaign, actor=actor, kind=kind, name=filename)
-            asset.file.save(filename, ContentFile(Path('/host/seed',filename).read_bytes()))
+            art = Path('/host/seed',filename).read_bytes()
+            asset.file.save(filename, ContentFile(face(art) if kind == 'token' else art))
         pdf = Asset(campaign=campaign, actor=actor, kind='pdf', name='Moonfall expedition record.pdf')
         pdf.file.save('moonfall-record.pdf',ContentFile(Path('/host/seed/moonfall-record.pdf').read_bytes()))
         data = normalize_actor('', {})
@@ -103,6 +165,7 @@ def create():
         data['bars'] = {'bar_1':{'value':vitality,'max':vitality},'bar_2':{'value':resolve,'max':resolve}}
         actor.data = normalize_actor('', data)
         actor.save()
+        actors[name] = actor
         Token.objects.create(scene=scene, actor=actor, grid_x=x, grid_y=y,
             appearance={'nameDisplay':'always'}, vision_enabled=True, vision_range=12)
 
@@ -159,5 +222,19 @@ def create():
         value=1, pinned=True, visibility='players', players_can_edit=True,
         description='Dawn approaches. Advance when the bell rings or the company lingers. Fill the clock when the vigil is resolved.')
     ProgressClue.objects.create(campaign=campaign, scene=scene, name='Trail to the archive', segments=3,
-        pinned=True, visibility='players', content='Blue ash → moonwell inscription → archive ledger.',
+        pinned=False, visibility='players', content='Blue ash → moonwell inscription → archive ledger.',
         gm_notes='The ledger reveals how to release the guardian: willingly carry a light for the next lost traveller.')
+    road = journal('On the road','roll_table',{'entries':[
+        {'id':str(i),'name':name,'weight':1,'result':result} for i,(name,result) in enumerate([
+            ('Lantern keepers','Two keepers walk the other way. They ask whether the bell has rung yet.'),
+            ('Low fog','Fog covers the path. Everyone hears a different voice calling from it.'),
+            ('A broken cart','A cart lies on its side. The horse waits beside it, unharmed.'),
+            ('Grey wolves','Wolves follow at a distance until the party lights a fire.'),
+            ('Blue ash','A line of blue ash crosses the road and points to the abbey.'),
+            ('An empty camp','The fire is still warm and four cups are full.')])]})
+    create_isle(campaign, member, scene, actors['Bram Ironwood'], road, tile_scene)
+    from gravewright.trade.pins import apply as place_stock
+    from gravewright.trade.services import command as trade
+    chest = trade(member, 'create', {'kind':'chest','name':'Keeper’s strongbox','money':4800,'currency':'silver','open':True,
+        'description':'Forty-eight silver coins and a note: for whoever lights the lanterns after me.'})
+    place_stock(scene, member, SceneState.objects.get(scene=scene), 'create', {'stockId':chest['id'],'x':300,'y':360,'size':1})

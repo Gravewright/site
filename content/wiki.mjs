@@ -1,4 +1,5 @@
-// Product procedures derived from the public Gravewright 0.4.6 project.
+// Product procedures derived from the public Gravewright 0.5.0 project.
+import { release050 } from './release-050.mjs';
 import { release046 } from './release-046.mjs';
 import { release045 } from './release-045.mjs';
 import { release044 } from './release-044.mjs';
@@ -7,13 +8,14 @@ import { release042 } from './release-042.mjs';
 import { release041 } from './release-041.mjs';
 const userGuide = ['docs/en/user-guide.md', 'docs/pt-BR/user-guide.md'];
 const builderGuide = ['docs/en/map-builder.md', 'docs/pt-BR/map-builder.md'];
-const releaseNotes = ['docs/releases/0.3.2.md', 'docs/releases/0.3.3.md', 'docs/releases/0.3.8.md', 'docs/releases/0.3.9.md', 'docs/releases/0.3.10.md', 'docs/releases/0.4.0.md', 'docs/releases/0.4.1.md', 'docs/releases/0.4.2.md', 'docs/releases/0.4.3.md', 'docs/releases/0.4.4.md', 'docs/releases/0.4.5.md', 'docs/releases/0.4.6.md'];
+const releaseNotes = ['docs/releases/0.3.2.md', 'docs/releases/0.3.3.md', 'docs/releases/0.3.8.md', 'docs/releases/0.3.9.md', 'docs/releases/0.3.10.md', 'docs/releases/0.4.0.md', 'docs/releases/0.4.1.md', 'docs/releases/0.4.2.md', 'docs/releases/0.4.3.md', 'docs/releases/0.4.4.md', 'docs/releases/0.4.5.md', 'docs/releases/0.4.6.md', 'docs/releases/0.5.0.md'];
 const article = (slug, group, sourcePaths, en, pt, related = [], mediaIds = []) => ({
   slug, group, sourcePaths, en, pt, related, mediaIds,
 });
 const text = (title, summary, body) => ({ title, summary, body });
 
 export const wikiArticles = [
+  release050,
   release046,
   release045,
   release044,
@@ -24,7 +26,7 @@ export const wikiArticles = [
     text('Your first session', 'Go from an installed Gravewright to a shared scene with characters, notes and dice.', `
 ## Choose your role
 
-Gravewright is a self-hosted virtual tabletop played in a browser. One person operates the installation; campaign game masters prepare the adventure; players join campaigns. These responsibilities are related but have different permissions. Version 0.4.6 is an alpha preview: plan a short rehearsal before relying on a new feature during play.
+Gravewright is a self-hosted virtual tabletop played in a browser. One person operates the installation; campaign game masters prepare the adventure; players join campaigns. These responsibilities are related but have different permissions. Version 0.5.0 is an alpha preview: plan a short rehearsal before relying on a new feature during play.
 
 If someone already hosts your game, ask for its address and invitation code. You do not need another server installation to join.
 
@@ -49,7 +51,7 @@ Check campaign membership, document permissions and the broadcast scene before r
     text('Sua primeira sessão', 'Da instalação a uma cena compartilhada com personagens, anotações e dados.', `
 ## Escolha seu papel
 
-Gravewright é uma mesa virtual hospedada por você e acessada pelo navegador. Uma pessoa opera a instalação; os mestres de cada campanha preparam a aventura; jogadores entram nas campanhas. Essas responsabilidades têm permissões diferentes. A versão 0.4.6 é uma prévia alpha: ensaie recursos novos antes de depender deles durante a partida.
+Gravewright é uma mesa virtual hospedada por você e acessada pelo navegador. Uma pessoa opera a instalação; os mestres de cada campanha preparam a aventura; jogadores entram nas campanhas. Essas responsabilidades têm permissões diferentes. A versão 0.5.0 é uma prévia alpha: ensaie recursos novos antes de depender deles durante a partida.
 
 Se alguém já hospeda sua mesa, peça o endereço e o código de convite. Não é necessário instalar outro servidor para participar.
 
@@ -75,7 +77,7 @@ Confira vínculo com a campanha, permissões dos documentos e cena transmitida a
   article('installation', 'setup', ['docs/en/launcher.md', 'docs/pt-BR/launcher.md', 'docs/en/windows-runner.md', 'docs/pt-BR/windows-runner.md', 'docs/en/linux-runner.md', 'docs/pt-BR/linux-runner.md', 'docs/en/macos-runner.md', 'docs/pt-BR/macos-runner.md'],
     text("Install and start Gravewright", "Choose your platform package and use the graphical launcher to prepare, start, stop and repair the VTT.", `## Choose your download
 
-Download the complete **Windows**, **Linux** or **macOS** package for your computer from the official 0.4.6 release. Extract the entire package into a writable folder; do not move the executable away from its application files.
+Download the complete **Windows**, **Linux** or **macOS** package for your computer from the official 0.5.0 release. Extract the entire package into a writable folder; do not move the executable away from its application files.
 
 | Platform | Graphical package | Open after extraction |
 | --- | --- | --- |
@@ -110,7 +112,7 @@ Network reachability follows the VTT's network settings. A working loopback addr
 `),
     text("Instalar e iniciar o Gravewright", "Escolha o pacote da plataforma e use o launcher gr\u00e1fico para preparar, iniciar, parar e reparar o VTT.", `## Escolha seu download
 
-Baixe o pacote completo **Windows**, **Linux** ou **macOS** para seu computador na release oficial 0.4.6. Extraia o pacote inteiro numa pasta gravável; mantenha o executável junto aos arquivos da aplicação.
+Baixe o pacote completo **Windows**, **Linux** ou **macOS** para seu computador na release oficial 0.5.0. Extraia o pacote inteiro numa pasta gravável; mantenha o executável junto aos arquivos da aplicação.
 
 | Plataforma | Pacote gráfico | Abra após extrair |
 | --- | --- | --- |
@@ -550,7 +552,7 @@ Right-click a token, or use the initiative list, to mark it as dead. The token t
 
 ## What players see
 
-With dynamic light, a player receives only the tokens their characters can see. In a bright scene (darkness 0), walls hide no token. Manual fog does not hide tokens.
+With dynamic light, a player receives only the tokens their characters can see. In a bright scene (darkness 0), walls hide no token. Manual fog hides everything under it from players: tokens, their own included, objects, combatants and that part of the map. The GM sees covered tokens dimmed.
 `),
     text('Navegar e conduzir a mesa', 'Encontre as ferramentas da cena e estabeleça uma rotina confiável para a sessão.', `
 ## Escolha sua interface
@@ -617,7 +619,7 @@ Clique com o botão direito em um token, ou use a lista de iniciativa, para marc
 
 ## O que os jogadores veem
 
-Com luz dinâmica, um jogador recebe só os tokens que seus personagens enxergam. Numa cena clara (escuridão 0), paredes não escondem tokens. A névoa manual não esconde tokens.
+Com luz dinâmica, um jogador recebe só os tokens que seus personagens enxergam. Numa cena clara (escuridão 0), paredes não escondem tokens. A névoa manual esconde dos jogadores tudo o que está sob ela: tokens, inclusive os deles, objetos, combatentes e essa parte do mapa. O mestre vê esmaecidos os tokens cobertos.
 `), ['scenes', 'tokens', 'chat-dice']),
 
   article('scenes', 'table', [...userGuide, ...builderGuide, ...releaseNotes, 'gravewright/maps/services.py'],
@@ -664,6 +666,22 @@ Scenes linked to a Builder project have a red map icon for the GM and an **Edit 
 ## Troubleshoot
 
 If players see the previous map, check the broadcast and the success of scene generation/update. For an upload timeout, inspect the scene directory before uploading again: server processing may have finished after the connection closed. Image byte size, decoded pixels, dimensions and tile counts have separate limits configured by the host. A larger byte allowance does not guarantee that a huge image can be rendered.
+
+## Use hexagons
+
+When creating or editing a scene, choose **Vertical hexagons** or **Horizontal hexagons** as the grid type. Movement, routes, the ruler, snapping and token sizes follow the hexagons. The [Map Builder](docs:map-builder) paints whole hexagons too.
+
+## Put maps inside maps
+
+Drag a scene onto another in the scene list to place it inside, such as a dungeon inside a region. The trail above the map moves between them. Regions and points of interest can also open another map. To let players use the trail, turn that option on in the settings of each map. It is off by default.
+
+## Explore and travel
+
+**Exploration** keeps which cells the party knows; players receive nothing of the others. **Travel** moves the party's token along a route with a cost for each terrain, counts days and can roll encounters from a journal's roll table. Only the GM sees the encounter.
+
+## Add merchants and chests
+
+**Panels → Merchants** and **Panels → Treasure** hold shops and chests, which can also stand on the map and open with a double click. See [merchants](docs:merchants) and [treasure](docs:treasure).
 `),
     text('Cenas, grades e transmissão', 'Prepare um mapa em particular, escolha a importação e coloque a cena pretendida na tela dos jogadores.', `
 ## Escolha como criar a cena
@@ -708,6 +726,22 @@ Cenas vinculadas a projetos do Builder têm ícone de mapa vermelho para o mestr
 ## Solucione problemas
 
 Se jogadores ainda veem o mapa anterior, confira a transmissão e o sucesso da geração/atualização. Se houver timeout de upload, confira o diretório antes de reenviar: o processamento pode ter terminado depois da perda da conexão. Tamanho em bytes, pixels decodificados, dimensões e quantidade de tiles possuem limites separados definidos pelo host. Aceitar mais bytes não garante que uma imagem enorme possa ser renderizada.
+
+## Use hexágonos
+
+Ao criar ou editar uma cena, escolha **Hexágonos verticais** ou **Hexágonos horizontais** como tipo de grade. Movimento, rotas, régua, encaixe e tamanho dos tokens seguem os hexágonos. O [Map Builder](docs:map-builder) também pinta hexágonos inteiros.
+
+## Coloque mapas dentro de mapas
+
+Arraste uma cena sobre outra na lista de cenas para colocá-la dentro, como uma masmorra dentro de uma região. A trilha acima do mapa leva de um ao outro. Regiões e pontos de interesse também podem abrir outro mapa. Para os jogadores usarem a trilha, ligue essa opção nas configurações de cada mapa. Ela vem desligada.
+
+## Explore e viaje
+
+A **Exploração** guarda quais células o grupo conhece; os jogadores não recebem nada das outras. A **Viagem** move o token do grupo por uma rota com custo para cada terreno, conta os dias e pode rolar encontros da tabela de rolagem de um diário. Só o mestre vê o encontro.
+
+## Adicione mercadores e baús
+
+**Painéis → Mercadores** e **Painéis → Tesouro** guardam lojas e baús, que também podem ficar no mapa e abrir com dois cliques. Veja [mercadores](docs:merchants) e [tesouro](docs:treasure).
 `), ['map-builder', 'universal-vtt', 'permissions']),
 
   article('actors', 'tools', [...userGuide, 'gravewright/actors/services.py', 'gravewright/tokens/services.py'],

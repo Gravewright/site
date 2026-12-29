@@ -1,11 +1,16 @@
 import { createTools } from "./tools.js";
 import { journalPins } from './journal-pins.js';
+import { stockPins } from '/static/gravewright_trade/map-pins.js';
+import { exploredNames } from './hexcrawl/labels.js';
+import { hexWorkspace } from './hexcrawl/workspace.js';
+import { travelWorkspace } from './hexcrawl/travel.js';
 import { lightingWorkspace } from "./lighting.js";
 import { wallController } from "./walls/ui/walls.js";
 import { wallPresets, wallPreset } from "./walls/model/walls.js";
 import { createWallEditor } from './wall-editor.js';
 import { canInteractWithBlueprintDoor } from './builder/blueprint-model.js';
 import { createTranslator } from '/static/gravewright_modules/i18n.js';
+import { confirmRemoval, confirmSelectionRemoval } from '/static/gravewright_table/form-modal.js';
 import { createDoorSoundTracker, playTableSound } from '/static/gravewright_table/sound-effects.js';
 import { createDoorFeedback } from './door-feedback.js';
 import { createDoorVisibility } from './door-visibility.js';
@@ -90,7 +95,7 @@ export function createLayers(surface, board, map, gm, initial) {
     menu,
     confirm,
     painting = false,
-    lighting, extra, pins;
+    lighting, extra, pins, stocks, hexes, travel;
   const walls = node("svg", { class: "wall-workspace" }),
     doors = node("svg", { class: "door-controls" });
   surface.append(doors, walls);
@@ -123,6 +128,9 @@ export function createLayers(surface, board, map, gm, initial) {
     lighting?.update(state);
     extra?.update(state);
     pins?.update(state);
+    stocks?.update(state);
+    hexes?.update(state.exploration, state.travel);
+    travel?.update(state.travel, state.exploration);
     paint();
   }
   function closeDialog(name) {
@@ -140,8 +148,7 @@ export function createLayers(surface, board, map, gm, initial) {
       menu = undefined;
     }
     if (name === "confirm") {
-      confirm?.remove();
-      confirm = undefined;
+      confirm?.close(true);
     }
   }
   function openPicker(view) {
@@ -489,24 +496,21 @@ export function createLayers(surface, board, map, gm, initial) {
       if (active && view.context) context(view);
       else closeDialog("menu");
       if (active && view.clearConfirm && !confirm) {
-        confirm = clone("layer-confirm");
-        confirm.setAttribute("aria-label", "Clear walls");
-        confirm.querySelector("strong").textContent =
-          "Clear all walls and doors in this scene?";
-        const b = confirm.querySelectorAll("button");
-        b[0].onclick = () => controller.call("closeClear");
-        b[1].onclick = () =>
-          controller.call("run", "wall-selection", "clear", {}, () =>
-            controller.call("closeClear"),
-          );
-        document.body.append(confirm);
+        confirm = confirmRemoval({ title: "Clear walls", text: "Clear all walls and doors in this scene?", submitLabel: "Clear",
+          action: () => controller.call("run", "wall-selection", "clear", {}) });
+        confirm?.addEventListener("close", () => { confirm = undefined; controller.call("closeClear"); }, { once: true });
       }
       if (!active || !view.clearConfirm) closeDialog("confirm");
-      if (confirm) confirm.querySelectorAll("button")[1].disabled = view.busy;
     } finally {
       painting = false;
     }
   }
+  const gridProps = () => ({
+    cell: map.gridSize * map.imageScale,
+    grid: map.gridVisible,
+    gridType: map.gridType,
+    origin: { x: (map.gridOffsetX || 0) * map.imageScale, y: (map.gridOffsetY || 0) * map.imageScale },
+  });
   controller = wallController(walls, {
     props: {
       gm,
@@ -515,12 +519,12 @@ export function createLayers(surface, board, map, gm, initial) {
       tool: "managed",
       containerId: map.containerId,
       blockId: map.blockId,
-      cell: map.gridSize * map.imageScale,
-      grid: map.gridVisible,
+      ...gridProps(),
     },
     command,
     read,
     repaint: paint,
+    confirm: confirmSelectionRemoval,
     emit(type, next) {
       if (type === 'door-locked') lockedDoor(next);
       if (type === 'door-error') doorFeedback.error(next);
@@ -567,6 +571,12 @@ export function createLayers(surface, board, map, gm, initial) {
   });
   pins = journalPins(surface, board, map, gm, {command, read});
   pins.update(state);
+  stocks = stockPins(surface, board, map, gm, {command, read});
+  stocks.update(state);
+  hexes = gm ? hexWorkspace(surface, board, map) : exploredNames(surface, board, map);
+  hexes.update(state.exploration, state.travel);
+  travel = travelWorkspace(surface, board, map, gm);
+  travel.update(state.travel, state.exploration);
   extra = createTools(surface,board,map,gm,{command,read,get state(){return state;}},{getPath,mergePatch});
   return {
     update,
@@ -575,9 +585,11 @@ export function createLayers(surface, board, map, gm, initial) {
     setMap(next) {
       Object.assign(map, next);
       extra?.setMap(next);
+      stocks?.setMap();
+      hexes?.setMap();
+      travel?.setMap();
       controller.update({
-        cell: map.gridSize * map.imageScale,
-        grid: map.gridVisible,
+        ...gridProps(),
       });
     },
     get state() {
@@ -591,6 +603,9 @@ export function createLayers(surface, board, map, gm, initial) {
       window.removeEventListener('gravewright:selection-edit',editSelection);
       extra?.destroy();
       pins?.destroy();
+      stocks?.destroy();
+      hexes?.destroy();
+      travel?.destroy();
       lighting?.destroy();
       controller.destroy();
       for (const name of ["picker", "editor", "menu", "confirm"])

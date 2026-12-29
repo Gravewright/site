@@ -2,7 +2,7 @@
 
 [Português](../pt-BR/browser-instance.md)
 
-The **Demo** link opens `/play/` with the original Gravewright 0.4.6 tabletop and a
+The **Demo** link opens `/play/` with the original Gravewright 0.5.0 tabletop and a
 private Moonfall Vigil campaign. One visitor is the only participant and the
 GM. No registration, application server, shared campaign or installation is
 required. The website serves application files; it does not receive campaign
@@ -44,11 +44,12 @@ backup. A storage failure is displayed and further changes are stopped.
 
 The initial campaign uses the site's existing authorized artwork. It includes
 Moonfall Abbey, the original three characters with editable mapped PDF sheets,
-doors, walls, lights, a six-page field guide, a quest, a roll table, Lantern Watch
-and Trail to the archive. It is created on first use, never reset on ordinary
+doors, walls, lights, a treasure chest, a six-page field guide, a quest, a roll
+table, Lantern Watch and Trail to the archive. The abbey is inside the Isle of
+Lanterns, a hexagonal map with regions, places and travel ready to use. It is created on first use, never reset on ordinary
 reloads. All edits then use the native host's services and persistence.
 
-The official Translator 0.1.8 package is bundled with its MIT license and
+The official Translator 0.2.0 package is bundled with its MIT license and
 installed through the native package installer. `?lang=pt-BR` selects Portuguese
 on first use; later visits preserve the visitor’s saved language choice.
 
@@ -100,7 +101,7 @@ All downloaded runtime files have pinned SHA-256 checksums. Included dependency
 licenses remain in their distributions; runtime licenses are under
 `play/runtime/`. `play/host-provenance.json` records source and archive hashes.
 
-The 0.4.6 host includes the Pixi zero-count draw correction in its native build.
+The 0.5.0 host includes the Pixi zero-count draw correction in its native build.
 The browser distribution uses those committed assets directly, without an
 additional source patch. The retained historical patch documents the earlier
 0.4.0 browser build; it is no longer applied. Source and archive hashes are

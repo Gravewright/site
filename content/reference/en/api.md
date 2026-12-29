@@ -7,8 +7,8 @@ Gravewright has three related interfaces. They use the same native permission ch
 | Interface | Entry point | Current marker | Intended caller |
 | --- | --- | --- | --- |
 | Python | `from api import actors, ...` | `api.API_VERSION == "1.0"` | Trusted server integrations with initialized Django |
-| Browser domain API | `window.gravewright`, or a module context's `api` | `api.version == "1.3.0"` | Native frontend code and browser extensions |
-| Original module operations | Mount block's `host.call(name, payload, options)` | SDK `1.3.0` | Installed, active browser modules |
+| Browser domain API | `window.gravewright`, or a module context's `api` | `api.version == "1.4.0"` | Native frontend code and browser extensions |
+| Original module operations | Mount block's `host.call(name, payload, options)` | SDK `1.4.0` | Installed, active browser modules |
 
 The Python facade re-exports selected service functions; it does not discover plugins or register Django applications. The browser APIs send authenticated requests to those services. The SDK registry is narrower and has explicit JSON input/output schemas. Do not interchange `api.actors.update(...)` and `host.call("actor.update", ...)` payloads without checking their respective contracts. The project does not currently ship an npm SDK, OpenAPI specification, or automatic compatibility release checker. Treat the version markers as descriptions of this checkout, not a promise covering undocumented internals. See [licensing](../../LICENSING.md) for extension licensing.
 
@@ -51,11 +51,12 @@ Every domain below has `state(payload = {}, options)` and the listed command met
 | --- | --- |
 | `actors` | `create`, `update`, `delete`, `setPermissions`, `saveSheet`, `createFolder`, `updateFolder`, `deleteFolder`, `deleteAsset` |
 | `tokens` | `place`, `move`, `remove`, `duplicate`, `setHidden`, `setVision`, `configure`, `addCondition`, `removeCondition`, `setDeathMarker`, `clearDeathMarker` |
-| `maps` | `update`, `move`, `delete`, `activate`, `navigate`, `updateObjects`, `createFolder`, `updateFolder`, `deleteFolder`, `exportUniversalVtt` |
+| `maps` | `update`, `move`, `delete`, `activate`, `navigate`, `updateObjects`, `updateTravel`, `createFolder`, `updateFolder`, `deleteFolder`, `exportUniversalVtt` |
 | `journals` | `resources`, `resolve`, `create`, `update`, `delete`, `move`, `setAccess`, `present`, `createFolder`, `updateFolder`, `moveFolder`, `deleteFolder`, `setStatus`, `setObjective`, `assignCharacters`, `createBoardQuest`, `addQuest`, `removeQuest`, `pinQuest`, `reorderQuests`, `roll`, `reset`, `setPrerequisites`, `restoreRevision`, `restoreDeleted`, `purgeDeleted` |
 | `items` | `create`, `update`, `delete`, `duplicate`, `setPermissions`, `createFolder`, `updateFolder`, `deleteFolder` |
 | `combat` | `add`, `remove`, `configure`, `setInitiative`, `rollInitiative`, `rollInitiativeBatch`, `toggle`, `moveUp`, `moveDown`, `setTurn`, `nextRound`, `previousRound`, `start`, `stop`, `nextTurn`, `previousTurn` |
 | `clocks` | `create`, `update`, `advance`, `reset`, `delete` |
+| `trade` | `create`, `update`, `delete`, `addEntries`, `updateEntry`, `removeEntry`, `buy`, `sell`, `take`, `takeMoney`, `split`; read `goods` |
 | `clues` | `create`, `update`, `advance`, `reset`, `reveal`, `hide`, `delete` |
 | `mindmaps` | `read`, `resources`, `resolve`, `create`, `update`, `node`, `delete` |
 | `cards` | `define`, `instantiate`, `create`, `draw`, `shuffle`, `reset`, `deleteDeck`, `discard`, `return`, `give`, `place`, `take`, `flip`, `move` |
@@ -67,15 +68,32 @@ Every domain below has `state(payload = {}, options)` and the listed command met
 | `ownership` | `read`, `update`; `state`/`read` require `{kind, id}` |
 | `system` | `call(operation, data, options)`; `state` describes the campaign system's operations |
 
+A card's ID changes when it changes zone, owner or scene: after `draw`, `discard`,
+`return`, `give`, `place` and `take`, continue with the card in the result or in the
+new state. `library.state` gives players the images of their scene named `Image`,
+without folders.
+
+Players and streamers receive less than the GM in these fields:
+
+| Field | What they receive |
+| --- | --- |
+| `actorId` in `tokens.state`, `actor_id` in `combat.state` | `null` when the token hides its name from them, they do not control it and they cannot open its sheet. Identify tokens by `id` |
+| `visionEnabled`, `visionRange` in `tokens.state` | Only on tokens they control |
+| Scene `name` in `maps.state` | `Scene`. A quest marker's `sceneName` is empty |
+| `tracks`, `score` in `audio.state` | Every sound and composition is named `Sound` |
+| `spatialSounds` in `audio.state` | `id`, `version`, `trackId`, `enabled`, `loop` and the calculated `effectiveGain`; no position, radius or falloff |
+
 Additional forms:
 
 | Method | Behavior |
 | --- | --- |
-| `actors/tokens/maps/journals/items/clocks/clues/mindmaps.list(payload, options)` | Return the collection from the authorized `state` response |
-| `actors/tokens/maps/journals/items/clocks/clues/mindmaps.get(id, payload, options)` | Find an item in that projected collection, or `not_found` |
+| `actors/tokens/maps/journals/items/clocks/clues/mindmaps/trade.list(payload, options)` | Return the collection from the authorized `state` response |
+| `actors/tokens/maps/journals/items/clocks/clues/mindmaps/trade.get(id, payload, options)` | Find an item in that projected collection, or `not_found` |
 | `actors.update(id, changes, options)` | Convenience overload; reads current version if `changes.version` is absent |
 | `actors.sheet(id, payload, options)` | Read a sheet; supports token context in payload |
 | `maps.layers(payload, options)` | Read authorized scene layers. Only the GM receives the authored names of walls, lights, particles, shaders and images, and positional sound sources; players read audible sounds from `audio` |
+| `maps.travel(payload, options)` | Read the travel of a scene: `{enabled, version, day, turn, pace, turns, cell, costs, route, log}`, with what the member knows. `log` entries have `terrains` (`{kind: cells entered}`) and `notes`. Only the GM receives the party's token, the terrains and the encounter tables |
+| `maps.updateTravel({op, ...}, options)` | Same operations as the **Travel** tool: `configure`, `terrain`, `clock`, `propose`, `cancel`, `go`, `rest`, `encounter`, `note`, `forget`. Players may only `propose` and `cancel`. See [travel rules](modules.md#travel-rules) |
 | `chat.history(payload, options)` | Read visible messages |
 | `chat.send(payload, options)` | Send `{text, sceneId?}` through native chat processing |
 | `chat.remove(id, options)` / `chat.clear(options)` | Delete one/all visible-domain messages under native moderation rules |
@@ -258,6 +276,61 @@ UVTT export and rehearsals default to no client deadline. `options.timeoutMs`
 can set an explicit deadline; `null` disables it. Builder collections use the
 existing map invalidations. Clocks and clues have the collection events described
 below.
+
+### Merchants and chests
+
+The `trade` domain, added in SDK 1.4.0, serves [merchants](merchants.md) and [chests](treasure.md). `state()`
+returns `{stocks, types, sheets, isGM}`; every stock has `kind`: `"merchant"`, `"chest"`, `"drops"` (the list of a sheet, only for the GM)
+or `"loot"` (what a dead token left). `sheets` is
+`{actorTypes}` when the system declares [trade rules](modules.md#trade-rules), or `null`. Amounts are whole
+hundredths of one unit of currency: `1250` is 12.5. `quantity: null` never runs out.
+Players receive open stocks without hidden entries, `assetId` or `version`.
+A chest has `open`, no `rate` and `split`, `{count, each}` or `null`; players do not receive the
+prices of its entries. One that is `shown` but closed reaches them only as `{id, kind, name, image, open}`.
+
+| Method | Payload |
+| --- | --- |
+| `create` | `name` and any of `kind`, `description`, `assetId`, `money`, `currency`, `open`; `kind` is `merchant` or `chest`; `rate` for a merchant, `shown` and `actorId` for a chest |
+| `update` | `id`, `version` and the fields to change |
+| `delete` | `id`, `version` |
+| `addEntries` | `id`, `sources` (1–100 of `{itemId}` or `{packId, id}`) and optional `price`, `quantity`, `hidden` |
+| `updateEntry` | `id`, `entryId`, the entry's `version` and any of `price`, `quantity`, `hidden` |
+| `removeEntry` | `id`, `entryId`, `version` |
+| `buy` | `id`, `entryId`, `quantity`, `price` and `actorId` |
+| `sell` | `id`, `quantity`, `price` and, with trade rules, `actorId` and `itemId`; without them, `name` and an optional `actorId` |
+| `take` | `id`, `entryId`, `quantity` and `actorId`, for a chest |
+| `takeMoney` | `id`, `amount` and `actorId`, for a chest |
+| `split` | `id` and the `count` and `each` that the chest showed |
+| `goods` | `id`, `actorId`; read |
+
+`buy`, `sell`, `take` and `takeMoney` are open to every member who can edit the character and reach
+the open stock, and `split` to every member who reaches it. `actorId` is optional in `take` and
+`takeMoney` without trade rules. `split` returns `conflict` when the shares are different now.
+The other changes are GM-only. Without `price`, `addEntries` uses the item's own price when the
+system declares one. Changes return identifiers, versions and, for a trade, `quantity` and
+`total`, never the stock itself.
+
+`goods` requires trade rules and returns `{id, actorId, money, step, items}`. Each item has
+`{id, name, type, quantity, lot, price}`: `quantity` counts whole lots of `lot` pieces, and
+`price` is what the merchant's share is taken from, or `null` when it cannot be sold. In a
+trade, `price` is always the price of one as the member saw it: a different current price
+returns `conflict`. `actorId` is optional in `buy` without trade rules. The merchant pays
+`price × quantity × rate / 100`, rounded down to a multiple of `step`.
+
+`actorId` turns a chest into the `drops` of that sheet, and `null` turns it back into a closed chest.
+A sheet with drops already returns `conflict`. Setting a [death marker](#death-markers) creates the
+token's `loot`, and the token's own projection then has `loot: {stockId, look}`, for the GM also with
+`open` and `shown`. `take`, `takeMoney` and `split` work on it like on a chest.
+
+Subscribe with `trade.changed`.
+
+Merchants and chests on a map are the `stockPins` of `maps.layers()`: `{id, kind, stockId, x, y, size,
+label, image}`, with `size` in grid cells, `look` (`closed`, `open` or `empty`) for a chest, and for
+the GM also `version`, `open`, `shown` and `covered`. The GM
+changes them with `maps.updateObjects({area: "stockPins", action, data})`: `create` takes `{stockId, x,
+y, size?}`, `update` takes `{id, version}` with any of `x`, `y` and `size`, and `delete` takes
+`{id, version}`. For players, `state()`, `goods` and every trade leave out a placed stock
+that they do not see.
 
 ### Progress clocks
 
@@ -540,8 +613,8 @@ retain their current values.
 
 | Action | Payload |
 | --- | --- |
-| `session-create` / `session-update` | `{title, scheduledFor?, steps?, checklist?, notes?}`; update also requires `{id, revision}` |
-| `session-finish` | `{id, revision, summary, pending?}`; pending uses checklist entries |
+| `session-create` / `session-update` | `{title, scheduledFor?, steps?, checklist?, notes?, summaryPublic?}`; update also requires `{id, revision}` |
+| `session-finish` | `{id, revision, summary, summaryPublic?, pending?}`; pending uses checklist entries; `summaryPublic` (default `false`) shows the title, date and summary to players |
 | `session-reopen` / `session-delete` | `{id, revision}` |
 | `event-create` / `event-update` | `{title, worldDate?, position?, date?, upcoming?, description?, links?}`; update also requires `{id, revision}` |
 | `event-delete` | `{id, revision}` |
@@ -587,7 +660,7 @@ maps.layersChanged   journals.changed     items.changed
 combat.changed       cards.changed        audio.changed
 compendiums.changed  chat.changed         chat.message
 table.presence       table.lobbyChanged   clocks.changed   clues.changed
-mindmaps.changed     tokens.deathMarker.changed
+mindmaps.changed     tokens.deathMarker.changed                trade.changed
 ```
 
 Collection change subscriptions perform an authorized HTTP read initially, on matching socket invalidations, and on reconnect. For tokens, map layers and combat of the scene the page shows, an invalidation instead delivers a copy of the projection that same page just received, with the same shape; another scene, a document presentation or a page without a current projection still reads over HTTP. A token movement, a map object, combat, card or audio commit that left that projection equal for this member does not call the handler again. A player's page is not told that such a commit happened, nor that a token or actor this player cannot read was created, changed or deleted. Concurrent invalidations are coalesced; they do not carry every intermediate mutation. Actor/token/map/journal callbacks receive the projected state plus table/scene identity; item/combat/card/audio/compendium/clock/clue/mindmap callbacks receive `{module, state, tableId, sceneId?}`. `chat.changed`, `chat.message`, presence, and lobby callbacks forward matching socket payloads rather than automatically reading an initial snapshot. Read their initial state separately as needed. `chat.changed` carries the complete visible history when it differs from the last one the socket sent, after a chat scope change and after a live message; a scene refresh that leaves it unchanged sends nothing.
@@ -605,7 +678,7 @@ Use the mount's or lifecycle/customization context's `host.call` for the followi
 | `actor.data.read`, `actor.data.update` | Table | Read/replace the full system data object |
 | `token.read`, `token.move` | Scene | Read a token or move its center in scene pixels |
 | `token.data.read`, `token.data.update` | Scene | Read/replace linked actor data or unlinked token snapshot data |
-| `asset.list`, `asset.upload`, `asset.download` | Table | List/upload/download current-system PDF templates |
+| `asset.list`, `asset.upload`, `asset.download` | Table | List/upload/download current-system PDF templates; players reach only those used by a sheet they may read |
 | `actor.image.upload` | Table | Upload an actor portrait/token image with native validation |
 | `card.asset.upload` | Table | Upload a reusable card front/back image; GM only |
 | `locale.apply` | Local | Apply a client language catalog for the mount lifetime |
@@ -669,7 +742,7 @@ Public imports and signatures, with `campaign_id`/`user_id` denoting identifiers
 
 | Import | Callable signatures |
 | --- | --- |
-| `api` | `API_VERSION == "1.0"`, `capabilities()`; the Python marker is independent of SDK `1.3.0`. [Catalog implementation](../../api/__init__.py) |
+| `api` | `API_VERSION == "1.0"`, `capabilities()`; the Python marker is independent of SDK `1.4.0`. [Catalog implementation](../../api/__init__.py) |
 | `api.campaigns` | `management(campaign_id, user_id)`; [GM-only campaign overview](../../gravewright/campaigns/management.py) and [management guide](campaign-management.md) |
 | `api.actors` | `state(campaign_id, user_id)`, `command(campaign_id, user_id, action, data, request_id)`, `sheet(campaign_id, user_id, actor_id, token_id=None)` |
 | `api.tokens` | `state(campaign_id, user_id, map_id)`, `command(campaign_id, user_id, action, data, request_id)` |
@@ -683,6 +756,7 @@ Public imports and signatures, with `campaign_id`/`user_id` denoting identifiers
 | `api.ownership` | `state(campaign_id, user_id, kind, resource_id)`, `command(campaign_id, user_id, kind, resource_id, payload, request_id)`; [GM document, folder and page service](../../gravewright/table/permission_services.py) |
 | `api.journals` | `state(campaign_id, user_id)`, `command(campaign_id, user_id, action, data, request_id)`, `resources(campaign_id, user_id, **search)`, `resolve(campaign_id, user_id, reference)` |
 | `api.clocks` | `state(campaign_id, user_id, scene_id=None)`, `command(campaign_id, user_id, action, data, request_id)`; actions `create`, `update`, `advance`, `reset`, `delete` |
+| `api.trade` | `state(campaign_id, user_id, scene_id=None)`, `command(campaign_id, user_id, action, data, request_id)`; actions `create`, `update`, `delete`, `entry-add`, `entry-update`, `entry-remove`, `buy`, `sell`, `take`, `take-money`, `split`; `goods(campaign_id, user_id, stock_id, actor_id)` |
 | `api.clues` | `state(campaign_id, user_id, scene_id=None)`, `command(campaign_id, user_id, action, data, request_id)`; actions `create`, `update`, `advance`, `reset`, `reveal`, `hide`, `delete` |
 | `api.mindmaps` | `state(campaign_id, user_id, scene_id=None)`, `read(campaign_id, user_id, mindmap_id, scene_id=None)`, `resources(campaign_id, user_id, *, query='', kinds=None, limit=80, scene_id=None)`, `resolve(campaign_id, user_id, reference)`, `command(campaign_id, user_id, action, data, request_id)`; actions `create`, `update`, `node`, `delete` |
 | `api.items`, `api.combat`, `api.cards`, `api.audio`, `api.compendiums` | `state(campaign_id, user_id, scene_id=None)`, `command(campaign_id, user_id, action, data, request_id)` |
@@ -703,7 +777,7 @@ collection. Decoration defaults preserve image proportions within native size
 and map bounds; impossible placements are omitted. The returned project retains
 its full asset catalog. See the [Map Builder guide](map-builder.md).
 
-Use positional arguments as illustrated where facade parameter names vary. `resources` selects the native `items`, `combat`, `cards`, `audio`, `compendiums`, `clocks`, `clues`, or `mindmaps` domain by name. `dice.evaluate` computes locally; `dice.roll` stores/publishes a table roll. Python exceptions preserve their original service types/codes rather than the browser's seven-code normalization.
+Use positional arguments as illustrated where facade parameter names vary. `resources` selects the native `items`, `combat`, `cards`, `audio`, `compendiums`, `clocks`, `clues`, `mindmaps`, or `trade` domain by name. `dice.evaluate` computes locally; `dice.roll` stores/publishes a table roll. Python exceptions preserve their original service types/codes rather than the browser's seven-code normalization.
 
 ### Transactions and server hooks
 

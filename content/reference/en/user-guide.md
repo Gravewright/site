@@ -20,7 +20,8 @@ The Updates tab highlights the full installed release name and loads its bundled
 
 ## Prepare the table
 
-Before entering play, choose **Manage campaign** on the campaign card. Its
+Before entering play, choose **Open** on the campaign card and then
+**Manage campaign**. Its
 [GM workspace](campaign-management.md) edits the same campaign records without
 starting the table connection or joining presence. Prepare the dashboard, session
 plans, timeline/calendar, quest columns and prerequisites, connections, player
@@ -28,7 +29,7 @@ previews and journal history/trash there. Scenes, character sheets, files and
 other native tools remain available from that workspace.
 
 1. Create a campaign and open its table.
-2. Create/import a map scene and configure its grid and initial view. **Activate for players** makes that scene player-visible and broadcasts it. Opening a scene privately does not share it.
+2. Create/import a map scene and configure its grid and initial view. **Grid type** offers squares, vertical hexagons (a corner points up) and horizontal hexagons (a flat side faces up). For hexagons, **Grid size** is the width between two opposite flat sides. To match a printed grid, open **Map grid** in the scene settings and draw a box around three cells in different rows and columns. On hexagons, tokens rest on the centers, and routes and the ruler count hexagons. **Activate for players** makes that scene player-visible and broadcasts it. Opening a scene privately does not share it.
 3. Create actors, attach PDF sheets when needed, and place their tokens in the scene. Actor data and placed token state are related but distinct; a token represents an actor on a particular map.
 4. Prepare journals, handouts and resources, granting access intentionally. Check with a separate player session before sharing.
 5. Invite players, use the lobby/readiness controls where enabled, and broadcast the intended scene.
@@ -121,6 +122,15 @@ source or its emission removes the shared sight; manual fog remains authoritativ
 Doors inside that shared sight become visible, but their interaction reach still
 requires a player's token.
 
+With manual fog, players receive nothing that is under it: tokens (their own too),
+doors, images, map and combat participants. The GM keeps seeing everything, and a
+covered participant appears dimmed in the turn order. The GM's pointer also leaves the
+players' boards while it is over the fog.
+
+In total darkness, players receive only the doors, lights, images and cards their tokens
+or a shared light can see. While a player drags a token, new objects appear when the
+token is released.
+
 As GM, select a light in the Lighting layer to see its radius on the map. Drag
 the circle's edge or its handle to resize it with a live preview; releasing saves
 the radius, while Escape cancels. Bright and dim ranges scale together. A focused
@@ -145,6 +155,8 @@ tools in its sidebar.
 | Actors and tokens | Character data, PDF field mapping, placed tokens, movement and visual state |
 | [PDF System](pdf-system.md) | Manual fields on noneditable PDFs, field actions, formulas, mapping templates and filled-PDF export |
 | [Clocks](clocks.md) and [clues](clues.md) | Campaign/scene progress and discoveries, shared with the manager and MapBuilder mechanisms |
+| [Merchants](merchants.md) | A shop with items, prices and money, where players buy and sell |
+| [Treasure chests](treasure.md) | Items and money that players take or split, in chests or from dead creatures |
 | [Mind maps](mindmaps.md) | Movable topic graphs, notes, completion and typed campaign links; selected player editors collaborate on the table while the GM manages access |
 | Chat and dice | Shared messages, supported private/GM projections, rolls and presets |
 | [Journals](journals.md) | Diaries, quests, quest boards, weighted roll tables, image/PDF attachments and campaign resource references |

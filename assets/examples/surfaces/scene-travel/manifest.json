@@ -1,0 +1,13 @@
+{
+  "id": "example.surface-scene-travel",
+  "name": "Journey summary",
+  "version": "1.0.0",
+  "sdk": {
+    "requires": ">=1.4.0 <2.0.0",
+    "tested": "1.4.0"
+  },
+  "description": "Show, inside the Travel window, how many days the party has traveled and how many stretches the log holds.",
+  "author": "Gravewright documentation",
+  "license": "MIT",
+  "entry": "main.mjs"
+}

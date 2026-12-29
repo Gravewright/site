@@ -2,17 +2,17 @@
 
 [Documentação](../README.pt-BR.md) · [English](../en/getting-started.md)
 
-Para jogar localmente, baixe o **ZIP completo da sua plataforma na 0.4.6** pela
-[página da release](https://github.com/Gravewright/gravewright/releases/tag/v0.4.6)
+Para jogar localmente, baixe o **ZIP completo da sua plataforma na 0.5.0** pela
+[página da release](https://github.com/Gravewright/gravewright/releases/tag/v0.5.0)
 e confira o arquivo `.sha256` correspondente. Extraia em uma pasta gravável,
 mantenha os arquivos do projeto juntos e abra o [launcher gráfico](launcher.md):
 
 | Plataforma | Pacote | Abrir |
 | --- | --- | --- |
-| Windows x64 | `Gravewright-0.4.6-windows-x64.zip` | `Gravewright.exe` |
-| Linux x86_64 | `Gravewright-0.4.6-linux-x86_64.zip` | `Gravewright.AppImage` |
-| macOS Apple Silicon | `Gravewright-0.4.6-macos-arm64.zip` | `Gravewright.app` |
-| macOS Intel | `Gravewright-0.4.6-macos-x86_64.zip` | `Gravewright.app` |
+| Windows x64 | `Gravewright-0.5.0-windows-x64.zip` | `Gravewright.exe` |
+| Linux x86_64 | `Gravewright-0.5.0-linux-x86_64.zip` | `Gravewright.AppImage` |
+| macOS Apple Silicon | `Gravewright-0.5.0-macos-arm64.zip` | `Gravewright.app` |
+| macOS Intel | `Gravewright-0.5.0-macos-x86_64.zip` | `Gravewright.app` |
 
 Clique em **Preparar e iniciar**. As ferramentas e dependências ausentes são
 baixadas; depois o VTT abre em `http://127.0.0.1:3000` por padrão. As próximas
@@ -32,8 +32,9 @@ notarização. Consulte [Linux](linux-runner.md), [macOS](macos-runner.md) ou
 o atualizador antigo depende dos instaladores removidos.
 
 Para uma instalação existente, siga [atualização](upgrading.md) antes de
-substituir arquivos. As [notas da 0.4.6](../releases/0.4.6.md) listam o que para de
-funcionar e o que muda; as [notas da 0.4.5](../releases/0.4.5.md) cobrem variantes de
+substituir arquivos. As [notas da 0.5.0](../releases/0.5.0.md) listam o que para de
+funcionar e o que muda; as [notas da 0.4.6](../releases/0.4.6.md) cobrem o que os
+jogadores recebem, a marca de morte e idiomas em pacotes; as [notas da 0.4.5](../releases/0.4.5.md) cobrem variantes de
 sistema para toda a mesa, o botão Revelar e permissões por jogador; as [notas da 0.4.4](../releases/0.4.4.md)
 cobrem a correção do treino de paredes; as [notas da 0.4.3](../releases/0.4.3.md) cobrem detecção de paredes, terreno explorado e movimento de tokens.
 
@@ -41,7 +42,7 @@ cobrem a correção do treino de paredes; as [notas da 0.4.3](../releases/0.4.3.
 
 Abra `http://127.0.0.1:3000`. Antes de existir um proprietário, `/setup` cria essa conta e inicia a sessão. Escolha nome, e-mail e senha com pelo menos 12 caracteres. Depois da configuração, `/register` cria participantes e `/login` autentica contas existentes.
 
-O proprietário pode criar campanhas em `/inside`, convidar jogadores e entrar na mesa. Um mestre também pode escolher **Gerenciar campanha** no cartão da campanha para preparar sessões, diários, missões, relógios e pistas sem entrar na mesa. Os vínculos na campanha determinam permissões de mestre/jogador. Consulte o [guia do usuário](user-guide.md) e a [gestão de campanha](campaign-management.md).
+O proprietário pode criar campanhas em `/inside`, convidar jogadores e entrar na mesa. Um mestre também pode escolher **Abrir** no cartão da campanha e depois **Gerenciar campanha** para preparar sessões, diários, missões, relógios e pistas sem entrar na mesa. Os vínculos na campanha determinam permissões de mestre/jogador. Consulte o [guia do usuário](user-guide.md) e a [gestão de campanha](campaign-management.md).
 
 ## Arquivos e configuração
 

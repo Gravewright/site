@@ -1,7 +1,8 @@
 /** Build a native scene edit without changing the revision captured by its editor. */
 export function sceneUpdatePayload(scene, values) {
   return { mapId: scene.id, version: scene.version, settings: {
-    name: values.name.trim(), visibility: values.visibility, gridSize: Number(values.gridSize),
+    name: values.name.trim(), visibility: values.visibility, gridType: values.gridType, gridSize: Number(values.gridSize),
+    playerNavigation: values.playerNavigation,
   } };
 }
 
@@ -16,7 +17,7 @@ export function builderProjectUrl(campaignId, projectId) {
  * their requests retain permissions, revisions and the management lifetime.
  */
 export function mountManagedScenes({ root, api, transport, http, t, report,
-  selectedScene, onSelect, load = path => import(path) }) {
+  selectedScene, onSelect, arrange = maps => maps.map(map => ({ map, depth: 0 })), load = path => import(path) }) {
   const document = root.ownerDocument, scope = new AbortController();
   const signal = transport.signal ? AbortSignal.any([scope.signal, transport.signal]) : scope.signal;
   const campaignId = api.context?.tableId || root.dataset.tableId;
@@ -74,12 +75,18 @@ export function mountManagedScenes({ root, api, transport, http, t, report,
         { name: 'visibility', label: t('Visibility'), value: snapshot.visibility, options: [
           { value: 'gm', label: t('GM only') }, { value: 'players', label: t('Players') },
         ] },
+        { name: 'playerNavigation', label: t('Players can navigate to this map'), type: 'checkbox', value: snapshot.playerNavigation === true },
+        { name: 'gridType', label: t('Grid type'), value: snapshot.gridType ?? 'square', options: [
+          { value: 'square', label: t('Square') }, { value: 'hex-vertical', label: t('Vertical hexagons') },
+          { value: 'hex-horizontal', label: t('Horizontal hexagons') },
+        ] },
         { name: 'gridSize', label: t('Grid size'), type: 'number', value: snapshot.gridSize ?? 70, required: true },
       ], async form => {
         await transport.check();
         const payload = sceneUpdatePayload(snapshot, {
           name: form.elements.name.value, visibility: form.elements.visibility.value,
-          gridSize: form.elements.gridSize.value,
+          playerNavigation: form.elements.playerNavigation.checked,
+          gridType: form.elements.gridType.value, gridSize: form.elements.gridSize.value,
         });
         const fingerprint = JSON.stringify(payload);
         if (attempt?.fingerprint !== fingerprint) attempt = { fingerprint, requestId: crypto.randomUUID() };
@@ -143,8 +150,9 @@ export function mountManagedScenes({ root, api, transport, http, t, report,
       host.append(element('p', 'campaign-manager__empty', t('No scenes yet.')));
       return;
     }
-    for (const scene of state.maps) {
+    for (const { map: scene, depth } of arrange(state.maps)) {
       const row = element('article', 'campaign-manager__row'); row.dataset.sceneId = scene.id;
+      if (depth) row.style.setProperty('--layer-depth', depth);
       const info = element('div', 'campaign-manager__row-info');
       const name = element('strong', '', scene.name); name.setAttribute('translate', 'no');
       info.append(name, element('small', '', `${t(scene.visibility === 'gm' ? 'GM only' : 'Players')} · ${scene.width} × ${scene.height}`));

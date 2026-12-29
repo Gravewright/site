@@ -1,133 +1,61 @@
 # Site do Gravewright
 
-A referência técnica pública e os contratos da API estão sincronizados com o Gravewright **0.4.6**, commit **d2173212f64d791de31df0c318019e0671b4c98b**. Os guias de instalação usam os pacotes gráficos nativos completos.
+A referência técnica pública e os contratos da API estão sincronizados com o Gravewright **0.5.0**, commit **c8fabc60c7cf922d9f9cd5066a6db815c7ba94ab**. Os guias de instalação usam os pacotes gráficos nativos completos.
 
 [English](README.md) · [Português (Brasil)](README.pt-BR.md)
 
-O botão **Demo** abre a mesa original da 0.4.6 com uma campanha Moonfall privada, inteiramente armazenada no navegador do visitante. Veja a [arquitetura e validação](docs/pt-BR/browser-instance.md).
+O botão **Demo** abre a mesa original da 0.5.0 com uma campanha Moonfall privada, inteiramente armazenada no navegador do visitante. Veja a [arquitetura e validação](docs/pt-BR/browser-instance.md).
 
-Site de apresentação do Gravewright, um **VTT universal**, com páginas em inglês (`index.html`) e português brasileiro (`pt-br.html`). O download público é a **0.4.6 Alpha**. Ela envia a cada jogador só o que ele pode ver e inclui uma marca de morte para tokens, idiomas em pacotes e a lista do que uma atualização quebra. Launcher gráfico e fluxos opcionais MCP/ComfyUI continuam disponíveis. Preparação de campanha, relógios, pistas, mapas mentais, mapeamento PDF e fluxos Universal VTT continuam disponíveis das versões anteriores. O grupo escolhe pacotes de sistemas compatíveis ou fichas PDF; as regras pertencem ao sistema instalado. O GitHub Pages serve os arquivos gerados em `gravewright.com`; este repositório não inclui workflow de implantação.
+Site de apresentação do Gravewright, um **VTT universal**, com páginas em inglês (`index.html`) e português brasileiro (`pt-br.html`). O download público é a **0.5.0**, em Alpha. Ela traz mapas hexagonais, mapas dentro de mapas, viagem, mercadores, baús e saque, e névoa que esconde tudo no servidor. Launcher gráfico e fluxos opcionais MCP/ComfyUI continuam disponíveis. Preparação de campanha, relógios, pistas, mapas mentais, mapeamento PDF e fluxos Universal VTT continuam disponíveis das versões anteriores. O grupo escolhe pacotes de sistemas compatíveis ou fichas PDF; as regras pertencem ao sistema instalado. O GitHub Pages serve os arquivos gerados em `gravewright.com`; este repositório não inclui workflow de implantação.
 
 | Produto disponível | Release | Detalhes |
 | --- | --- | --- |
-| Gravewright VTT | [0.4.6 Alpha](https://github.com/Gravewright/gravewright/releases/tag/v0.4.6) | ZIPs completos por plataforma com launcher gráfico e arquivos da aplicação |
-| DnD 5e SRD | [0.3.0](https://github.com/Gravewright/marketplace/releases/tag/gravewright.5e-srd-v0.3.0) | Um pacote de sistema opcional: 2014/SRD 5.1 e 2024/SRD 5.2.1, fichas de personagem, monstro e item, criação guiada, áreas no mapa e automações de combate; exige o VTT 0.4.6 |
-| Savage Worlds Compatibility Package for Gravewright | [0.2.0](https://github.com/Gravewright/Savage-Worlds-Compatibility-Package-for-Gravewright/releases/tag/v0.2.0) | Um pacote gratuito de sistema com fichas de Carta Selvagem, de Extra e de itens, configuração da mesa, automações de SWADE e três estilos de baralho de ação; sem compêndios nem textos do livro; exige o VTT 0.4.6 |
-| Translator | [0.1.8](https://github.com/Gravewright/marketplace/releases/tag/gravewright.translator-v0.1.8) | Catálogos da interface em inglês, português brasileiro e espanhol, além de API de tradução para extensões |
+| Gravewright VTT | [0.5.0](https://github.com/Gravewright/gravewright/releases/tag/v0.5.0) | ZIPs completos por plataforma com launcher gráfico e arquivos da aplicação |
+| DnD 5e SRD | [0.3.1](https://github.com/Gravewright/marketplace/releases/tag/gravewright.5e-srd-v0.3.1) | Um pacote de sistema opcional: 2014/SRD 5.1 e 2024/SRD 5.2.1, fichas de personagem, monstro e item, criação guiada, áreas no mapa e automações de combate; exige o VTT 0.5.0 |
+| Savage Worlds Compatibility Package for Gravewright | [0.2.1](https://github.com/Gravewright/Savage-Worlds-Compatibility-Package-for-Gravewright/releases/tag/v0.2.1) | Um pacote gratuito de sistema com fichas de Carta Selvagem, de Extra e de itens, configuração da mesa, automações de SWADE e três estilos de baralho de ação; sem compêndios nem textos do livro; exige o VTT 0.5.0 |
+| Translator | [0.2.0](https://github.com/Gravewright/marketplace/releases/tag/gravewright.translator-v0.2.0) | Catálogos da interface em inglês, português brasileiro e espanhol, além de API de tradução para extensões |
 
-A página principal apresenta primeiro o VTT universal e suas ferramentas comuns. As imagens de DnD e de Savage Worlds ficam em exemplos opcionais de sistema, recolhidos por padrão perto da seção de extensões. Fichas PDF e de sistemas são apresentadas como escolhas; a plataforma não exige um conjunto específico de regras.
+A página principal apresenta só o VTT. Sistemas e módulos ficam na wiki, na documentação e no Marketplace; a plataforma não exige um conjunto específico de regras.
 
-O [pacote de compatibilidade Savage Worlds](https://github.com/Gravewright/Savage-Worlds-Compatibility-Package-for-Gravewright) aparece junto do exemplo DnD, com links do repositório e da versão **0.2.0** nos dois idiomas do site. Instale o pacote completo em **Sistemas** e selecione-o para a mesa. Fichas, modelos, arquivos e automações ficam juntos no pacote do sistema; o mestre avança o combate pela mesa. Os usuários criam o conteúdo de suas campanhas; inglês está disponível por padrão, e português/espanhol usam o módulo oficial Translator.
+O [pacote de compatibilidade Savage Worlds](https://github.com/Gravewright/Savage-Worlds-Compatibility-Package-for-Gravewright) tem repositório e versões próprios. Instale o pacote completo em **Sistemas** e selecione-o para a mesa. Fichas, modelos, arquivos e automações ficam juntos no pacote do sistema; o mestre avança o combate pela mesa. Os usuários criam o conteúdo de suas campanhas; inglês está disponível por padrão, e português/espanhol usam o módulo oficial Translator.
 
-DnD 5e SRD 0.3.0 inclui 2.536 itens e 647 monstros. Traz novas fichas de personagem, monstro e item, monstros com botões de ação, áreas de magia no mapa e uma edição de regras para a mesa inteira. Exige o Gravewright 0.4.6 ou mais recente. Instale em Sistemas, selecione nas Extensões da mesa e confira a edição em Configurações → Sistema → Personalizar. O conteúdo dos compêndios é em inglês.
+DnD 5e SRD 0.3.1 inclui 2.536 itens e 647 monstros. Traz novas fichas de personagem, monstro e item, monstros com botões de ação, áreas de magia no mapa e uma edição de regras para a mesa inteira. Exige o Gravewright 0.5.0 ou mais recente. Instale em Sistemas, selecione nas Extensões da mesa e confira a edição em Configurações → Sistema → Personalizar. O conteúdo dos compêndios é em inglês.
 
-No VTT 0.4.0, idiomas instalados ficam disponíveis fora das mesas imediatamente;
+Idiomas instalados ficam disponíveis fora das mesas imediatamente;
 o mestre ativa o Translator em Configurações → Extensões de cada mesa. Atualizações
 mantêm uma versão por ID e passam as mesas que usavam a antiga para a substituta.
 Instruções de instalação e validação em hosts antigos continuam específicas à versão.
 
-## Direção editorial e contrato de interação
+## Página do produto
 
-A homepage usa a captura real de Moonfall, acesso à demonstração sem instalação,
-composição ampla de Objetos Inteligentes, mídias procedurais reais alternáveis,
-preparação de campanha e pacotes opcionais. Os downloads vêm depois dos guias.
-O container desktop chega a 1440px; a leitura fica limitada a 800px. Títulos em
-Georgia do sistema dão personalidade editorial sem baixar fontes. O dourado
-marca ações principais e avisos Alpha; o grid repetitivo e as animações ao rolar
-foram removidos.
+A página tem quatro seções e um rodapé: a abertura, o Map Builder, a mesa e o
+download. Ela apresenta o VTT e o que ele oferece, sem citar sistemas de jogo. O
+resto pertence à wiki e à documentação. Antes de acrescentar uma seção, substitua
+outra.
 
-`content/presentation.mjs` contém os novos textos em inglês e português.
-`scripts/components.mjs` renderiza o aviso Alpha completo e sempre aberto nas
-duas homepages, antes dos links de plataforma e nos guias de primeira sessão,
-instalação, launcher, backups e atualização. Não recolha o aviso nem remova a
-recomendação contra campanhas longas. Versão e links de pacotes continuam em
-`content/site.mjs`.
+- `content/site.mjs` guarda todos os textos nos dois idiomas, versões e links.
+  `scripts/build.mjs` guarda a estrutura.
+- O aviso de Alpha aparece uma vez no site inteiro, na abertura desta página.
+  Mantenha a recomendação contra campanhas longas e o link para backups.
+- Nas seções do Map Builder e da mesa, cada texto escolhe a captura ao lado. Abaixo
+  de 901px, cada captura aparece sob o seu texto; sem JavaScript, o texto abre a
+  imagem completa.
+- A abertura mantém o desenho anterior: mapa grande, aviso de Alpha sobre ele e
+  efeitos de luz com botão de pausa. Movimento reduzido desliga os efeitos.
 
-Os índices de conhecimento apontam diretamente para assuntos existentes. Grupos
-da sidebar usam expansões nativas, mantendo aberto o grupo do artigo atual;
-telas estreitas oferecem sumário expansível. Blocos de código aceitam rolagem
-pelo teclado; a busca continua local e ignora acentos. A troca de idioma mantém
-o artigo e, quando possível, a posição do título correspondente. O redesign não
-atualiza o snapshot, a versão do SDK, o código dos exemplos ou seus ZIPs.
+Execute `scripts/test-site.py --browser /caminho/do/chromium` em um ambiente Python
+com Playwright, depois de `npm run build` e `npm start`. Ele cobre as duas páginas em
+1920, 1440, 1280, 1024, 768, 390 e 360px, guias representativos no computador e no
+celular, o aviso de Alpha, foco do menu, busca local, cópia, troca de idioma e leitura
+sem JavaScript. Os resultados vão só para `test-results/site/`, ignorado pelo Git. O
+`scripts/test-browser.py` confere a demo. Esses testes não comprovam compatibilidade
+com Safari, Firefox ou aparelhos reais.
 
-A implementação aplica as skills de
-[design engineering](https://github.com/emilkowalski/skills/tree/main/skills/emil-design-eng),
-[animação](https://github.com/emilkowalski/skills/tree/main/skills/animate) e
-[revisão de animações](https://github.com/emilkowalski/skills/tree/main/skills/review-animations)
-de Emil Kowalski. Nenhuma biblioteca de animação é distribuída.
-
-| Antes | Depois | Motivo |
-| --- | --- | --- |
-| Revelações de 680ms ao rolar e animações de abertura | Leitura estática; troca de mídia por ponteiro em 180ms | Manter informação visível e resposta imediata |
-| Painel técnico inteiro na abertura | Ações de demonstração e download com aviso Alpha completo | Dar prioridade ao mapa e à explicação do produto |
-| Cards escuros repetidos | Colunas editoriais, listas abertas e expansões úteis | Distinguir exploração do produto e leitura da referência |
-| Apenas imagens estáticas do produto | Mesa ilustrada separada, com tokens em movimento e um D20 | Evocar uma jogada sem alterar as capturas reais |
-| Luz fraca que terminava antes de ser percebida | Feixes e névoa visíveis em movimento enquanto a seção aparece, com controle de pausa | Manter a atmosfera perceptível sem mover o conteúdo de leitura |
-
-Menu e botões usam transições CSS interrompíveis; a troca de mídia usa Web
-Animations canceláveis. Ações de teclado são imediatas. Movimento reduzido remove
-deslocamentos, e toque não recebe animações de hover. Um pequeno script no head
-seleciona a navegação aprimorada antes da primeira pintura, evitando saltos do
-layout sem JS. Sem JavaScript, a navegação completa e as duas mídias permanecem
-acessíveis.
-
-Links de seção deslizam suavemente após clique ou toque usando a rolagem nativa
-via CSS, com duração definida pelo navegador e espaço para o cabeçalho fixo.
-URLs e histórico mantêm o comportamento nativo; teclado e movimento reduzido
-continuam imediatos.
-
-A mesa ilustrada faz um movimento finito ao aparecer pela primeira vez.
-“Jogar um turno” move o grupo e rola um D20 local (1–20); isso não altera a
-demonstração nem uma campanha. Transforms e opacidade são animados, com transições
-CSS interrompíveis de 700ms (a cena explicativa tem um tempo maior que a interface),
-as curvas compartilhadas ease-in-out/ease-out e atrasos de 60/100ms entre tokens.
-Teclado e movimento reduzido apresentam o resultado imediatamente. Sair da área
-visível ou ocultar a página encerra o movimento; voltar não o repete. Sem
-JavaScript, a ilustração continua visível e os controles inativos ficam ocultos.
-O grid, os centros dos tokens, a luz do destino e o dado compartilham as mesmas
-coordenadas SVG. Os tokens cabem nas células de 40 unidades nas duas formações,
-e o dado fica dentro da sala à direita. Os testes de navegador verificam alinhamento,
-sobreposições e distância das paredes nas sete larguras usadas na revisão.
-Os testes de navegador cobrem repetição, interrupção, limites do resultado,
-teclado, movimento reduzido, retorno à cena e os dois idiomas. Revisão de
-animação: **Aprovada**. O movimento é finito, interrompível, limitado a transform
-e opacidade, sem mover o conteúdo de leitura.
-
-A iluminação atmosférica é uma decoração CSS, não um shader WebGL nem uma
-alteração das capturas originais. Luz quente, névoa fria e feixes diagonais se
-movem continuamente sobre o mapa enquanto ele está visível. Ficam acima do
-escurecimento da imagem, abaixo da legenda e afastados do texto principal.
-Luz quente e feixes usam a curva compartilhada ease-in-out em ciclos alternados
-de 12/14 segundos; a névoa se desloca linearmente em 16 segundos. Atrasos negativos
-distintos iniciam as camadas já em movimento, sem gastar os primeiros segundos
-na parte lenta da curva. Apenas opacidade
-e transform são animados. No celular ficam a luz quente e os feixes, com menor
-intensidade; o convite final usa um campo quente. O halo do destino na mesa usa
-transições ease-out interrompíveis de 200ms. Os controles “Pausar efeitos” junto
-à legenda do mapa e ao convite final pausam e retomam todas as camadas de ambiente
-juntas, inclusive pelo teclado, sem reiniciar sua fase. Seções fora da tela,
-abas ocultas e saída da página pausam automaticamente. Movimento reduzido e
-ausência de JS mantêm a luz estática, com controles inativos ocultos. Observers e
-listeners globais são desconectados ao sair e restaurados na navegação pelo cache
-de voltar/avançar. Não há dependência de execução, canvas, filtro animado,
-acompanhamento do cursor ou JavaScript executado a cada quadro.
-Execute `scripts/test-atmosphere.py --browser /caminho/do/chromium` com a prévia
-local para verificar movimento após cinco segundos, pausa e retomada sincronizadas,
-suspensão fora da tela, eventos de navegação e alternativas estáticas nos dois
-idiomas, em desktop e celular. As capturas e os resultados ficam em
-`test-results/atmosphere/`, ignorado pelo Git.
-
-Execute `scripts/test-site.py --browser /caminho/do/chromium` com um Python que
-tenha Playwright, após `npm run build` e `npm start`. O teste cobre as duas homes
-em 1920, 1440, 1280, 1024, 768, 390 e 360px, artigos em desktop e mobile, aviso
-Alpha, foco do menu, abas, vídeo, busca, cópia, idioma e leitura sem JS. Capturas e
-resultados ficam apenas em `test-results/redesign/`, ignorado pelo Git. A validação
-da demo nativa continua em `scripts/test-browser.py`. Esses testes não comprovam
-compatibilidade com Safari/Firefox ou aparelhos físicos.
-
-## Versão atual: 0.4.6
+## Versão atual: 0.5.0
 
 Escolha o pacote gráfico completo para Windows x64, Linux x64 (AppImage), macOS Apple Silicon ou macOS Intel. Mantenha o launcher junto à aplicação. Ele prepara, inicia, para, verifica e repara a instalação; os dados continuam na própria pasta. A primeira migração da 0.4.0 exige um pacote nativo completo.
+
+A 0.5.0 traz mapas hexagonais, mapas dentro de mapas, exploração e viagem, mercadores, baús e saque, e mantém no servidor o que a névoa manual e a escuridão total escondem. Português e espanhol precisam do Translator 0.2.0. Leia [todas as novidades](wiki/pt-BR/release-0-5-0.html) e [atualização e recuperação](docs/pt-BR/upgrading.html).
 
 A 0.4.6 envia a cada jogador só o que ele pode ver, acrescenta uma marca de morte para tokens com API para sistemas e módulos, deixa todos os idiomas em pacotes e lista o que uma atualização quebra antes de instalá-la. Português e espanhol precisam do Translator 0.1.8. Leia [todas as novidades](wiki/pt-BR/release-0-4-6.html) e [atualização e recuperação](docs/pt-BR/upgrading.html).
 
@@ -147,7 +75,7 @@ O bloco do macOS oferece botões separados para **Apple Silicon** e **Intel**. O
 correspondente. O `-django.zip` é um payload interno do atualizador gerenciado, sem oferta como instalação. A página da release fornece os checksums de
 todos os pacotes.
 
-A referência da 0.4.6 também cobre os fluxos introduzidos nas versões anteriores:
+A referência da 0.5.0 também cobre os fluxos introduzidos nas versões anteriores:
 
 - [Cenas](wiki/pt-BR/scenes.html): criação de mapas vazios com nome, cor, dimensões e opção de grid, além de ativação para todos ou para jogadores selecionados com bolinhas nas cores de identificação.
 - [Controles da mesa](wiki/pt-BR/tabletop.html): ponteiros na cor do ping de cada participante, opções de exibir ou compartilhar ponteiros, atalhos configuráveis e títulos nas medições locais.
@@ -156,13 +84,11 @@ A referência da 0.4.6 também cobre os fluxos introduzidos nas versões anterio
 - [Objetos Inteligentes](wiki/pt-BR/smart-objects.html): comportamentos em imagens enviadas, áreas circulares de ativação e parâmetros de shaders com valores fixos ou variáveis tipadas. O [exemplo completo do nó de shader](docs/pt-BR/example-blueprint-nodes.html) exige a 0.3.3.
 - [Ensaio como jogador](docs/pt-BR/map-builder.html): teste movimento, visão, interação e eventos de área em um mapa separado. Os testes de comportamento revertem alterações sem modificar a cena real; não simulam regras de sistemas nem avançam temporizadores.
 
-A área `#release` da página inicial apresenta a versão atual e aponta para seus guias locais. Os fluxos de [gestão de campanha](docs/pt-BR/campaign-management.html), [mapas mentais](docs/pt-BR/mindmaps.html), [relógios](docs/pt-BR/clocks.html), [pistas](docs/pt-BR/clues.html), [diários](docs/pt-BR/journals.html), [PDF System](docs/pt-BR/pdf-system.html) e [Universal VTT vinculado](docs/pt-BR/universal-vtt.html), introduzidos na 0.3.2, continuam documentados. `manager-032`, `mindmap-032`, `journal-032`, `progress-032` e `pdf-032` identificam mídias preservadas da aplicação 0.3.2 em `content/media.json`; são capturas históricas, não imagens da interface 0.4.0. A identidade de VTT universal e os exemplos opcionais de sistemas são preservados.
+Os fluxos de [gestão de campanha](docs/pt-BR/campaign-management.html), [mapas mentais](docs/pt-BR/mindmaps.html), [relógios](docs/pt-BR/clocks.html), [pistas](docs/pt-BR/clues.html), [diários](docs/pt-BR/journals.html), [PDF System](docs/pt-BR/pdf-system.html) e [Universal VTT vinculado](docs/pt-BR/universal-vtt.html), introduzidos na 0.3.2, continuam documentados. `manager-032`, `mindmap-032`, `journal-032`, `progress-032` e `pdf-032` identificam mídias preservadas da aplicação 0.3.2 em `content/media.json`; são capturas históricas, não imagens da interface 0.4.0. A identidade de VTT universal e os exemplos opcionais de sistemas são preservados.
 
-## Destaque do Map Builder e mídias históricas
+## Mídias
 
-A captura atual da mesa compõe a abertura cinematográfica. A demonstração no navegador vem em seguida, antes da seção `#map-builder`, acessível diretamente pela navegação principal. Ela mostra a construção do mapa, as conexões entre nodes de Objetos Inteligentes e a geração de uma cena exclusiva do mestre. Atualizar a cena vinculada e ativá-la para os jogadores são ações separadas. Os links apontam para os guias de [Map Builder](docs/pt-BR/map-builder.html) e [Universal VTT](docs/pt-BR/universal-vtt.html).
-
-As capturas de destaque da mesa, do Map Builder e do painel de campanhas mostram a interface 0.4.0, com campanhas fictícias descartáveis. As capturas anteriores da 0.3.2 ficam em um arquivo visual recolhido e identificado como histórico. `content/media.json` registra as dimensões reais, o idioma da interface, as legendas e o enquadramento de cada arquivo; o link abre a imagem completa. As capturas anteriores do Builder 0.3.0 e outras mídias históricas preservam seus arquivos e suas versões. Um novo download público não altera a procedência de uma imagem antiga.
+`content/media.json` lista as capturas da página do produto, com dimensões reais, idiomas, texto alternativo e cópias menores. As imagens que saíram da página continuam em `assets/` porque guias, notas de release e links compartilhados ainda as usam; a procedência está em [assets/demo/README.md](assets/demo/README.md). O `scripts/build-responsive-media.py` cria as cópias menores.
 
 O build inclui hashes de conteúdo nas URLs de CSS e JavaScript em todas as páginas. Assim, quem retorna ao site recebe os estilos e scripts correspondentes ao HTML publicado.
 
@@ -174,7 +100,7 @@ O site inclui a wiki de produto em [`wiki/pt-BR/index.html`](wiki/pt-BR/index.ht
 
 Os procedimentos do produto ficam em `content/wiki.mjs`; os fluxos de IA, em `content/ai-guides.mjs`. `content/wiki-media.json` associa capturas reais da aplicação aos artigos relevantes, com legenda, texto alternativo, versão e procedência. As miniaturas abrem a imagem completa. As capturas podem usar a interface em inglês com legendas em português; as legendas identificam o idioma da interface. Imagens históricas mantêm a versão original. Leia a [procedência das capturas](assets/wiki/README.md) antes de substituí-las.
 
-O Markdown técnico completo é uma cópia versionada dos guias públicos do projeto, sem depender do GitHub durante a leitura. Escolha explicitamente um checkout do host na revisão documentada da 0.4.6, **d2173212f64d791de31df0c318019e0671b4c98b**. Na raiz do site, confira esse checkout e sincronize seus guias confirmados no Git:
+O Markdown técnico completo é uma cópia versionada dos guias públicos do projeto, sem depender do GitHub durante a leitura. Escolha explicitamente um checkout do host na revisão documentada da 0.5.0, **c8fabc60c7cf922d9f9cd5066a6db815c7ba94ab**. Na raiz do site, confira esse checkout e sincronize seus guias confirmados no Git:
 
 ```sh
 git -C /caminho/para/gravewright rev-parse HEAD
@@ -186,7 +112,7 @@ A sincronização lê o HEAD confirmado no Git do checkout escolhido, sem incorp
 
 `content/reference/catalog.json` registra a revisão e a versão de origem. Os links de fonte apontam para essa revisão. `scripts/build-knowledge.mjs` renderiza a cópia com `scripts/markdown.mjs`, resolve links entre guias para os artigos locais e gera `knowledge-search.json`, o manifesto e o sitemap completo. Edite o Markdown no projeto principal primeiro, mantenha inglês e português alinhados e sincronize novamente. Revise os guias quando a versão pública mudar; a versão da cópia deve corresponder a `publicVersion`.
 
-A cópia da 0.4.6 contém **29 artigos de referência bilíngues (58 arquivos Markdown)** e cobre todos os guias públicos em inglês e português da lista permitida. Os 30 artigos bilíngues da wiki cobrem instalação gráfica, mapas procedurais, assistente do mestre com ComfyUI opcional, arte manual de portas, preparação de campanhas e ferramentas da mesa. Os nove guias de IA incluem um fluxo concreto de edição por MCP. Ativação de módulos de compêndio, coleções reutilizáveis, substituição de pacotes e retorno a versões anteriores continuam documentados. Propostas de direção de design ficam fora da referência pública; nenhum guia público estável foi omitido.
+A cópia da 0.5.0 contém **31 artigos de referência bilíngues (62 arquivos Markdown)** e cobre todos os guias públicos em inglês e português da lista permitida. Os 30 artigos bilíngues da wiki cobrem instalação gráfica, mapas procedurais, assistente do mestre com ComfyUI opcional, arte manual de portas, preparação de campanhas e ferramentas da mesa. Os nove guias de IA incluem um fluxo concreto de edição por MCP. Ativação de módulos de compêndio, coleções reutilizáveis, substituição de pacotes e retorno a versões anteriores continuam documentados. Propostas de direção de design ficam fora da referência pública; nenhum guia público estável foi omitido.
 
 Os bytes originais da cópia são preservados. Durante a renderização, `publicationCopy` alinha a redação histórica de empacotamento com a decisão atual do `AGENTS.md`: cada novo sistema de RPG é um único pacote instalável com interface, regras, recursos e traduções. Também atualiza a introdução anterior à publicação do Map Builder para descrever a revisão documentada. Revise essas adaptações editoriais explícitas ao sincronizar guias mais novos; assinaturas de APIs e avisos legais exatos são preservados.
 
@@ -194,7 +120,7 @@ Os exemplos de IA explicam como fornecer contexto do repositório, manter sistem
 
 ## Exemplos executáveis para desenvolvedores
 
-Comece por [Exemplos completos por kind](docs/pt-BR/examples-index.html). O catálogo tem 31 artigos bilíngues: quatro variantes completas de pacote de extensão, as 15 superfícies de montagem do SDK, contratos de busca/imagens/compêndios, os quatro kinds de Objetos Inteligentes, os dois kinds de conexão e um grafo para cada um dos 49 tipos de nó. Cada exemplo traz pré-requisitos, código completo, resultado esperado, erros, validação e um prompt contextual de IA. A referência dos contratos acompanha a 0.4.6. Receitas existentes de módulos/sistemas preservam o alvo compatível 0.3.0 declarado quando o SDK não mudou; os exemplos Blueprint de `requestRoll` e `setQuestStatus` exigem a 0.3.1. Os quatro tipos de nó para relógios, pistas e mapas mentais exigem a 0.3.2, e `shaderControl` exige a 0.3.3. Os exemplos não inventam `kind` na raiz dos manifestos nem confundem packs de sistema instalado com catálogos nativos locais.
+Comece por [Exemplos completos por kind](docs/pt-BR/examples-index.html). O catálogo tem 32 artigos bilíngues: quatro variantes completas de pacote de extensão, as 16 superfícies de montagem do SDK, contratos de busca/imagens/compêndios, os quatro kinds de Objetos Inteligentes, os dois kinds de conexão e um grafo para cada um dos 49 tipos de nó. Cada exemplo traz pré-requisitos, código completo, resultado esperado, erros, validação e um prompt contextual de IA. A referência dos contratos acompanha a 0.5.0. Receitas existentes de módulos/sistemas preservam o alvo compatível 0.3.0 declarado quando o SDK não mudou; os exemplos Blueprint de `requestRoll` e `setQuestStatus` exigem a 0.3.1. Os quatro tipos de nó para relógios, pistas e mapas mentais exigem a 0.3.2, e `shaderControl` exige a 0.3.3. Os exemplos não inventam `kind` na raiz dos manifestos nem confundem packs de sistema instalado com catálogos nativos locais.
 
 `content/examples*.mjs` contém os fontes autorais. `scripts/build-examples.mjs` gera os quatro pacotes, os fontes e ZIPs das superfícies e o pacote de Blueprints com sua licença. O manifesto fica diretamente na raiz dos ZIPs. **Instalar de ZIP** permite testar código revisado em host descartável; publicação no Marketplace usa registros assinados. Não há chaves privadas nem credenciais nos downloads. O exemplo de idioma é propositalmente parcial. O exemplo Django exige ativação confiável explícita e não é complemento de sistema de RPG. As capturas reais e sua procedência estão em [assets/examples/previews](assets/examples/previews/README.md).
 
@@ -212,11 +138,11 @@ O pacote de Blueprints inclui seu próprio verificador; consulte o README baixad
 
 O [catálogo de implementação](docs/pt-BR/tutorial-index.html) acrescenta **30 artigos bilíngues** e **22 novos projetos-fonte em ZIP**, além dos exemplos por kind existentes. Comece por [seu primeiro módulo](docs/pt-BR/tutorial-first-module.html), uma [ação na ficha existente](docs/pt-BR/tutorial-sheet-module.html), um [módulo de diário](docs/pt-BR/tutorial-journal-module.html) ou pelo [sistema original completo](docs/pt-BR/tutorial-complete-system.html). Cada projeto traz arquivos, instalação e ativação, campos de entrada, ações executáveis, resultados observáveis, tratamento de falhas e prompt de adaptação com IA. Os guias cobrem atores, tokens, cenas, itens, combate, cartas, áudio, chat/dados, missões, tabelas de rolagem, compêndios, arquivos, armazenamento, tradução, personalização e integração confiável de servidor.
 
-O [mapa de capacidades de extensão](docs/pt-BR/tutorial-capability-map.html) indexa **221 métodos públicos de domínio**, **17 operações do SDK original** e **15 superfícies de montagem**, além de helpers de ciclo de vida, eventos, recursos, armazenamento, modais e tradução. Ele aponta para projetos de implementação existentes quando disponíveis e para os guias canônicos da API e dos domínios nas capacidades introduzidas na 0.3.2; os 22 projetos anteriores não implementam todos os métodos novos. O Map Builder liga os **quatro kinds de Objeto Inteligente**, os dois kinds de conexão e os **49 tipos de nó**, incluindo o controle de shader da 0.3.3, aos seus grafos completos. Essas quantidades descrevem a cópia do contrato 0.4.6 e o catálogo autoral versionados, não resultados de testes nem suporte a combinações arbitrárias. O mapa distingue packs mutáveis da campanha, coleções de sistema instalado e catálogos locais do operador.
+O [mapa de capacidades de extensão](docs/pt-BR/tutorial-capability-map.html) indexa **237 métodos públicos de domínio**, **17 operações do SDK original** e **16 superfícies de montagem**, além de helpers de ciclo de vida, eventos, recursos, armazenamento, modais e tradução. Ele aponta para projetos de implementação existentes quando disponíveis e para os guias canônicos da API e dos domínios nas capacidades introduzidas na 0.3.2; os 22 projetos anteriores não implementam todos os métodos novos. O Map Builder liga os **quatro kinds de Objeto Inteligente**, os dois kinds de conexão e os **49 tipos de nó**, incluindo o controle de shader da 0.3.3, aos seus grafos completos. Essas quantidades descrevem a cópia do contrato 0.5.0 e o catálogo autoral versionados, não resultados de testes nem suporte a combinações arbitrárias. O mapa distingue packs mutáveis da campanha, coleções de sistema instalado e catálogos locais do operador.
 
 `content/tutorials.mjs` agrega os guias e pacotes autorais de `content/tutorial-*.mjs`. `scripts/build-examples.mjs` gera os projetos em `assets/tutorials/<project-id>/`, com o manifesto final na raiz de cada ZIP. O sistema completo combina fichas funcionais de ator/token, tipos originais de item/magia, iniciativa armazenada e três packs em um único sistema instalável. Pacotes de idioma são ativados por mesa no VTT 0.4.0 e globalmente nos hosts antigos usados pelos tutoriais originais; cada conta escolhe seu idioma; módulos de navegador são ativados por campanha; apps Django exigem ativação explícita pelo dono. O guia de distribuição inclui assinador local e autoteste sintético; não cria chaves reais nem publica releases. Confira [licenças e procedência](THIRD_PARTY_NOTICES.md) antes de reutilizar um projeto.
 
-O snapshot dos contratos está versionado em `content/extension-contracts.json`, fixado no **Gravewright 0.4.6**, revisão **d2173212f64d791de31df0c318019e0671b4c98b**. O SDK é o **1.3.0**, um número só para o contrato inteiro. `npm run build` e o `npm test` normal usam fontes locais e esse snapshot; não procuram checkout pai do host, não buscam SDK remoto nem exigem repositório vizinho. Informar `GRAVEWRIGHT_SOURCE` ativa somente as verificações opcionais dependentes do host.
+O snapshot dos contratos está versionado em `content/extension-contracts.json`, fixado no **Gravewright 0.5.0**, revisão **c8fabc60c7cf922d9f9cd5066a6db815c7ba94ab**. O SDK é o **1.4.0**, um número só para o contrato inteiro. `npm run build` e o `npm test` normal usam fontes locais e esse snapshot; não procuram checkout pai do host, não buscam SDK remoto nem exigem repositório vizinho. Informar `GRAVEWRIGHT_SOURCE` ativa somente as verificações opcionais dependentes do host.
 
 ### Atualizar explicitamente o snapshot dos contratos
 
@@ -224,14 +150,14 @@ Atualize esse snapshot ao mudar a revisão documentada do host ou seus contratos
 
 ```sh
 export GRAVEWRIGHT_SOURCE=/caminho/para/gravewright
-export GRAVEWRIGHT_REVISION=d2173212f64d791de31df0c318019e0671b4c98b
+export GRAVEWRIGHT_REVISION=c8fabc60c7cf922d9f9cd5066a6db815c7ba94ab
 ```
 
 No PowerShell, defina as mesmas variáveis apenas no processo:
 
 ```powershell
 $env:GRAVEWRIGHT_SOURCE='C:/caminho/para/gravewright'
-$env:GRAVEWRIGHT_REVISION='d2173212f64d791de31df0c318019e0671b4c98b'
+$env:GRAVEWRIGHT_REVISION='c8fabc60c7cf922d9f9cd5066a6db815c7ba94ab'
 ```
 
 Salve o JavaScript abaixo como `data/site-maintenance/update-extension-contracts.mjs` no checkout do host escolhido explicitamente, fora da pasta publicada do site. Troque explicitamente a revisão ao documentar outra release. Ele lê bytes confirmados no Git, evitando atribuir edições pendentes a um commit; grava somente o snapshot do site e não altera configuração global do Git:
@@ -304,7 +230,6 @@ Enquanto faltarem arquivos, o site mostra placeholders com o nome esperado. Não
 
 | Arquivo | Função |
 | --- | --- |
-| `content/presentation.mjs`, `scripts/components.mjs` | Textos editoriais compartilhados e aviso Alpha reutilizável |
 | `content/site.mjs` | Textos em inglês/português, versão pública, links da release e comandos |
 | `content/wiki.mjs`, `content/ai-guides.mjs` | Procedimentos do produto e guias de desenvolvimento com IA nos dois idiomas |
 | `content/reference/` | Cópia completa da referência técnica e catálogo com revisão de origem |
@@ -329,7 +254,7 @@ Ao substituir uma mídia, revise sua versão real, idioma, dimensões, enquadram
 
 Todas as páginas já contêm seus textos e funcionam sem JavaScript. A referência acompanha o projeto Django atual e informa a revisão de origem. Não são usados fontes externas, rastreadores ou scripts de CDN.
 
-Ao publicar uma versão do VTT, atualize `publicVersion`, os textos da release e as perguntas frequentes juntos e gere as páginas novamente. O link de download e a versão nos dados estruturados vêm de `publicVersion`; confira antes se o ZIP público está disponível. Os dois idiomas devem informar o mesmo estado da release e a necessidade do Translator para outros idiomas da interface.
+Ao publicar uma versão do VTT, atualize `publicVersion`, os textos da release e as capturas juntos e gere as páginas novamente. O link de download e a versão nos dados estruturados vêm de `publicVersion`; confira antes se o ZIP público está disponível. Os dois idiomas devem informar o mesmo estado da release e a necessidade do Translator para outros idiomas da interface.
 
 ## Verificações
 
@@ -344,9 +269,9 @@ git diff --check
 
 O `npm test` é definido pelo `package.json` deste site. `npm run check` e `npm run check:media` não geram os arquivos: execute o build antes ao validar alterações nos fontes. Confira os dois idiomas em telas de computador e celular; teste navegação, busca, downloads, imagens, avanço/legendas de vídeo e cópia de código. Essas verificações não comprovam integração nativa com o VTT nem publicação bem-sucedida.
 
-A verificação normal aceita placeholders; a completa exige todos os arquivos compartilhados e por idioma. As capturas atuais da 0.4.0, as históricas e a demonstração da 0.4.0 estão descritas em `content/media.json`, com nome final do vídeo, duração, faixas de legenda e transcrições. A demonstração universal anterior da 0.2.1 e a imagem do Builder 0.3.0 permanecem como fontes históricas. Os exemplos opcionais de ficha e compêndio DnD mantêm seus próprios rótulos de pacote e versão; eles não definem o suporte a regras do core. `durationSeconds` registra a duração real da edição final.
+A verificação completa exige todas as capturas listadas em `content/media.json`, em cada idioma declarado. Cada captura mantém a versão do VTT em que foi feita.
 
-As duas imagens do dragão foram preservadas: a capa ilustrada histórica do vídeo e a captura de mesa fornecida anteriormente (`assets/images/table-overview.webp`). A captura aparece em uma galeria secundária expansível, com miniatura visível, separada das capturas preservadas da 0.3.2 e das mídias preservadas da 0.2.1. O compartilhamento de links usa a arte original do dragão com seus dizeres históricos; as capturas atuais da interface ficam na galeria. Nas próximas releases, atualize as demonstrações preservando o dragão como arte social. O mapa Moonfall Abbey e o retrato de Seraphina Vale foram gerados para a demonstração original e reutilizados no aplicativo. O PDF original de Seren Ashford permanece como fonte para o tutorial, em vez de aparecer na captura de ficha do site. Consulte as [fontes, prompts e hashes](assets/demo/README.md) e os [créditos das mídias](THIRD_PARTY_NOTICES.md). Depois de alterar os arquivos, confira reprodução, avanço do vídeo, legendas sincronizadas, textos alternativos e leitura no celular.
+O compartilhamento de links usa a arte original do dragão com seus dizeres históricos; mantenha-a nas próximas releases. O mapa Moonfall Abbey e o retrato de Seraphina Vale foram gerados para a demonstração original e são reutilizados na demo. Imagens e vídeos antigos continuam em `assets/`, sem aparecer na página do produto. Consulte as [fontes, prompts e hashes](assets/demo/README.md) e os [créditos das mídias](THIRD_PARTY_NOTICES.md). Depois de alterar os arquivos, confira as capturas, os textos alternativos e a leitura no celular.
 
 Licenciamento e atribuição do template estão em [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 

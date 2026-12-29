@@ -1,708 +1,116 @@
-// Product copy and public download identity shared by both pages.
+// Product copy and public download identity shared by the page, its metadata and the guides.
 // Publish a publicVersion change only after the matching VTT release and ZIPs are available.
 export const project = 'https://github.com/Gravewright/gravewright';
-export const publicVersion = '0.4.6';
+export const publicVersion = '0.5.0';
 export const release = `${project}/releases/tag/v${publicVersion}`;
 export const download = release;
-export const platformDownloads = [["Windows · x64", "windows-x64"], ["macOS · Apple Silicon", "macos-arm64"], ["macOS · Intel", "macos-x86_64"], ["Linux · x64 / AppImage", "linux-x86_64"]].map(([label, platform]) => [label, `${project}/releases/download/v${publicVersion}/Gravewright-${publicVersion}-${platform}.zip`]);
-export const dndProject = 'https://github.com/Gravewright/dnd-srd-5e';
-export const dndRelease = 'https://github.com/Gravewright/marketplace/releases/tag/gravewright.5e-srd-v0.3.0';
-export const swadeProject = 'https://github.com/Gravewright/Savage-Worlds-Compatibility-Package-for-Gravewright';
-export const swadeName = 'Savage Worlds Compatibility Package for Gravewright';
-// Exact wording supplied by Pinnacle; never translate or shorten it.
-export const swadeNotice = 'This game references the Savage Worlds game system, available from Pinnacle Entertainment Group at www.peginc.com. Savage Worlds and all associated logos and trademarks are copyrights of Pinnacle Entertainment Group. Used with permission. Pinnacle makes no representation or warranty as to the quality, viability, or suitability for purpose of this product.';
-export const swadeVersion = '0.2.0';
-export const swadeRelease = `https://github.com/Gravewright/marketplace/releases/tag/gravewright.savage-worlds-v${swadeVersion}`;
+const packageOf = platform => `${project}/releases/download/v${publicVersion}/Gravewright-${publicVersion}-${platform}.zip`;
+export const platformDownloads = [
+  ['windows', 'Windows', [['x64', packageOf('windows-x64')]]],
+  ['mac', 'macOS', [['Apple Silicon', packageOf('macos-arm64')], ['Intel', packageOf('macos-x86_64')]]],
+  ['linux', 'Linux', [['x64', packageOf('linux-x86_64')]]],
+];
 
 export const locales = {
-  "en": {
-    "lang": "en",
-    "file": "index.html",
-    "otherFile": "pt-br.html",
-    "otherLabel": "PT-BR",
-    "docs": "en",
-    "suffix": "",
-    "title": "Gravewright: Free, open-source virtual tabletop · Alpha",
-    "description": "Build interactive maps, generate procedural worlds and prepare RPG sessions with Gravewright, a free, open-source, self-hosted VTT in Alpha. Try the live demo.",
-    "skip": "Skip to content",
-    "home": "Gravewright home",
-    "navigation": "Main navigation",
-    "menu": "Toggle navigation",
-    "nav": [
-      "Map Builder",
-      "What’s new",
-      "Get started",
-      "Community"
+  en: {
+    lang: 'en', file: 'index.html', otherFile: 'pt-br.html', otherLabel: 'PT-BR', suffix: '',
+    title: 'Gravewright: free, open-source virtual tabletop',
+    description: 'Create interactive maps, explore hexagon by hexagon and run tabletop RPG sessions with Gravewright, a free, open-source virtual tabletop hosted by you. Try it in the browser.',
+    skip: 'Skip to content', home: 'Gravewright home', navigation: 'Main navigation', menu: 'Toggle navigation',
+    language: 'Language: English. Switch to Brazilian Portuguese', currentLanguage: 'EN',
+    documentation: 'Documentation', featuresNav: 'Features', builderNav: 'Map Builder',
+    eyebrow: 'Universal VTT · Free and open source · Alpha',
+    heroLines: ['Build your world.', 'Bring it to life.'],
+    intro: 'A free, open-source virtual tabletop for creating interactive maps, exploring worlds, and running tabletop RPG sessions. Self-hosted. Yours to shape.',
+    demo: 'Try the live demo', download: 'Download Alpha', docs: 'Read the documentation', github: 'View on GitHub',
+    pauseEffects: 'Pause effects', resumeEffects: 'Resume effects',
+    // The only Alpha warning of the site.
+    alphaTitle: 'Software in active development (Alpha)',
+    alpha: [
+      'Gravewright is currently in Alpha and undergoes frequent changes. Features, interfaces, data structures, and compatibility between versions may change throughout development.',
+      'At this stage, we do not recommend using Gravewright for long-running campaigns or campaigns that rely on stability and continuity across releases.',
+      'We recommend using it for experimentation, testing, one-shots, and exploring its available tools. Always back up your data before updating.',
     ],
-    "eyebrow": "Universal VTT · Free and open source · Alpha",
-    "lead": "Build your world. Bring it to life.",
-    "intro": "A free, open-source virtual tabletop for creating interactive maps, exploring worlds, and running tabletop RPG sessions. Self-hosted. Yours to shape.",
-    "download": "Download Alpha",
-    "explore": "Explore Map Builder",
-    "notes": "Available release",
-    "documentation": "Documentation",
-    "downloadHint": "0.4.6 Alpha · Graphical launcher for Windows, Linux and macOS",
-    "systemHint": "Your game, your tools · Independent systems, modules and PDF sheets",
-    "panelLabel": "Everything starts at your table",
-    "panelAria": "Your campaign with Gravewright",
-    "pillars": [
-      [
-        "Bring the scene to life",
-        "Set the mood with lighting, fog, audio and visual effects."
+    alphaLink: 'Updates, backups & compatibility',
+    builder: {
+      label: 'Map Builder', title: 'Make your world react.',
+      copy: 'Paint on squares or hexagons, import finished artwork or bring in Universal VTT geometry. Give your own artwork behaviors, activation areas and shader controls, and rehearse as a player before the scene reaches the table.',
+      links: [['map-builder', 'Open the Map Builder guide'], ['universal-vtt', 'Import and export Universal VTT']],
+      shots: [
+        ['builder', 'Build or generate your map', 'Draw a room with floor and surrounding walls, paint terrain, or choose from twelve procedural map types. Preview the result and apply it as one undoable change.'],
+        ['nodes', 'Choose a model or connect the nodes', 'Start with a behavior model or double-click uploaded artwork to edit its nodes. Connect interactions and area events to doors, lights, shaders and campaign resources.'],
+        ['scene', 'Bring it to the table', 'Generate a GM-only scene or update its linked scene, with walls, doors and lights in place. Activate it for the players when you are ready.'],
       ],
-      [
-        "Keep your characters close",
-        "Use your game’s own sheets or bring a familiar PDF."
+    },
+    table: {
+      label: 'At the table', title: 'See your next session take shape.',
+      copy: 'Travel, trade, fight and prepare the next scene on the same table. Players join in the browser, and the server sends each one only what they may see.',
+      links: [['user-guide', 'Open the user guide'], ['merchants', 'Merchants and treasure']],
+      shots: [
+        ['hexcrawl', 'Explore hexagon by hexagon', 'Mark regions and places, reveal the map as the group explores, and count days and encounters. Put a continent, a forest and a dungeon inside the same map.'],
+        ['combat', 'Run the fight', 'Turn order, resources and dice stay beside the map. Players see nothing of a creature under the fog, not even its turn.'],
+        ['merchant', 'Open a shop, hide a treasure', 'Merchants buy and sell with limited money. Chests and fallen enemies hold what the group finds.'],
+        ['campaign', 'Prepare the campaign', 'Journals, quests, clues, progress clocks and mind maps share the same campaign. You choose what each player can open.'],
       ],
-      [
-        "Prepare the next session",
-        "Manage quests, journals and campaign plans before entering the table."
-      ],
-      [
-        "Make the table yours",
-        "Host your campaigns and add the systems and modules that fit your group."
-      ]
-    ],
-    "aboutLabel": "One table, many ways to play",
-    "aboutTitle": "Prepare the story behind the map.",
-    "aboutCopy": "Journals, quests, progress clocks, clues and mind maps share the same campaign records. Plan a session, organize your files and prepare what your players will discover.",
-    "features": [
-      [
-        "Reveal the world at your pace",
-        "Build scenes with walls, lighting and fog, then choose what the party sees."
-      ],
-      [
-        "Give characters their own space",
-        "Open dedicated system sheets, keep a character’s resources close and send rolls straight to chat."
-      ],
-      [
-        "Give discoveries a home",
-        "Keep journals, quests and handouts alongside the places and people they belong to."
-      ],
-      [
-        "Stay at the table",
-        "Roll dice, play audio, draw cards and follow combat without changing apps."
-      ]
-    ],
-    "experienceLabel": "Gravewright in action · Real application footage",
-    "experienceTitle": "See your next session take shape.",
-    "experienceCopy": "Watch the real 0.4.2 tabletop switch between Gravewright and Classic, roll for a campaign or scene, and adjust light and sound directly on the map. English interface with English and Portuguese captions, fictional data and licensed epic music.",
-    "galleryTitle": "Another world to explore",
-    "galleryCopy": "Expand the preserved Dragon’s Legacy battle scene.",
-    "roles": [
-      [
-        "For the GM",
-        "Have the next scene ready",
-        "Prepare encounters, organize campaign notes and reveal the right scene when the party arrives."
-      ],
-      [
-        "For the players",
-        "Take your place in the story",
-        "Join your GM’s hosted table through the browser, open your sheet and play together."
-      ],
-      [
-        "For the campaign",
-        "Pick up where you left off",
-        "Keep your characters, places and shared discoveries together between sessions."
-      ]
-    ],
-    "sheetsLabel": "Your characters, at hand",
-    "sheetsTitle": "A sheet that fits your game.",
-    "sheetsCopy": "Bring a familiar PDF with the Gravewright PDF System, even without editable form fields, or choose a compatible system with its own sheets. Connect values to token bars and saved dice actions, then use the same sheets at the table or in campaign management.",
-    "sheetOptions": [
-      [
-        "Your own PDF",
-        "Draw text, number, checkbox and multiline fields over a PDF. Double-click a field to configure token bars or a dice formula with ready-made presets."
-      ],
-      [
-        "System sheets",
-        "Installed systems can provide their own character, creature and item sheets, with the rules and automations they support."
-      ]
-    ],
-    "releaseLabel": "The latest Alpha",
-    "releaseTitle": "Your secrets stay with you.",
-    "releaseCopy": "Gravewright 0.4.6 sends each player only what that player may see, marks the fallen on the map and shows what an update breaks before you install it.",
-    "releaseFeatures": [
-      [
-        "Only what they can see",
-        "Tokens out of sight, secret doors and hidden combatants no longer reach the player’s browser."
-      ],
-      [
-        "Death marker",
-        "Mark a token as dead from its menu or the initiative list, with the mark you choose for the campaign."
-      ],
-      [
-        "Updates without surprises",
-        "See which modules stop working, and at which tables, before you install."
-      ],
-      [
-        "Any language",
-        "Languages come from packages. Translator brings Portuguese and Spanish."
-      ]
-    ],
-    "installLabel": "Start your campaign",
-    "installTitle": "Your first table is a few steps away.",
-    "installCopy": "Choose the complete ZIP for your operating system, extract it into a writable folder and open Gravewright. The graphical launcher prepares the installation and starts the VTT in your browser.",
-    "steps": [
-      [
-        "Download your platform package",
-        "Choose Windows x64, Linux x64, macOS Apple Silicon or macOS Intel. Extract the whole ZIP and keep the launcher alongside its application files."
-      ],
-      [
-        "Open Gravewright",
-        "Run Gravewright.exe, the included AppImage, or Gravewright.app. Choose Prepare and start; the first preparation needs internet access."
-      ],
-      [
-        "Create your first table",
-        "Create your administrator account in the browser and prepare your campaign. Keep the launcher open while you play; stop the VTT there when finished."
-      ]
-    ],
-    "requirement": "Windows x64 · Linux x64 (glibc 2.35+ / FUSE) · macOS 13.5+ · Browser with WebGL",
-    "localTitle": "Ready to invite your group?",
-    "localCopy": "The launcher starts a table on your own computer. For players joining over your network or the internet, follow the hosting guide to configure access.",
-    "deployment": "Set up a shared table",
-    "runnerGuide": "Launcher and platform guides",
-    "copy": "Copy",
-    "copied": "Copied",
-    "selected": "Selected",
-    "copiedMessage": "Commands copied to the clipboard.",
-    "selectedMessage": "Clipboard unavailable. Commands selected for manual copying.",
-    "extensionsLabel": "A universal table, shaped by you",
-    "extensionsTitle": "Your system. Your tools. Your way to play.",
-    "extensionsCopy": "Gravewright provides the tabletop. Independent systems bring game-specific sheets and rules; modules add tools such as translations and 3D dice. Use a compatible system or mapped PDFs for your group’s game, and build your own extensions through the documented API.",
-    "systemLabel": "Optional system example · Available in the Marketplace",
-    "systemTitle": "DnD 5e SRD",
-    "systemVersion": "0.3.0",
-    "systemCopy": "DnD 5e SRD is one independent system you can install in Gravewright. It adds dedicated sheets, licensed compendiums and supported automations for the 2014 and 2024 rules.",
-    "systemFacts": [
-      [
-        "2,536 + 647",
-        "Items and monsters"
-      ],
-      [
-        "22",
-        "Compendium packs"
-      ],
-      [
-        "2014 / 2024",
-        "Selectable rules"
-      ]
-    ],
-    "systemNote": "DnD 5e SRD 0.3.0 includes 2,536 item entries and 647 monsters. It brings new character, monster and item sheets, monsters with action buttons, spell areas on the map and one rules edition for the whole table. It requires Gravewright 0.4.6 or newer. Install it from Systems, select it in the table’s Extensions and check the edition under Settings → System → Customize. Compendium content is in English.",
-    "systemAction": "Explore DnD 5e SRD",
-    "systemDownload": "Get version 0.3.0",
-    "swadeLabel": "Optional compatibility package · Available in the Marketplace",
-    "swadeDetails": "Explore sheets, item templates and automation",
-    "swadeCopy": "Version 0.2.0 brings new sheets for Wild Cards, Extras and 13 item types. A window sets up the deck and the rules the first time the table opens, and the turn order shows each Action Card whole.",
-    "swadeFacts": [
-      [
-        "13",
-        "Empty item templates"
-      ],
-      [
-        "3",
-        "Action-deck styles"
-      ],
-      [
-        "en / pt-BR / es",
-        "Interface languages"
-      ]
-    ],
-    "swadeNote": "No compendiums or rulebook text are included. It requires Gravewright 0.4.6 or newer. Install version 0.2.0 as one package from Systems and select it for your table. The GM runs its combat automation from the table. English is built in; Portuguese and Spanish use Translator.",
-    "swadeAction": "Explore the SWADE package",
-    "swadeDownload": "Get version 0.2.0",
-    "extensionCards": [
-      [
-        "Translator",
-        "0.1.8",
-        "Choose English, Brazilian Portuguese or Spanish for your interface. Version 0.1.8 covers the 0.4.6 interface. The official translation API also serves compatible systems and modules.",
-        "https://github.com/Gravewright/marketplace/releases/tag/gravewright.translator-v0.1.8"
-      ],
-      [
-        "Gravewright 3D Dice",
-        "0.1.3",
-        "See supported rolls as 3D dice and customize their colors, text and appearance. Large rolls animate up to 10 dice, or 15 with explosions; every result stays in chat.",
-        "https://github.com/Gravewright/Gravewright-3D-Dice"
-      ]
-    ],
-    "extensionAction": "Explore the module",
-    "licenseTitle": "Open source, with room for independent creators.",
-    "licenseCopy": "Gravewright’s core uses GPL-3.0-only with an Independent Module Permission. Independently written modules can use any license, including a proprietary one. See the licensing policy for the full terms.",
-    "api": "Explore the integration API",
-    "modules": "Create a module",
-    "marketplace": "Explore the Marketplace",
-    "licensing": "Read the licensing policy",
-    "faqLabel": "Before you start",
-    "faqTitle": "A few things about your new table.",
-    "faq": [
-      [
-        "Can I use Gravewright for a long-running campaign?",
-        "We do not recommend it during Alpha. Features, interfaces, data structures and compatibility can change between releases. Use it for experimentation, testing and one-shots; always back up before updating."
-      ],
-      [
-        "Which RPG systems can I use?",
-        "Gravewright is a universal VTT. Use a compatible system extension for dedicated sheets and automations, or map PDF sheets for your group’s game. Available rules support depends on the system you install."
-      ],
-      [
-        "Is Gravewright free?",
-        "Yes. Gravewright is free and open source. You host your installation and keep control of your campaign files. Third-party modules have their own licenses and terms."
-      ],
-      [
-        "How do players join?",
-        "Players join a shared server through their browser. The Runner starts locally on Windows, Linux or macOS; use the hosting guide to make your installation available to your group."
-      ],
-      [
-        "Can I use the interface in Portuguese or Spanish?",
-        "Install Translator from the Marketplace. Languages become available outside tables immediately; the GM enables Translator per table in Settings → Extensions. Each user chooses their language, including Marketplace categories, tags and search. User-authored content is not translated."
-      ],
-      [
-        "Where are my campaigns stored?",
-        "Your campaigns stay on your host. The default portable installation stores the database and uploaded media in the application folder; you can configure other locations. Stop the VTT in the graphical launcher and back up the database, media, configuration and installed extensions before an upgrade."
-      ],
-      [
-        "Is 0.4.6 available to download?",
-        "Yes. Gravewright 0.4.6 Alpha is available as complete platform ZIPs with the native graphical launcher. Back up .env, data and local extensions together before updating. The update applies its database migrations by itself. Portuguese and Spanish now come only from the Translator package, version 0.1.8. Reload table tabs after updating."
-      ],
-      [
-        "What can I build with Map Builder?",
-        "Paint maps, align and group objects, save reusable models and add walls, doors, lights and effects. Give uploaded objects their own Smart Object nodes and activation areas, control shader parameters and rehearse as a player. Generate a GM-only scene or update its linked scene when ready, then activate it for players separately."
-      ],
-      [
-        "Can I import a map I already have?",
-        "Yes. Import a finished image as a Builder background, then add your own objects and behaviors. Import Universal VTT in Builder to create a linked native scene and editable project, or import through Scenes and adopt it later. Supported geometry stays editable; the flattened artwork remains one background. Export uses the saved native scene, not an unpublished project draft."
-      ],
-      [
-        "Can I play with DnD 5e SRD?",
-        "DnD 5e SRD 0.3.0 includes 2,536 item entries and 647 monsters. It brings new character, monster and item sheets, monsters with action buttons, spell areas on the map and one rules edition for the whole table. It requires Gravewright 0.4.6 or newer. Install it from Systems, select it in the table’s Extensions and check the edition under Settings → System → Customize. Compendium content is in English."
-      ],
-      [
-        "How do I install the Savage Worlds compatibility package?",
-        "Get version 0.2.0 from Systems and select it for your table. It requires Gravewright 0.4.6 or newer. When the GM first opens the table, a window asks for the Action deck and the table rules. Sheets, item templates, assets and automation belong to the same system package; no separate rules module is required."
-      ],
-      [
-        "Can I add my own systems and modules?",
-        "Yes. Gravewright supports custom systems and modules with documented APIs. Install extensions from creators you trust; browser modules run inside the table page."
-      ]
-    ],
-    "contributeLabel": "Built with the community",
-    "contributeTitle": "Help shape the next session.",
-    "contributeCopy": "Tell us how Gravewright works at your table. Share an idea, report a problem or help improve translations, accessibility and documentation. Developers can also contribute to the core or create their own modules.",
-    "contribute": "Ways to contribute",
-    "issues": "Share feedback",
-    "security": "Security policy",
-    "finalLabel": "Try the tools. Help shape their future.",
-    "finalTitle": "Explore what your world can become.",
-    "footer": "A universal tabletop for the worlds you create.",
-    "top": "Back to top",
-    "mediaSoon": "Preview coming soon",
-    "image": "Image",
-    "video": "Video",
-    "videoFallback": "Your browser cannot play this video.",
-    "videoDownload": "Download the video",
-    "transcript": "Read the transcript",
-    "musicCredit": "Music",
-    "systemDetails": "See this optional system in action",
-    "builderLabel": "Map Builder · Updated in 0.4.1",
-    "builderTitle": "Make your world react.",
-    "builderCopy": "Paint a map, import finished artwork or bring in Universal VTT geometry. Align and group objects, save reusable models and give your own artwork Smart Object behaviors, activation areas and shader controls. Rehearse as a player before generating or updating the linked scene; your project saves automatically as you prepare.",
-    "builderSteps": [
-      [
-        "Build or generate your map",
-        "Draw a room with floor and surrounding walls, paint terrain, or choose from twelve procedural map types. Set materials, dimensions and optional features, preview the result and apply it as one undoable change."
-      ],
-      [
-        "Choose a model or connect the nodes",
-        "Start with a behavior model or double-click uploaded artwork to edit its nodes. Connect interactions and area events to doors, lights, shaders and campaign resources, then test as a player before play."
-      ],
-      [
-        "Bring it to the table",
-        "Generate a GM-only scene or update its linked scene. Reopen the Builder or return to its tab to import compatible scene edits; activate the scene for players separately when ready."
-      ]
-    ],
-    "builderGuide": "Open the Map Builder guide",
-    "builderImportGuide": "Import and export Universal VTT",
-    "builderViewFull": "View full screenshot",
-    "runnerGuides": [
-      [
-        "Launcher",
-        "launcher.md"
-      ],
-      [
-        "Windows",
-        "windows-runner.md"
-      ],
-      [
-        "Linux",
-        "linux-runner.md"
-      ],
-      [
-        "macOS",
-        "macos-runner.md"
-      ]
-    ],
-    "releaseGuides": [
-      [
-        "Graphical launcher",
-        "launcher"
-      ],
-      [
-        "Procedural Map Builder",
-        "map-builder"
-      ],
-      [
-        "MCP and ComfyUI",
-        "mcp"
-      ],
-      [
-        "Upgrade and recovery",
-        "upgrading"
-      ]
-    ],
-    "releaseMediaTitle": "Inside Gravewright 0.3.2"
+    },
+    installLabel: 'Start your campaign', installTitle: 'Your first table is a few steps away.',
+    installCopy: 'Choose the complete ZIP for your operating system, extract it into a writable folder and open Gravewright. The graphical launcher prepares the installation and starts the VTT in your browser.',
+    downloadsLabel: 'Platform downloads', downloadVerb: 'Download',
+    platforms: { windows: 'Windows x64 application', mac: 'Choose your Mac processor', linux: 'AppImage · x86_64' },
+    requirement: 'Windows x64 · Linux x64 (glibc 2.35+ / FUSE) · macOS 13.5+ · Browser with WebGL. The first preparation needs internet. Packages are unsigned; macOS packages are not notarized.',
+    installLinks: { guide: 'Installation & recovery', host: 'Host for your group', notes: `What’s new in ${publicVersion}`, checksums: 'SHA-256 checksums' },
+    footer: 'A universal tabletop for the worlds you create.', footerNavigation: 'Footer',
+    footerLinks: { modules: 'Modules', ai: 'AI guides', contribute: 'Contribute', issues: 'Report an issue', security: 'Security', license: 'GPL-3.0-only + module permission' },
+    viewFull: 'View full screenshot',
   },
-  "pt": {
-    "lang": "pt-BR",
-    "file": "pt-br.html",
-    "otherFile": "index.html",
-    "otherLabel": "EN",
-    "docs": "pt-BR",
-    "suffix": ".pt-BR",
-    "title": "Gravewright: Mesa virtual gratuita e de código aberto · Alpha",
-    "description": "Crie mapas interativos, gere mundos procedurais e prepare sessões de RPG com o Gravewright, um VTT gratuito, de código aberto e hospedado por você, em Alpha.",
-    "skip": "Pular para o conteúdo",
-    "home": "Página inicial do Gravewright",
-    "navigation": "Navegação principal",
-    "menu": "Abrir ou fechar navegação",
-    "nav": [
-      "Map Builder",
-      "Novidades",
-      "Comece a jogar",
-      "Comunidade"
+  pt: {
+    lang: 'pt-BR', file: 'pt-br.html', otherFile: 'index.html', otherLabel: 'EN', suffix: '.pt-BR',
+    title: 'Gravewright: mesa virtual gratuita e de código aberto',
+    description: 'Crie mapas interativos, explore hexágono por hexágono e conduza sessões de RPG com o Gravewright, uma mesa virtual gratuita, de código aberto e hospedada por você. Teste no navegador.',
+    skip: 'Pular para o conteúdo', home: 'Página inicial do Gravewright', navigation: 'Navegação principal', menu: 'Abrir ou fechar navegação',
+    language: 'Idioma: português brasileiro. Mudar para inglês', currentLanguage: 'PT-BR',
+    documentation: 'Documentação', featuresNav: 'Recursos', builderNav: 'Map Builder',
+    eyebrow: 'VTT universal · Gratuito e open source · Alpha',
+    heroLines: ['Crie seu mundo.', 'Dê vida a ele.'],
+    intro: 'Uma mesa virtual gratuita e de código aberto para criar mapas interativos, explorar mundos e realizar sessões de RPG de mesa. Hospedada por você. Do seu jeito.',
+    demo: 'Experimentar a demonstração', download: 'Baixar versão Alpha', docs: 'Ler a documentação', github: 'Ver no GitHub',
+    pauseEffects: 'Pausar efeitos', resumeEffects: 'Retomar efeitos',
+    alphaTitle: 'Software em desenvolvimento (Alpha)',
+    alpha: [
+      'O Gravewright ainda está em estágio Alpha e passa por mudanças frequentes. Funcionalidades, interfaces, estruturas de dados e compatibilidade entre versões podem mudar durante o desenvolvimento.',
+      'Neste momento, não recomendamos utilizar o Gravewright em campanhas de longa duração ou em campanhas que dependam de estabilidade e continuidade entre versões.',
+      'Recomendamos seu uso para experimentação, testes, one-shots e exploração das ferramentas disponíveis. Mantenha backups dos seus dados antes de realizar atualizações.',
     ],
-    "eyebrow": "VTT universal · Gratuito e open source · Alpha",
-    "lead": "Crie seu mundo. Dê vida a ele.",
-    "intro": "Uma mesa virtual gratuita e de código aberto para criar mapas interativos, explorar mundos e realizar sessões de RPG de mesa. Hospedada por você. Do seu jeito.",
-    "download": "Baixar versão Alpha",
-    "explore": "Explore o Map Builder",
-    "notes": "Versão disponível",
-    "documentation": "Documentação",
-    "downloadHint": "0.4.6 Alpha · Launcher gráfico para Windows, Linux e macOS",
-    "systemHint": "Seu jogo, suas ferramentas · Sistemas independentes, módulos e fichas PDF",
-    "panelLabel": "Tudo começa na sua mesa",
-    "panelAria": "Sua campanha com o Gravewright",
-    "pillars": [
-      [
-        "Dê vida à cena",
-        "Crie a atmosfera com iluminação, névoa, áudio e efeitos visuais."
+    alphaLink: 'Atualizações, backups e compatibilidade',
+    builder: {
+      label: 'Map Builder', title: 'Faça seu mundo reagir.',
+      copy: 'Pinte em quadrados ou hexágonos, importe uma imagem pronta ou traga a geometria de um Universal VTT. Dê às suas imagens comportamentos, áreas de ativação e controle de shaders, e ensaie como jogador antes de a cena chegar à mesa.',
+      links: [['map-builder', 'Abra o guia do Map Builder'], ['universal-vtt', 'Importe e exporte Universal VTT']],
+      shots: [
+        ['builder', 'Construa ou gere seu mapa', 'Desenhe uma sala com chão e paredes, pinte terrenos ou escolha entre doze tipos de mapas procedurais. Veja a prévia e aplique o resultado numa alteração que pode ser desfeita.'],
+        ['nodes', 'Escolha um modelo ou conecte os nós', 'Comece com um modelo de comportamento ou dê dois cliques em uma imagem enviada para editar seus nós. Conecte interações e eventos de área a portas, luzes, shaders e recursos da campanha.'],
+        ['scene', 'Leve para a mesa', 'Gere uma cena exclusiva do mestre ou atualize a cena vinculada, já com paredes, portas e luzes. Ative-a para os jogadores quando estiver pronto.'],
       ],
-      [
-        "Tenha os personagens por perto",
-        "Use as fichas próprias do seu sistema ou traga um PDF conhecido."
+    },
+    table: {
+      label: 'Na mesa', title: 'Veja sua próxima sessão ganhar forma.',
+      copy: 'Viaje, negocie, lute e prepare a próxima cena na mesma mesa. Os jogadores entram pelo navegador, e o servidor envia a cada um só o que ele pode ver.',
+      links: [['user-guide', 'Abra o guia do usuário'], ['merchants', 'Mercadores e tesouros']],
+      shots: [
+        ['hexcrawl', 'Explore hexágono por hexágono', 'Marque regiões e lugares, revele o mapa conforme o grupo explora e conte dias e encontros. Coloque um continente, uma floresta e uma masmorra dentro do mesmo mapa.'],
+        ['combat', 'Conduza o combate', 'Turnos, recursos e dados ficam ao lado do mapa. Os jogadores não veem nada de uma criatura sob a névoa, nem o turno dela.'],
+        ['merchant', 'Abra uma loja, esconda um tesouro', 'Mercadores compram e vendem com dinheiro limitado. Baús e inimigos caídos guardam o que o grupo encontra.'],
+        ['campaign', 'Prepare a campanha', 'Diários, missões, pistas, relógios de progresso e mapas mentais ficam na mesma campanha. Você escolhe o que cada jogador pode abrir.'],
       ],
-      [
-        "Prepare a próxima sessão",
-        "Organize missões, diários e planos da campanha antes de entrar na mesa."
-      ],
-      [
-        "Deixe a mesa com a sua cara",
-        "Hospede suas campanhas e escolha os sistemas e módulos que combinam com seu grupo."
-      ]
-    ],
-    "aboutLabel": "Uma mesa, muitas formas de jogar",
-    "aboutTitle": "Prepare a história por trás do mapa.",
-    "aboutCopy": "Diários, missões, relógios de progresso, pistas e mapas mentais compartilham os registros da campanha. Planeje a sessão, organize seus arquivos e prepare as descobertas dos jogadores.",
-    "features": [
-      [
-        "Revele o mundo no seu ritmo",
-        "Prepare cenas com paredes, iluminação e névoa e escolha o que o grupo pode ver."
-      ],
-      [
-        "Dê espaço aos personagens",
-        "Abra as fichas do sistema, tenha os recursos por perto e envie as rolagens direto para o chat."
-      ],
-      [
-        "Dê um lugar às descobertas",
-        "Mantenha diários, missões e materiais junto dos lugares e pessoas da campanha."
-      ],
-      [
-        "Continue na mesa",
-        "Role dados, toque áudio, compre cartas e acompanhe o combate sem trocar de aplicativo."
-      ]
-    ],
-    "experienceLabel": "Gravewright em ação · Capturas reais do aplicativo",
-    "experienceTitle": "Veja sua próxima sessão ganhar forma.",
-    "experienceCopy": "Veja a mesa real da 0.4.2 alternar entre Gravewright e Classic, rolar para a campanha ou cena e ajustar luz e som diretamente no mapa. Interface em inglês com legendas em inglês e português, dados fictícios e música épica licenciada.",
-    "galleryTitle": "Outro mundo para explorar",
-    "galleryCopy": "Amplie a cena de batalha preservada de The Dragon’s Legacy.",
-    "roles": [
-      [
-        "Para o mestre",
-        "Tenha a próxima cena pronta",
-        "Prepare encontros, organize as anotações da campanha e revele a cena certa quando o grupo chegar."
-      ],
-      [
-        "Para os jogadores",
-        "Ocupe seu lugar na história",
-        "Entre na mesa hospedada pelo mestre usando o navegador, abra sua ficha e jogue com o grupo."
-      ],
-      [
-        "Para a campanha",
-        "Continue de onde parou",
-        "Mantenha personagens, lugares e descobertas compartilhadas juntos entre as sessões."
-      ]
-    ],
-    "sheetsLabel": "Seus personagens à mão",
-    "sheetsTitle": "A ficha que combina com seu jogo.",
-    "sheetsCopy": "Traga um PDF conhecido com o Gravewright PDF System, mesmo sem campos editáveis, ou escolha um sistema compatível com fichas próprias. Vincule valores às barras dos tokens e a rolagens salvas e use as mesmas fichas na mesa ou no gestor da campanha.",
-    "sheetOptions": [
-      [
-        "Seu próprio PDF",
-        "Desenhe campos de texto, número, checkbox e texto multilinha sobre o PDF. Dê dois cliques em um campo para configurar barras de token ou uma fórmula de dados com exemplos prontos."
-      ],
-      [
-        "Fichas do sistema",
-        "Os sistemas instalados podem oferecer fichas próprias de personagens, criaturas e itens, com as regras e automações compatíveis."
-      ]
-    ],
-    "releaseLabel": "A nova Alpha",
-    "releaseTitle": "Seus segredos ficam com você.",
-    "releaseCopy": "O Gravewright 0.4.6 envia a cada jogador só o que ele pode ver, marca os caídos no mapa e mostra o que uma atualização quebra antes de você instalar.",
-    "releaseFeatures": [
-      [
-        "Só o que eles podem ver",
-        "Tokens fora da visão, portas secretas e combatentes ocultos não chegam mais ao navegador do jogador."
-      ],
-      [
-        "Marca de morte",
-        "Marque um token como morto pelo menu ou pela lista de iniciativa, com a marca que você escolher para a campanha."
-      ],
-      [
-        "Atualização sem surpresa",
-        "Veja quais módulos param de funcionar, e em quais mesas, antes de instalar."
-      ],
-      [
-        "Qualquer idioma",
-        "Os idiomas vêm de pacotes. O Translator traz português e espanhol."
-      ]
-    ],
-    "installLabel": "Comece sua campanha",
-    "installTitle": "Sua primeira mesa está a poucos passos.",
-    "installCopy": "Escolha o ZIP completo para seu sistema operacional, extraia numa pasta gravável e abra o Gravewright. O launcher gráfico prepara a instalação e inicia o VTT no navegador.",
-    "steps": [
-      [
-        "Baixe o pacote da sua plataforma",
-        "Escolha Windows x64, Linux x64, macOS Apple Silicon ou macOS Intel. Extraia o ZIP inteiro e mantenha o launcher junto aos arquivos da aplicação."
-      ],
-      [
-        "Abra o Gravewright",
-        "Execute Gravewright.exe, o AppImage incluído ou Gravewright.app. Escolha Preparar e iniciar; o primeiro preparo precisa de internet."
-      ],
-      [
-        "Crie sua primeira mesa",
-        "Crie a conta de administrador no navegador e prepare sua campanha. Mantenha o launcher aberto durante a sessão e pare o VTT por ele ao terminar."
-      ]
-    ],
-    "requirement": "Windows x64 · Linux x64 (glibc 2.35+ / FUSE) · macOS 13.5+ · Navegador com WebGL",
-    "localTitle": "Pronto para convidar o grupo?",
-    "localCopy": "O launcher inicia a mesa no seu computador. Para jogadores pela rede ou internet, siga o guia de hospedagem para configurar o acesso.",
-    "deployment": "Prepare uma mesa compartilhada",
-    "runnerGuide": "Guias do launcher e das plataformas",
-    "copy": "Copiar",
-    "copied": "Copiado",
-    "selected": "Selecionado",
-    "copiedMessage": "Comandos copiados.",
-    "selectedMessage": "Área de transferência indisponível. Comandos selecionados para copiar manualmente.",
-    "extensionsLabel": "Uma mesa universal, feita por você",
-    "extensionsTitle": "Seu sistema. Suas ferramentas. Sua forma de jogar.",
-    "extensionsCopy": "O Gravewright oferece a mesa virtual. Sistemas independentes trazem fichas e regras de cada jogo; módulos acrescentam ferramentas como traduções e dados 3D. Use um sistema compatível ou PDFs mapeados para o jogo do grupo e crie suas extensões com a API documentada.",
-    "systemLabel": "Exemplo de sistema opcional · Disponível no Marketplace",
-    "systemTitle": "DnD 5e SRD",
-    "systemVersion": "0.3.0",
-    "systemCopy": "DnD 5e SRD é um dos sistemas independentes que você pode instalar no Gravewright. Ele acrescenta fichas próprias, compêndios licenciados e automações compatíveis com as regras de 2014 e 2024.",
-    "systemFacts": [
-      [
-        "2.536 + 647",
-        "Itens e monstros"
-      ],
-      [
-        "22",
-        "Compêndios"
-      ],
-      [
-        "2014 / 2024",
-        "Regras selecionáveis"
-      ]
-    ],
-    "systemNote": "DnD 5e SRD 0.3.0 inclui 2.536 itens e 647 monstros. Traz novas fichas de personagem, monstro e item, monstros com botões de ação, áreas de magia no mapa e uma edição de regras para a mesa inteira. Exige o Gravewright 0.4.6 ou mais recente. Instale em Sistemas, selecione nas Extensões da mesa e confira a edição em Configurações → Sistema → Personalizar. O conteúdo dos compêndios é em inglês.",
-    "systemAction": "Conheça o DnD 5e SRD",
-    "systemDownload": "Baixar a versão 0.3.0",
-    "swadeLabel": "Pacote de compatibilidade opcional · Disponível no Marketplace",
-    "swadeDetails": "Conheça as fichas, os modelos de itens e as automações",
-    "swadeCopy": "A versão 0.2.0 traz novas fichas de Carta Selvagem, de Extra e de 13 tipos de item. Uma janela configura o baralho e as regras na primeira vez que a mesa abre, e a ordem de turnos mostra cada Carta de Ação inteira.",
-    "swadeFacts": [
-      [
-        "13",
-        "Modelos vazios de itens"
-      ],
-      [
-        "3",
-        "Estilos de baralho de ação"
-      ],
-      [
-        "en / pt-BR / es",
-        "Idiomas da interface"
-      ]
-    ],
-    "swadeNote": "O pacote não inclui compêndios nem textos do livro. Exige o Gravewright 0.4.6 ou mais recente. Instale a versão 0.2.0 como um único pacote em Sistemas e selecione-o para a mesa. O mestre conduz as automações de combate pela mesa. Inglês está disponível por padrão; português e espanhol usam o Translator.",
-    "swadeAction": "Conheça o pacote SWADE",
-    "swadeDownload": "Baixar a versão 0.2.0",
-    "extensionCards": [
-      [
-        "Translator",
-        "0.1.8",
-        "Escolha inglês, português brasileiro ou espanhol para a interface. A versão 0.1.8 cobre a interface da 0.4.6. A API oficial de tradução também atende sistemas e módulos compatíveis.",
-        "https://github.com/Gravewright/marketplace/releases/tag/gravewright.translator-v0.1.8"
-      ],
-      [
-        "Gravewright 3D Dice",
-        "0.1.3",
-        "Veja as rolagens compatíveis em dados 3D e personalize suas cores, textos e aparência. Rolagens grandes animam até 10 dados, ou 15 com explosões; todos os resultados ficam no chat.",
-        "https://github.com/Gravewright/Gravewright-3D-Dice"
-      ]
-    ],
-    "extensionAction": "Conheça o módulo",
-    "licenseTitle": "Open source, com espaço para criadores independentes.",
-    "licenseCopy": "O núcleo do Gravewright usa GPL-3.0-only com uma permissão para módulos independentes. Módulos escritos de forma independente podem usar qualquer licença, inclusive proprietária. Consulte os termos completos na política de licenciamento.",
-    "api": "Conheça a API de integração",
-    "modules": "Crie um módulo",
-    "marketplace": "Conheça o Marketplace",
-    "licensing": "Leia a política de licenciamento",
-    "faqLabel": "Antes de começar",
-    "faqTitle": "Conheça sua nova mesa.",
-    "faq": [
-      [
-        "Posso usar o Gravewright em uma campanha longa?",
-        "Não recomendamos esse uso durante o Alpha. Funcionalidades, interfaces, estruturas de dados e compatibilidade podem mudar entre versões. Use para experimentar, testar e realizar one-shots; faça backup antes de atualizar."
-      ],
-      [
-        "Quais sistemas de RPG posso usar?",
-        "O Gravewright é um VTT universal. Use uma extensão de sistema compatível para ter fichas e automações próprias ou mapeie fichas PDF para o jogo do grupo. O suporte às regras depende do sistema instalado."
-      ],
-      [
-        "O Gravewright é gratuito?",
-        "Sim. O Gravewright é gratuito e open source. Você hospeda sua instalação e mantém o controle dos arquivos da campanha. Módulos de terceiros têm suas próprias licenças e condições."
-      ],
-      [
-        "Como os jogadores entram?",
-        "Os jogadores acessam um servidor compartilhado pelo navegador. O Runner inicia localmente no Windows, Linux ou macOS; siga o guia de hospedagem para disponibilizar sua instalação ao grupo."
-      ],
-      [
-        "Posso usar a interface em português ou espanhol?",
-        "Instale o Translator pelo Marketplace. Os idiomas ficam disponíveis fora das mesas imediatamente; o GM ativa o Translator por mesa em Configurações → Extensões. Cada usuário escolhe seu idioma, incluindo as categorias, tags e busca do Marketplace. Textos escritos pelo grupo não são traduzidos."
-      ],
-      [
-        "Onde ficam minhas campanhas?",
-        "As campanhas ficam no seu host. A instalação portátil padrão guarda o banco de dados e a mídia enviada na pasta do aplicativo; você pode configurar outros locais. Encerre o VTT pelo launcher gráfico e faça backup do banco, da mídia, das configurações e das extensões instaladas antes de atualizar."
-      ],
-      [
-        "A 0.4.6 já está disponível para baixar?",
-        "Sim. O Gravewright 0.4.6 Alpha está disponível em ZIPs completos por plataforma com launcher gráfico nativo. Faça backup conjunto de .env, data e extensões locais. A atualização aplica sozinha as migrações do banco. Português e espanhol agora vêm só do pacote Translator, versão 0.1.8. Recarregue as abas da mesa após atualizar."
-      ],
-      [
-        "O que posso criar com o Map Builder?",
-        "Pinte mapas, alinhe e agrupe objetos, salve modelos reutilizáveis e adicione paredes, portas, luzes e efeitos. Dê às imagens enviadas seus próprios nós e áreas de ativação, controle parâmetros de shaders e ensaie como jogador. Gere uma cena exclusiva do mestre ou atualize a cena vinculada quando estiver pronto e ative-a para os jogadores separadamente."
-      ],
-      [
-        "Posso importar um mapa que já tenho?",
-        "Sim. Importe uma imagem pronta como fundo do Builder e adicione seus objetos e comportamentos. Importe Universal VTT no Builder para criar uma cena nativa vinculada e um projeto editável ou importe por Cenas e adote depois. A geometria compatível continua editável; a arte achatada permanece um único fundo. A exportação usa a cena nativa salva, não um rascunho não publicado do projeto."
-      ],
-      [
-        "Posso jogar com o DnD 5e SRD?",
-        "DnD 5e SRD 0.3.0 inclui 2.536 itens e 647 monstros. Traz novas fichas de personagem, monstro e item, monstros com botões de ação, áreas de magia no mapa e uma edição de regras para a mesa inteira. Exige o Gravewright 0.4.6 ou mais recente. Instale em Sistemas, selecione nas Extensões da mesa e confira a edição em Configurações → Sistema → Personalizar. O conteúdo dos compêndios é em inglês."
-      ],
-      [
-        "Como instalo o pacote de compatibilidade Savage Worlds?",
-        "Obtenha a versão 0.2.0 em Sistemas e selecione-a para sua mesa. Ela exige o Gravewright 0.4.6 ou mais recente. Quando o mestre abre a mesa pela primeira vez, uma janela pede o baralho de ação e as regras. Fichas, modelos de itens, arquivos e automações pertencem ao mesmo pacote de sistema; não há módulo separado de regras."
-      ],
-      [
-        "Posso adicionar meus próprios sistemas e módulos?",
-        "Sim. O Gravewright aceita sistemas e módulos personalizados com APIs documentadas. Instale extensões de criadores em quem confia; módulos de navegador executam dentro da página da mesa."
-      ]
-    ],
-    "contributeLabel": "Feito com a comunidade",
-    "contributeTitle": "Ajude a preparar a próxima sessão.",
-    "contributeCopy": "Conte como o Gravewright funciona na sua mesa. Compartilhe uma ideia, relate um problema ou ajude com traduções, acessibilidade e documentação. Desenvolvedores também podem contribuir com o núcleo ou criar seus próprios módulos.",
-    "contribute": "Como participar",
-    "issues": "Enviar feedback",
-    "security": "Política de segurança",
-    "finalLabel": "Experimente as ferramentas. Ajude a construir seu futuro.",
-    "finalTitle": "Explore o que seu mundo pode se tornar.",
-    "footer": "Uma mesa virtual universal para os mundos que você cria.",
-    "top": "Voltar ao topo",
-    "mediaSoon": "Prévia em breve",
-    "image": "Imagem",
-    "video": "Vídeo",
-    "videoFallback": "Seu navegador não consegue reproduzir este vídeo.",
-    "videoDownload": "Baixar o vídeo",
-    "transcript": "Ler a transcrição",
-    "musicCredit": "Música",
-    "systemDetails": "Veja este sistema opcional em uso",
-    "builderLabel": "Map Builder · Novidades da 0.4.1",
-    "builderTitle": "Faça seu mundo reagir.",
-    "builderCopy": "Pinte um mapa, importe uma imagem pronta ou traga a geometria de um Universal VTT. Alinhe e agrupe objetos, salve modelos reutilizáveis e dê às suas imagens comportamentos de Objetos Inteligentes, áreas de ativação e controle de shaders. Ensaie como jogador antes de gerar ou atualizar a cena vinculada; o projeto é salvo automaticamente durante a preparação.",
-    "builderSteps": [
-      [
-        "Construa ou gere seu mapa",
-        "Desenhe uma sala com chão e paredes, pinte terrenos ou escolha entre doze tipos de mapas procedurais. Defina materiais, dimensões e recursos opcionais, visualize e aplique o resultado numa alteração que pode ser desfeita."
-      ],
-      [
-        "Escolha um modelo ou conecte os nós",
-        "Comece com um modelo de comportamento ou dê dois cliques em uma imagem enviada para editar seus nós. Conecte interações e eventos de área a portas, luzes, shaders e recursos da campanha e ensaie como jogador antes de jogar."
-      ],
-      [
-        "Leve para a mesa",
-        "Gere uma cena exclusiva do mestre ou atualize a cena vinculada. Reabra o Builder ou volte à sua aba para importar edições compatíveis da cena; ative-a para os jogadores separadamente quando estiver pronto."
-      ]
-    ],
-    "builderGuide": "Abra o guia do Map Builder",
-    "builderImportGuide": "Importe e exporte Universal VTT",
-    "builderViewFull": "Ver captura completa",
-    "runnerGuides": [
-      [
-        "Launcher",
-        "launcher.md"
-      ],
-      [
-        "Windows",
-        "windows-runner.md"
-      ],
-      [
-        "Linux",
-        "linux-runner.md"
-      ],
-      [
-        "macOS",
-        "macos-runner.md"
-      ]
-    ],
-    "releaseGuides": [
-      [
-        "Launcher gráfico",
-        "launcher"
-      ],
-      [
-        "Map Builder procedural",
-        "map-builder"
-      ],
-      [
-        "MCP e ComfyUI",
-        "mcp"
-      ],
-      [
-        "Atualização e recuperação",
-        "upgrading"
-      ]
-    ],
-    "releaseMediaTitle": "Por dentro do Gravewright 0.3.2"
-  }
+    },
+    installLabel: 'Comece sua campanha', installTitle: 'Sua primeira mesa está a poucos passos.',
+    installCopy: 'Escolha o ZIP completo para seu sistema operacional, extraia numa pasta gravável e abra o Gravewright. O launcher gráfico prepara a instalação e inicia o VTT no navegador.',
+    downloadsLabel: 'Downloads por plataforma', downloadVerb: 'Baixar',
+    platforms: { windows: 'Aplicativo para Windows x64', mac: 'Escolha o processador do Mac', linux: 'AppImage · x86_64' },
+    requirement: 'Windows x64 · Linux x64 (glibc 2.35+ / FUSE) · macOS 13.5+ · Navegador com WebGL. O primeiro preparo precisa de internet. Os pacotes não têm assinatura; no macOS, não têm notarização.',
+    installLinks: { guide: 'Instalação e recuperação', host: 'Hospedar para o grupo', notes: `Novidades da ${publicVersion}`, checksums: 'Checksums SHA-256' },
+    footer: 'Uma mesa virtual universal para os mundos que você cria.', footerNavigation: 'Rodapé',
+    footerLinks: { modules: 'Módulos', ai: 'Guias de IA', contribute: 'Contribuir', issues: 'Relatar um problema', security: 'Segurança', license: 'GPL-3.0-only + permissão para módulos' },
+    viewFull: 'Ver captura completa',
+  },
 };

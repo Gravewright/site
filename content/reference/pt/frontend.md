@@ -934,10 +934,10 @@ O antigo valor de 34px de `--space-9` é substituído por `--space-8` com 32px. 
 | Token | Valor |
 | --- | --- |
 | `--radius-sm` | `4px` |
-| `--radius-md` | `8px` |
-| `--radius-lg` | `12px` |
-| `--radius-xl` | `16px` |
-| `--radius-pill` | `999px` |
+| `--radius-md` | `4px` |
+| `--radius-lg` | `4px` |
+| `--radius-xl` | `4px` |
+| `--radius-pill` | `4px` |
 | `--radius-circle` | `50%` |
 
 O CSS da interface do host deve renderizar textos com **12px ou mais**. Confira os tamanhos efetivos vindos de estilos herdados, unidades relativas e formas abreviadas de fonte, além de `font-size` explícito. Os nomes existentes `--text-3xs`, `--text-2xs` e `--text-xs` continuam disponíveis com 12px. Textos de PDFs e desenhos, assim como rótulos de cena escalados pela câmera, preservam os tamanhos definidos pelo autor.
@@ -1085,7 +1085,8 @@ O cenário independente `tests/web/firefox_webgl_browser.py` serve recursos comp
 
 O seletor **Nova cena** inclui **Mapa Vazio**. O formulário pede o nome da cena,
 a cor de fundo e a largura e a altura em pixels. Também oferece as mesmas opções
-de criação de um mapa de imagem: tamanho da grade, escala, distância por célula,
+de criação de um mapa de imagem: tipo de grade (quadrada, hexágonos verticais ou
+horizontais), tamanho da grade, escala, distância por célula,
 unidade, visibilidade/cor/opacidade da grade, pasta e visibilidade para jogadores
 ou somente GM. A pasta atual vem selecionada e pode ser trocada ou removida.
 Ambos os fluxos usam a validação compartilhada de configurações de cena.
@@ -1381,9 +1382,11 @@ de forma síncrona. O worker mantém uma tarefa ativa e o último estado pendent
 transferindo buffers de coordenadas. Observadores nativos levam um `sourceId`
 para que o movimento preserve a última visão concluída enquanto calcula a
 seguinte. Trocas de seleção, alcance, elevação, cone ou prévia revogam essa visão
-imediatamente. Uma mudança de paredes envia as paredes novas ao mesmo worker,
-revoga respostas calculadas com as antigas e fecha o véu restrito até chegar a
-nova visão; uma troca de cena encerra o worker. Enquanto o worker ainda deve
+imediatamente. Uma mudança de paredes envia as paredes novas ao mesmo worker
+e revoga respostas calculadas com as antigas. O véu restrito só fecha até chegar a nova
+visão quando algo novo bloqueia a vista (`model/sight-walls.js`): uma porta que entra ou
+sai da visão não conta, embora o servidor passe a enviá-la como porta ou como parede
+comum. Uma troca de cena encerra o worker. Enquanto o worker ainda deve
 polígonos de luz, o véu irrestrito do mestre mantém os pixels atuais e é repintado
 uma vez quando eles chegam. Não
 reutilize a visão entre esses limites nem arredonde o alcance configurado ou as
@@ -1552,6 +1555,17 @@ reais nos dois modos, incluindo atualizações, restauração, minimização,
 destaque/retorno, fechamento e telas estreitas traduzidas;
 `tests/e2e/drawing_text.py` cobre edição e cancelamento de texto.
 
+As páginas iniciais em `/inside` definem `data-window-controls="close"` no documento:
+suas janelas mantêm a mesma barra de título, com **Fechar** como único controle, e não
+podem ser redimensionadas. A janela da campanha, o convite, a remoção e a entrada por
+código usam um único layout montado no servidor em `inside/dialog.html`;
+`tests/e2e/inside_windows.py` compara essas janelas.
+
+As remoções na mesa passam por `confirmRemoval({title, name, text, action})` ou
+`confirmSelectionRemoval(count, action)`, de `gravewright_table/form-modal.js`.
+As duas abrem a mesma janela: Cancelar recebe o foco e o botão vermelho à direita
+faz a remoção. `tests/e2e/removal_confirmation.py` percorre essas remoções.
+
 Seletores e editores de paredes, luzes, partículas e shaders também usam essa
 moldura, incluindo os editores do construtor de mapas e a biblioteca da mesa.
 Os cabeçalhos dos seletores vêm antes das prévias e das opções com rolagem.
@@ -1646,9 +1660,9 @@ nos dois modos de interface. Suas posições usam as preferências compartilhada
 janelas por perfil e campanha e persistem ao fechar ou recarregar. Os controles
 mantêm seu comportamento original; os cabeçalhos ficam abaixo do menu superior.
 
-As superfícies e os controles da mesa usam o raio de 4px das abas do Gravewright
-nos dois modos, incluindo ferramentas flutuantes, menus e janelas destacadas.
-O CSS compartilhado da mesa mapeia os raios retangulares para `--radius-sm`;
+Toda superfície ou controle retangular usa cantos de 4px, nas páginas iniciais e
+nos dois modos da mesa, incluindo ferramentas flutuantes, menus e janelas destacadas.
+Todos os tokens de raio retangular em `css/tokens.css` têm esse valor;
 indicadores e controles circulares mantêm sua geometria circular.
 
 As paletas mantêm a tipografia, os ícones, os espaçamentos e os controles de
@@ -1751,7 +1765,8 @@ Uma interação direta do jogador com uma porta exige pelo menos um token visív
 que ele controle na mesma cena, a até uma célula de distância do segmento da
 porta. O alcance usa o ponto mais próximo da área do token, considerando tamanho
 da cópia, escala e deslocamentos da grade; também funciona com a grade oculta.
-Tokens fora dos limites verticais da porta não concedem alcance. O servidor lê
+Tokens fora dos limites verticais da porta não concedem alcance. Na grade hexagonal, o
+alcance cobre as portas nos lados dos hexágonos do token e dos vizinhos. O servidor lê
 posições salvas e permissões do personagem dentro da transação do comando.
 Seleção e coordenadas enviadas pelo cliente não concedem permissão. O GM continua
 sem limite de distância; streamers continuam somente leitura.
@@ -1812,6 +1827,12 @@ do GM nunca registra exploração; a prévia de visão de token do GM tem memór
 própria. Acender a luz da cena oculta temporariamente a névoa sem adicionar o mapa
 inteiro à exploração.
 
+Na escuridão total, o servidor deixa de enviar as imagens fora da visão.
+`model/remembered-images.js` guarda as que já foram vistas, como estavam na última vez, e
+só o terreno em cinza as desenha. Uma imagem é esquecida quando seu lugar volta a ser
+visto sem ela. Essa memória dura até a página recarregar ou a cena mudar; depois disso,
+uma área explorada volta a mostrar suas imagens quando elas voltam a ser vistas.
+
 A exploração é um estado pessoal do navegador, separado por conta, campanha,
 mapa, dimensões e papel de prévia. Uma máscara numérica de cobertura (até 1024
 pixels no lado maior, um bit por célula) sobrevive à recarga no armazenamento
@@ -1862,6 +1883,9 @@ de paredes e portas usadas no arraste. Setas opostas anulam seu eixo; a repetiç
 usa as setas ainda pressionadas. Soltar uma seta mantém o outro eixo na próxima
 repetição. O arraste com o mouse e as rotas com Ctrl+clique aceitam segmentos
 diagonais, preservando o encaixe na grade e a exceção com Alt.
+
+Na grade hexagonal, as mesmas teclas alcançam os seis vizinhos, e as rotas e a régua
+contam hexágonos: veja a [direção do hexcrawl](hexcrawl-direction.md#tokens-e-distância).
 
 O teclado combina eventos por quadro e guarda no máximo uma repetição enquanto
 um movimento é salvo. Perder foco, focar um editor, trocar ferramenta/seleção e

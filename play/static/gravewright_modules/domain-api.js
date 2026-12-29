@@ -1,7 +1,7 @@
 import { FRONTEND_CONTRACT } from './frontend-contract.js';
 import { ModuleError } from './lifetime.js';
 
-const collections = { actors: 'actors', tokens: 'tokens', maps: 'maps', journals: 'journals', items: 'items', clocks: 'clocks', clues: 'clues', mindmaps: 'mindmaps' };
+const collections = { actors: 'actors', tokens: 'tokens', maps: 'maps', journals: 'journals', items: 'items', clocks: 'clocks', clues: 'clues', mindmaps: 'mindmaps', trade: 'stocks' };
 
 /**
  * Public domain methods shared by native pages and installed modules. The call
@@ -54,6 +54,8 @@ export function createDomainApi(call, { events, ui, i18n, files, context = {} } 
     clear: (tokenIds, options) => markers('clearDeathMarker', tokenIds, {}, options),
   });
   api.maps.layers = (payload = {}, options) => request('maps', 'layers', payload, options);
+  api.maps.travel = (payload = {}, options) => request('maps', 'travel', payload, options);
+  api.trade.goods = (payload = {}, options) => request('trade', 'goods', payload, options);
   const systemCall = api.system.call;
   api.system.call = (operation, data = {}, options) => typeof operation === 'string'
     ? systemCall({ operation, data }, options) : systemCall(operation, data);
@@ -101,7 +103,7 @@ const eventTypes = {
   'journals.changed': 'journals.state', 'chat.changed': 'chat.history',
   'chat.message': 'chat.message', 'table.presence': 'table.presence',
   'table.lobbyChanged': 'lobby.state',
-  ...Object.fromEntries(['items','combat','cards','audio','compendiums','clocks','clues','mindmaps'].map(name => [name + '.changed', 'resources.state'])),
+  ...Object.fromEntries(['items','combat','cards','audio','compendiums','clocks','clues','mindmaps','trade'].map(name => [name + '.changed', 'resources.state'])),
 };
 
 /**

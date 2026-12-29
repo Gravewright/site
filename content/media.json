@@ -1,58 +1,5 @@
 [
   {
-    "id": "builder",
-    "type": "image",
-    "file": "assets/images/map-builder-nodes-040.webp",
-    "width": 1920,
-    "height": 1080,
-    "title": {
-      "en": "Smart Objects connected to your campaign",
-      "pt": "Objetos Inteligentes conectados à campanha"
-    },
-    "alt": {
-      "en": "The real Gravewright 0.4.0 Smart Object editor connects a door interaction to a campaign clock and clue, over a procedural dungeon with lights.",
-      "pt": "O editor real de Objeto Inteligente do Gravewright 0.4.0 conecta a interação de uma porta a um relógio e uma pista da campanha, sobre uma masmorra procedural com luzes."
-    },
-    "brief": {
-      "en": "Real Gravewright 0.4.0 interface captured from core 65c0469 in an isolated fictional campaign with the original approved artwork. Native controls, English and Brazilian Portuguese captures, lossless pixels; provenance in assets/demo/README.md.",
-      "pt": "Interface real do Gravewright 0.4.0 capturada do core 65c0469 em campanha fictícia isolada com a arte original autorizada. Controles nativos, capturas em inglês e português brasileiro, pixels sem perdas; procedência em assets/demo/README.md."
-    },
-    "files": {
-      "en": "assets/images/map-builder-nodes-040.webp",
-      "pt": "assets/images/map-builder-nodes-040.pt-BR.webp"
-    },
-    "responsive": {
-      "en": [
-        {
-          "file": "assets/images/responsive/map-builder-nodes-040-640.webp",
-          "width": 640
-        },
-        {
-          "file": "assets/images/responsive/map-builder-nodes-040-1280.webp",
-          "width": 1280
-        },
-        {
-          "file": "assets/images/responsive/map-builder-nodes-040-1920.webp",
-          "width": 1920
-        }
-      ],
-      "pt": [
-        {
-          "file": "assets/images/responsive/map-builder-nodes-040.pt-BR-640.webp",
-          "width": 640
-        },
-        {
-          "file": "assets/images/responsive/map-builder-nodes-040.pt-BR-1280.webp",
-          "width": 1280
-        },
-        {
-          "file": "assets/images/responsive/map-builder-nodes-040.pt-BR-1920.webp",
-          "width": 1920
-        }
-      ]
-    }
-  },
-  {
     "id": "table",
     "type": "image",
     "file": "assets/images/table-overview-040.webp",
@@ -63,8 +10,8 @@
     "width": 1920,
     "height": 1080,
     "title": {
-      "en": "Moonfall Abbey · Your tabletop in 0.4.0",
-      "pt": "Moonfall Abbey · Sua mesa na 0.4.0"
+      "en": "Moonfall Abbey",
+      "pt": "Moonfall Abbey"
     },
     "alt": {
       "en": "Gravewright 0.4.0 shows Moonfall Abbey, three character tokens, clock and clue indicators, and the current lower dock with Chat, Actors, Combat and Panels.",
@@ -74,6 +21,12 @@
       "en": "Real Gravewright 0.4.0 interface captured from core 65c0469 in an isolated fictional campaign with the original approved artwork. Native controls, English and Brazilian Portuguese captures, lossless pixels; provenance in assets/demo/README.md.",
       "pt": "Interface real do Gravewright 0.4.0 capturada do core 65c0469 em campanha fictícia isolada com a arte original autorizada. Controles nativos, capturas em inglês e português brasileiro, pixels sem perdas; procedência em assets/demo/README.md."
     },
+    "widths": [
+      640,
+      960,
+      1280,
+      1920
+    ],
     "responsive": {
       "en": [
         {
@@ -114,328 +67,490 @@
     }
   },
   {
-    "id": "session",
-    "type": "video",
-    "file": "assets/videos/gravewright-042-showcase.mp4",
-    "poster": "assets/images/gravewright-042-showcase-poster.webp",
+    "id": "builder",
+    "type": "image",
+    "file": "assets/images/map-builder-050.webp",
     "width": 1920,
     "height": 1080,
-    "durationSeconds": 64.466,
+    "crop": [
+      430,
+      85,
+      1490,
+      838
+    ],
     "title": {
-      "en": "Gravewright 0.4.2 · Your table in motion",
-      "pt": "Gravewright 0.4.2 · Sua mesa em ação"
+      "en": "Map Builder",
+      "pt": "Map Builder"
     },
     "alt": {
-      "en": "Real Gravewright and Classic interfaces, campaign and scene rolls, draggable light and sound radii, shared vision and proximity volume. English interface with bilingual captions and epic instrumental music.",
-      "pt": "Interfaces reais Gravewright e Classic, rolagens de campanha e cena, raios arrastáveis de luz e som, visão compartilhada e volume por proximidade. Interface em inglês com legendas bilíngues e música instrumental épica."
-    },
-    "captions": {
-      "en": "assets/videos/gravewright-042-showcase.en.vtt",
-      "pt": "assets/videos/gravewright-042-showcase.pt-BR.vtt"
-    },
-    "transcripts": {
-      "en": "assets/videos/gravewright-042-showcase.en.txt",
-      "pt": "assets/videos/gravewright-042-showcase.pt-BR.txt"
-    },
-    "brief": "Real 0.4.2 interface captured from commit 520a73a with isolated synthetic Moonfall data and authorized artwork. Continuous native interactions, no replacement UI. Epic soundtrack: Crusade by Kevin MacLeod, CC BY 4.0; excerpt, fades and volume adjusted. See assets/demo/scripts/media-042-video-provenance.json.",
-    "music": {
-      "title": "Crusade",
-      "artist": "Kevin MacLeod",
-      "url": "https://www.incompetech.com/music/royalty-free/index.html?isrc=USUAN1100884",
-      "license": "CC BY 4.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
-    },
-    "posterPreview": "assets/images/responsive/gravewright-042-showcase-poster-1280.webp"
-  },
-  {
-    "id": "sheet",
-    "type": "image",
-    "file": "assets/images/dnd-character-sheet-030.webp",
-    "files": {
-      "en": "assets/images/dnd-character-sheet-030.webp",
-      "pt": "assets/images/dnd-character-sheet-030.pt-BR.webp"
-    },
-    "width": 1680,
-    "height": 1440,
-    "title": {
-      "en": "Character sheet · DnD 5e SRD 0.3.0",
-      "pt": "Ficha de personagem · DnD 5e SRD 0.3.0"
-    },
-    "alt": {
-      "en": "Seraphina Vale's DnD 5e SRD 0.3.0 character sheet, with her portrait in the banner, abilities in one row, skills on the left and favorite actions first.",
-      "pt": "Ficha de Seraphina Vale no DnD 5e SRD 0.3.0, com o retrato na faixa do topo, atributos em uma linha, perícias à esquerda e as ações favoritas em primeiro."
-    },
-    "brief": "Unmodified capture of the published packages in VTT 0.4.6, in an isolated fictional campaign with the original approved artwork. Portuguese interface uses Translator 0.1.8."
-  },
-  {
-    "id": "campaign",
-    "type": "image",
-    "file": "assets/images/campaign-dashboard-040.webp",
-    "files": {
-      "en": "assets/images/campaign-dashboard-040.webp",
-      "pt": "assets/images/campaign-dashboard-040.pt-BR.webp"
-    },
-    "width": 1920,
-    "height": 1080,
-    "title": {
-      "en": "Your campaigns, together · 0.4.0",
-      "pt": "Suas campanhas, reunidas · 0.4.0"
-    },
-    "alt": {
-      "en": "The real Gravewright 0.4.0 campaign dashboard shows Moonfall Vigil, The Wild Paths and Beyond the Mists with original approved artwork.",
-      "pt": "O painel real de campanhas do Gravewright 0.4.0 mostra Moonfall Vigil, The Wild Paths e Beyond the Mists com a arte original autorizada."
+      "en": "The Map Builder previews a generated world map of 26 by 18 hexagons, with forests, mountains, beaches and sea, before it is applied.",
+      "pt": "O Map Builder mostra a prévia de um mapa-múndi gerado, com 26 por 18 hexágonos, florestas, montanhas, praias e mar, antes de aplicar."
     },
     "brief": {
-      "en": "Real Gravewright 0.4.0 interface captured from core 65c0469 in an isolated fictional campaign with the original approved artwork. Native controls, English and Brazilian Portuguese captures, lossless pixels; provenance in assets/demo/README.md.",
-      "pt": "Interface real do Gravewright 0.4.0 capturada do core 65c0469 em campanha fictícia isolada com a arte original autorizada. Controles nativos, capturas em inglês e português brasileiro, pixels sem perdas; procedência em assets/demo/README.md."
+      "en": "Unmodified capture of Gravewright 0.5.0 with fictional data and the original artwork of the site.",
+      "pt": "Captura sem alterações do Gravewright 0.5.0, com dados fictícios e as artes originais do site."
     },
+    "widths": [
+      480,
+      768,
+      960,
+      1280
+    ],
     "responsive": {
       "en": [
         {
-          "file": "assets/images/responsive/campaign-dashboard-040-640.webp",
-          "width": 640
+          "file": "assets/images/responsive/map-builder-050-480.webp",
+          "width": 480
         },
         {
-          "file": "assets/images/responsive/campaign-dashboard-040-1280.webp",
+          "file": "assets/images/responsive/map-builder-050-768.webp",
+          "width": 768
+        },
+        {
+          "file": "assets/images/responsive/map-builder-050-960.webp",
+          "width": 960
+        },
+        {
+          "file": "assets/images/responsive/map-builder-050-1280.webp",
           "width": 1280
-        },
-        {
-          "file": "assets/images/responsive/campaign-dashboard-040-1920.webp",
-          "width": 1920
         }
       ],
       "pt": [
         {
-          "file": "assets/images/responsive/campaign-dashboard-040.pt-BR-640.webp",
-          "width": 640
+          "file": "assets/images/responsive/map-builder-050-480.webp",
+          "width": 480
         },
         {
-          "file": "assets/images/responsive/campaign-dashboard-040.pt-BR-1280.webp",
+          "file": "assets/images/responsive/map-builder-050-768.webp",
+          "width": 768
+        },
+        {
+          "file": "assets/images/responsive/map-builder-050-960.webp",
+          "width": 960
+        },
+        {
+          "file": "assets/images/responsive/map-builder-050-1280.webp",
           "width": 1280
-        },
-        {
-          "file": "assets/images/responsive/campaign-dashboard-040.pt-BR-1920.webp",
-          "width": 1920
         }
       ]
     }
   },
   {
-    "id": "compendium",
+    "id": "nodes",
     "type": "image",
-    "file": "assets/images/dnd-monster-compendium-030.webp",
-    "files": {
-      "en": "assets/images/dnd-monster-compendium-030.webp",
-      "pt": "assets/images/dnd-monster-compendium-030.pt-BR.webp"
-    },
+    "file": "assets/images/map-builder-nodes-040.webp",
     "width": 1920,
     "height": 1080,
     "title": {
-      "en": "Monster sheet and compendium · DnD 5e SRD 0.3.0",
-      "pt": "Ficha de monstro e compêndio · DnD 5e SRD 0.3.0"
+      "en": "Smart Objects connected to your campaign",
+      "pt": "Objetos Inteligentes conectados à campanha"
     },
     "alt": {
-      "en": "Adult Red Dragon sheet with attacks, breath and legendary actions, beside the SRD compendium filtered by the word dragon.",
-      "pt": "Ficha do Adult Red Dragon com ataques, sopro e ações lendárias, ao lado do compêndio do SRD filtrado pela palavra dragon."
-    },
-    "brief": "Unmodified capture of the published packages in VTT 0.4.6, in an isolated fictional campaign with the original approved artwork. Portuguese interface uses Translator 0.1.8. SRD entries remain in English."
-  },
-  {
-    "id": "savage-worlds",
-    "type": "image",
-    "file": "assets/images/savage-worlds-table-020.webp",
-    "files": {
-      "en": "assets/images/savage-worlds-table-020.webp",
-      "pt": "assets/images/savage-worlds-table-020.pt-BR.webp"
-    },
-    "width": 1920,
-    "height": 1080,
-    "title": {
-      "en": "Wild Card sheet and turn order · Savage Worlds 0.2.0",
-      "pt": "Ficha de Carta Selvagem e ordem de turnos · Savage Worlds 0.2.0"
-    },
-    "alt": {
-      "en": "Bram Ironwood’s Wild Card sheet beside a turn order where three combatants show their Action Cards, over the Moonfall Abbey map.",
-      "pt": "Ficha de Carta Selvagem de Bram Ironwood ao lado da ordem de turnos, em que três combatentes mostram suas Cartas de Ação, sobre o mapa da abadia de Moonfall."
-    },
-    "brief": "Unmodified capture of the published packages in VTT 0.4.6, in an isolated fictional campaign with the original approved artwork. Portuguese interface uses Translator 0.1.8. Character, gear and card artwork are original."
-  },
-  {
-    "id": "dragon",
-    "type": "image",
-    "file": "assets/images/table-overview.webp",
-    "width": 1911,
-    "height": 926,
-    "title": {
-      "en": "The Dragon’s Legacy · A world to explore",
-      "pt": "The Dragon’s Legacy · Um mundo para explorar"
-    },
-    "alt": {
-      "en": "The preserved Gravewright tabletop capture of a lava-filled dungeon, a large dragon token and a party of adventurers.",
-      "pt": "Captura preservada da mesa do Gravewright com uma masmorra de lava, um grande token de dragão e um grupo de aventureiros."
-    },
-    "brief": "Original dragon tabletop image preserved unchanged at the user’s request. Historical interface; current product captures and the new recording show Gravewright 0.4.0."
-  },
-  {
-    "id": "manager-032",
-    "type": "image",
-    "file": "assets/images/campaign-manager-032.webp",
-    "files": {
-      "en": "assets/images/campaign-manager-032.webp",
-      "pt": "assets/images/campaign-manager-032.pt-BR.webp"
-    },
-    "width": 1920,
-    "height": 1080,
-    "title": {
-      "en": "Prepare the campaign before entering play",
-      "pt": "Prepare a campanha antes de entrar na mesa"
-    },
-    "alt": {
-      "en": "Gravewright 0.3.2 campaign management shows pinned documents, a session plan, pending preparation and a timeline event, with clocks, clues and mind maps in its sidebar.",
-      "pt": "O gestor de campanha do Gravewright 0.3.2 mostra documentos fixados, plano de sessão, preparação pendente e evento de cronologia, com relógios, pistas e mapas mentais na barra lateral."
+      "en": "The real Gravewright 0.4.0 Smart Object editor connects a door interaction to a campaign clock and clue, over a procedural dungeon with lights.",
+      "pt": "O editor real de Objeto Inteligente do Gravewright 0.4.0 conecta a interação de uma porta a um relógio e uma pista da campanha, sobre uma masmorra procedural com luzes."
     },
     "brief": {
-      "en": "Real published Gravewright 0.3.2, captured in English and Brazilian Portuguese using an isolated fictional campaign and the site’s original approved artwork. Lossless screenshot pixels; provenance in assets/demo/README.md.",
-      "pt": "Gravewright 0.3.2 publicado, capturado em inglês e português brasileiro numa campanha fictícia isolada com as artes originais autorizadas do site. Pixels preservados sem perdas; procedência em assets/demo/README.md."
-    }
-  },
-  {
-    "id": "mindmap-032",
-    "type": "image",
-    "file": "assets/images/mindmap-connections-032.webp",
+      "en": "Real Gravewright 0.4.0 interface captured from core 65c0469 in an isolated fictional campaign with the original approved artwork. Native controls, English and Brazilian Portuguese captures, lossless pixels; provenance in assets/demo/README.md.",
+      "pt": "Interface real do Gravewright 0.4.0 capturada do core 65c0469 em campanha fictícia isolada com a arte original autorizada. Controles nativos, capturas em inglês e português brasileiro, pixels sem perdas; procedência em assets/demo/README.md."
+    },
     "files": {
-      "en": "assets/images/mindmap-connections-032.webp",
-      "pt": "assets/images/mindmap-connections-032.pt-BR.webp"
+      "en": "assets/images/map-builder-nodes-040.webp",
+      "pt": "assets/images/map-builder-nodes-040.pt-BR.webp"
     },
-    "width": 1920,
-    "height": 1080,
-    "title": {
-      "en": "Connect the mystery in a mind map",
-      "pt": "Conecte o mistério em um mapa mental"
-    },
-    "alt": {
-      "en": "The Gravewright 0.3.2 mind-map editor shows six movable topics, branches, a labeled connection, notes, completion and typed links to Moonfall campaign resources.",
-      "pt": "O editor de mapas mentais do Gravewright 0.3.2 mostra seis tópicos móveis, ramificações, uma conexão com legenda, notas, conclusão e vínculos tipados com recursos da campanha Moonfall."
-    },
-    "brief": {
-      "en": "Real published Gravewright 0.3.2, captured in English and Brazilian Portuguese using an isolated fictional campaign and the site’s original approved artwork. Lossless screenshot pixels; provenance in assets/demo/README.md.",
-      "pt": "Gravewright 0.3.2 publicado, capturado em inglês e português brasileiro numa campanha fictícia isolada com as artes originais autorizadas do site. Pixels preservados sem perdas; procedência em assets/demo/README.md."
-    }
-  },
-  {
-    "id": "journal-032",
-    "type": "image",
-    "file": "assets/images/journal-chapters-references-032.webp",
-    "files": {
-      "en": "assets/images/journal-chapters-references-032.webp",
-      "pt": "assets/images/journal-chapters-references-032.pt-BR.webp"
-    },
-    "width": 1920,
-    "height": 1080,
-    "title": {
-      "en": "Chapters, notes and campaign references",
-      "pt": "Capítulos, anotações e referências da campanha"
-    },
-    "alt": {
-      "en": "A real Gravewright 0.3.2 journal shows nested and empty chapters, authored expedition notes and live links to a clock, mind map and character.",
-      "pt": "Um diário real do Gravewright 0.3.2 mostra capítulos aninhados e vazios, anotações autorais da expedição e vínculos ativos com relógio, mapa mental e personagem."
-    },
-    "brief": {
-      "en": "Real published Gravewright 0.3.2, captured in English and Brazilian Portuguese using an isolated fictional campaign and the site’s original approved artwork. Lossless screenshot pixels; provenance in assets/demo/README.md.",
-      "pt": "Gravewright 0.3.2 publicado, capturado em inglês e português brasileiro numa campanha fictícia isolada com as artes originais autorizadas do site. Pixels preservados sem perdas; procedência em assets/demo/README.md."
-    }
-  },
-  {
-    "id": "progress-032",
-    "type": "image",
-    "file": "assets/images/progress-clocks-032.webp",
-    "files": {
-      "en": "assets/images/progress-clocks-032.webp",
-      "pt": "assets/images/progress-clocks-032.pt-BR.webp"
-    },
-    "width": 1920,
-    "height": 1080,
-    "title": {
-      "en": "Track the watch in campaign management",
-      "pt": "Acompanhe o progresso no gestor de campanha"
-    },
-    "alt": {
-      "en": "The Gravewright 0.3.2 campaign manager displays the Lantern Watch progress clock, its segmented face and native configuration controls.",
-      "pt": "O gestor de campanha do Gravewright 0.3.2 exibe o relógio Lantern Watch, sua face segmentada e os controles nativos de configuração."
-    },
-    "brief": {
-      "en": "Real published Gravewright 0.3.2, captured in English and Brazilian Portuguese using an isolated fictional campaign and the site’s original approved artwork. Lossless screenshot pixels; provenance in assets/demo/README.md.",
-      "pt": "Gravewright 0.3.2 publicado, capturado em inglês e português brasileiro numa campanha fictícia isolada com as artes originais autorizadas do site. Pixels preservados sem perdas; procedência em assets/demo/README.md."
-    }
-  },
-  {
-    "id": "pdf-032",
-    "type": "image",
-    "file": "assets/images/pdf-manual-mapping-032.webp",
-    "files": {
-      "en": "assets/images/pdf-manual-mapping-032.webp",
-      "pt": "assets/images/pdf-manual-mapping-032.pt-BR.webp"
-    },
-    "width": 1920,
-    "height": 1080,
-    "title": {
-      "en": "Turn a flat PDF into a playable sheet",
-      "pt": "Transforme um PDF plano em uma ficha jogável"
-    },
-    "alt": {
-      "en": "Gravewright 0.3.2 maps text, numeric and checkbox rectangles onto an original noninteractive PDF for Bram Ironwood; mapping and layout controls are visible.",
-      "pt": "O Gravewright 0.3.2 mapeia retângulos de texto, número e checkbox em um PDF original não interativo de Bram Ironwood; controles de mapeamento e layout estão visíveis."
-    },
-    "brief": {
-      "en": "Real published Gravewright 0.3.2, captured in English and Brazilian Portuguese using an isolated fictional campaign and the site’s original approved artwork. Lossless screenshot pixels; provenance in assets/demo/README.md.",
-      "pt": "Gravewright 0.3.2 publicado, capturado em inglês e português brasileiro numa campanha fictícia isolada com as artes originais autorizadas do site. Pixels preservados sem perdas; procedência em assets/demo/README.md."
-    }
-  },
-  {
-    "id": "procedural-040",
-    "type": "image",
-    "file": "assets/images/map-builder-forest-040.webp",
-    "width": 1920,
-    "height": 1080,
-    "title": {
-      "en": "New in 0.4.0 · Preview a procedural forest",
-      "pt": "Novo na 0.4.0 · Prévia de floresta procedural"
-    },
-    "alt": {
-      "en": "The real 0.4.0 Map Builder previews a forest with water, banks, bridges and lights before applying it.",
-      "pt": "O Map Builder real da 0.4.0 mostra a prévia de floresta com água, margens, pontes e luzes antes de aplicar."
-    },
-    "brief": {
-      "en": "Real English interface, fictional Moonfall Workshop project. Lossless screenshot from the new 0.4.0 recording.",
-      "pt": "Interface real em inglês, projeto fictício Moonfall Workshop. Captura sem perdas da nova gravação da 0.4.0."
-    },
+    "widths": [
+      480,
+      768,
+      960,
+      1280
+    ],
     "responsive": {
       "en": [
         {
-          "file": "assets/images/responsive/map-builder-forest-040-640.webp",
-          "width": 640
+          "file": "assets/images/responsive/map-builder-nodes-040-480.webp",
+          "width": 480
         },
         {
-          "file": "assets/images/responsive/map-builder-forest-040-1280.webp",
+          "file": "assets/images/responsive/map-builder-nodes-040-768.webp",
+          "width": 768
+        },
+        {
+          "file": "assets/images/responsive/map-builder-nodes-040-960.webp",
+          "width": 960
+        },
+        {
+          "file": "assets/images/responsive/map-builder-nodes-040-1280.webp",
           "width": 1280
-        },
-        {
-          "file": "assets/images/responsive/map-builder-forest-040-1920.webp",
-          "width": 1920
         }
       ],
       "pt": [
         {
-          "file": "assets/images/responsive/map-builder-forest-040-640.webp",
-          "width": 640
+          "file": "assets/images/responsive/map-builder-nodes-040.pt-BR-480.webp",
+          "width": 480
         },
         {
-          "file": "assets/images/responsive/map-builder-forest-040-1280.webp",
+          "file": "assets/images/responsive/map-builder-nodes-040.pt-BR-768.webp",
+          "width": 768
+        },
+        {
+          "file": "assets/images/responsive/map-builder-nodes-040.pt-BR-960.webp",
+          "width": 960
+        },
+        {
+          "file": "assets/images/responsive/map-builder-nodes-040.pt-BR-1280.webp",
           "width": 1280
+        }
+      ]
+    }
+  },
+  {
+    "id": "scene",
+    "type": "image",
+    "file": "assets/images/moonfall-table-050.webp",
+    "files": {
+      "en": "assets/images/moonfall-table-050.webp",
+      "pt": "assets/images/moonfall-table-050.pt-BR.webp"
+    },
+    "width": 1920,
+    "height": 1080,
+    "widths": [
+      480,
+      768,
+      960,
+      1280
+    ],
+    "title": {
+      "en": "Moonfall Abbey",
+      "pt": "Abadia de Moonfall"
+    },
+    "alt": {
+      "en": "A Gravewright 0.5.0 table with Moonfall Abbey seen from above: three character tokens, a treasure chest, doors and journals on the map, and the tools around it.",
+      "pt": "Mesa do Gravewright 0.5.0 com a abadia de Moonfall vista de cima: três tokens de personagem, um baú, portas e diários no mapa, e as ferramentas em volta."
+    },
+    "brief": {
+      "en": "Unmodified capture of Gravewright 0.5.0 with fictional data and the original artwork of the site.",
+      "pt": "Captura sem alterações do Gravewright 0.5.0, com dados fictícios e as artes originais do site."
+    },
+    "responsive": {
+      "en": [
+        {
+          "file": "assets/images/responsive/moonfall-table-050-480.webp",
+          "width": 480
         },
         {
-          "file": "assets/images/responsive/map-builder-forest-040-1920.webp",
-          "width": 1920
+          "file": "assets/images/responsive/moonfall-table-050-768.webp",
+          "width": 768
+        },
+        {
+          "file": "assets/images/responsive/moonfall-table-050-960.webp",
+          "width": 960
+        },
+        {
+          "file": "assets/images/responsive/moonfall-table-050-1280.webp",
+          "width": 1280
+        }
+      ],
+      "pt": [
+        {
+          "file": "assets/images/responsive/moonfall-table-050.pt-BR-480.webp",
+          "width": 480
+        },
+        {
+          "file": "assets/images/responsive/moonfall-table-050.pt-BR-768.webp",
+          "width": 768
+        },
+        {
+          "file": "assets/images/responsive/moonfall-table-050.pt-BR-960.webp",
+          "width": 960
+        },
+        {
+          "file": "assets/images/responsive/moonfall-table-050.pt-BR-1280.webp",
+          "width": 1280
+        }
+      ]
+    }
+  },
+  {
+    "id": "hexcrawl",
+    "type": "image",
+    "file": "assets/images/hexcrawl-050.webp",
+    "files": {
+      "en": "assets/images/hexcrawl-050.webp",
+      "pt": "assets/images/hexcrawl-050.pt-BR.webp"
+    },
+    "width": 1920,
+    "height": 1080,
+    "crop": [
+      10,
+      50,
+      1600,
+      900
+    ],
+    "title": {
+      "en": "Isle of Lanterns",
+      "pt": "Ilha das Lanternas"
+    },
+    "alt": {
+      "en": "A map of an island in hexagons, with named regions and places, the party’s token and the Travel window on day 1.",
+      "pt": "Mapa de uma ilha em hexágonos, com regiões e lugares com nome, o token do grupo e a janela Viagem no dia 1."
+    },
+    "brief": {
+      "en": "Unmodified capture of Gravewright 0.5.0 with fictional data and the original artwork of the site.",
+      "pt": "Captura sem alterações do Gravewright 0.5.0, com dados fictícios e as artes originais do site."
+    },
+    "widths": [
+      480,
+      768,
+      960,
+      1280
+    ],
+    "responsive": {
+      "en": [
+        {
+          "file": "assets/images/responsive/hexcrawl-050-480.webp",
+          "width": 480
+        },
+        {
+          "file": "assets/images/responsive/hexcrawl-050-768.webp",
+          "width": 768
+        },
+        {
+          "file": "assets/images/responsive/hexcrawl-050-960.webp",
+          "width": 960
+        },
+        {
+          "file": "assets/images/responsive/hexcrawl-050-1280.webp",
+          "width": 1280
+        }
+      ],
+      "pt": [
+        {
+          "file": "assets/images/responsive/hexcrawl-050.pt-BR-480.webp",
+          "width": 480
+        },
+        {
+          "file": "assets/images/responsive/hexcrawl-050.pt-BR-768.webp",
+          "width": 768
+        },
+        {
+          "file": "assets/images/responsive/hexcrawl-050.pt-BR-960.webp",
+          "width": 960
+        },
+        {
+          "file": "assets/images/responsive/hexcrawl-050.pt-BR-1280.webp",
+          "width": 1280
+        }
+      ]
+    }
+  },
+  {
+    "id": "combat",
+    "type": "image",
+    "file": "assets/images/combat-050.webp",
+    "files": {
+      "en": "assets/images/combat-050.webp",
+      "pt": "assets/images/combat-050.pt-BR.webp"
+    },
+    "width": 1920,
+    "height": 1080,
+    "crop": [
+      560,
+      98,
+      1360,
+      765
+    ],
+    "title": {
+      "en": "Combat",
+      "pt": "Combate"
+    },
+    "alt": {
+      "en": "The turn order with three combatants, their initiative and resources, beside the abbey map.",
+      "pt": "A ordem de turnos com três combatentes, a iniciativa e os recursos de cada um, ao lado do mapa da abadia."
+    },
+    "brief": {
+      "en": "Unmodified capture of Gravewright 0.5.0 with fictional data and the original artwork of the site.",
+      "pt": "Captura sem alterações do Gravewright 0.5.0, com dados fictícios e as artes originais do site."
+    },
+    "widths": [
+      480,
+      768,
+      960,
+      1280
+    ],
+    "responsive": {
+      "en": [
+        {
+          "file": "assets/images/responsive/combat-050-480.webp",
+          "width": 480
+        },
+        {
+          "file": "assets/images/responsive/combat-050-768.webp",
+          "width": 768
+        },
+        {
+          "file": "assets/images/responsive/combat-050-960.webp",
+          "width": 960
+        },
+        {
+          "file": "assets/images/responsive/combat-050-1280.webp",
+          "width": 1280
+        }
+      ],
+      "pt": [
+        {
+          "file": "assets/images/responsive/combat-050.pt-BR-480.webp",
+          "width": 480
+        },
+        {
+          "file": "assets/images/responsive/combat-050.pt-BR-768.webp",
+          "width": 768
+        },
+        {
+          "file": "assets/images/responsive/combat-050.pt-BR-960.webp",
+          "width": 960
+        },
+        {
+          "file": "assets/images/responsive/combat-050.pt-BR-1280.webp",
+          "width": 1280
+        }
+      ]
+    }
+  },
+  {
+    "id": "merchant",
+    "type": "image",
+    "file": "assets/images/merchant-050.webp",
+    "files": {
+      "en": "assets/images/merchant-050.webp",
+      "pt": "assets/images/merchant-050.pt-BR.webp"
+    },
+    "width": 1920,
+    "height": 1080,
+    "crop": [
+      220,
+      90,
+      1180,
+      664
+    ],
+    "title": {
+      "en": "Merchant",
+      "pt": "Mercador"
+    },
+    "alt": {
+      "en": "A player buys from a merchant: items with prices and quantities, the merchant’s money and the shop’s marker on the map.",
+      "pt": "Um jogador compra de um mercador: itens com preço e quantidade, o dinheiro do mercador e o marcador da loja no mapa."
+    },
+    "brief": {
+      "en": "Unmodified capture of Gravewright 0.5.0 with fictional data and the original artwork of the site.",
+      "pt": "Captura sem alterações do Gravewright 0.5.0, com dados fictícios e as artes originais do site."
+    },
+    "widths": [
+      480,
+      768,
+      960,
+      1280
+    ],
+    "responsive": {
+      "en": [
+        {
+          "file": "assets/images/responsive/merchant-050-480.webp",
+          "width": 480
+        },
+        {
+          "file": "assets/images/responsive/merchant-050-768.webp",
+          "width": 768
+        },
+        {
+          "file": "assets/images/responsive/merchant-050-960.webp",
+          "width": 960
+        },
+        {
+          "file": "assets/images/responsive/merchant-050-1180.webp",
+          "width": 1180
+        }
+      ],
+      "pt": [
+        {
+          "file": "assets/images/responsive/merchant-050.pt-BR-480.webp",
+          "width": 480
+        },
+        {
+          "file": "assets/images/responsive/merchant-050.pt-BR-768.webp",
+          "width": 768
+        },
+        {
+          "file": "assets/images/responsive/merchant-050.pt-BR-960.webp",
+          "width": 960
+        },
+        {
+          "file": "assets/images/responsive/merchant-050.pt-BR-1180.webp",
+          "width": 1180
+        }
+      ]
+    }
+  },
+  {
+    "id": "campaign",
+    "type": "image",
+    "file": "assets/images/campaign-manager-050.webp",
+    "files": {
+      "en": "assets/images/campaign-manager-050.webp",
+      "pt": "assets/images/campaign-manager-050.pt-BR.webp"
+    },
+    "width": 1920,
+    "height": 1080,
+    "widths": [
+      480,
+      768,
+      960,
+      1280
+    ],
+    "title": {
+      "en": "Campaign manager",
+      "pt": "Gestor de campanha"
+    },
+    "alt": {
+      "en": "The Gravewright 0.5.0 campaign manager: overview with journals, quests, characters and scenes, and a menu with the session planner, timeline, clocks, clues and mind maps.",
+      "pt": "O gestor de campanha do Gravewright 0.5.0: visão geral com diários, missões, personagens e cenas, e um menu com planejador de sessões, cronologia, relógios, pistas e mapas mentais."
+    },
+    "brief": {
+      "en": "Unmodified capture of Gravewright 0.5.0 with fictional data and the original artwork of the site.",
+      "pt": "Captura sem alterações do Gravewright 0.5.0, com dados fictícios e as artes originais do site."
+    },
+    "responsive": {
+      "en": [
+        {
+          "file": "assets/images/responsive/campaign-manager-050-480.webp",
+          "width": 480
+        },
+        {
+          "file": "assets/images/responsive/campaign-manager-050-768.webp",
+          "width": 768
+        },
+        {
+          "file": "assets/images/responsive/campaign-manager-050-960.webp",
+          "width": 960
+        },
+        {
+          "file": "assets/images/responsive/campaign-manager-050-1280.webp",
+          "width": 1280
+        }
+      ],
+      "pt": [
+        {
+          "file": "assets/images/responsive/campaign-manager-050.pt-BR-480.webp",
+          "width": 480
+        },
+        {
+          "file": "assets/images/responsive/campaign-manager-050.pt-BR-768.webp",
+          "width": 768
+        },
+        {
+          "file": "assets/images/responsive/campaign-manager-050.pt-BR-960.webp",
+          "width": 960
+        },
+        {
+          "file": "assets/images/responsive/campaign-manager-050.pt-BR-1280.webp",
+          "width": 1280
         }
       ]
     }

@@ -1,91 +1,61 @@
 {
-  "encoder": "1.6.0\nlibsharpyuv: 0.4.2",
-  "settings": "WebP quality 85, method 6, proportional resize; no crop, recoloring or UI edits. Full originals remain linked.",
+  "encoder": "Pillow 13.0.0",
+  "settings": "WebP quality 85, method 6. Cards show the recorded crop of the capture; no recoloring or interface edits. Full captures remain linked.",
   "records": [
-    {
-      "file": "assets/images/responsive/map-builder-nodes-040-640.webp",
-      "source": "assets/images/map-builder-nodes-040.webp",
-      "width": 640,
-      "height": 360,
-      "bytes": 13210,
-      "sha256": "5ab4f38e997f1092d2d3d2e4eb20fe8bb17fd5c0427d18aaefd8fb0ddb294052",
-      "sourceSha256": "5f8eb720b006d9c0aba53a2d3b4e38deb6bdaef2ee08655969a5405d10dad32c"
-    },
-    {
-      "file": "assets/images/responsive/map-builder-nodes-040-1280.webp",
-      "source": "assets/images/map-builder-nodes-040.webp",
-      "width": 1280,
-      "height": 720,
-      "bytes": 39828,
-      "sha256": "e9bd4f1bb8d44e7d64aaf922a17440a448252ede2dff6b02dbcdd190503304cf",
-      "sourceSha256": "5f8eb720b006d9c0aba53a2d3b4e38deb6bdaef2ee08655969a5405d10dad32c"
-    },
-    {
-      "file": "assets/images/responsive/map-builder-nodes-040-1920.webp",
-      "source": "assets/images/map-builder-nodes-040.webp",
-      "width": 1920,
-      "height": 1080,
-      "bytes": 75572,
-      "sha256": "a37b51f396ddf0232217fa8d989ee2d3b2bba29955b1787e16389c0631016ff0",
-      "sourceSha256": "5f8eb720b006d9c0aba53a2d3b4e38deb6bdaef2ee08655969a5405d10dad32c"
-    },
-    {
-      "file": "assets/images/responsive/map-builder-nodes-040.pt-BR-640.webp",
-      "source": "assets/images/map-builder-nodes-040.pt-BR.webp",
-      "width": 640,
-      "height": 360,
-      "bytes": 14098,
-      "sha256": "ed3fbb7fc1aab3602e1a94ec283987703a85dfb4da44850bc00c106a72de082a",
-      "sourceSha256": "1418274b9891fae7662f77512a2ac4b4f3e4c007295a1000e5db9fe34a5d0d9a"
-    },
-    {
-      "file": "assets/images/responsive/map-builder-nodes-040.pt-BR-1280.webp",
-      "source": "assets/images/map-builder-nodes-040.pt-BR.webp",
-      "width": 1280,
-      "height": 720,
-      "bytes": 43106,
-      "sha256": "36a37741615be1c21cfc6397409c64524e022c88b26bacb74836c6f1f6f0daae",
-      "sourceSha256": "1418274b9891fae7662f77512a2ac4b4f3e4c007295a1000e5db9fe34a5d0d9a"
-    },
-    {
-      "file": "assets/images/responsive/map-builder-nodes-040.pt-BR-1920.webp",
-      "source": "assets/images/map-builder-nodes-040.pt-BR.webp",
-      "width": 1920,
-      "height": 1080,
-      "bytes": 79144,
-      "sha256": "9dd492ee87b834f86e1ae98be32c9d5fa7116bc3f3facda9058ee420513d8cb6",
-      "sourceSha256": "1418274b9891fae7662f77512a2ac4b4f3e4c007295a1000e5db9fe34a5d0d9a"
-    },
     {
       "file": "assets/images/responsive/table-overview-040-640.webp",
       "source": "assets/images/table-overview-040.webp",
+      "crop": [
+        0,
+        0,
+        1920,
+        1080
+      ],
       "width": 640,
       "height": 360,
-      "bytes": 76432,
-      "sha256": "a54b5f5e73ec2ca2b99f6d54c74f59a4965d8a670e3dc9213a67ffbc14a2e6fc",
+      "bytes": 78052,
+      "sha256": "9ae03d8bf1857864ffac2d5ec6078463abcd3555d261037478f52ec0d805c1ee",
       "sourceSha256": "2465859c51bd8c1ef3cf66f9ac9076797e96660d46e94fa21af79d3fb9ef3578"
     },
     {
       "file": "assets/images/responsive/table-overview-040-960.webp",
       "source": "assets/images/table-overview-040.webp",
+      "crop": [
+        0,
+        0,
+        1920,
+        1080
+      ],
       "width": 960,
       "height": 540,
-      "bytes": 169166,
-      "sha256": "31226503d015463e7a09d03d8cc5a86f14e0e37e04fa203d4b7a8f07f6cd6eeb",
+      "bytes": 170722,
+      "sha256": "a37811c238a1def744c2c67aaa95892fcf6e8d82bfeb0d4bc43bd41889505aa9",
       "sourceSha256": "2465859c51bd8c1ef3cf66f9ac9076797e96660d46e94fa21af79d3fb9ef3578"
     },
     {
       "file": "assets/images/responsive/table-overview-040-1280.webp",
       "source": "assets/images/table-overview-040.webp",
+      "crop": [
+        0,
+        0,
+        1920,
+        1080
+      ],
       "width": 1280,
       "height": 720,
-      "bytes": 268094,
-      "sha256": "96e7c89d65623c08d98bee53f767f9a9410c34f5e8121ef0216e06ffdc019da1",
+      "bytes": 292082,
+      "sha256": "7f49c5847cda3db30157ae20f4ae1b518ec4210a1b0bc72663d274d7a77f8f32",
       "sourceSha256": "2465859c51bd8c1ef3cf66f9ac9076797e96660d46e94fa21af79d3fb9ef3578"
     },
     {
       "file": "assets/images/responsive/table-overview-040-1920.webp",
       "source": "assets/images/table-overview-040.webp",
+      "crop": [
+        0,
+        0,
+        1920,
+        1080
+      ],
       "width": 1920,
       "height": 1080,
       "bytes": 571418,
@@ -95,33 +65,57 @@
     {
       "file": "assets/images/responsive/table-overview-040.pt-BR-640.webp",
       "source": "assets/images/table-overview-040.pt-BR.webp",
+      "crop": [
+        0,
+        0,
+        1920,
+        1080
+      ],
       "width": 640,
       "height": 360,
-      "bytes": 76614,
-      "sha256": "0e0250f53a487d864688028b86003cac728426d00369d8e0d3807a02142c7e6c",
+      "bytes": 78210,
+      "sha256": "17f3571d7af0d890333c655c5051d600630d1e8c8c9bfad8e53dbcfe2cfc151f",
       "sourceSha256": "53ec1ff92f58a5dba19ea0675bb0261955a255625da8d9cd5d27f2e19b7571d6"
     },
     {
       "file": "assets/images/responsive/table-overview-040.pt-BR-960.webp",
       "source": "assets/images/table-overview-040.pt-BR.webp",
+      "crop": [
+        0,
+        0,
+        1920,
+        1080
+      ],
       "width": 960,
       "height": 540,
-      "bytes": 169756,
-      "sha256": "71cfeceb1073a3397afc5447534042dce851afcf453b79dd600af2bf51ffc953",
+      "bytes": 171426,
+      "sha256": "3a90294f34f0e881e2a6fd57a239970ee66c647b7dc7b7b20e61fae6ed5af014",
       "sourceSha256": "53ec1ff92f58a5dba19ea0675bb0261955a255625da8d9cd5d27f2e19b7571d6"
     },
     {
       "file": "assets/images/responsive/table-overview-040.pt-BR-1280.webp",
       "source": "assets/images/table-overview-040.pt-BR.webp",
+      "crop": [
+        0,
+        0,
+        1920,
+        1080
+      ],
       "width": 1280,
       "height": 720,
-      "bytes": 264878,
-      "sha256": "62cff7fccc7e8876c9086bcb678cc53dbfe3322529765dfc9209621c6eb88f19",
+      "bytes": 293222,
+      "sha256": "b839ea443ae40c22015c5b4930a51121c6996fa3c06fb1645fc83d0f9db11a5c",
       "sourceSha256": "53ec1ff92f58a5dba19ea0675bb0261955a255625da8d9cd5d27f2e19b7571d6"
     },
     {
       "file": "assets/images/responsive/table-overview-040.pt-BR-1920.webp",
       "source": "assets/images/table-overview-040.pt-BR.webp",
+      "crop": [
+        0,
+        0,
+        1920,
+        1080
+      ],
       "width": 1920,
       "height": 1080,
       "bytes": 573036,
@@ -129,94 +123,784 @@
       "sourceSha256": "53ec1ff92f58a5dba19ea0675bb0261955a255625da8d9cd5d27f2e19b7571d6"
     },
     {
-      "file": "assets/images/responsive/campaign-dashboard-040-640.webp",
-      "source": "assets/images/campaign-dashboard-040.webp",
-      "width": 640,
-      "height": 360,
-      "bytes": 9886,
-      "sha256": "bdd8af49473c6c4c06035bd5b45fa6fa6dd80fe7b4a9c031b3f1dda5497ac2c3",
-      "sourceSha256": "420275c3891ac2db8d15ddd9022f42641b222eaf66e395cee23b9eb15343797b"
+      "file": "assets/images/responsive/map-builder-050-480.webp",
+      "source": "assets/images/map-builder-050.webp",
+      "crop": [
+        430,
+        85,
+        1490,
+        838
+      ],
+      "width": 480,
+      "height": 270,
+      "bytes": 12916,
+      "sha256": "ede080a272aea4bbe6d8e9898a4ea6e3c48076a385f9bdd87cb07ce812010e41",
+      "sourceSha256": "5120982ad722bf0b27fe613d5430e6eb27a577dacde56b2dd75b545cf55cba38"
     },
     {
-      "file": "assets/images/responsive/campaign-dashboard-040-1280.webp",
-      "source": "assets/images/campaign-dashboard-040.webp",
+      "file": "assets/images/responsive/map-builder-050-768.webp",
+      "source": "assets/images/map-builder-050.webp",
+      "crop": [
+        430,
+        85,
+        1490,
+        838
+      ],
+      "width": 768,
+      "height": 432,
+      "bytes": 22950,
+      "sha256": "ea0759b1ed0055e94e20c81e56f850e3138e050e04d24ee0036b3595dde0c6da",
+      "sourceSha256": "5120982ad722bf0b27fe613d5430e6eb27a577dacde56b2dd75b545cf55cba38"
+    },
+    {
+      "file": "assets/images/responsive/map-builder-050-960.webp",
+      "source": "assets/images/map-builder-050.webp",
+      "crop": [
+        430,
+        85,
+        1490,
+        838
+      ],
+      "width": 960,
+      "height": 540,
+      "bytes": 29606,
+      "sha256": "0d0bf2f033c820bd3131b5b97e2fbadacd3278eaef22a1d4e95a662d50fa89ec",
+      "sourceSha256": "5120982ad722bf0b27fe613d5430e6eb27a577dacde56b2dd75b545cf55cba38"
+    },
+    {
+      "file": "assets/images/responsive/map-builder-050-1280.webp",
+      "source": "assets/images/map-builder-050.webp",
+      "crop": [
+        430,
+        85,
+        1490,
+        838
+      ],
       "width": 1280,
       "height": 720,
-      "bytes": 28696,
-      "sha256": "950155771d4354e721c791602c23510865a3e8b7b82e24e8847a92de604abc3c",
-      "sourceSha256": "420275c3891ac2db8d15ddd9022f42641b222eaf66e395cee23b9eb15343797b"
+      "bytes": 41338,
+      "sha256": "eacb9f83dda9d9e3bb0845bf87771d199017cbd6344dd0e7aadc63de246d74fb",
+      "sourceSha256": "5120982ad722bf0b27fe613d5430e6eb27a577dacde56b2dd75b545cf55cba38"
     },
     {
-      "file": "assets/images/responsive/campaign-dashboard-040-1920.webp",
-      "source": "assets/images/campaign-dashboard-040.webp",
-      "width": 1920,
-      "height": 1080,
-      "bytes": 60236,
-      "sha256": "5565611162dca362671d994cd4fc400eaf849929257572abf70f22d073871950",
-      "sourceSha256": "420275c3891ac2db8d15ddd9022f42641b222eaf66e395cee23b9eb15343797b"
+      "file": "assets/images/responsive/map-builder-nodes-040-480.webp",
+      "source": "assets/images/map-builder-nodes-040.webp",
+      "crop": [
+        0,
+        0,
+        1920,
+        1080
+      ],
+      "width": 480,
+      "height": 270,
+      "bytes": 8108,
+      "sha256": "5847026e08f10932940e31b7bf2a8c1fd89256fd7122df6f5ae3944668409e0f",
+      "sourceSha256": "5f8eb720b006d9c0aba53a2d3b4e38deb6bdaef2ee08655969a5405d10dad32c"
     },
     {
-      "file": "assets/images/responsive/campaign-dashboard-040.pt-BR-640.webp",
-      "source": "assets/images/campaign-dashboard-040.pt-BR.webp",
-      "width": 640,
-      "height": 360,
-      "bytes": 9966,
-      "sha256": "0df6641658c7a07383d57fe587d0c40f455cc232e951a83a4ee75661e083e8af",
-      "sourceSha256": "e6e967ce0a17264c17f10183af4d284c5294e960ffa7ea1d1af94c5f4c61c71f"
+      "file": "assets/images/responsive/map-builder-nodes-040-768.webp",
+      "source": "assets/images/map-builder-nodes-040.webp",
+      "crop": [
+        0,
+        0,
+        1920,
+        1080
+      ],
+      "width": 768,
+      "height": 432,
+      "bytes": 20376,
+      "sha256": "53eafe988e51d46d5ce34b2e7e59ccc5bbb4229342c7781a9ee3f08353906741",
+      "sourceSha256": "5f8eb720b006d9c0aba53a2d3b4e38deb6bdaef2ee08655969a5405d10dad32c"
     },
     {
-      "file": "assets/images/responsive/campaign-dashboard-040.pt-BR-1280.webp",
-      "source": "assets/images/campaign-dashboard-040.pt-BR.webp",
+      "file": "assets/images/responsive/map-builder-nodes-040-960.webp",
+      "source": "assets/images/map-builder-nodes-040.webp",
+      "crop": [
+        0,
+        0,
+        1920,
+        1080
+      ],
+      "width": 960,
+      "height": 540,
+      "bytes": 29066,
+      "sha256": "a10c032bc3d58109be1cd15c66d020eef2b228e2baea11bd9e4e8e637ee1ac0f",
+      "sourceSha256": "5f8eb720b006d9c0aba53a2d3b4e38deb6bdaef2ee08655969a5405d10dad32c"
+    },
+    {
+      "file": "assets/images/responsive/map-builder-nodes-040-1280.webp",
+      "source": "assets/images/map-builder-nodes-040.webp",
+      "crop": [
+        0,
+        0,
+        1920,
+        1080
+      ],
       "width": 1280,
       "height": 720,
-      "bytes": 29076,
-      "sha256": "83fbcea8f4ea526c18736a2d444635a77185a76233e1986563b377559a1840ff",
-      "sourceSha256": "e6e967ce0a17264c17f10183af4d284c5294e960ffa7ea1d1af94c5f4c61c71f"
+      "bytes": 43768,
+      "sha256": "218e3f810d445f56d341ddbc49abaa95d3baff0081e57e75b0971ac0160e248c",
+      "sourceSha256": "5f8eb720b006d9c0aba53a2d3b4e38deb6bdaef2ee08655969a5405d10dad32c"
     },
     {
-      "file": "assets/images/responsive/campaign-dashboard-040.pt-BR-1920.webp",
-      "source": "assets/images/campaign-dashboard-040.pt-BR.webp",
-      "width": 1920,
-      "height": 1080,
-      "bytes": 60970,
-      "sha256": "aad818bf237ffacaf83369c5f1954dbf0a57581e64c0e4bfa7682507537da2f9",
-      "sourceSha256": "e6e967ce0a17264c17f10183af4d284c5294e960ffa7ea1d1af94c5f4c61c71f"
+      "file": "assets/images/responsive/map-builder-nodes-040.pt-BR-480.webp",
+      "source": "assets/images/map-builder-nodes-040.pt-BR.webp",
+      "crop": [
+        0,
+        0,
+        1920,
+        1080
+      ],
+      "width": 480,
+      "height": 270,
+      "bytes": 8296,
+      "sha256": "de15a94ee5cdbc41e0fe273d870900c9281705c54c1d2cfa02d4503406c30b4e",
+      "sourceSha256": "1418274b9891fae7662f77512a2ac4b4f3e4c007295a1000e5db9fe34a5d0d9a"
     },
     {
-      "file": "assets/images/responsive/map-builder-forest-040-640.webp",
-      "source": "assets/images/map-builder-forest-040.webp",
-      "width": 640,
-      "height": 360,
-      "bytes": 14098,
-      "sha256": "8d575cb19a01b2ff2ac9fc625a64c160d589160fdabcd4367d76418f0f153424",
-      "sourceSha256": "4573b5584e9fbdb82c05cc7e0e5e74e735aad9969668ff7ac3e3c1dc5467312a"
+      "file": "assets/images/responsive/map-builder-nodes-040.pt-BR-768.webp",
+      "source": "assets/images/map-builder-nodes-040.pt-BR.webp",
+      "crop": [
+        0,
+        0,
+        1920,
+        1080
+      ],
+      "width": 768,
+      "height": 432,
+      "bytes": 21514,
+      "sha256": "7f04e8adc971d8b118a6b2fba4491f5167b88ea42136f58ee4a119c855e757cc",
+      "sourceSha256": "1418274b9891fae7662f77512a2ac4b4f3e4c007295a1000e5db9fe34a5d0d9a"
     },
     {
-      "file": "assets/images/responsive/map-builder-forest-040-1280.webp",
-      "source": "assets/images/map-builder-forest-040.webp",
+      "file": "assets/images/responsive/map-builder-nodes-040.pt-BR-960.webp",
+      "source": "assets/images/map-builder-nodes-040.pt-BR.webp",
+      "crop": [
+        0,
+        0,
+        1920,
+        1080
+      ],
+      "width": 960,
+      "height": 540,
+      "bytes": 30774,
+      "sha256": "0e0040a47bd6bd670b4dfa3144cc1bbdd46b27e92e4d2fa15ce1e100aa704dd3",
+      "sourceSha256": "1418274b9891fae7662f77512a2ac4b4f3e4c007295a1000e5db9fe34a5d0d9a"
+    },
+    {
+      "file": "assets/images/responsive/map-builder-nodes-040.pt-BR-1280.webp",
+      "source": "assets/images/map-builder-nodes-040.pt-BR.webp",
+      "crop": [
+        0,
+        0,
+        1920,
+        1080
+      ],
       "width": 1280,
       "height": 720,
-      "bytes": 33182,
-      "sha256": "a79e57a97039b1e0f08c7c06f32312c1c3b4fc1353b7e0f30de41e86cea28050",
-      "sourceSha256": "4573b5584e9fbdb82c05cc7e0e5e74e735aad9969668ff7ac3e3c1dc5467312a"
+      "bytes": 47854,
+      "sha256": "06b7b4ec5e58961618ca3b2344073fcb837bf53853a1abed0c1696fe1d602a92",
+      "sourceSha256": "1418274b9891fae7662f77512a2ac4b4f3e4c007295a1000e5db9fe34a5d0d9a"
     },
     {
-      "file": "assets/images/responsive/map-builder-forest-040-1920.webp",
-      "source": "assets/images/map-builder-forest-040.webp",
-      "width": 1920,
-      "height": 1080,
-      "bytes": 57914,
-      "sha256": "c9351653dd5f700f166806af7d0e0d402e2c66b2773de7353e1e1247d1c033e2",
-      "sourceSha256": "4573b5584e9fbdb82c05cc7e0e5e74e735aad9969668ff7ac3e3c1dc5467312a"
+      "file": "assets/images/responsive/moonfall-table-050-480.webp",
+      "source": "assets/images/moonfall-table-050.webp",
+      "crop": [
+        0,
+        0,
+        1920,
+        1080
+      ],
+      "width": 480,
+      "height": 270,
+      "bytes": 51234,
+      "sha256": "c9d3b0d2a85cc562d84a81e33b35148f9b5fcc6bf368fe57c11c49798139d852",
+      "sourceSha256": "225eaa34243c9d8f38a3577bfdfe3f93014a53cd3bd2bc740178b296afcf5121"
     },
     {
-      "file": "assets/images/responsive/gravewright-042-showcase-poster-1280.webp",
-      "source": "assets/images/gravewright-042-showcase-poster.webp",
+      "file": "assets/images/responsive/moonfall-table-050-768.webp",
+      "source": "assets/images/moonfall-table-050.webp",
+      "crop": [
+        0,
+        0,
+        1920,
+        1080
+      ],
+      "width": 768,
+      "height": 432,
+      "bytes": 125592,
+      "sha256": "52547d2c9cbb5f21e50e670a1dbcae61a38762a6363a1f621ab32c2a36758526",
+      "sourceSha256": "225eaa34243c9d8f38a3577bfdfe3f93014a53cd3bd2bc740178b296afcf5121"
+    },
+    {
+      "file": "assets/images/responsive/moonfall-table-050-960.webp",
+      "source": "assets/images/moonfall-table-050.webp",
+      "crop": [
+        0,
+        0,
+        1920,
+        1080
+      ],
+      "width": 960,
+      "height": 540,
+      "bytes": 188712,
+      "sha256": "cedede335a2e41214f144b6ca4fc66241a3728f1a10edfc2c0b8ec520be7934e",
+      "sourceSha256": "225eaa34243c9d8f38a3577bfdfe3f93014a53cd3bd2bc740178b296afcf5121"
+    },
+    {
+      "file": "assets/images/responsive/moonfall-table-050-1280.webp",
+      "source": "assets/images/moonfall-table-050.webp",
+      "crop": [
+        0,
+        0,
+        1920,
+        1080
+      ],
       "width": 1280,
       "height": 720,
-      "bytes": 253846,
-      "sha256": "49fe7a336c57865648be3fe306f1dc894448b88c7809a419ddd55641bf871053",
-      "sourceSha256": "40d0a7b068f8a96eab9b4eff657f1c8f899f6e8a62c3b682f23ad5419cb916ef"
+      "bytes": 294652,
+      "sha256": "f5cc0dc190d95613dfee24afd4d388910c2de68970f743512f3df692a296920f",
+      "sourceSha256": "225eaa34243c9d8f38a3577bfdfe3f93014a53cd3bd2bc740178b296afcf5121"
+    },
+    {
+      "file": "assets/images/responsive/moonfall-table-050.pt-BR-480.webp",
+      "source": "assets/images/moonfall-table-050.pt-BR.webp",
+      "crop": [
+        0,
+        0,
+        1920,
+        1080
+      ],
+      "width": 480,
+      "height": 270,
+      "bytes": 51548,
+      "sha256": "687bbea88e1e7915175d235641dd574324a67650e7bc427eea76330cedacf5b0",
+      "sourceSha256": "dfbef76b32c5632a4ae5f00cfd37e2f7b1c24e7b19343aa5951be2ec680a5783"
+    },
+    {
+      "file": "assets/images/responsive/moonfall-table-050.pt-BR-768.webp",
+      "source": "assets/images/moonfall-table-050.pt-BR.webp",
+      "crop": [
+        0,
+        0,
+        1920,
+        1080
+      ],
+      "width": 768,
+      "height": 432,
+      "bytes": 126270,
+      "sha256": "da3850f16bc90d78ebe6f3d79459a4111fd5dbbcbe5c873ca06236b12aef65a9",
+      "sourceSha256": "dfbef76b32c5632a4ae5f00cfd37e2f7b1c24e7b19343aa5951be2ec680a5783"
+    },
+    {
+      "file": "assets/images/responsive/moonfall-table-050.pt-BR-960.webp",
+      "source": "assets/images/moonfall-table-050.pt-BR.webp",
+      "crop": [
+        0,
+        0,
+        1920,
+        1080
+      ],
+      "width": 960,
+      "height": 540,
+      "bytes": 189310,
+      "sha256": "6aa2b60a731fc99e2901cf77b9c5f8254a3bceb604e2288c3ec4f985de64b6ee",
+      "sourceSha256": "dfbef76b32c5632a4ae5f00cfd37e2f7b1c24e7b19343aa5951be2ec680a5783"
+    },
+    {
+      "file": "assets/images/responsive/moonfall-table-050.pt-BR-1280.webp",
+      "source": "assets/images/moonfall-table-050.pt-BR.webp",
+      "crop": [
+        0,
+        0,
+        1920,
+        1080
+      ],
+      "width": 1280,
+      "height": 720,
+      "bytes": 296384,
+      "sha256": "8c576493de03d93d9f941398f01be7460c25cd9fdd1bc0c8986ab24000d4ce71",
+      "sourceSha256": "dfbef76b32c5632a4ae5f00cfd37e2f7b1c24e7b19343aa5951be2ec680a5783"
+    },
+    {
+      "file": "assets/images/responsive/hexcrawl-050-480.webp",
+      "source": "assets/images/hexcrawl-050.webp",
+      "crop": [
+        10,
+        50,
+        1600,
+        900
+      ],
+      "width": 480,
+      "height": 270,
+      "bytes": 15784,
+      "sha256": "55f4f4b22dff247fba637f0a205d5f169fe81bb62759619c5c1a3b425bf7fe67",
+      "sourceSha256": "1c05c117abaf64eccc9ef79de2a49233a1450a210056866678359788620289cd"
+    },
+    {
+      "file": "assets/images/responsive/hexcrawl-050-768.webp",
+      "source": "assets/images/hexcrawl-050.webp",
+      "crop": [
+        10,
+        50,
+        1600,
+        900
+      ],
+      "width": 768,
+      "height": 432,
+      "bytes": 28874,
+      "sha256": "4bcf2b397db4b6f41335cec860821b634ae3d75c4f4a9527b1edcf845e257396",
+      "sourceSha256": "1c05c117abaf64eccc9ef79de2a49233a1450a210056866678359788620289cd"
+    },
+    {
+      "file": "assets/images/responsive/hexcrawl-050-960.webp",
+      "source": "assets/images/hexcrawl-050.webp",
+      "crop": [
+        10,
+        50,
+        1600,
+        900
+      ],
+      "width": 960,
+      "height": 540,
+      "bytes": 39192,
+      "sha256": "f08694279929c8197fed0a25dbaeea02f0fc7051aae9014b326ff836e6839303",
+      "sourceSha256": "1c05c117abaf64eccc9ef79de2a49233a1450a210056866678359788620289cd"
+    },
+    {
+      "file": "assets/images/responsive/hexcrawl-050-1280.webp",
+      "source": "assets/images/hexcrawl-050.webp",
+      "crop": [
+        10,
+        50,
+        1600,
+        900
+      ],
+      "width": 1280,
+      "height": 720,
+      "bytes": 56588,
+      "sha256": "0ce46430bbf5c8e29b53d151f95451d09ebb6f8f5cec177210a3659eed65ec80",
+      "sourceSha256": "1c05c117abaf64eccc9ef79de2a49233a1450a210056866678359788620289cd"
+    },
+    {
+      "file": "assets/images/responsive/hexcrawl-050.pt-BR-480.webp",
+      "source": "assets/images/hexcrawl-050.pt-BR.webp",
+      "crop": [
+        10,
+        50,
+        1600,
+        900
+      ],
+      "width": 480,
+      "height": 270,
+      "bytes": 16050,
+      "sha256": "1dc028669940b1e8a7e712aa268bec967723b29c9e358d826ec4720c58879ec9",
+      "sourceSha256": "8eeb96aba830a8348349cea72819e313ae1427fe9b078842db18cd829af1d12a"
+    },
+    {
+      "file": "assets/images/responsive/hexcrawl-050.pt-BR-768.webp",
+      "source": "assets/images/hexcrawl-050.pt-BR.webp",
+      "crop": [
+        10,
+        50,
+        1600,
+        900
+      ],
+      "width": 768,
+      "height": 432,
+      "bytes": 29068,
+      "sha256": "bd5d2eae413eba2fec4e991032d6846573419aa7c0269496b71c34e2ea3dcc9f",
+      "sourceSha256": "8eeb96aba830a8348349cea72819e313ae1427fe9b078842db18cd829af1d12a"
+    },
+    {
+      "file": "assets/images/responsive/hexcrawl-050.pt-BR-960.webp",
+      "source": "assets/images/hexcrawl-050.pt-BR.webp",
+      "crop": [
+        10,
+        50,
+        1600,
+        900
+      ],
+      "width": 960,
+      "height": 540,
+      "bytes": 39402,
+      "sha256": "fea584f71cdcf404afa0fe61b49aef7068870439cd8b0181d7fadd2c63b50849",
+      "sourceSha256": "8eeb96aba830a8348349cea72819e313ae1427fe9b078842db18cd829af1d12a"
+    },
+    {
+      "file": "assets/images/responsive/hexcrawl-050.pt-BR-1280.webp",
+      "source": "assets/images/hexcrawl-050.pt-BR.webp",
+      "crop": [
+        10,
+        50,
+        1600,
+        900
+      ],
+      "width": 1280,
+      "height": 720,
+      "bytes": 57224,
+      "sha256": "b733ff6e4c6cd775b63492c559340c1d1212a3806264d5733ef40c1e86f934c8",
+      "sourceSha256": "8eeb96aba830a8348349cea72819e313ae1427fe9b078842db18cd829af1d12a"
+    },
+    {
+      "file": "assets/images/responsive/combat-050-480.webp",
+      "source": "assets/images/combat-050.webp",
+      "crop": [
+        560,
+        98,
+        1360,
+        765
+      ],
+      "width": 480,
+      "height": 270,
+      "bytes": 32940,
+      "sha256": "35c9466118776e3e27681f1be4d124dd962f79b9ef88652ccb2c8755e29f6864",
+      "sourceSha256": "a93b07766d197e78b5ccc0bac11cafc76ade8414708b6557f3d4f98890a58a8b"
+    },
+    {
+      "file": "assets/images/responsive/combat-050-768.webp",
+      "source": "assets/images/combat-050.webp",
+      "crop": [
+        560,
+        98,
+        1360,
+        765
+      ],
+      "width": 768,
+      "height": 432,
+      "bytes": 73178,
+      "sha256": "50531033936b2918f43da32d453446e08d7686e541a788e9e4447e680fddd769",
+      "sourceSha256": "a93b07766d197e78b5ccc0bac11cafc76ade8414708b6557f3d4f98890a58a8b"
+    },
+    {
+      "file": "assets/images/responsive/combat-050-960.webp",
+      "source": "assets/images/combat-050.webp",
+      "crop": [
+        560,
+        98,
+        1360,
+        765
+      ],
+      "width": 960,
+      "height": 540,
+      "bytes": 100346,
+      "sha256": "57edaba5019f026014aa82d8757c0254691671be3013cb470586cc522b73f2e4",
+      "sourceSha256": "a93b07766d197e78b5ccc0bac11cafc76ade8414708b6557f3d4f98890a58a8b"
+    },
+    {
+      "file": "assets/images/responsive/combat-050-1280.webp",
+      "source": "assets/images/combat-050.webp",
+      "crop": [
+        560,
+        98,
+        1360,
+        765
+      ],
+      "width": 1280,
+      "height": 720,
+      "bytes": 148556,
+      "sha256": "fb75a6700f1b035cd52ac02c358ab77dc3e86f0dbe6c7b8865b5cab6ad257cb1",
+      "sourceSha256": "a93b07766d197e78b5ccc0bac11cafc76ade8414708b6557f3d4f98890a58a8b"
+    },
+    {
+      "file": "assets/images/responsive/combat-050.pt-BR-480.webp",
+      "source": "assets/images/combat-050.pt-BR.webp",
+      "crop": [
+        560,
+        98,
+        1360,
+        765
+      ],
+      "width": 480,
+      "height": 270,
+      "bytes": 33138,
+      "sha256": "95e472e5e5ea1fa18d7914f037705c3927f950228ea4463b4b287cc3a66e1d26",
+      "sourceSha256": "0cd0605b23a1126859e72358be32f1cd7c77d3490b4851e204de86e49ec92a28"
+    },
+    {
+      "file": "assets/images/responsive/combat-050.pt-BR-768.webp",
+      "source": "assets/images/combat-050.pt-BR.webp",
+      "crop": [
+        560,
+        98,
+        1360,
+        765
+      ],
+      "width": 768,
+      "height": 432,
+      "bytes": 73582,
+      "sha256": "50d3b33ea393683d4ebca2b914f6d70aa114f43576ef93fdb4d903ae363f5dee",
+      "sourceSha256": "0cd0605b23a1126859e72358be32f1cd7c77d3490b4851e204de86e49ec92a28"
+    },
+    {
+      "file": "assets/images/responsive/combat-050.pt-BR-960.webp",
+      "source": "assets/images/combat-050.pt-BR.webp",
+      "crop": [
+        560,
+        98,
+        1360,
+        765
+      ],
+      "width": 960,
+      "height": 540,
+      "bytes": 103366,
+      "sha256": "03f3a4c9aa7390b60dbb06a1a3565f4ad217cf5970bc55a9356f107ac964d10f",
+      "sourceSha256": "0cd0605b23a1126859e72358be32f1cd7c77d3490b4851e204de86e49ec92a28"
+    },
+    {
+      "file": "assets/images/responsive/combat-050.pt-BR-1280.webp",
+      "source": "assets/images/combat-050.pt-BR.webp",
+      "crop": [
+        560,
+        98,
+        1360,
+        765
+      ],
+      "width": 1280,
+      "height": 720,
+      "bytes": 149742,
+      "sha256": "4374029b579c52ee3dc45a6e3ad20f6671eeae541300dca5999e888a75c568b9",
+      "sourceSha256": "0cd0605b23a1126859e72358be32f1cd7c77d3490b4851e204de86e49ec92a28"
+    },
+    {
+      "file": "assets/images/responsive/merchant-050-480.webp",
+      "source": "assets/images/merchant-050.webp",
+      "crop": [
+        220,
+        90,
+        1180,
+        664
+      ],
+      "width": 480,
+      "height": 270,
+      "bytes": 20634,
+      "sha256": "2467b99f69200eb8e2148496d15c32fde881ab9441c7ede68620f845fe1453ac",
+      "sourceSha256": "1fd454a980f86e4e3b14aceaf578a6c359771189eaaaeb1a6e4146454434726d"
+    },
+    {
+      "file": "assets/images/responsive/merchant-050-768.webp",
+      "source": "assets/images/merchant-050.webp",
+      "crop": [
+        220,
+        90,
+        1180,
+        664
+      ],
+      "width": 768,
+      "height": 432,
+      "bytes": 42474,
+      "sha256": "6e240ad1c2fcd86a739e69547e37e6585be4283f37a95f587433951a3261e2a0",
+      "sourceSha256": "1fd454a980f86e4e3b14aceaf578a6c359771189eaaaeb1a6e4146454434726d"
+    },
+    {
+      "file": "assets/images/responsive/merchant-050-960.webp",
+      "source": "assets/images/merchant-050.webp",
+      "crop": [
+        220,
+        90,
+        1180,
+        664
+      ],
+      "width": 960,
+      "height": 540,
+      "bytes": 56808,
+      "sha256": "9271731a8c24f9e115e6909c30e592f1410fa81c9a1ff9f43337433f4c42f671",
+      "sourceSha256": "1fd454a980f86e4e3b14aceaf578a6c359771189eaaaeb1a6e4146454434726d"
+    },
+    {
+      "file": "assets/images/responsive/merchant-050-1180.webp",
+      "source": "assets/images/merchant-050.webp",
+      "crop": [
+        220,
+        90,
+        1180,
+        664
+      ],
+      "width": 1180,
+      "height": 664,
+      "bytes": 73088,
+      "sha256": "9d5f59671021e67427fd3f2856d05e599111c70a949c6597fd2e6faaaa49e4af",
+      "sourceSha256": "1fd454a980f86e4e3b14aceaf578a6c359771189eaaaeb1a6e4146454434726d"
+    },
+    {
+      "file": "assets/images/responsive/merchant-050.pt-BR-480.webp",
+      "source": "assets/images/merchant-050.pt-BR.webp",
+      "crop": [
+        220,
+        90,
+        1180,
+        664
+      ],
+      "width": 480,
+      "height": 270,
+      "bytes": 21108,
+      "sha256": "5f33dd7395fa16b44c423cd505cfb53835ef922907a52026ef3bc183a9c6aa52",
+      "sourceSha256": "6d4d41499cc5086d830f753ad89c37357e36aeb7c11da7de94a536ecf1a31e47"
+    },
+    {
+      "file": "assets/images/responsive/merchant-050.pt-BR-768.webp",
+      "source": "assets/images/merchant-050.pt-BR.webp",
+      "crop": [
+        220,
+        90,
+        1180,
+        664
+      ],
+      "width": 768,
+      "height": 432,
+      "bytes": 43406,
+      "sha256": "9689ea10faf08dc1f6dee4b511ec3875fc510fb876ecacb6bd539441997e6165",
+      "sourceSha256": "6d4d41499cc5086d830f753ad89c37357e36aeb7c11da7de94a536ecf1a31e47"
+    },
+    {
+      "file": "assets/images/responsive/merchant-050.pt-BR-960.webp",
+      "source": "assets/images/merchant-050.pt-BR.webp",
+      "crop": [
+        220,
+        90,
+        1180,
+        664
+      ],
+      "width": 960,
+      "height": 540,
+      "bytes": 57544,
+      "sha256": "054473dcd1c856a8a860d4e8b1956fd29cb3a6acdba65a169bb4c8077ae7470d",
+      "sourceSha256": "6d4d41499cc5086d830f753ad89c37357e36aeb7c11da7de94a536ecf1a31e47"
+    },
+    {
+      "file": "assets/images/responsive/merchant-050.pt-BR-1180.webp",
+      "source": "assets/images/merchant-050.pt-BR.webp",
+      "crop": [
+        220,
+        90,
+        1180,
+        664
+      ],
+      "width": 1180,
+      "height": 664,
+      "bytes": 74994,
+      "sha256": "c20c6200830f118abc9ca363e665eca7845a55dc23ae62fd18d27ccf46d9cff5",
+      "sourceSha256": "6d4d41499cc5086d830f753ad89c37357e36aeb7c11da7de94a536ecf1a31e47"
+    },
+    {
+      "file": "assets/images/responsive/campaign-manager-050-480.webp",
+      "source": "assets/images/campaign-manager-050.webp",
+      "crop": [
+        0,
+        0,
+        1920,
+        1080
+      ],
+      "width": 480,
+      "height": 270,
+      "bytes": 7518,
+      "sha256": "d69f2855402687ec46b8c74568af9f64f55e94cbb10b16bb778b6122c63ee360",
+      "sourceSha256": "fac28bf0689086c54ca8c51095e750f5a90b19acc425de182004ead87da0b6e7"
+    },
+    {
+      "file": "assets/images/responsive/campaign-manager-050-768.webp",
+      "source": "assets/images/campaign-manager-050.webp",
+      "crop": [
+        0,
+        0,
+        1920,
+        1080
+      ],
+      "width": 768,
+      "height": 432,
+      "bytes": 14986,
+      "sha256": "3047dbd5c7b80e5e13843fcd27264b96135bb418c6969d8fe93a53111f0212d9",
+      "sourceSha256": "fac28bf0689086c54ca8c51095e750f5a90b19acc425de182004ead87da0b6e7"
+    },
+    {
+      "file": "assets/images/responsive/campaign-manager-050-960.webp",
+      "source": "assets/images/campaign-manager-050.webp",
+      "crop": [
+        0,
+        0,
+        1920,
+        1080
+      ],
+      "width": 960,
+      "height": 540,
+      "bytes": 21166,
+      "sha256": "f9c81334e84190a4ecd850e34890dc34d874d1e82ed20f470d979d69182791e5",
+      "sourceSha256": "fac28bf0689086c54ca8c51095e750f5a90b19acc425de182004ead87da0b6e7"
+    },
+    {
+      "file": "assets/images/responsive/campaign-manager-050-1280.webp",
+      "source": "assets/images/campaign-manager-050.webp",
+      "crop": [
+        0,
+        0,
+        1920,
+        1080
+      ],
+      "width": 1280,
+      "height": 720,
+      "bytes": 30250,
+      "sha256": "4d36c1946c314ee589e60f01028b6a56b7d756def338e02551871a41babd8be1",
+      "sourceSha256": "fac28bf0689086c54ca8c51095e750f5a90b19acc425de182004ead87da0b6e7"
+    },
+    {
+      "file": "assets/images/responsive/campaign-manager-050.pt-BR-480.webp",
+      "source": "assets/images/campaign-manager-050.pt-BR.webp",
+      "crop": [
+        0,
+        0,
+        1920,
+        1080
+      ],
+      "width": 480,
+      "height": 270,
+      "bytes": 7986,
+      "sha256": "59550909c36d44c90f77bfc047eb5a15c7c4eef0b759349eeceaa406760d66f9",
+      "sourceSha256": "a069535056189024a63a67febd2616a596ce8c537db687d0cae1abaa35ab6b11"
+    },
+    {
+      "file": "assets/images/responsive/campaign-manager-050.pt-BR-768.webp",
+      "source": "assets/images/campaign-manager-050.pt-BR.webp",
+      "crop": [
+        0,
+        0,
+        1920,
+        1080
+      ],
+      "width": 768,
+      "height": 432,
+      "bytes": 16284,
+      "sha256": "d4afbc0606b15cc7cd0ec590d6d90adc1459abf2440faba090048353b4e416cd",
+      "sourceSha256": "a069535056189024a63a67febd2616a596ce8c537db687d0cae1abaa35ab6b11"
+    },
+    {
+      "file": "assets/images/responsive/campaign-manager-050.pt-BR-960.webp",
+      "source": "assets/images/campaign-manager-050.pt-BR.webp",
+      "crop": [
+        0,
+        0,
+        1920,
+        1080
+      ],
+      "width": 960,
+      "height": 540,
+      "bytes": 23074,
+      "sha256": "3d2f45c03fada5b66255e7592a7f5311d7190ea540ef85fd285aa08501f2a841",
+      "sourceSha256": "a069535056189024a63a67febd2616a596ce8c537db687d0cae1abaa35ab6b11"
+    },
+    {
+      "file": "assets/images/responsive/campaign-manager-050.pt-BR-1280.webp",
+      "source": "assets/images/campaign-manager-050.pt-BR.webp",
+      "crop": [
+        0,
+        0,
+        1920,
+        1080
+      ],
+      "width": 1280,
+      "height": 720,
+      "bytes": 32708,
+      "sha256": "b47d701e3e3145254060cae5020ecac872785233a594571b1fda56026dfa8046",
+      "sourceSha256": "a069535056189024a63a67febd2616a596ce8c537db687d0cae1abaa35ab6b11"
     }
   ]
 }

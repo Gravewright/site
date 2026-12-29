@@ -88,6 +88,22 @@ ficam na galeria do produto. A antiga prévia JPEG da mesa está arquivada,
 inalterada, como `tabletop-preview-032.jpg`, com hash e caminho anterior
 preservados no registro de procedência.
 
+## Product page captures / Capturas da página do produto
+
+Captured on 29 December 2026 from Gravewright 0.5.0 (`c8fabc6`) with Translator
+0.2.0, in English and Brazilian Portuguese. The interface is unmodified and all
+data is fictional. The table, hexagonal map and combat come from the browser demo;
+the merchant comes from an isolated installation with DnD 5e SRD 0.3.0. The Map
+Builder capture is in English on both pages.
+
+| Media | English file | Portuguese file |
+| --- | --- | --- |
+| Tabletop | `../images/moonfall-table-050.webp` | `../images/moonfall-table-050.pt-BR.webp` |
+| Hexagonal map and travel | `../images/hexcrawl-050.webp` | `../images/hexcrawl-050.pt-BR.webp` |
+| Map Builder | `../images/map-builder-050.webp` | `../images/map-builder-050.webp` |
+| Merchant | `../images/merchant-050.webp` | `../images/merchant-050.pt-BR.webp` |
+| Combat | `../images/combat-050.webp` | `../images/combat-050.pt-BR.webp` |
+
 ## System examples / Exemplos de sistemas
 
 Captured on 27 December 2026 from the published packages in VTT 0.4.6 (`d217321`)
@@ -124,6 +140,7 @@ As capturas históricas da 0.2.1 e o vídeo anterior mostram o VTT universal rea
 | Asset | Provenance | Dimensions | SHA-256 |
 | --- | --- | --- | --- |
 | `moonfall-abbey-map.png` | Built-in image generation, one text-to-image call on 2026-10-12, no reference image | 1672 × 941 | `8b9a78f02772e4214605bbec66f946b48f09cb23a80973d1e910744bfb23ce24` |
+| `moonfall-isle-map.png` | Generated with the Map Builder of Gravewright 0.5.0: world map of 26 × 18 hexagons, seed `lantern` | 1820 × 1260 | `8a54fc351513a57dbe01d585be3c5b47ee956f77fc36ad6d859e751cca7f6d22` |
 | `seraphina-vale.png` | Built-in image generation, one text-to-image call on 2026-10-12, no reference image | 1672 × 941 | `2a0dc382b5a87913ba9655f687821400869c285787d82e3b29c0b60d48633a52` |
 | `bram-ironwood.png` | Built-in image generation, one text-to-image call on 2026-10-12, no reference image; original dwarf token portrait | 1254 × 1254 | `de160cca6c99ba9b857c84ea199b5eed2ea467351a2b5fe6996eb4a1d01e7b82` |
 | `abbey-sentinel.png` | Built-in image generation, one text-to-image call on 2026-10-12, no reference image; original stone-guardian token portrait | 1254 × 1254 | `e2599199d82a43a537f5c5dd7567d288978803cc5684307f73499090d4ca79cd` |
@@ -311,24 +328,20 @@ Os arquivos antigos e as duas imagens originais de dragão foram preservados.
 
 ## Responsive delivery copies / Cópias responsivas
 
-The editorial website uses resized WebP delivery copies of the existing 0.4.0
-captures and video poster. Original files, interface language, screenshot version,
-licenses and full-size links remain unchanged. No screenshot content was added,
-removed or repainted. `assets/images/responsive/provenance.json` records original
-and derivative hashes, dimensions, encoder version and settings. Reproduce with
-`node scripts/build-responsive-media.mjs` using local `cwebp`; normal builds use
-the committed derivatives and require no image tool. `content/media.json` selects
-the responsive files for each language. The original dragon social image is
-unchanged.
+The product page uses resized WebP copies of the captures in `content/media.json`,
+some cropped to the part the text describes. The page opens the full capture.
+Originals stay unchanged and nothing in the interface is added, removed or repainted.
+`assets/images/responsive/provenance.json` records hashes, crops and dimensions.
+Reproduce with `python scripts/build-responsive-media.py`, which needs Pillow;
+normal builds use the committed copies. The dragon social image is unchanged.
 
-O site usa cópias WebP redimensionadas das capturas existentes da 0.4.0 e da capa
-do vídeo. Originais, idioma, versão, licenças e links em tamanho completo foram
-preservados. Nenhum conteúdo da interface foi adicionado, removido ou repintado.
-`assets/images/responsive/provenance.json` registra hashes dos originais e das
-cópias, dimensões, versão do encoder e parâmetros. Reproduza com
-`node scripts/build-responsive-media.mjs` e `cwebp` local; o build normal usa os
-arquivos versionados e não exige ferramenta de imagem. `content/media.json`
-seleciona as cópias por idioma. A arte social original do dragão não foi alterada.
+A página do produto usa cópias WebP redimensionadas das capturas de
+`content/media.json`, algumas recortadas na parte que o texto descreve. A página
+abre a captura inteira. Os originais não mudam e nada da interface foi adicionado,
+removido ou repintado. `assets/images/responsive/provenance.json` registra hashes,
+recortes e dimensões. Reproduza com `python scripts/build-responsive-media.py`, que
+precisa do Pillow; o build normal usa as cópias versionadas. A arte social do
+dragão não foi alterada.
 
 ## 0.4.2 tabletop walkthrough
 

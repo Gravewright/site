@@ -1,9 +1,10 @@
 import contracts from './extension-contracts.json' with {type:'json'};
 
-const baseGuides={actors:'tutorial-actors',tokens:'tutorial-tokens',maps:'tutorial-maps',journals:'tutorial-journal-management',items:'tutorial-items',combat:'tutorial-combat',cards:'tutorial-cards',audio:'tutorial-audio',compendiums:'tutorial-compendium-module',clocks:'clocks',clues:'clues',mindmaps:'mindmaps',mapBuilder:'map-builder',blueprints:'map-builder',library:'api',system:'api',ownership:'api'};
+const baseGuides={actors:'tutorial-actors',tokens:'tutorial-tokens',maps:'tutorial-maps',journals:'tutorial-journal-management',items:'tutorial-items',combat:'tutorial-combat',cards:'tutorial-cards',audio:'tutorial-audio',compendiums:'tutorial-compendium-module',clocks:'clocks',clues:'clues',mindmaps:'mindmaps',trade:'merchants',mapBuilder:'map-builder',blueprints:'map-builder',library:'api',system:'api',ownership:'api'};
 function guide(domain,method){
   if(domain==='mapBuilder'&&['assetPacks','importAssetPack'].includes(method))return 'modules';
   if(domain==='combat'&&method==='rollInitiativeBatch')return 'api';
+  if(domain==='maps'&&method==='updateTravel')return 'modules';
   if(domain==='maps'&&['navigate','exportUniversalVtt','importUniversalVtt'].includes(method))return 'universal-vtt';
   if(domain==='actors'&&method==='saveSheet')return 'tutorial-sheet-module';
   if(domain==='actors'&&method==='deleteAsset')return 'tutorial-assets';
@@ -17,7 +18,7 @@ function guide(domain,method){
   return baseGuides[domain]||'api';
 }
 const entries=Object.entries(contracts.frontend.domains);
-const collections=new Set(['actors','tokens','maps','journals','items','clocks','clues','mindmaps']);
+const collections=new Set(['actors','tokens','maps','journals','items','clocks','clues','mindmaps','trade']);
 export const documentedDomainMethods=entries.flatMap(([domain,methods])=>[
   ...Object.keys(methods).map(method=>({domain,method,action:methods[method],slug:guide(domain,method)})),
   {domain,method:'state',action:'state',slug:baseGuides[domain]},
@@ -26,7 +27,7 @@ export const documentedDomainMethods=entries.flatMap(([domain,methods])=>[
 for(const [domain,methods] of Object.entries(contracts.frontend.binary||{})){
   for(const method of Object.keys(methods))documentedDomainMethods.push({domain,method,action:'file '+methods[method],slug:guide(domain,method)});
 }
-documentedDomainMethods.push({domain:'actors',method:'sheet',action:'sheet',slug:'tutorial-sheet-module'},{domain:'maps',method:'layers',action:'layers',slug:'tutorial-maps'},{domain:'tokens',method:'deathMarkers',action:'deathMarkers',slug:'api'});
+documentedDomainMethods.push({domain:'actors',method:'sheet',action:'sheet',slug:'tutorial-sheet-module'},{domain:'maps',method:'layers',action:'layers',slug:'tutorial-maps'},{domain:'maps',method:'travel',action:'travel',slug:'modules'},{domain:'trade',method:'goods',action:'goods',slug:'api'});
 const specialMethods=[['chat','history'],['chat','send'],['chat','remove'],['chat','clear'],['dice','roll'],['table','search'],['table','lobby'],['table','updateLobby']];
 for(const [domain,method] of specialMethods)documentedDomainMethods.push({domain,method,action:method,slug:'tutorial-chat-dice'});
 for(const method of ['present','presentation'])documentedDomainMethods.push({domain:'table',method,action:method,slug:'api'});

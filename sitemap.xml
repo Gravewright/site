@@ -5,6 +5,7 @@
   <url><loc>https://gravewright.com/wiki/en/index.html</loc></url>
   <url><loc>https://gravewright.com/docs/en/index.html</loc></url>
   <url><loc>https://gravewright.com/docs/en/ai.html</loc></url>
+  <url><loc>https://gravewright.com/wiki/en/release-0-5-0.html</loc></url>
   <url><loc>https://gravewright.com/wiki/en/release-0-4-6.html</loc></url>
   <url><loc>https://gravewright.com/wiki/en/release-0-4-5.html</loc></url>
   <url><loc>https://gravewright.com/wiki/en/release-0-4-4.html</loc></url>
@@ -81,6 +82,7 @@
   <url><loc>https://gravewright.com/docs/en/example-surface-scene-directory.html</loc></url>
   <url><loc>https://gravewright.com/docs/en/example-surface-scene-controls.html</loc></url>
   <url><loc>https://gravewright.com/docs/en/example-surface-scene-overlay.html</loc></url>
+  <url><loc>https://gravewright.com/docs/en/example-surface-scene-travel.html</loc></url>
   <url><loc>https://gravewright.com/docs/en/example-surface-chat-log.html</loc></url>
   <url><loc>https://gravewright.com/docs/en/example-surface-combat-tracker.html</loc></url>
   <url><loc>https://gravewright.com/docs/en/example-surface-journal-sheet.html</loc></url>
@@ -121,6 +123,8 @@
   <url><loc>https://gravewright.com/docs/en/clocks.html</loc></url>
   <url><loc>https://gravewright.com/docs/en/clues.html</loc></url>
   <url><loc>https://gravewright.com/docs/en/mindmaps.html</loc></url>
+  <url><loc>https://gravewright.com/docs/en/merchants.html</loc></url>
+  <url><loc>https://gravewright.com/docs/en/treasure.html</loc></url>
   <url><loc>https://gravewright.com/docs/en/pdf-system.html</loc></url>
   <url><loc>https://gravewright.com/docs/en/upgrading.html</loc></url>
   <url><loc>https://gravewright.com/docs/en/ethical-module-porting.html</loc></url>
@@ -138,6 +142,7 @@
   <url><loc>https://gravewright.com/wiki/pt-BR/index.html</loc></url>
   <url><loc>https://gravewright.com/docs/pt-BR/index.html</loc></url>
   <url><loc>https://gravewright.com/docs/pt-BR/ai.html</loc></url>
+  <url><loc>https://gravewright.com/wiki/pt-BR/release-0-5-0.html</loc></url>
   <url><loc>https://gravewright.com/wiki/pt-BR/release-0-4-6.html</loc></url>
   <url><loc>https://gravewright.com/wiki/pt-BR/release-0-4-5.html</loc></url>
   <url><loc>https://gravewright.com/wiki/pt-BR/release-0-4-4.html</loc></url>
@@ -214,6 +219,7 @@
   <url><loc>https://gravewright.com/docs/pt-BR/example-surface-scene-directory.html</loc></url>
   <url><loc>https://gravewright.com/docs/pt-BR/example-surface-scene-controls.html</loc></url>
   <url><loc>https://gravewright.com/docs/pt-BR/example-surface-scene-overlay.html</loc></url>
+  <url><loc>https://gravewright.com/docs/pt-BR/example-surface-scene-travel.html</loc></url>
   <url><loc>https://gravewright.com/docs/pt-BR/example-surface-chat-log.html</loc></url>
   <url><loc>https://gravewright.com/docs/pt-BR/example-surface-combat-tracker.html</loc></url>
   <url><loc>https://gravewright.com/docs/pt-BR/example-surface-journal-sheet.html</loc></url>
@@ -254,6 +260,8 @@
   <url><loc>https://gravewright.com/docs/pt-BR/clocks.html</loc></url>
   <url><loc>https://gravewright.com/docs/pt-BR/clues.html</loc></url>
   <url><loc>https://gravewright.com/docs/pt-BR/mindmaps.html</loc></url>
+  <url><loc>https://gravewright.com/docs/pt-BR/merchants.html</loc></url>
+  <url><loc>https://gravewright.com/docs/pt-BR/treasure.html</loc></url>
   <url><loc>https://gravewright.com/docs/pt-BR/pdf-system.html</loc></url>
   <url><loc>https://gravewright.com/docs/pt-BR/upgrading.html</loc></url>
   <url><loc>https://gravewright.com/docs/pt-BR/ethical-module-porting.html</loc></url>

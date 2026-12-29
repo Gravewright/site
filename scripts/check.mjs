@@ -3,8 +3,7 @@ import { readFile, access } from 'node:fs/promises';
 import { resolve, dirname, posix } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import assert from 'node:assert/strict';
-import { locales, download, release, publicVersion, dndProject, dndRelease, swadeProject, swadeRelease, swadeNotice } from '../content/site.mjs';
-import { presentation } from '../content/presentation.mjs';
+import { locales, download, release, publicVersion } from '../content/site.mjs';
 import { socialImage } from './seo.mjs';
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const media = JSON.parse(await readFile(resolve(root, 'content/media.json'), 'utf8'));
@@ -51,7 +50,6 @@ for (const item of media) {
 }
 const pages = new Map();
 assert.deepEqual(Object.keys(locales.en), Object.keys(locales.pt), 'Locale keys differ');
-assert.deepEqual(Object.keys(presentation.en), Object.keys(presentation.pt), 'Editorial locale keys differ');
 for (const [locale, t] of Object.entries(locales)) {
   const html = await readFile(resolve(root, t.file), 'utf8');
   const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map(match => match[1]);
@@ -59,31 +57,18 @@ for (const [locale, t] of Object.entries(locales)) {
   assert.equal([...html.matchAll(/<h1>/g)].length, 1);
   assert(html.includes(`<html lang="${t.lang}"`));
   assert(html.includes(download) && html.includes(release));
-  assert(html.includes(dndProject) && html.includes(dndRelease), 'Missing available DnD system links');
-  assert(html.includes(swadeProject) && html.includes(swadeRelease), 'Missing available Savage Worlds package links');
-  assert(html.includes(swadeNotice), 'Missing the exact Savage Worlds permission notice');
   assert(!/Beta 4|SDK 1 RC|v1\.0\.0-beta|PowerShell|127\.0\.0\.1:8000|wiki\/pages/.test(html));
   for (const image of html.matchAll(/<img\b[^>]*>/g)) assert(/\balt="[^"]*"/.test(image[0]), 'Missing image alt');
   for (const video of html.matchAll(/<video\b[^>]*>/g)) {
     assert(/\bcontrols\b/.test(video[0]) && /\baria-label="[^"]+"/.test(video[0]));
     assert(!/\bautoplay\b/.test(video[0]));
   }
+  // Four sections and one Alpha warning: everything else belongs to the guides.
+  assert.equal([...html.matchAll(/<section\b/g)].length, 4, `${t.file}: the page has four sections`);
+  assert.equal([...html.matchAll(/data-alpha-notice/g)].length, 1, `${t.file}: one Alpha warning`);
+  assert(html.includes(`docs/${t.lang}/upgrading.html`), 'The Alpha warning links to updates and backups');
   for (const item of media) {
-    const path = mediaFile(item, locale);
-    const ready = await exists(path);
-    const figure = [...html.matchAll(/<figure\b[^>]*>[\s\S]*?<\/figure>/g)].find(match => match[0].includes(`data-media="${item.id}"`))?.[0];
-    assert(figure?.includes(`data-state="${ready ? 'ready' : 'placeholder'}"`), `Rebuild ${t.file} after changing ${path}`);
-    if (ready) {
-      assert(figure.includes(`src="${path}"`), `${t.file}: wrong ${locale} media file for ${item.id}`);
-      if (item.type === 'video') {
-        for (const [captionLocale, caption] of Object.entries(item.captions)) {
-          if (await exists(caption)) assert(figure.includes(`src="${caption}" srclang="${locales[captionLocale].lang}"`),
-            `${t.file}: missing ${captionLocale} captions`);
-        }
-        if (await exists(item.transcripts[locale])) assert(figure.includes(`href="${item.transcripts[locale]}"`),
-          `${t.file}: missing localized transcript`);
-      }
-    }
+    assert(html.includes(`data-media="${item.id}"`) && html.includes(`href="${mediaFile(item, locale)}"`), `${t.file}: missing capture ${item.id}`);
   }
   const canonical = `https://gravewright.com/${t.file === 'index.html' ? '' : t.file}`;
   assert(html.includes(`<link rel="canonical" href="${canonical}">`), 'Missing canonical URL');
@@ -128,6 +113,7 @@ for (const entry of knowledge.pages) {
   assert(html.includes(`<html lang="${entry.locale === 'pt' ? 'pt-BR' : 'en'}"`));
   assert(html.includes(`<link rel="canonical" href="https://gravewright.com/${entry.path}">`));
   assert(html.includes('data-search') && html.includes('data-language'));
+  assert(!html.includes('data-alpha-notice'), `${entry.path}: the Alpha warning belongs to the product page`);
   assert(!/<dialog\b|\balert\(/.test(html), `${entry.path}: unsupported modal`);
   for (const image of html.matchAll(/<img\b[^>]*>/g)) assert(/\balt="[^"]*"/.test(image[0]), `${entry.path}: image alt`);
   if (!entry.hub) {

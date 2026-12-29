@@ -13,7 +13,7 @@ contract, installed `content.compendiums`, native `api.ui.openModal`, and the
 asynchronous sheet-save closing lifecycle documented below. These are additive
 host features. The SDK has a single number, the `version` of
 [contracts/frontend.json](../../gravewright/modules/contracts/frontend.json), now
-**1.3.0**. Hosts up to VTT 0.4.5 compared packages with a separate, fixed 1.0.0,
+**1.4.0**. Hosts up to VTT 0.4.5 compared packages with a separate, fixed 1.0.0,
 so a package that must also install there keeps a range that includes it. The range
 alone does not distinguish VTT 0.2.0 from 0.2.1: packages using these features
 must document VTT 0.2.1 as their minimum and check optional browser APIs before
@@ -153,6 +153,16 @@ calculated modifiers. Combat uses the table's selected installed release.
 `manualInput` accepts `number` or `text` and applies if scene configuration
 disables the formula. A manifest cannot supply executable JavaScript or Python.
 For live system rules, see [system combat providers](#system-combat-providers).
+
+Optionally declare how travel over maps starts:
+
+```json
+"travel": { "pace": 6, "turns": 3, "costs": { "woods": 2, "mountains": 3, "water": 0 } }
+```
+
+This object also belongs inside `system`. See [travel rules](#travel-rules).
+
+`system.trade` says where sheets keep money and items. See [trade rules](#trade-rules).
 
 The system ID and title come from the package's `id` and `name`. Each package declares one system; it cannot replace an identity registered by a bundled provider. Declare at least one actor type; item types are optional. Type IDs must be unique within each list, start with a lowercase letter, and contain only lowercase letters, digits, underscores or hyphens (80 characters maximum). Each list supports up to 64 entries with labels of 1–120 characters.
 
@@ -299,6 +309,7 @@ The [registry and context schemas](../../gravewright/modules/contracts/registry.
 | `scene.directory` | Map/scene list |
 | `scene.controls` | Controls for the current scene |
 | `scene.overlay` | Overlay clipped to the current scene viewport |
+| `scene.travel` | Controls inside the **Travel** window of the current scene; augment only |
 | `chat.log` | Chat area |
 | `dice.result` | One authorized roll body; confirmed result and message metadata |
 | `combat.tracker` | Combat for the current scene |
@@ -310,6 +321,113 @@ The [registry and context schemas](../../gravewright/modules/contracts/registry.
 Coordinates are logical scene pixels, origin at top left, positive x right and y down. Token coordinates refer to the center. `viewport.sceneToViewport({x,y})` and `viewport.viewportToScene({x,y})` convert to/from CSS viewport pixels independently of device pixel ratio. Use the mounted scene identity rather than a globally selected map.
 
 The global `gravewright.ui` also exposes `app.shell` and `inside.content`; these are host-page surfaces, not accepted domains in the signed module runtime. See [frontend architecture](frontend.md).
+
+### Travel rules
+
+The host keeps the map, the route, the date and the log. What a system adds has two parts,
+both optional, from SDK 1.4.0.
+
+**Values in the manifest.** `system.travel` accepts:
+
+| Field | Meaning |
+| --- | --- |
+| `pace` | Movement per travel turn, from 0.1 to 1,000, for maps where travel is turned on for the first time |
+| `turns` | Travel turns in a day, from 1 to 24, while the campaign has no date yet |
+| `costs` | Movement spent on a cell of each kind of terrain, from 0.1 to 100; `0` cannot be crossed |
+
+The kinds are `water`, `beach`, `plains`, `woods`, `desert`, `swamp`, `hills`, `mountains`
+and `snow`. A kind without a cost takes one. A cost the GM gives to a terrain or a region
+always wins, and the values of a map or campaign that already has them stay.
+
+**Controls and automation.** The `scene.travel` surface is inside the **Travel** window,
+below the date, for everyone who has it open. Its context has `sceneId`, `role`, `systemId`
+and `canManage`. The mount stays while the window is open, even when its content is drawn
+again. Navigation checks, foraging or provisions belong there:
+
+```javascript
+register('scene.travel', {
+  mode: 'augment',
+  async mount({root, context, api, signal}) {
+    const read = async () => {
+      const state = await api.maps.travel();
+      if (signal.aborted || !state.enabled || !context.canManage) return;
+      for (const entry of state.log) {
+        if (entry.notes.some(note => note.key === 'publisher.wilds:rations')) continue;
+        const spent = Math.ceil(entry.days);
+        try {
+          await api.maps.updateTravel({op: 'note', entryId: entry.id,
+            key: 'publisher.wilds:rations', text: `-${spent}`, shown: true});
+          await spendRations(api, spent);
+        } catch (error) { if (error.code !== 'conflict') throw error; }
+      }
+    };
+    api.events.on('maps.layersChanged', value => {
+      if (value.travel?.enabled) read().catch(error => { if (!signal.aborted) throw error; });
+    });
+    mountOwnControls({root, api, signal});
+    await read();
+  },
+});
+```
+
+- **Reading.** `api.maps.travel()` returns the travel with what the member knows, and
+  `maps.layersChanged` announces changes to it.
+- **Acting.** `api.maps.updateTravel({op, ...})` runs the operations of the tool. The server
+  checks the permissions: a player may only propose a route and take it back.
+- **Notes.** `note` writes in an entry of the log what a rule did, as `{entryId, key, text,
+  shown}`. Players receive only notes with `shown: true`. A key is written once per entry and
+  the second attempt fails with `conflict`, so two open GM pages do not apply the same rule
+  twice. An empty `text` records only the key. Prefix keys with the package's ID. An entry
+  holds 8 notes of up to 500 characters.
+
+### Trade rules
+
+A [merchant](merchants.md) works without them, and the table then adjusts sheets by hand.
+From SDK 1.4.0, `system.trade` tells the server where the sheets keep money and items, so a
+purchase, a sale or loot from a [chest](treasure.md) changes both sides in one transaction:
+
+```json
+"trade": {
+  "currency": "gp",
+  "actorTypes": ["character"],
+  "coins": [
+    { "path": "currency.gp", "value": 100 },
+    { "path": "currency.sp", "value": 10 },
+    { "path": "currency.cp", "value": 1 }
+  ],
+  "price": { "path": "cost", "units": { "gp": 100, "sp": 10, "cp": 1 } },
+  "lot": "bundle",
+  "items": [
+    { "path": "weapons", "types": ["weapon"] },
+    { "path": "inventory", "types": ["gear", "armor"] }
+  ],
+  "entry": {
+    "id": "$id", "source": "$source", "name": "$name", "type": "$type",
+    "data": "$data", "quantity": "$quantity", "equipped": false
+  }
+}
+```
+
+Paths are dotted keys. Worth is a whole number of hundredths of the system's main unit of
+currency: here `gp` is that unit, and `value: 100` is one.
+
+| Field | Meaning |
+| --- | --- |
+| `coins` | Required. The number fields that hold money, in the actor's data, and what one of each is worth. `fraction: true` lets a field hold a part of its coin |
+| `items` | Required. The lists of owned items, in the actor's data. An item goes to the first list that accepts its type; a list without `types` accepts all |
+| `entry` | Required. What an owned item looks like. `$id`, `$source`, `$name`, `$type`, `$data` and `$quantity` are filled in; other values are kept as written. Items can be sold only if `$id`, `$name` and `$type` are present |
+| `price` | Where an item's own data has its price: a number, worth `value` each (100 when omitted), or text such as `15 gp`, with the worth of each unit in `units` |
+| `lot` | Where an item's own data has how many pieces its price buys. Missing means one |
+| `actorTypes` | The actor types that can trade; all when omitted |
+| `currency` | What new merchants show after amounts, up to 12 characters |
+
+Payment uses the largest coins that fit and breaks at most one for change. Change and
+payments to the character use coins up to the main unit. An amount that the coins cannot
+express is refused. A bought item joins an identical one in the list, comparing everything
+except `$id`, `$source` and `$quantity`; an equipped item therefore stays apart. The host
+writes the sheet with its usual checks and revision, so an open sheet refreshes as after any
+other change. A package can also call `api.trade.goods`, `buy` and `sell` from its own
+interface; see the [API](api.md#merchants-and-chests).
 
 ### Token conditions editor
 
@@ -338,9 +456,11 @@ There is one mount per selected token. Its frozen context includes table/mount/
 revision, role, `sceneId`, `tokenId`, `actorId`, `actorType`, `systemId`, `canEdit`
 and `token`. The latter contains only `id`, `actorId`, `actorType`, `name`,
 `linkMode`, `version`, `canControl` and `canOpenSheet` from the authorized token
-projection. Hidden names remain empty; actor data, snapshots, bars and conditions
+projection. Hidden names remain empty, and both `actorId` fields are `null` when the
+member may not know which actor a masked token is; actor data, snapshots, bars and conditions
 are not copied into the context. Read the sheet through
-`api.actors.sheet(actorId, {tokenId})` with current authorization.
+`api.actors.sheet(actorId, {tokenId})` with current authorization. The SDK's
+`token.read` returns the same `null`.
 
 Closing the editor, changing scenes, losing token permissions, changing link mode
 or unloading the module disposes the mount. Normal data edits keep the editor
@@ -515,6 +635,15 @@ Revoked releases stay recorded so their bytes cannot be installed again. The
 library shows the newest non-revoked release, or the newest revoked release
 when none remains usable. In the installation browser, a newer catalog release
 of an installed package appears on that package's card as an update.
+
+Hosts before 0.3.9 could leave several releases of a package installed. The
+table's Extensions list also shows one row per package: the release that table
+uses, or the newest one. **Update** on the newest release replaces the older
+ones, and **Remove** takes them away with it, so an earlier version never
+returns. When a table's packages change, open pages load the new release and
+read its compendiums, document types and rules again without a reload. The same
+applies to the table's system, whose name and version in Settings follow the update. Interface
+languages are the exception: they change on the next page load.
 
 Installed cards also show what a package provides: **Django · Server** for
 trusted server code, **Compendiums** when it declares `content.compendiums`, and

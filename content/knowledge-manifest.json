@@ -1,6 +1,6 @@
 {
-  "version": "0.4.6",
-  "sourceRevision": "d2173212f64d791de31df0c318019e0671b4c98b",
+  "version": "0.5.0",
+  "sourceRevision": "c8fabc60c7cf922d9f9cd5066a6db815c7ba94ab",
   "pages": [
     {
       "path": "wiki/en/index.html",
@@ -19,6 +19,13 @@
       "locale": "en",
       "area": "docs",
       "hub": true
+    },
+    {
+      "path": "wiki/en/release-0-5-0.html",
+      "locale": "en",
+      "area": "wiki",
+      "slug": "release-0-5-0",
+      "images": 0
     },
     {
       "path": "wiki/en/release-0-4-6.html",
@@ -553,6 +560,13 @@
       "images": 0
     },
     {
+      "path": "docs/en/example-surface-scene-travel.html",
+      "locale": "en",
+      "area": "docs",
+      "slug": "example-surface-scene-travel",
+      "images": 0
+    },
+    {
       "path": "docs/en/example-surface-chat-log.html",
       "locale": "en",
       "area": "docs",
@@ -833,6 +847,20 @@
       "images": 1
     },
     {
+      "path": "docs/en/merchants.html",
+      "locale": "en",
+      "area": "docs",
+      "slug": "merchants",
+      "images": 0
+    },
+    {
+      "path": "docs/en/treasure.html",
+      "locale": "en",
+      "area": "docs",
+      "slug": "treasure",
+      "images": 0
+    },
+    {
       "path": "docs/en/pdf-system.html",
       "locale": "en",
       "area": "docs",
@@ -947,6 +975,13 @@
       "locale": "pt",
       "area": "docs",
       "hub": true
+    },
+    {
+      "path": "wiki/pt-BR/release-0-5-0.html",
+      "locale": "pt",
+      "area": "wiki",
+      "slug": "release-0-5-0",
+      "images": 0
     },
     {
       "path": "wiki/pt-BR/release-0-4-6.html",
@@ -1481,6 +1516,13 @@
       "images": 0
     },
     {
+      "path": "docs/pt-BR/example-surface-scene-travel.html",
+      "locale": "pt",
+      "area": "docs",
+      "slug": "example-surface-scene-travel",
+      "images": 0
+    },
+    {
       "path": "docs/pt-BR/example-surface-chat-log.html",
       "locale": "pt",
       "area": "docs",
@@ -1759,6 +1801,20 @@
       "area": "docs",
       "slug": "mindmaps",
       "images": 1
+    },
+    {
+      "path": "docs/pt-BR/merchants.html",
+      "locale": "pt",
+      "area": "docs",
+      "slug": "merchants",
+      "images": 0
+    },
+    {
+      "path": "docs/pt-BR/treasure.html",
+      "locale": "pt",
+      "area": "docs",
+      "slug": "treasure",
+      "images": 0
     },
     {
       "path": "docs/pt-BR/pdf-system.html",

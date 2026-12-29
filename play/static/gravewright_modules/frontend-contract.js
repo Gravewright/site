@@ -1,6 +1,6 @@
 // Generated from contracts/frontend.json; run scripts/generate_frontend_api.py.
 export const FRONTEND_CONTRACT = {
-  "version": "1.3.0",
+  "version": "1.4.0",
   "presentations": {
     "kinds": [
       "actor",
@@ -41,6 +41,19 @@ export const FRONTEND_CONTRACT = {
       "reset": "reset",
       "delete": "delete"
     },
+    "trade": {
+      "create": "create",
+      "update": "update",
+      "delete": "delete",
+      "addEntries": "entry-add",
+      "updateEntry": "entry-update",
+      "removeEntry": "entry-remove",
+      "buy": "buy",
+      "sell": "sell",
+      "take": "take",
+      "takeMoney": "take-money",
+      "split": "split"
+    },
     "actors": {
       "create": "actor.create",
       "update": "actor.update",
@@ -75,6 +88,7 @@ export const FRONTEND_CONTRACT = {
       "updateFolder": "folder-update",
       "deleteFolder": "folder-delete",
       "navigate": "navigate",
+      "updateTravel": "travel",
       "exportUniversalVtt": "export-universal-vtt"
     },
     "journals": {
@@ -229,10 +243,14 @@ export const FRONTEND_CONTRACT = {
       "sheet"
     ],
     "maps": [
-      "layers"
+      "layers",
+      "travel"
     ],
     "tokens": [
       "deathMarkers"
+    ],
+    "trade": [
+      "goods"
     ],
     "ownership": [
       "read"
@@ -389,7 +407,8 @@ export const FRONTEND_CONTRACT = {
     "preferences",
     "table.interface",
     "dice.result",
-    "token.conditions"
+    "token.conditions",
+    "scene.travel"
   ],
   "local": {
     "ui": [

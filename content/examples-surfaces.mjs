@@ -96,6 +96,16 @@ const examples = [
     special:'overlay', labels:{'Scene center':'Centro da cena'}
   },
   {
+    surface:'scene.travel', target:'0.5.0', sdk:'1.4.0', name:['Journey summary','Resumo da jornada'],
+    goal:['Show, inside the Travel window, how many days the party has traveled and how many stretches the log holds.','Mostre, dentro da janela Viagem, quantos dias o grupo já viajou e quantos trechos há no registro.'],
+    trigger:['On Gravewright 0.5.0 or later, turn on travel for a scene and open the Travel window.','No Gravewright 0.5.0 ou posterior, ligue a viagem de uma cena e abra a janela Viagem.'],
+    context:['context.sceneId, role, systemId and canManage describe the open window. maps.travel returns only what this member knows. This surface accepts augment only.','context.sceneId, role, systemId e canManage descrevem a janela aberta. maps.travel devolve só o que este membro conhece. Esta superfície aceita somente augment.'],
+    verify:['Move the party along a route and pass a day: the summary follows. Open the same window as a player, then turn travel off and confirm that the summary disappears.','Mova o grupo por uma rota e passe um dia: o resumo acompanha. Abra a mesma janela como jogador, depois desligue a viagem e confira que o resumo some.'],
+    event:'maps.layersChanged', read:'api.maps.travel({}, { signal })',
+    render:'output.textContent = value.enabled ? t("Day {day} · {days} days traveled · {count} stretches", { day: value.day, days: value.log.reduce((sum, entry) => sum + (entry.days ?? 0), 0), count: value.log.length }) : t("Travel is off");',
+    labels:{'Day {day} · {days} days traveled · {count} stretches':'Dia {day} · {days} dias de viagem · {count} trechos','Travel is off':'A viagem está desligada'}
+  },
+  {
     surface:'chat.log', name:['Visible chat statistics','Estatísticas do chat visível'],
     goal:['Count only the messages returned by the authorized history and report their visible authors.','Conte apenas mensagens retornadas pelo histórico autorizado e informe seus autores visíveis.'],
     trigger:['Open the chat and send a message using the native composer.','Abra o chat e envie uma mensagem pelo compositor nativo.'],
@@ -315,7 +325,7 @@ export const surfaceExamplePackages = examples.map(example => ({
   ...example,
   directory:example.surface.replaceAll('.','-'),
   files:{
-    'manifest.json':JSON.stringify({id:`example.surface-${example.surface.replaceAll('.','-')}`,name:example.name[0],version:example.special==='controls'?'1.0.1':'1.0.0',sdk:{requires:'>=1.0.0 <2.0.0',tested:'1.0.0'},description:example.goal[0],author:'Gravewright documentation',license:'MIT',entry:'main.mjs'},null,2)+'\n',
+    'manifest.json':JSON.stringify({id:`example.surface-${example.surface.replaceAll('.','-')}`,name:example.name[0],version:example.special==='controls'?'1.0.1':'1.0.0',sdk:{requires:`>=${example.sdk ?? '1.0.0'} <2.0.0`,tested:example.sdk ?? '1.0.0'},description:example.goal[0],author:'Gravewright documentation',license:'MIT',entry:'main.mjs'},null,2)+'\n',
     'main.mjs':source(example),
     'styles.css':stylesFor(example),
     'LICENSE.txt':'MIT License\n\nCopyright (c) 2026 Gravewright contributors\n\nPermission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.\n'

@@ -1,6 +1,7 @@
 import { sourceController } from "./sources/sources.js";
 import { detachWindow } from '/static/gravewright_table/window-controls.js';
 import { createTranslator } from '/static/gravewright_modules/i18n.js';
+import { confirmRemoval, confirmSelectionRemoval } from '/static/gravewright_table/form-modal.js';
 import { mountVisibilityPanelText } from './visibility-panel.js';
 import { lightPresets, paintAnimatedLight } from "./sources/light-profiles.js";
 import {
@@ -9,6 +10,9 @@ import {
 } from "/static/gravewright_web/vendor/datastar-1.0.3.js";
 import { renderingPreferences } from "./render-profile.js";
 import { node, clone, icon, patchSVG } from "./layers.js";
+import { growOutline, hexAt, hexesAround, hexOutline, isHex } from "./hex-grid.js";
+/** The widest hexagonal brush whose outline fits in one stroke. */
+const HEX_BRUSH_MAX = 21;
 export function lightingWorkspace(surface, board, map, gm, api) {
   const translator = createTranslator();
   let state = api.state,
@@ -22,7 +26,8 @@ export function lightingWorkspace(surface, board, map, gm, api) {
     context,
     size = 3,
     opacity = 0.5,
-    shape = "circle",
+    shape = isHex(map.gridType) ? "hex" : "circle",
+    painted = new Set(),
     busy = false,
     error = "",
     cursor,
@@ -159,6 +164,7 @@ export function lightingWorkspace(surface, board, map, gm, api) {
       }
       if (b.dataset.shape) {
         shape = b.dataset.shape;
+        if (shape === "hex") size = Math.min(HEX_BRUSH_MAX, size | 1);
         points = [];
         tool("fog-" + mode);
       }
@@ -303,6 +309,8 @@ export function lightingWorkspace(surface, board, map, gm, api) {
   function paint() {
     if (closed || painting || !controller) return;
     painting = true;
+    // The scene changed to a square grid with the panel open.
+    if (shape === "hex" && !isHex(map.gridType)) shape = "circle";
     try {
       const active = gm && getPath("_layer") === "lighting",
         v = board.viewport(),
@@ -372,16 +380,11 @@ export function lightingWorkspace(surface, board, map, gm, api) {
       }
       if (active && view.clearConfirm) {
         if (!confirm) {
-          confirm = clone("light-clear");
-          const b = confirm.querySelectorAll("button");
-          b[0].onclick = () => controller.call("closeClear");
-          b[1].onclick = () => controller.call("clear");
-          document.body.append(confirm);
+          confirm = confirmRemoval({ title: "Clear scene lights", text: "Clear all lights from this scene?", submitLabel: "Clear",
+            action: () => controller.call("clear") });
+          confirm?.addEventListener("close", () => { confirm = undefined; controller.call("closeClear"); }, { once: true });
         }
-      } else {
-        confirm?.remove();
-        confirm = undefined;
-      }
+      } else confirm?.close(true);
       if (active && view.context) {
         if (!context) {
           context = document.createElement("menu");
@@ -441,8 +444,13 @@ export function lightingWorkspace(surface, board, map, gm, api) {
             "aria-pressed",
             String(getPath("_tool") === "fog-" + b.dataset.brush),
           );
-        for (const b of panel.querySelectorAll("[data-shape]"))
+        for (const b of panel.querySelectorAll("[data-shape]")) {
           b.setAttribute("aria-pressed", String(shape === b.dataset.shape));
+          if (b.dataset.shape === "hex") b.hidden = !isHex(map.gridType);
+        }
+        const width = panel.querySelector("[name=size]");
+        width.max = shape === "hex" ? HEX_BRUSH_MAX : 40;
+        width.step = shape === "hex" ? 2 : 1;
         for (const [name, value] of Object.entries({
           darkness: lighting.darkness,
           size,
@@ -474,6 +482,8 @@ export function lightingWorkspace(surface, board, map, gm, api) {
             class: mode === "hide" ? "fog-workspace__hide" : "",
           }),
           diameter = size * map.gridSize * map.imageScale;
+        if (cursor && shape === "hex")
+          g.append(node("polygon", { points: hexBrush(cursor).outline.map((p) => `${p.x},${p.y}`).join(" ") }));
         if (cursor && shape === "circle")
           g.append(
             node("circle", { cx: cursor.x, cy: cursor.y, r: diameter / 2 }),
@@ -532,8 +542,26 @@ export function lightingWorkspace(surface, board, map, gm, api) {
       });
     }
   }
+  /** The hexagons under the brush, outlined in map pixels. */
+  function hexBrush(p, grow = 0) {
+    const type = map.gridType, cell = map.gridSize * map.imageScale,
+      left = (map.gridOffsetX || 0) * map.imageScale, top = (map.gridOffsetY || 0) * map.imageScale,
+      hex = hexAt(type, { x: (p.x - left) / cell, y: (p.y - top) / cell }),
+      outline = hexOutline(type, hexesAround(hex, (size - 1) / 2));
+    return { key: `${hex.q},${hex.r}`, outline: (grow ? growOutline(outline, grow / cell) : outline)
+      .map(({ x, y }) => ({ x: left + x * cell, y: top + y * cell })) };
+  }
   function stamp(p) {
     const cell = map.gridSize * map.imageScale;
+    if (shape === "hex") {
+      // One pixel of the fog image: without it a thin line stays between two strokes.
+      const { key, outline } = hexBrush(p, Math.max(map.width, map.height) / 2048);
+      if (painted.has(key)) return;
+      painted.add(key);
+      strokeOps.push({ mode, shape: "polygon", geom: { points_cells: outline.map(({ x, y }) => [x / cell, y / cell]) } });
+      if (!strokeTimer) strokeTimer = setTimeout(flushStroke, 100);
+      return;
+    }
     strokeOps.push({ mode, shape, geom: {
       center_x_cells: p.x / cell, center_y_cells: p.y / cell,
       [shape === "circle" ? "radius_cells" : "size_cells"]: shape === "circle" ? size / 2 : size,
@@ -573,6 +601,7 @@ export function lightingWorkspace(surface, board, map, gm, api) {
     } else {
       pointer = e.pointerId;
       points = [cursor];
+      painted.clear();
       stamp(cursor);
       void render();
       fog.setPointerCapture(pointer);
@@ -585,7 +614,7 @@ export function lightingWorkspace(surface, board, map, gm, api) {
       e.stopPropagation();
       const last = points.at(-1),
         distance = Math.hypot(cursor.x - last.x, cursor.y - last.y),
-        step = Math.max(1, (size * map.gridSize * map.imageScale) / 4);
+        step = Math.max(1, ((shape === "hex" ? 1 : size) * map.gridSize * map.imageScale) / 4);
       if (distance >= step) {
         const count = Math.min(100, Math.ceil(distance / step));
         for (let i = 1; i <= count; i++) {
@@ -620,7 +649,8 @@ export function lightingWorkspace(surface, board, map, gm, api) {
     if (!e.altKey) return;
     e.preventDefault();
     e.stopPropagation();
-    size = Math.max(1, Math.min(40, size + (e.deltaY > 0 ? -1 : 1)));
+    const step = shape === "hex" ? 2 : 1;
+    size = Math.max(1, Math.min(shape === "hex" ? HEX_BRUSH_MAX : 40, size + (e.deltaY > 0 ? -step : step)));
     paint();
   };
   controller = sourceController(svg, {
@@ -635,6 +665,7 @@ export function lightingWorkspace(surface, board, map, gm, api) {
     command: api.command,
     read: api.read,
     repaint: paint,
+    confirm: confirmSelectionRemoval,
     emit(type, next) {
       if (type === "changed") update(next);
       if (type === "tool") tool(next);
@@ -716,8 +747,9 @@ export function lightingWorkspace(surface, board, map, gm, api) {
       clearTimeout(strokeTimer); clearTimeout(darknessTimer); cancelAnimationFrame(previewFrame); cancelAnimationFrame(fogFrame);
       closePanel();
       controller.destroy();
-      for (const el of [svg, fog, panel, picker, editor, context, confirm])
+      for (const el of [svg, fog, panel, picker, editor, context])
         el?.remove();
+      confirm?.close(true);
       window.removeEventListener("click", click);
       window.removeEventListener("pointerdown", outside);
       window.removeEventListener("gravewright:map-viewport", sync);

@@ -2,7 +2,7 @@
 
 [English](../en/browser-instance.md)
 
-O botão **Demo** abre `/play/` com a mesa original do Gravewright 0.4.6 e uma campanha
+O botão **Demo** abre `/play/` com a mesa original do Gravewright 0.5.0 e uma campanha
 Moonfall Vigil privada. O visitante é o único participante e o mestre. Não há
 cadastro, servidor de aplicação, campanha compartilhada ou instalação. O site
 entrega os arquivos do programa; não recebe comandos, fichas, chat, rolagens ou
@@ -43,11 +43,13 @@ nuvem. Falhas de armazenamento são exibidas e impedem novas alterações.
 
 A campanha inicial usa as artes autorizadas que já estavam no site: Moonfall
 Abbey, os três personagens originais com fichas PDF mapeadas e editáveis, portas,
-paredes, luzes, guia de seis páginas, missão, tabela de rolagem, Lantern Watch e
-Trail to the archive. Ela é criada no primeiro acesso e não é reiniciada ao
+paredes, luzes, um baú de tesouro, guia de seis páginas, missão, tabela de
+rolagem, Lantern Watch e Trail to the archive. A abadia fica dentro da Isle of
+Lanterns, um mapa hexagonal com regiões, lugares e viagem prontos para usar. A
+campanha é criada no primeiro acesso e não é reiniciada ao
 recarregar. As alterações passam pelos serviços e pela persistência originais.
 
-O Translator oficial 0.1.8 acompanha a demo com sua licença MIT e é instalado
+O Translator oficial 0.2.0 acompanha a demo com sua licença MIT e é instalado
 pelo instalador nativo de pacotes. `?lang=pt-BR` escolhe português no primeiro
 acesso; depois é preservada a escolha de idioma salva pelo visitante.
 
@@ -98,7 +100,7 @@ banco, mídias ou extensões instaladas. Downloads do runtime têm SHA-256 fixad
 Licenças permanecem nas distribuições e em `play/runtime/`.
 `play/host-provenance.json` registra hashes do código e dos arquivos compactados.
 
-O host 0.4.6 já inclui a correção de contagem zero do Pixi no build nativo.
+O host 0.5.0 já inclui a correção de contagem zero do Pixi no build nativo.
 A distribuição do navegador usa esses assets versionados diretamente, sem
 patch adicional. O patch histórico preservado documenta o build anterior da
 0.4.0 e não é mais aplicado. Os hashes ficam em `host-provenance.json`.

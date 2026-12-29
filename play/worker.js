@@ -48,8 +48,8 @@ async function boot() {
   python.FS.mount(python.FS.filesystems.IDBFS,{},'/host/data');
   await new Promise((resolve,reject)=>python.FS.syncfs(true,error=>error?reject(error):resolve()));
   python.FS.mkdirTree('/host/data/media');
-  const seedFiles=['moonfall-abbey-map.png','seraphina-vale.png','bram-ironwood.png','abbey-sentinel.png'].map(name=>['../assets/demo/'+name,name]);
-  seedFiles.push(['moonfall-record.pdf','moonfall-record.pdf'],['packages/translator-0.1.8.zip','translator.zip']);
+  const seedFiles=['moonfall-abbey-map.png','moonfall-isle-map.png','seraphina-vale.png','bram-ironwood.png','abbey-sentinel.png'].map(name=>['../assets/demo/'+name,name]);
+  seedFiles.push(['moonfall-record.pdf','moonfall-record.pdf'],['packages/translator-0.2.0.zip','translator.zip']);
   for (const [path,name] of seedFiles) {
     const response=await fetch(new URL(path,import.meta.url));
     if(!response.ok) throw new Error(`${name}: ${response.status}`);
