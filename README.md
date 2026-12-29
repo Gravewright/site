@@ -1,16 +1,16 @@
 # Gravewright website
 
-The public technical reference and API contracts are synchronized with Gravewright **0.5.1**, commit **2a6c9a3497593adc727c3963da38c14eaea331cc**. Installation guides use the complete native graphical packages.
+The public technical reference and API contracts are synchronized with Gravewright **0.5.2**, commit **ee3ecdbafca052c56fcec90c30b7a0386e4a320a**. Installation guides use the complete native graphical packages.
 
 [English](README.md) · [Português (Brasil)](README.pt-BR.md)
 
-The **Demo** button opens the original 0.5.1 tabletop with a private Moonfall campaign stored entirely in the visitor’s browser. See [browser architecture and validation](docs/en/browser-instance.md).
+The **Demo** button opens the original 0.5.2 tabletop with a private Moonfall campaign stored entirely in the visitor’s browser. See [browser architecture and validation](docs/en/browser-instance.md).
 
-Product website for Gravewright, a **universal virtual tabletop**, with English (`index.html`) and Brazilian Portuguese (`pt-br.html`) pages. The public download is **0.5.1**, in Alpha. It brings hexagonal maps, maps inside maps, travel, merchants, chests and loot, and fog that hides everything on the server. The graphical launcher and optional MCP/ComfyUI workflows remain available. Campaign preparation, clocks, clues, mind maps, PDF mapping and Universal VTT workflows remain available from earlier releases. Groups choose compatible system packages or PDF sheets; game rules belong to the installed system. GitHub Pages serves the generated files at `gravewright.com`; no deployment workflow is included in this repository.
+Product website for Gravewright, a **universal virtual tabletop**, with English (`index.html`) and Brazilian Portuguese (`pt-br.html`) pages. The public download is **0.5.2**, in Alpha. It brings hexagonal maps, maps inside maps, travel, merchants, chests and loot, and fog that hides everything on the server. The graphical launcher and optional MCP/ComfyUI workflows remain available. Campaign preparation, clocks, clues, mind maps, PDF mapping and Universal VTT workflows remain available from earlier releases. Groups choose compatible system packages or PDF sheets; game rules belong to the installed system. GitHub Pages serves the generated files at `gravewright.com`; no deployment workflow is included in this repository.
 
 | Available product | Release | Details |
 | --- | --- | --- |
-| Gravewright VTT | [0.5.1](https://github.com/Gravewright/gravewright/releases/tag/v0.5.1) | Complete platform ZIPs with graphical launcher and application files |
+| Gravewright VTT | [0.5.2](https://github.com/Gravewright/gravewright/releases/tag/v0.5.2) | Complete platform ZIPs with graphical launcher and application files |
 | DnD 5e SRD | [0.3.1](https://github.com/Gravewright/marketplace/releases/tag/gravewright.5e-srd-v0.3.1) | One optional system package: 2014/SRD 5.1 and 2024/SRD 5.2.1, character, monster and item sheets, guided creation, map areas and combat automation; requires VTT 0.5.0 |
 | Savage Worlds Compatibility Package for Gravewright | [0.2.1](https://github.com/Gravewright/Savage-Worlds-Compatibility-Package-for-Gravewright/releases/tag/v0.2.1) | One free system package with Wild Card, Extra and item sheets, table setup, SWADE automation and three action-deck styles; no compendiums or rulebook text; requires VTT 0.5.0 |
 | Translator | [0.2.0](https://github.com/Gravewright/marketplace/releases/tag/gravewright.translator-v0.2.0) | English, Brazilian Portuguese and Spanish interface catalogs, plus an API for extension translations |
@@ -51,9 +51,11 @@ switching and reading without JavaScript. Results go only to ignored
 `test-results/site/`. `scripts/test-browser.py` checks the demo. These tests do not
 establish Safari/Firefox or real-device compatibility.
 
-## Current release: 0.5.1
+## Current release: 0.5.2
 
 Choose the complete graphical package for Windows x64, Linux x64 (AppImage), macOS Apple Silicon or macOS Intel. Keep the launcher next to the application files and prepare the installation there. It supports start/stop, repair, diagnostics and settings; data remains installation-local. The first migration from 0.4.0 requires a complete native package.
+
+Release 0.5.2 opens the character sheets of every system over HTTP on the local network or a VPN, with no browser flag. The packages did not change. Read [all changes](wiki/en/release-0-5-2.html) and [upgrade and recovery](docs/en/upgrading.html).
 
 Release 0.5.1 corrects merchants and chests: any system can stock them, the list to add has only equipment and each item brings its price. Buying and selling stand side by side. Translator 0.2.0 stays current. Read [all changes](wiki/en/release-0-5-1.html) and [upgrade and recovery](docs/en/upgrading.html).
 
@@ -76,7 +78,7 @@ The homepage groups downloads into three cards: **Windows**, **macOS** and
 The macOS card has separate **Apple Silicon** and **Intel** buttons. Native ZIPs contain the full application and matching graphical launcher.
 The `-django.zip` is an internal managed-updater payload, not an installation download. The release page provides checksums for every package.
 
-The 0.5.1 reference also covers the workflows introduced in earlier releases:
+The 0.5.2 reference also covers the workflows introduced in earlier releases:
 
 - [Scenes](wiki/en/scenes.html): create a blank map with a name, color, dimensions and grid choice, and activate scenes for everyone or selected players with identification-color dots.
 - [Tabletop controls](wiki/en/tabletop.html): share pointers in each participant's ping color, choose whether to display or share them, configure keyboard shortcuts and add titles to local measurements.
@@ -101,7 +103,7 @@ The site includes a product wiki at [`wiki/en/index.html`](wiki/en/index.html), 
 
 Product procedures live in `content/wiki.mjs`; AI workflows live in `content/ai-guides.mjs`. `content/wiki-media.json` maps real application screenshots to relevant articles, with captions, alternative text, version and provenance. Full-size images open from their thumbnails. Screenshots can use the English interface with Portuguese captions; their captions identify the interface language. Historical images retain their original version labels. Read [screenshot provenance](assets/wiki/README.md) before replacing them.
 
-The complete technical Markdown is a checked-in snapshot of the public project guides, rather than a runtime GitHub dependency. Select an explicit host checkout at the documented 0.5.1 revision, **2a6c9a3497593adc727c3963da38c14eaea331cc**. From the site root, verify that checkout and synchronize its committed guides:
+The complete technical Markdown is a checked-in snapshot of the public project guides, rather than a runtime GitHub dependency. Select an explicit host checkout at the documented 0.5.2 revision, **ee3ecdbafca052c56fcec90c30b7a0386e4a320a**. From the site root, verify that checkout and synchronize its committed guides:
 
 ```sh
 git -C /path/to/gravewright rev-parse HEAD
@@ -113,7 +115,7 @@ The sync command reads the selected checkout's committed HEAD, not pending edits
 
 `content/reference/catalog.json` records the source revision and version. Source links point to that revision. `scripts/build-knowledge.mjs` renders the snapshot with `scripts/markdown.mjs`, resolves documentation links to local articles, and generates `knowledge-search.json`, the knowledge manifest and the complete sitemap. Edit source Markdown in the main project first, keep English and Portuguese aligned, and sync again. Review copied guides whenever the public version changes; keep the snapshot version aligned with `publicVersion`.
 
-The 0.5.1 snapshot contains **31 bilingual reference articles (62 Markdown files)**, covering all published English and Portuguese guides in the allowlist. The 34 bilingual wiki articles cover graphical installation, procedural maps, the GM assistant with optional ComfyUI, manual door artwork, campaign preparation and tabletop tools. The nine AI guides include a concrete MCP editing workflow. Compendium-module activation, reusable journal collections, package replacement and downgrade behavior remain documented. Design-direction proposals remain outside the public reference snapshot; no stable public guide is omitted.
+The 0.5.2 snapshot contains **31 bilingual reference articles (62 Markdown files)**, covering all published English and Portuguese guides in the allowlist. The 35 bilingual wiki articles cover graphical installation, procedural maps, the GM assistant with optional ComfyUI, manual door artwork, campaign preparation and tabletop tools. The nine AI guides include a concrete MCP editing workflow. Compendium-module activation, reusable journal collections, package replacement and downgrade behavior remain documented. Design-direction proposals remain outside the public reference snapshot; no stable public guide is omitted.
 
 The original snapshot bytes remain intact. During rendering, `publicationCopy` aligns historical module packaging wording with the current `AGENTS.md` decision: each new RPG system is one installable package containing its interface, rules, assets and translations. It also updates Map Builder's pre-publication introduction to describe the documented revision. Review these explicit editorial adaptations when syncing newer source guides; API signatures and exact legal notices are preserved.
 
@@ -139,11 +141,11 @@ The Blueprint bundle includes its own checker; see the download's README and run
 
 The [implementation tutorial catalog](docs/en/tutorial-index.html) adds **30 bilingual articles** and **22 new source-project ZIPs**, in addition to the existing examples by kind. Start with [your first module](docs/en/tutorial-first-module.html), an [action on an existing sheet](docs/en/tutorial-sheet-module.html), a [journal module](docs/en/tutorial-journal-module.html), or the [complete original system](docs/en/tutorial-complete-system.html). Each project supplies its files, installation and activation steps, input fields, executable actions, observable results, failure handling and an AI adaptation prompt. Guides cover actors, tokens, scenes, items, combat, cards, audio, chat/dice, quests, roll tables, compendiums, files, storage, localization, customization and trusted server integration.
 
-The [extension capability map](docs/en/tutorial-capability-map.html) indexes **237 public domain methods**, **17 original SDK operations** and **16 mounting surfaces**, together with lifecycle, event, asset, storage, modal and translation helpers. It links existing implementation projects where available and the canonical API/domain guides for capabilities introduced in 0.3.2; the earlier 22 projects do not implement every newer method. Map Builder coverage links the **four Smart Object kinds**, both connection kinds and all **49 node types**, including the 0.3.3 shader control, to their complete graph examples. These counts describe the checked-in 0.5.1 contract snapshot and authored catalog, not test results or support for arbitrary feature combinations. The map distinguishes mutable campaign packs, installed system collections and operator-managed local catalogs.
+The [extension capability map](docs/en/tutorial-capability-map.html) indexes **237 public domain methods**, **17 original SDK operations** and **16 mounting surfaces**, together with lifecycle, event, asset, storage, modal and translation helpers. It links existing implementation projects where available and the canonical API/domain guides for capabilities introduced in 0.3.2; the earlier 22 projects do not implement every newer method. Map Builder coverage links the **four Smart Object kinds**, both connection kinds and all **49 node types**, including the 0.3.3 shader control, to their complete graph examples. These counts describe the checked-in 0.5.2 contract snapshot and authored catalog, not test results or support for arbitrary feature combinations. The map distinguishes mutable campaign packs, installed system collections and operator-managed local catalogs.
 
 `content/tutorials.mjs` aggregates the authored `content/tutorial-*.mjs` guides and packages. `scripts/build-examples.mjs` materializes the projects under `assets/tutorials/<project-id>/`, with the final manifest at each ZIP root. The complete system composes the existing working actor/token sheet with original item/spell types, stored initiative and three catalog packs in one system ZIP. Language packages activate per table on VTT 0.4.0 and globally on the older hosts used by the original tutorials; each account chooses its language; browser modules activate per campaign; Django packages require explicit owner activation. The distribution guide includes an offline signing helper and synthetic self-test; it does not generate production keys or publish releases. See [licenses and provenance](THIRD_PARTY_NOTICES.md) before reusing a project.
 
-The host contract snapshot is committed in `content/extension-contracts.json`, pinned to **Gravewright 0.5.1**, revision **2a6c9a3497593adc727c3963da38c14eaea331cc**. The SDK is **1.4.0**, one number for the whole contract. `npm run build` and ordinary `npm test` consume local source and this snapshot; they do not discover a parent host checkout, fetch a remote SDK or require a neighboring repository. Providing `GRAVEWRIGHT_SOURCE` opts into host-dependent integration checks only.
+The host contract snapshot is committed in `content/extension-contracts.json`, pinned to **Gravewright 0.5.2**, revision **ee3ecdbafca052c56fcec90c30b7a0386e4a320a**. The SDK is **1.4.0**, one number for the whole contract. `npm run build` and ordinary `npm test` consume local source and this snapshot; they do not discover a parent host checkout, fetch a remote SDK or require a neighboring repository. Providing `GRAVEWRIGHT_SOURCE` opts into host-dependent integration checks only.
 
 ### Refresh the extension contract snapshot explicitly
 
@@ -151,14 +153,14 @@ Refresh this snapshot when changing the documented host revision or its public c
 
 ```sh
 export GRAVEWRIGHT_SOURCE=/path/to/gravewright
-export GRAVEWRIGHT_REVISION=2a6c9a3497593adc727c3963da38c14eaea331cc
+export GRAVEWRIGHT_REVISION=ee3ecdbafca052c56fcec90c30b7a0386e4a320a
 ```
 
 In PowerShell set the same process-local variables:
 
 ```powershell
 $env:GRAVEWRIGHT_SOURCE='C:/path/to/gravewright'
-$env:GRAVEWRIGHT_REVISION='2a6c9a3497593adc727c3963da38c14eaea331cc'
+$env:GRAVEWRIGHT_REVISION='ee3ecdbafca052c56fcec90c30b7a0386e4a320a'
 ```
 
 Save the following JavaScript as `data/site-maintenance/update-extension-contracts.mjs` inside the explicitly selected host checkout, outside the published site directory. Replace the revision explicitly when documenting another release. It reads committed bytes rather than attributing pending host edits to a commit, writes only the site contract snapshot and does not change global Git configuration:

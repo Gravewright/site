@@ -1,6 +1,6 @@
 {
   "repository": "https://github.com/Gravewright/gravewright",
-  "revision": "2a6c9a3497593adc727c3963da38c14eaea331cc",
+  "revision": "ee3ecdbafca052c56fcec90c30b7a0386e4a320a",
   "patches": [],
   "patched_files": [],
   "files": [
@@ -2662,11 +2662,11 @@
     },
     {
       "file": "gravewright/maps/frontend/package-lock.json",
-      "sha256": "a790ae39872a9e31ead5e0575720b06fcef9d812f0267108ec9f646d515dc795"
+      "sha256": "c6f0ce97f977b1477c27c9f6442ae3693c6fe9ee98d91c717e6e6353d63d0d28"
     },
     {
       "file": "gravewright/maps/frontend/package.json",
-      "sha256": "cb01a89c33bc69967cd614b519b6b518bd1b1a0a0d6c4df3b026f4fe12518009"
+      "sha256": "ab3f35a1b3338ec87bf3101f747052e2c8ec59d35ec6e791ea66190f130b75f0"
     },
     {
       "file": "gravewright/maps/frontend/shared/api/api-error.js",
@@ -8166,7 +8166,7 @@
     },
     {
       "file": "gravewright/modules/contracts/released.json",
-      "sha256": "48e71cf8cbba5d9b83403c276b07afbbba471da6a79a4e5d12b203cc9ed0f5c6"
+      "sha256": "a8d1390df00fa25e02622c4319b7cb0d171a37ef11176ab176c3d3b7f1b57fbd"
     },
     {
       "file": "gravewright/modules/contracts/schemas/actor.create.input.json",
@@ -10510,7 +10510,7 @@
     },
     {
       "file": "gravewright/web/jinja2/gravewright_web/base.html",
-      "sha256": "d91c8aa259a7a2e24a641c7f7a34583d60be291b52a1421447121978207c6ea7"
+      "sha256": "cea0fea2f1c23c942c86ff4719cda13e1b17e2ae921dc0777fa73738609e2092"
     },
     {
       "file": "gravewright/web/jinja2/gravewright_web/campaign_manager/page.html",
@@ -10863,6 +10863,10 @@
     {
       "file": "gravewright/web/static/gravewright_web/messages.js",
       "sha256": "02f9b4428c6a6afafb2b539b550faf53b53f1848ab2c71a6a0bb635734c8d244"
+    },
+    {
+      "file": "gravewright/web/static/gravewright_web/plain-http.js",
+      "sha256": "b9e7d3d4c221c1d0bb09421495eddb3ab79ea3b02a9e782e084c280c4dfa359f"
     },
     {
       "file": "gravewright/web/static/gravewright_web/resource-cache.js",
@@ -28750,7 +28754,7 @@
     },
     {
       "file": "pyproject.toml",
-      "sha256": "9c8841b1b53de586816cad588a48848ad0091f9ac7f89e58001fd7575d8d991f"
+      "sha256": "0d1bd78ad02859270de900b0f424e738588e44d6218a2dc81e9581d3d7eb6609"
     },
     {
       "file": "scripts/audit_translations.py",
@@ -28925,8 +28929,8 @@
     "packaging": "26.3"
   },
   "archives": {
-    "host.zip": "4ec1021c9ddb01e3fce7574af24f5a6920e48457bbf5cb7ec26659d65413801f",
+    "host.zip": "3829c4964785d40c5e7ad302506423e776e308b0431a5d40936a49104cc93a42",
     "dependencies.zip": "854d72d371ad64e6f55b96dbb8c21f12b7707ee100d61bf44a8a2c0268367be1"
   },
-  "browser_build": "15c2e3085d1c0c23"
+  "browser_build": "888a82691de50415"
 }

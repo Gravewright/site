@@ -2,7 +2,7 @@
 
 [Português](../pt-BR/browser-instance.md)
 
-The **Demo** link opens `/play/` with the original Gravewright 0.5.1 tabletop and a
+The **Demo** link opens `/play/` with the original Gravewright 0.5.2 tabletop and a
 private Moonfall Vigil campaign. One visitor is the only participant and the
 GM. No registration, application server, shared campaign or installation is
 required. The website serves application files; it does not receive campaign
@@ -101,7 +101,7 @@ All downloaded runtime files have pinned SHA-256 checksums. Included dependency
 licenses remain in their distributions; runtime licenses are under
 `play/runtime/`. `play/host-provenance.json` records source and archive hashes.
 
-The 0.5.1 host includes the Pixi zero-count draw correction in its native build.
+The 0.5.2 host includes the Pixi zero-count draw correction in its native build.
 The browser distribution uses those committed assets directly, without an
 additional source patch. The retained historical patch documents the earlier
 0.4.0 browser build; it is no longer applied. Source and archive hashes are

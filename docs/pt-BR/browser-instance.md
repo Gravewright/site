@@ -2,7 +2,7 @@
 
 [English](../en/browser-instance.md)
 
-O botão **Demo** abre `/play/` com a mesa original do Gravewright 0.5.1 e uma campanha
+O botão **Demo** abre `/play/` com a mesa original do Gravewright 0.5.2 e uma campanha
 Moonfall Vigil privada. O visitante é o único participante e o mestre. Não há
 cadastro, servidor de aplicação, campanha compartilhada ou instalação. O site
 entrega os arquivos do programa; não recebe comandos, fichas, chat, rolagens ou
@@ -100,7 +100,7 @@ banco, mídias ou extensões instaladas. Downloads do runtime têm SHA-256 fixad
 Licenças permanecem nas distribuições e em `play/runtime/`.
 `play/host-provenance.json` registra hashes do código e dos arquivos compactados.
 
-O host 0.5.1 já inclui a correção de contagem zero do Pixi no build nativo.
+O host 0.5.2 já inclui a correção de contagem zero do Pixi no build nativo.
 A distribuição do navegador usa esses assets versionados diretamente, sem
 patch adicional. O patch histórico preservado documenta o build anterior da
 0.4.0 e não é mais aplicado. Os hashes ficam em `host-provenance.json`.
