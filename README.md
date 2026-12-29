@@ -11,7 +11,7 @@ Product website for Gravewright, a **universal virtual tabletop**, with English 
 | Available product | Release | Details |
 | --- | --- | --- |
 | Gravewright VTT | [0.5.2](https://github.com/Gravewright/gravewright/releases/tag/v0.5.2) | Complete platform ZIPs with graphical launcher and application files |
-| DnD 5e SRD | [0.3.1](https://github.com/Gravewright/marketplace/releases/tag/gravewright.5e-srd-v0.3.1) | One optional system package: 2014/SRD 5.1 and 2024/SRD 5.2.1, character, monster and item sheets, guided creation, map areas and combat automation; requires VTT 0.5.0 |
+| DnD 5e SRD | [0.3.2](https://github.com/Gravewright/marketplace/releases/tag/gravewright.5e-srd-v0.3.2) | One optional system package: 2014/SRD 5.1 and 2024/SRD 5.2.1, character, monster and item sheets, guided creation, map areas and combat automation; requires VTT 0.5.0 |
 | Savage Worlds Compatibility Package for Gravewright | [0.2.1](https://github.com/Gravewright/Savage-Worlds-Compatibility-Package-for-Gravewright/releases/tag/v0.2.1) | One free system package with Wild Card, Extra and item sheets, table setup, SWADE automation and three action-deck styles; no compendiums or rulebook text; requires VTT 0.5.0 |
 | Translator | [0.2.0](https://github.com/Gravewright/marketplace/releases/tag/gravewright.translator-v0.2.0) | English, Brazilian Portuguese and Spanish interface catalogs, plus an API for extension translations |
 
@@ -19,7 +19,7 @@ The main page presents the VTT only. Systems and modules belong to the wiki, the
 
 The [Savage Worlds compatibility package](https://github.com/Gravewright/Savage-Worlds-Compatibility-Package-for-Gravewright) has its own repository and releases. Install the complete package from **Systems** and select it for your table. Sheets, templates, assets and automation stay together in the system package; the GM advances combat from the table. Users create their own campaign content; English is built in, and Portuguese/Spanish use the official Translator module.
 
-DnD 5e SRD 0.3.1 includes 2,536 item entries and 647 monsters. It brings new character, monster and item sheets, monsters with action buttons, spell areas on the map and one rules edition for the whole table. It requires Gravewright 0.5.0 or newer. Install it from Systems, select it in the table’s Extensions and check the edition under Settings → System → Customize. Compendium content is in English.
+DnD 5e SRD 0.3.2 includes 2,536 item entries and 647 monsters. It brings new character, monster and item sheets, monsters with action buttons, spell areas on the map and one rules edition for the whole table. It requires Gravewright 0.5.0 or newer. Install it from Systems, select it in the table’s Extensions and check the edition under Settings → System → Customize. Compendium content is in English.
 
 Installed languages are available outside tables immediately;
 the GM enables Translator per table in Settings → Extensions. Package updates

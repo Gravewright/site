@@ -11,7 +11,7 @@ Site de apresentação do Gravewright, um **VTT universal**, com páginas em ing
 | Produto disponível | Release | Detalhes |
 | --- | --- | --- |
 | Gravewright VTT | [0.5.2](https://github.com/Gravewright/gravewright/releases/tag/v0.5.2) | ZIPs completos por plataforma com launcher gráfico e arquivos da aplicação |
-| DnD 5e SRD | [0.3.1](https://github.com/Gravewright/marketplace/releases/tag/gravewright.5e-srd-v0.3.1) | Um pacote de sistema opcional: 2014/SRD 5.1 e 2024/SRD 5.2.1, fichas de personagem, monstro e item, criação guiada, áreas no mapa e automações de combate; exige o VTT 0.5.0 |
+| DnD 5e SRD | [0.3.2](https://github.com/Gravewright/marketplace/releases/tag/gravewright.5e-srd-v0.3.2) | Um pacote de sistema opcional: 2014/SRD 5.1 e 2024/SRD 5.2.1, fichas de personagem, monstro e item, criação guiada, áreas no mapa e automações de combate; exige o VTT 0.5.0 |
 | Savage Worlds Compatibility Package for Gravewright | [0.2.1](https://github.com/Gravewright/Savage-Worlds-Compatibility-Package-for-Gravewright/releases/tag/v0.2.1) | Um pacote gratuito de sistema com fichas de Carta Selvagem, de Extra e de itens, configuração da mesa, automações de SWADE e três estilos de baralho de ação; sem compêndios nem textos do livro; exige o VTT 0.5.0 |
 | Translator | [0.2.0](https://github.com/Gravewright/marketplace/releases/tag/gravewright.translator-v0.2.0) | Catálogos da interface em inglês, português brasileiro e espanhol, além de API de tradução para extensões |
 
@@ -19,7 +19,7 @@ A página principal apresenta só o VTT. Sistemas e módulos ficam na wiki, na d
 
 O [pacote de compatibilidade Savage Worlds](https://github.com/Gravewright/Savage-Worlds-Compatibility-Package-for-Gravewright) tem repositório e versões próprios. Instale o pacote completo em **Sistemas** e selecione-o para a mesa. Fichas, modelos, arquivos e automações ficam juntos no pacote do sistema; o mestre avança o combate pela mesa. Os usuários criam o conteúdo de suas campanhas; inglês está disponível por padrão, e português/espanhol usam o módulo oficial Translator.
 
-DnD 5e SRD 0.3.1 inclui 2.536 itens e 647 monstros. Traz novas fichas de personagem, monstro e item, monstros com botões de ação, áreas de magia no mapa e uma edição de regras para a mesa inteira. Exige o Gravewright 0.5.0 ou mais recente. Instale em Sistemas, selecione nas Extensões da mesa e confira a edição em Configurações → Sistema → Personalizar. O conteúdo dos compêndios é em inglês.
+DnD 5e SRD 0.3.2 inclui 2.536 itens e 647 monstros. Traz novas fichas de personagem, monstro e item, monstros com botões de ação, áreas de magia no mapa e uma edição de regras para a mesa inteira. Exige o Gravewright 0.5.0 ou mais recente. Instale em Sistemas, selecione nas Extensões da mesa e confira a edição em Configurações → Sistema → Personalizar. O conteúdo dos compêndios é em inglês.
 
 Idiomas instalados ficam disponíveis fora das mesas imediatamente;
 o mestre ativa o Translator em Configurações → Extensões de cada mesa. Atualizações
