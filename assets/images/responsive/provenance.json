@@ -663,124 +663,124 @@
       "sourceSha256": "0cd0605b23a1126859e72358be32f1cd7c77d3490b4851e204de86e49ec92a28"
     },
     {
-      "file": "assets/images/responsive/merchant-050-480.webp",
-      "source": "assets/images/merchant-050.webp",
+      "file": "assets/images/responsive/merchant-051-480.webp",
+      "source": "assets/images/merchant-051.webp",
       "crop": [
-        220,
-        90,
-        1180,
-        664
+        230,
+        98,
+        1400,
+        788
       ],
       "width": 480,
       "height": 270,
-      "bytes": 20634,
-      "sha256": "2467b99f69200eb8e2148496d15c32fde881ab9441c7ede68620f845fe1453ac",
-      "sourceSha256": "1fd454a980f86e4e3b14aceaf578a6c359771189eaaaeb1a6e4146454434726d"
+      "bytes": 7026,
+      "sha256": "9f468135a2e63527c484129b59fe96267904b23776eff71e889328729b0ae464",
+      "sourceSha256": "c196a1220c4fe99b8d8a2622846d949d4b0c1da9f10a1fb7fe9311a3230def12"
     },
     {
-      "file": "assets/images/responsive/merchant-050-768.webp",
-      "source": "assets/images/merchant-050.webp",
+      "file": "assets/images/responsive/merchant-051-768.webp",
+      "source": "assets/images/merchant-051.webp",
       "crop": [
-        220,
-        90,
-        1180,
-        664
+        230,
+        98,
+        1400,
+        788
       ],
       "width": 768,
       "height": 432,
-      "bytes": 42474,
-      "sha256": "6e240ad1c2fcd86a739e69547e37e6585be4283f37a95f587433951a3261e2a0",
-      "sourceSha256": "1fd454a980f86e4e3b14aceaf578a6c359771189eaaaeb1a6e4146454434726d"
+      "bytes": 14858,
+      "sha256": "19e788ace53fc81f000c3eaf3fd44ef182a718d9daa8301333e4e11d3425208a",
+      "sourceSha256": "c196a1220c4fe99b8d8a2622846d949d4b0c1da9f10a1fb7fe9311a3230def12"
     },
     {
-      "file": "assets/images/responsive/merchant-050-960.webp",
-      "source": "assets/images/merchant-050.webp",
+      "file": "assets/images/responsive/merchant-051-960.webp",
+      "source": "assets/images/merchant-051.webp",
       "crop": [
-        220,
-        90,
-        1180,
-        664
+        230,
+        98,
+        1400,
+        788
       ],
       "width": 960,
       "height": 540,
-      "bytes": 56808,
-      "sha256": "9271731a8c24f9e115e6909c30e592f1410fa81c9a1ff9f43337433f4c42f671",
-      "sourceSha256": "1fd454a980f86e4e3b14aceaf578a6c359771189eaaaeb1a6e4146454434726d"
+      "bytes": 19892,
+      "sha256": "7140e9204533420fe9cbdf653de5ae02668e0a0bd09f6a8a28525a21173f1812",
+      "sourceSha256": "c196a1220c4fe99b8d8a2622846d949d4b0c1da9f10a1fb7fe9311a3230def12"
     },
     {
-      "file": "assets/images/responsive/merchant-050-1180.webp",
-      "source": "assets/images/merchant-050.webp",
+      "file": "assets/images/responsive/merchant-051-1280.webp",
+      "source": "assets/images/merchant-051.webp",
       "crop": [
-        220,
-        90,
-        1180,
-        664
+        230,
+        98,
+        1400,
+        788
       ],
-      "width": 1180,
-      "height": 664,
-      "bytes": 73088,
-      "sha256": "9d5f59671021e67427fd3f2856d05e599111c70a949c6597fd2e6faaaa49e4af",
-      "sourceSha256": "1fd454a980f86e4e3b14aceaf578a6c359771189eaaaeb1a6e4146454434726d"
+      "width": 1280,
+      "height": 720,
+      "bytes": 29408,
+      "sha256": "69ffb238d73d94d332eccab191926a49d8993d3fc7270401bda94b3c244216ec",
+      "sourceSha256": "c196a1220c4fe99b8d8a2622846d949d4b0c1da9f10a1fb7fe9311a3230def12"
     },
     {
-      "file": "assets/images/responsive/merchant-050.pt-BR-480.webp",
-      "source": "assets/images/merchant-050.pt-BR.webp",
+      "file": "assets/images/responsive/merchant-051.pt-BR-480.webp",
+      "source": "assets/images/merchant-051.pt-BR.webp",
       "crop": [
-        220,
-        90,
-        1180,
-        664
+        230,
+        98,
+        1400,
+        788
       ],
       "width": 480,
       "height": 270,
-      "bytes": 21108,
-      "sha256": "5f33dd7395fa16b44c423cd505cfb53835ef922907a52026ef3bc183a9c6aa52",
-      "sourceSha256": "6d4d41499cc5086d830f753ad89c37357e36aeb7c11da7de94a536ecf1a31e47"
+      "bytes": 7498,
+      "sha256": "48a3b7accbd2b4e318e3b67efe04da89778c3ac97f8265496b5af9dc5255c9a7",
+      "sourceSha256": "ddd7f796bd717d61195d0cc358f8f76dddfff4a63a2d1da05b1c1c1271260ebc"
     },
     {
-      "file": "assets/images/responsive/merchant-050.pt-BR-768.webp",
-      "source": "assets/images/merchant-050.pt-BR.webp",
+      "file": "assets/images/responsive/merchant-051.pt-BR-768.webp",
+      "source": "assets/images/merchant-051.pt-BR.webp",
       "crop": [
-        220,
-        90,
-        1180,
-        664
+        230,
+        98,
+        1400,
+        788
       ],
       "width": 768,
       "height": 432,
-      "bytes": 43406,
-      "sha256": "9689ea10faf08dc1f6dee4b511ec3875fc510fb876ecacb6bd539441997e6165",
-      "sourceSha256": "6d4d41499cc5086d830f753ad89c37357e36aeb7c11da7de94a536ecf1a31e47"
+      "bytes": 15964,
+      "sha256": "442bd9846da0f66e730e21690e142ea1d394e905dc6abba86e5a37f0ac588306",
+      "sourceSha256": "ddd7f796bd717d61195d0cc358f8f76dddfff4a63a2d1da05b1c1c1271260ebc"
     },
     {
-      "file": "assets/images/responsive/merchant-050.pt-BR-960.webp",
-      "source": "assets/images/merchant-050.pt-BR.webp",
+      "file": "assets/images/responsive/merchant-051.pt-BR-960.webp",
+      "source": "assets/images/merchant-051.pt-BR.webp",
       "crop": [
-        220,
-        90,
-        1180,
-        664
+        230,
+        98,
+        1400,
+        788
       ],
       "width": 960,
       "height": 540,
-      "bytes": 57544,
-      "sha256": "054473dcd1c856a8a860d4e8b1956fd29cb3a6acdba65a169bb4c8077ae7470d",
-      "sourceSha256": "6d4d41499cc5086d830f753ad89c37357e36aeb7c11da7de94a536ecf1a31e47"
+      "bytes": 21576,
+      "sha256": "b3fc3ae7326d9a13273c4bcc9bcc226c4f2cdb6e2d5faef5d0c212077447606a",
+      "sourceSha256": "ddd7f796bd717d61195d0cc358f8f76dddfff4a63a2d1da05b1c1c1271260ebc"
     },
     {
-      "file": "assets/images/responsive/merchant-050.pt-BR-1180.webp",
-      "source": "assets/images/merchant-050.pt-BR.webp",
+      "file": "assets/images/responsive/merchant-051.pt-BR-1280.webp",
+      "source": "assets/images/merchant-051.pt-BR.webp",
       "crop": [
-        220,
-        90,
-        1180,
-        664
+        230,
+        98,
+        1400,
+        788
       ],
-      "width": 1180,
-      "height": 664,
-      "bytes": 74994,
-      "sha256": "c20c6200830f118abc9ca363e665eca7845a55dc23ae62fd18d27ccf46d9cff5",
-      "sourceSha256": "6d4d41499cc5086d830f753ad89c37357e36aeb7c11da7de94a536ecf1a31e47"
+      "width": 1280,
+      "height": 720,
+      "bytes": 31918,
+      "sha256": "11665ce571bc392f8c142ba1a6648335a3c5f8b5e2060677369815e30d46aa93",
+      "sourceSha256": "ddd7f796bd717d61195d0cc358f8f76dddfff4a63a2d1da05b1c1c1271260ebc"
     },
     {
       "file": "assets/images/responsive/campaign-manager-050-480.webp",

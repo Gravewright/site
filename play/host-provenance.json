@@ -1,6 +1,6 @@
 {
   "repository": "https://github.com/Gravewright/gravewright",
-  "revision": "c8fabc60c7cf922d9f9cd5066a6db815c7ba94ab",
+  "revision": "2a6c9a3497593adc727c3963da38c14eaea331cc",
   "patches": [],
   "patched_files": [],
   "files": [
@@ -2662,11 +2662,11 @@
     },
     {
       "file": "gravewright/maps/frontend/package-lock.json",
-      "sha256": "e4823a18071481b83bc93db511d313b2e23ffd88f58f33691a61fcf2eba8e145"
+      "sha256": "a790ae39872a9e31ead5e0575720b06fcef9d812f0267108ec9f646d515dc795"
     },
     {
       "file": "gravewright/maps/frontend/package.json",
-      "sha256": "7894a9628d71278622c9e50de0880f8ed4e5685f3cace8cc95243f9aafef2f39"
+      "sha256": "cb01a89c33bc69967cd614b519b6b518bd1b1a0a0d6c4df3b026f4fe12518009"
     },
     {
       "file": "gravewright/maps/frontend/shared/api/api-error.js",
@@ -8166,7 +8166,7 @@
     },
     {
       "file": "gravewright/modules/contracts/released.json",
-      "sha256": "d37c02c6d7cb7b7130eb91687ecd072a2db589a565edd189f7e740b352486403"
+      "sha256": "48e71cf8cbba5d9b83403c276b07afbbba471da6a79a4e5d12b203cc9ed0f5c6"
     },
     {
       "file": "gravewright/modules/contracts/schemas/actor.create.input.json",
@@ -9358,15 +9358,15 @@
     },
     {
       "file": "gravewright/trade/services.py",
-      "sha256": "950cce0b8d781e1446b565269ffb1b884f0ac6967aec10349bdd0a1acf7fc555"
+      "sha256": "cb0181dfc746116f2378c96308c5b3d21dfc8b0cb4c415a2d86a23b065ac7362"
     },
     {
       "file": "gravewright/trade/sheets.py",
-      "sha256": "19c2ba7483121ab68928a51a82ba5f8749e5767eb837111afde7599da78886a6"
+      "sha256": "a09e314acbee1678d4d72be5af5e61c1c16018f880643ea1c9a6eddac00251cf"
     },
     {
       "file": "gravewright/trade/signals.py",
-      "sha256": "8d6447bf64f79f01d51e1338d536752a0523a339a91da9f56b501fe1c32eeb93"
+      "sha256": "2d28ad659b468ba874125d784b1140521014f0864ddd302726a45286d9ede881"
     },
     {
       "file": "gravewright/trade/static/gravewright_trade/characters.js",
@@ -9390,11 +9390,11 @@
     },
     {
       "file": "gravewright/trade/static/gravewright_trade/model.js",
-      "sha256": "ce17028615640d618605be2321b63a6c9f9c6656e95709a8a30cfc36ab858266"
+      "sha256": "f2cda0aac3f4033c130b780b23225f0b5b43743ff8420dabf886c119d1d275f0"
     },
     {
       "file": "gravewright/trade/static/gravewright_trade/stock-window.js",
-      "sha256": "1b0f120a13449ce7736181e94251dc6888129ee6b469ea03b9d814dd0e38659b"
+      "sha256": "d5c50926678781fee32517734854eb4da33296faeb54fb07b3a3f16a76a26873"
     },
     {
       "file": "gravewright/trade/static/gravewright_trade/stocks.js",
@@ -9402,11 +9402,15 @@
     },
     {
       "file": "gravewright/trade/static/gravewright_trade/trade.css",
-      "sha256": "6448bad8e1216ac07af87eedcfc1390901c0a8d6ef32bfbc0dfae3a5bea665e1"
+      "sha256": "a1dd110c9cdba99a72431ac6bdd7639b74fc7601ff2850b083f359b1ca03d24f"
     },
     {
       "file": "gravewright/trade/static/gravewright_trade/trader.js",
-      "sha256": "7c86d7f02210050a1345e9dab1cf49264b4ed7013545d73a718e77644fde6ee9"
+      "sha256": "ec41f098de5415060ce077a8ef858c7d65ca7ed43e7314cd08fbe342cd8ffa27"
+    },
+    {
+      "file": "gravewright/trade/wares.py",
+      "sha256": "e7408e8a50503f039860d71b6dca186e80e6b89b00c64641a9c9c7072d7688b3"
     },
     {
       "file": "gravewright/version.py",
@@ -28746,7 +28750,7 @@
     },
     {
       "file": "pyproject.toml",
-      "sha256": "3efa7dbfd950fc88d61ffe6b030036e99766d0dd71262eceffe20913d03f1c18"
+      "sha256": "9c8841b1b53de586816cad588a48848ad0091f9ac7f89e58001fd7575d8d991f"
     },
     {
       "file": "scripts/audit_translations.py",
@@ -28921,8 +28925,8 @@
     "packaging": "26.3"
   },
   "archives": {
-    "host.zip": "eebbc35c344bf050ac82d74607a10904c0b1d214c859cef4e8564ff52fbc7bd1",
+    "host.zip": "4ec1021c9ddb01e3fce7574af24f5a6920e48457bbf5cb7ec26659d65413801f",
     "dependencies.zip": "854d72d371ad64e6f55b96dbb8c21f12b7707ee100d61bf44a8a2c0268367be1"
   },
-  "browser_build": "604824d2b8a83acf"
+  "browser_build": "15c2e3085d1c0c23"
 }

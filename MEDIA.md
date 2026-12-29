@@ -4,7 +4,7 @@
 
 [English](MEDIA.md) · [Português (Brasil)](MEDIA.pt-BR.md)
 
-All paths below are relative to this repository root. This list derives from `content/media.json` and accompanies Gravewright **0.5.0 Alpha**. Dimensions, languages and duration must match the final files.
+All paths below are relative to this repository root. This list derives from `content/media.json` and accompanies Gravewright **0.5.1 Alpha**. Dimensions, languages and duration must match the final files.
 
 **To replace:** copy files using the exact names, run `npm run build` and refresh. No HTML changes are needed. The build renders existing media and retains placeholders for missing files. To change filenames or alternative text, edit `content/media.json` and rebuild.
 
@@ -82,15 +82,15 @@ Unmodified capture of Gravewright 0.5.0 with fictional data and the original art
 
 ## Merchant
 
-- Default / fallback file: `assets/images/merchant-050.webp`
-- Localized file (English): `assets/images/merchant-050.webp`
-- Localized file (Português (Brasil)): `assets/images/merchant-050.pt-BR.webp`
+- Default / fallback file: `assets/images/merchant-051.webp`
+- Localized file (English): `assets/images/merchant-051.webp`
+- Localized file (Português (Brasil)): `assets/images/merchant-051.pt-BR.webp`
 - Dimensions: **1920 × 1080**
-- English description / alt: A player buys from a merchant: items with prices and quantities, the merchant’s money and the shop’s marker on the map.
-- Portuguese description / alt: Um jogador compra de um mercador: itens com preço e quantidade, o dinheiro do mercador e o marcador da loja no mapa.
+- English description / alt: A player at a merchant: items to buy, with prices and quantities, beside the column to sell, and the merchant’s money above.
+- Portuguese description / alt: Um jogador em um mercador: itens para comprar, com preço e quantidade, ao lado da coluna de venda, e o dinheiro do mercador acima.
 
 
-Unmodified capture of Gravewright 0.5.0 with fictional data and the original artwork of the site.
+Unmodified capture of Gravewright 0.5.1 with fictional data and the original artwork of the site.
 
 ## Campaign manager
 

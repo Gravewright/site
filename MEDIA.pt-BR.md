@@ -4,7 +4,7 @@
 
 [English](MEDIA.md) · [Português (Brasil)](MEDIA.pt-BR.md)
 
-Todos os caminhos abaixo são relativos à raiz deste repositório. Esta lista deriva de `content/media.json` e acompanha o Gravewright **0.5.0 Alpha**. Dimensões, idiomas e duração devem corresponder aos arquivos finais.
+Todos os caminhos abaixo são relativos à raiz deste repositório. Esta lista deriva de `content/media.json` e acompanha o Gravewright **0.5.1 Alpha**. Dimensões, idiomas e duração devem corresponder aos arquivos finais.
 
 **Para substituir:** copie os arquivos com os nomes exatos, execute `npm run build` e atualize a página. Não é necessário editar HTML. O build mostra a mídia quando o arquivo existe e mantém o placeholder enquanto estiver ausente. Para trocar nomes ou textos alternativos, edite `content/media.json` e gere novamente.
 
@@ -82,15 +82,15 @@ Captura sem alterações do Gravewright 0.5.0, com dados fictícios e as artes o
 
 ## Mercador
 
-- Arquivo padrão / alternativa: `assets/images/merchant-050.webp`
-- Arquivo por idioma (English): `assets/images/merchant-050.webp`
-- Arquivo por idioma (Português (Brasil)): `assets/images/merchant-050.pt-BR.webp`
+- Arquivo padrão / alternativa: `assets/images/merchant-051.webp`
+- Arquivo por idioma (English): `assets/images/merchant-051.webp`
+- Arquivo por idioma (Português (Brasil)): `assets/images/merchant-051.pt-BR.webp`
 - Dimensões: **1920 × 1080**
-- Descrição / alt em inglês: A player buys from a merchant: items with prices and quantities, the merchant’s money and the shop’s marker on the map.
-- Descrição / alt em português: Um jogador compra de um mercador: itens com preço e quantidade, o dinheiro do mercador e o marcador da loja no mapa.
+- Descrição / alt em inglês: A player at a merchant: items to buy, with prices and quantities, beside the column to sell, and the merchant’s money above.
+- Descrição / alt em português: Um jogador em um mercador: itens para comprar, com preço e quantidade, ao lado da coluna de venda, e o dinheiro do mercador acima.
 
 
-Captura sem alterações do Gravewright 0.5.0, com dados fictícios e as artes originais do site.
+Captura sem alterações do Gravewright 0.5.1, com dados fictícios e as artes originais do site.
 
 ## Gestor de campanha
 

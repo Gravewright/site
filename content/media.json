@@ -418,30 +418,30 @@
   {
     "id": "merchant",
     "type": "image",
-    "file": "assets/images/merchant-050.webp",
+    "file": "assets/images/merchant-051.webp",
     "files": {
-      "en": "assets/images/merchant-050.webp",
-      "pt": "assets/images/merchant-050.pt-BR.webp"
+      "en": "assets/images/merchant-051.webp",
+      "pt": "assets/images/merchant-051.pt-BR.webp"
     },
     "width": 1920,
     "height": 1080,
     "crop": [
-      220,
-      90,
-      1180,
-      664
+      230,
+      98,
+      1400,
+      788
     ],
     "title": {
       "en": "Merchant",
       "pt": "Mercador"
     },
     "alt": {
-      "en": "A player buys from a merchant: items with prices and quantities, the merchant’s money and the shop’s marker on the map.",
-      "pt": "Um jogador compra de um mercador: itens com preço e quantidade, o dinheiro do mercador e o marcador da loja no mapa."
+      "en": "A player at a merchant: items to buy, with prices and quantities, beside the column to sell, and the merchant’s money above.",
+      "pt": "Um jogador em um mercador: itens para comprar, com preço e quantidade, ao lado da coluna de venda, e o dinheiro do mercador acima."
     },
     "brief": {
-      "en": "Unmodified capture of Gravewright 0.5.0 with fictional data and the original artwork of the site.",
-      "pt": "Captura sem alterações do Gravewright 0.5.0, com dados fictícios e as artes originais do site."
+      "en": "Unmodified capture of Gravewright 0.5.1 with fictional data and the original artwork of the site.",
+      "pt": "Captura sem alterações do Gravewright 0.5.1, com dados fictícios e as artes originais do site."
     },
     "widths": [
       480,
@@ -452,38 +452,38 @@
     "responsive": {
       "en": [
         {
-          "file": "assets/images/responsive/merchant-050-480.webp",
+          "file": "assets/images/responsive/merchant-051-480.webp",
           "width": 480
         },
         {
-          "file": "assets/images/responsive/merchant-050-768.webp",
+          "file": "assets/images/responsive/merchant-051-768.webp",
           "width": 768
         },
         {
-          "file": "assets/images/responsive/merchant-050-960.webp",
+          "file": "assets/images/responsive/merchant-051-960.webp",
           "width": 960
         },
         {
-          "file": "assets/images/responsive/merchant-050-1180.webp",
-          "width": 1180
+          "file": "assets/images/responsive/merchant-051-1280.webp",
+          "width": 1280
         }
       ],
       "pt": [
         {
-          "file": "assets/images/responsive/merchant-050.pt-BR-480.webp",
+          "file": "assets/images/responsive/merchant-051.pt-BR-480.webp",
           "width": 480
         },
         {
-          "file": "assets/images/responsive/merchant-050.pt-BR-768.webp",
+          "file": "assets/images/responsive/merchant-051.pt-BR-768.webp",
           "width": 768
         },
         {
-          "file": "assets/images/responsive/merchant-050.pt-BR-960.webp",
+          "file": "assets/images/responsive/merchant-051.pt-BR-960.webp",
           "width": 960
         },
         {
-          "file": "assets/images/responsive/merchant-050.pt-BR-1180.webp",
-          "width": 1180
+          "file": "assets/images/responsive/merchant-051.pt-BR-1280.webp",
+          "width": 1280
         }
       ]
     }

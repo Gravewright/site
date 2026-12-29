@@ -1,7 +1,7 @@
 {
   "host": {
     "repository": "https://github.com/Gravewright/gravewright",
-    "revision": "c8fabc60c7cf922d9f9cd5066a6db815c7ba94ab",
+    "revision": "2a6c9a3497593adc727c3963da38c14eaea331cc",
     "patches": []
   },
   "python": "3.14.2",

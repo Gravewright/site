@@ -101,7 +101,7 @@ Builder capture is in English on both pages.
 | Tabletop | `../images/moonfall-table-050.webp` | `../images/moonfall-table-050.pt-BR.webp` |
 | Hexagonal map and travel | `../images/hexcrawl-050.webp` | `../images/hexcrawl-050.pt-BR.webp` |
 | Map Builder | `../images/map-builder-050.webp` | `../images/map-builder-050.webp` |
-| Merchant | `../images/merchant-050.webp` | `../images/merchant-050.pt-BR.webp` |
+| Merchant (0.5.1, `2a6c9a3`) | `../images/merchant-051.webp` | `../images/merchant-051.pt-BR.webp` |
 | Combat | `../images/combat-050.webp` | `../images/combat-050.pt-BR.webp` |
 
 ## System examples / Exemplos de sistemas

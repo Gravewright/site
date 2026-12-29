@@ -1,7 +1,7 @@
 // Product copy and public download identity shared by the page, its metadata and the guides.
 // Publish a publicVersion change only after the matching VTT release and ZIPs are available.
 export const project = 'https://github.com/Gravewright/gravewright';
-export const publicVersion = '0.5.0';
+export const publicVersion = '0.5.1';
 export const release = `${project}/releases/tag/v${publicVersion}`;
 export const download = release;
 const packageOf = platform => `${project}/releases/download/v${publicVersion}/Gravewright-${publicVersion}-${platform}.zip`;
