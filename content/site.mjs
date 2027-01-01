@@ -1,7 +1,7 @@
 // Product copy and public download identity shared by the page, its metadata and the guides.
 // Publish a publicVersion change only after the matching VTT release and ZIPs are available.
 export const project = 'https://github.com/Gravewright/gravewright';
-export const publicVersion = '0.5.2';
+export const publicVersion = '0.6.1';
 export const release = `${project}/releases/tag/v${publicVersion}`;
 export const download = release;
 const packageOf = platform => `${project}/releases/download/v${publicVersion}/Gravewright-${publicVersion}-${platform}.zip`;
@@ -22,7 +22,7 @@ export const locales = {
     eyebrow: 'Universal VTT · Free and open source · Alpha',
     heroLines: ['Build your world.', 'Bring it to life.'],
     intro: 'A free, open-source virtual tabletop for creating interactive maps, exploring worlds, and running tabletop RPG sessions. Self-hosted. Yours to shape.',
-    demo: 'Try the live demo', download: 'Download Alpha', docs: 'Read the documentation', github: 'View on GitHub',
+    demo: 'Try the 0.5.2 demo', download: 'Download Alpha', docs: 'Read the documentation', github: 'View on GitHub',
     pauseEffects: 'Pause effects', resumeEffects: 'Resume effects',
     // The only Alpha warning of the site.
     alphaTitle: 'Software in active development (Alpha)',
@@ -44,8 +44,8 @@ export const locales = {
     },
     table: {
       label: 'At the table', title: 'See your next session take shape.',
-      copy: 'Travel, trade, fight and prepare the next scene on the same table. Players join in the browser, and the server sends each one only what they may see.',
-      links: [['user-guide', 'Open the user guide'], ['merchants', 'Merchants and treasure']],
+      copy: 'Connect map floors with openings and automatic stairs, keep combat moving and prepare the next scene on the same table. Players join in the browser, and the server sends each one only what they may see.',
+      links: [['user-guide', 'Open the user guide'], ['floors', 'Floors and stairs', 'wiki']],
       shots: [
         ['hexcrawl', 'Explore hexagon by hexagon', 'Mark regions and places, reveal the map as the group explores, and count days and encounters. Put a continent, a forest and a dungeon inside the same map.'],
         ['combat', 'Run the fight', 'Turn order, resources and dice stay beside the map. Players see nothing of a creature under the fog, not even its turn.'],
@@ -73,7 +73,7 @@ export const locales = {
     eyebrow: 'VTT universal · Gratuito e open source · Alpha',
     heroLines: ['Crie seu mundo.', 'Dê vida a ele.'],
     intro: 'Uma mesa virtual gratuita e de código aberto para criar mapas interativos, explorar mundos e realizar sessões de RPG de mesa. Hospedada por você. Do seu jeito.',
-    demo: 'Experimentar a demonstração', download: 'Baixar versão Alpha', docs: 'Ler a documentação', github: 'Ver no GitHub',
+    demo: 'Experimentar a demo 0.5.2', download: 'Baixar versão Alpha', docs: 'Ler a documentação', github: 'Ver no GitHub',
     pauseEffects: 'Pausar efeitos', resumeEffects: 'Retomar efeitos',
     alphaTitle: 'Software em desenvolvimento (Alpha)',
     alpha: [
@@ -94,8 +94,8 @@ export const locales = {
     },
     table: {
       label: 'Na mesa', title: 'Veja sua próxima sessão ganhar forma.',
-      copy: 'Viaje, negocie, lute e prepare a próxima cena na mesma mesa. Os jogadores entram pelo navegador, e o servidor envia a cada um só o que ele pode ver.',
-      links: [['user-guide', 'Abra o guia do usuário'], ['merchants', 'Mercadores e tesouros']],
+      copy: 'Conecte andares com aberturas e escadas automáticas, mantenha o combate e prepare a próxima cena na mesma mesa. Os jogadores entram pelo navegador, e o servidor envia a cada um só o que ele pode ver.',
+      links: [['user-guide', 'Abra o guia do usuário'], ['floors', 'Andares e escadas', 'wiki']],
       shots: [
         ['hexcrawl', 'Explore hexágono por hexágono', 'Marque regiões e lugares, revele o mapa conforme o grupo explora e conte dias e encontros. Coloque um continente, uma floresta e uma masmorra dentro do mesmo mapa.'],
         ['combat', 'Conduza o combate', 'Turnos, recursos e dados ficam ao lado do mapa. Os jogadores não veem nada de uma criatura sob a névoa, nem o turno dela.'],

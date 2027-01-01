@@ -1,4 +1,7 @@
-// Product procedures derived from the public Gravewright 0.5.2 project.
+// Product procedures derived from the public Gravewright 0.6.1 project.
+import { release061 } from './release-061.mjs';
+import { release060 } from './release-060.mjs';
+import { floors } from './floors.mjs';
 import { release052 } from './release-052.mjs';
 import { release051 } from './release-051.mjs';
 import { release050 } from './release-050.mjs';
@@ -17,6 +20,9 @@ const article = (slug, group, sourcePaths, en, pt, related = [], mediaIds = []) 
 const text = (title, summary, body) => ({ title, summary, body });
 
 export const wikiArticles = [
+  release061,
+  floors,
+  release060,
   release052,
   release051,
   release050,
@@ -30,7 +36,7 @@ export const wikiArticles = [
     text('Your first session', 'Go from an installed Gravewright to a shared scene with characters, notes and dice.', `
 ## Choose your role
 
-Gravewright is a self-hosted virtual tabletop played in a browser. One person operates the installation; campaign game masters prepare the adventure; players join campaigns. These responsibilities are related but have different permissions. Version 0.5.2 is an alpha preview: plan a short rehearsal before relying on a new feature during play.
+Gravewright is a self-hosted virtual tabletop played in a browser. One person operates the installation; campaign game masters prepare the adventure; players join campaigns. These responsibilities are related but have different permissions. Version 0.6.1 is an alpha preview: plan a short rehearsal before relying on a new feature during play.
 
 If someone already hosts your game, ask for its address and invitation code. You do not need another server installation to join.
 
@@ -55,7 +61,7 @@ Check campaign membership, document permissions and the broadcast scene before r
     text('Sua primeira sessão', 'Da instalação a uma cena compartilhada com personagens, anotações e dados.', `
 ## Escolha seu papel
 
-Gravewright é uma mesa virtual hospedada por você e acessada pelo navegador. Uma pessoa opera a instalação; os mestres de cada campanha preparam a aventura; jogadores entram nas campanhas. Essas responsabilidades têm permissões diferentes. A versão 0.5.2 é uma prévia alpha: ensaie recursos novos antes de depender deles durante a partida.
+Gravewright é uma mesa virtual hospedada por você e acessada pelo navegador. Uma pessoa opera a instalação; os mestres de cada campanha preparam a aventura; jogadores entram nas campanhas. Essas responsabilidades têm permissões diferentes. A versão 0.6.1 é uma prévia alpha: ensaie recursos novos antes de depender deles durante a partida.
 
 Se alguém já hospeda sua mesa, peça o endereço e o código de convite. Não é necessário instalar outro servidor para participar.
 
@@ -81,7 +87,7 @@ Confira vínculo com a campanha, permissões dos documentos e cena transmitida a
   article('installation', 'setup', ['docs/en/launcher.md', 'docs/pt-BR/launcher.md', 'docs/en/windows-runner.md', 'docs/pt-BR/windows-runner.md', 'docs/en/linux-runner.md', 'docs/pt-BR/linux-runner.md', 'docs/en/macos-runner.md', 'docs/pt-BR/macos-runner.md'],
     text("Install and start Gravewright", "Choose your platform package and use the graphical launcher to prepare, start, stop and repair the VTT.", `## Choose your download
 
-Download the complete **Windows**, **Linux** or **macOS** package for your computer from the official 0.5.2 release. Extract the entire package into a writable folder; do not move the executable away from its application files.
+Download the complete **Windows**, **Linux** or **macOS** package for your computer from the official 0.6.1 release. Extract the entire package into a writable folder; do not move the executable away from its application files.
 
 | Platform | Graphical package | Open after extraction |
 | --- | --- | --- |
@@ -116,7 +122,7 @@ Network reachability follows the VTT's network settings. A working loopback addr
 `),
     text("Instalar e iniciar o Gravewright", "Escolha o pacote da plataforma e use o launcher gr\u00e1fico para preparar, iniciar, parar e reparar o VTT.", `## Escolha seu download
 
-Baixe o pacote completo **Windows**, **Linux** ou **macOS** para seu computador na release oficial 0.5.2. Extraia o pacote inteiro numa pasta gravável; mantenha o executável junto aos arquivos da aplicação.
+Baixe o pacote completo **Windows**, **Linux** ou **macOS** para seu computador na release oficial 0.6.1. Extraia o pacote inteiro numa pasta gravável; mantenha o executável junto aos arquivos da aplicação.
 
 | Plataforma | Pacote gráfico | Abra após extrair |
 | --- | --- | --- |
@@ -1410,7 +1416,6 @@ Distribua somente conteúdo próprio ou autorizado. Uma estrutura reutilizável,
 | RPG system | Sheets, document types and its own rules/content | Owner installs; campaign selects the system |
 | Browser module | Table tools and interface extensions | Owner installs; GM activates for the table |
 | Compendium module | Reusable content for a required system, or journals for any system | Owner installs; GM activates for the table |
-| Trusted Django app | Server-wide extension | Owner activates with a managed restart |
 
 The native PDF system remains available without a marketplace. Installing a system does not include every book or catalog for that game.
 
@@ -1431,11 +1436,11 @@ A system can offer rules editions for the whole table. The GM selects one under 
 
 The update bell on the owner's home page lists the VTT and the installed modules and systems that have a newer compatible version. It links to the right library and never installs anything by itself.
 
-Each package has one installed card. When a newer compatible catalog version is available, its card shows **Update available** and both versions. Installing another version from the catalog or a local ZIP replaces the installed one, moves tables to the new version and preserves interface replacements and saved module data. An active language stays active. Server apps switch versions after the supervised restart.
+Each package has one installed card. When a newer compatible catalog version is available, its card shows **Update available** and both versions. Installing another version from the catalog or a local ZIP replaces the installed one, moves tables to the new version and preserves interface replacements and saved module data. An active language stays active.
 
 The host refuses an older version while a newer one is installed. To return to an older release, remove the installed package first; saved module data is not reverted. A package ID cannot change its kind. Existing installations with several versions show the newest usable one, or the newest revoked release if none remains usable. The next install or update replaces older versions and moves their tables.
 
-Installed cards identify **Compendiums**, the required system under **For**, and **Django · Server**, alongside catalog categories. Search matches these tags. A newly installed module still needs the GM's table activation; server apps require the owner's global activation and managed restart.
+Packages for VTT 0.6.x use the browser module API and export \`setup(api)\`. Packages for the previous API must be ported; changing only their version range is insufficient. Django packages are no longer loaded. Their stored data remains. See the [module migration guide](docs:module-upgrade).
 
 ## Trust and language
 
@@ -1464,7 +1469,6 @@ An empty marketplace may mean missing catalog/key configuration or unavailable n
 | Sistema de RPG | Fichas, tipos de documento e suas regras/conteúdo | Proprietário instala; campanha escolhe o sistema |
 | Módulo de navegador | Ferramentas e extensões da interface | Proprietário instala; mestre ativa na mesa |
 | Módulo de compêndio | Conteúdo reutilizável para um sistema exigido, ou diários para qualquer sistema | Proprietário instala; mestre ativa na mesa |
-| App Django confiável | Extensão para todo o servidor | Proprietário ativa com reinício gerenciado |
 
 O sistema PDF nativo permanece disponível sem marketplace. Instalar um sistema não inclui todos os livros ou catálogos daquele jogo.
 
@@ -1485,11 +1489,11 @@ Um sistema pode oferecer edições de regras para a mesa inteira. O mestre selec
 
 O sino de atualizações, na página inicial do proprietário, lista o VTT e os módulos e sistemas instalados que têm versão compatível mais nova. Ele leva à biblioteca correspondente e nunca instala nada sozinho.
 
-Cada pacote tem um cartão instalado. Quando existe uma versão mais nova e compatível no catálogo, o cartão mostra **Atualização disponível** e as duas versões. Instalar outra versão pelo catálogo ou por ZIP local substitui a instalada, passa as mesas para a versão nova e preserva substituições de interface e dados salvos do módulo. Um idioma ativo continua ativo. Apps de servidor trocam de versão após o reinício supervisionado.
+Cada pacote tem um cartão instalado. Quando existe uma versão mais nova e compatível no catálogo, o cartão mostra **Atualização disponível** e as duas versões. Instalar outra versão pelo catálogo ou por ZIP local substitui a instalada, passa as mesas para a versão nova e preserva substituições de interface e dados salvos do módulo. Um idioma ativo continua ativo.
 
 O host recusa uma versão anterior enquanto há uma mais nova instalada. Para voltar, remova antes o pacote instalado; os dados salvos do módulo não são revertidos. Um ID de pacote não pode mudar de tipo. Instalações que já têm várias versões mostram a mais nova utilizável, ou a revogada mais nova se nenhuma continuar utilizável. A próxima instalação ou atualização substitui as versões antigas e passa suas mesas para ela.
 
-Os cartões identificam **Compêndios**, o sistema exigido em **Para** e **Django · Servidor**, além das categorias do catálogo. A busca encontra essas etiquetas. Um módulo recém-instalado ainda exige ativação pelo mestre na mesa; apps de servidor exigem ativação global pelo proprietário e reinício gerenciado.
+Pacotes para o VTT 0.6.x usam a API de módulos no navegador e exportam \`setup(api)\`. Pacotes da API anterior precisam ser adaptados; mudar apenas a faixa de versões não basta. Pacotes Django não são mais carregados. Seus dados permanecem. Veja o [guia de migração](docs:module-upgrade).
 
 ## Confiança e idioma
 

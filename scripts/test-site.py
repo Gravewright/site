@@ -110,7 +110,7 @@ async def run(args):
 
             paths = [f'/docs/{lang}/index.html', f'/docs/{lang}/api.html', f'/docs/{lang}/map-builder.html',
                      f'/docs/{lang}/upgrading.html', f'/docs/{lang}/merchants.html', f'/wiki/{lang}/release-0-5-0.html', f'/docs/{lang}/getting-started.html',
-                     f'/docs/{lang}/tutorial-first-module.html', f'/docs/{lang}/examples-index.html',
+                     f'/docs/{lang}/module-api.html', f'/docs/{lang}/module-upgrade.html', f'/docs/{lang}/tutorial-first-module.html', f'/wiki/{lang}/floors.html', f'/wiki/{lang}/release-0-6-1.html', f'/docs/{lang}/examples-index.html',
                      f'/docs/{lang}/ai.html', f'/wiki/{lang}/index.html',
                      f'/wiki/{lang}/getting-started.html', f'/wiki/{lang}/smart-objects.html',
                      f'/wiki/{lang}/installation.html', f'/wiki/{lang}/backups-updates.html']
@@ -137,7 +137,7 @@ async def run(args):
             await expect(search).to_be_focused()
             await page.locator('[data-search-clear]').click()
             await expect(search).to_have_value('')
-            await visit(f'/docs/{lang}/tutorial-first-module.html')
+            await visit(f'/docs/{lang}/module-api.html')
             copy = page.locator('[data-copy]').first
             expected = await page.locator('[data-code="' + await copy.get_attribute('data-copy') + '"]').inner_text()
             await copy.click()

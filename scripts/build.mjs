@@ -38,7 +38,7 @@ function showcase(id, section, locale, reverse = false) {
     return `<article class="shot-item"><h3><a href="${item.files?.[locale] || item.file}" data-shot="${capture}" aria-controls="capture-${capture}">${escape(title)}</a></h3><p>${escape(copy)}</p></article>${figure(capture, locale, { idle: i > 0 })}`;
   }).join('\n    ');
   return `<section class="section shell" id="${id}">
-    <div class="editorial-heading"><div class="section-heading"><p class="section-label">${escape(section.label)}</p><h2>${escape(section.title)}</h2></div><div class="section-copy"><p>${escape(section.copy)}</p><div class="quick-links">${section.links.map(([page, label]) => link(`docs/${locales[locale].lang}/${page}.html`, label)).join('')}</div></div></div>
+    <div class="editorial-heading"><div class="section-heading"><p class="section-label">${escape(section.label)}</p><h2>${escape(section.title)}</h2></div><div class="section-copy"><p>${escape(section.copy)}</p><div class="quick-links">${section.links.map(([page, label, area = 'docs']) => link(`${area}/${locales[locale].lang}/${page}.html`, label)).join('')}</div></div></div>
     <div class="showcase${reverse ? ' showcase--reverse' : ''}" style="--shots:${section.shots.length}" data-showcase>
     ${items}
     </div>
@@ -70,7 +70,7 @@ for (const [locale, t] of Object.entries(locales)) {
   <nav class="main-nav" id="main-nav" aria-label="${t.navigation}" data-nav>
     ${link('#features', t.featuresNav)}${link('#map-builder', t.builderNav)}${link(wiki, 'Wiki')}${link(docs, t.documentation)}
     <a class="language-link" href="${t.otherFile}" lang="${locales[locale === 'en' ? 'pt' : 'en'].lang}" hreflang="${locales[locale === 'en' ? 'pt' : 'en'].lang}" aria-label="${t.language}" data-language><span aria-hidden="true">${t.currentLanguage} / </span>${t.otherLabel}</a>
-    ${link(demo, 'Demo', 'nav-button')}${link('#download', t.download, 'nav-download')}
+    ${link(demo, 'Demo 0.5.2', 'nav-button')}${link('#download', t.download, 'nav-download')}
   </nav>
 </div></header>
 <main id="main-content">
@@ -96,7 +96,7 @@ for (const [locale, t] of Object.entries(locales)) {
 </main>
 <footer class="site-footer"><div class="shell footer-inner">
   <div><a class="brand footer-brand" href="#top">Gravewright</a><p>${escape(t.footer)}</p></div>
-  <nav class="footer-links" aria-label="${escape(t.footerNavigation)}">${link(demo, 'Demo')}${link(wiki, 'Wiki')}${link(docs, t.documentation)}${link(`wiki/${t.lang}/systems-modules.html`, t.footerLinks.modules)}${link(doc('ai'), t.footerLinks.ai)}${link(project, 'GitHub')}${link(file('CONTRIBUTING'), t.footerLinks.contribute)}${link(project + '/issues', t.footerLinks.issues)}${link(file('SECURITY'), t.footerLinks.security)}${link(file('LICENSING'), t.footerLinks.license)}</nav>
+  <nav class="footer-links" aria-label="${escape(t.footerNavigation)}">${link(demo, 'Demo 0.5.2')}${link(wiki, 'Wiki')}${link(docs, t.documentation)}${link(`wiki/${t.lang}/systems-modules.html`, t.footerLinks.modules)}${link(doc('ai'), t.footerLinks.ai)}${link(project, 'GitHub')}${link(file('CONTRIBUTING'), t.footerLinks.contribute)}${link(project + '/issues', t.footerLinks.issues)}${link(file('SECURITY'), t.footerLinks.security)}${link(file('LICENSING'), t.footerLinks.license)}</nav>
 </div></footer>
 </body></html>
 `;

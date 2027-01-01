@@ -2,10 +2,10 @@
 
 [Documentation](../README.md) · [Português](../pt-BR/upgrading.md)
 
-This guide covers **Gravewright 0.5.2 — Alpha**. Users install and update through
+This guide covers **Gravewright 0.6.0 — Alpha**. Users install and update through
 the native application and complete Windows, Linux or macOS packages.
-`Gravewright-0.5.2-django.zip` is an internal payload for compatible managed
-updates, not a public installer. See the [release notes](../releases/0.5.2.md).
+`Gravewright-0.6.0-django.zip` is an internal payload for compatible managed
+updates, not a public installer. See the [release notes](../releases/0.6.0.md).
 
 ## Before upgrading
 
@@ -91,6 +91,16 @@ A host already reporting **0.5.2** will not receive a reissued 0.5.2 through
 version discovery. Use the manual upgrade procedure with the replacement ZIP
 and its own checksum. Do not downgrade a database by swapping older source over
 it; recovery requires matching source, database and media.
+
+## Updating from 0.5.2 to 0.6.0
+
+- The code of modules and systems published up to 0.5.2 does not run: update each package as soon as its new release is out.
+  Their data, compendiums and translations stay valid. Package publishers read
+  [Updating an old package](module-upgrade.md).
+- Django modules are no longer accepted or loaded. One that was active stops running, appears in Modules as **Not accepted**
+  and can be removed; its database tables and the files in `extensions/django` are not deleted. The
+  `GRAVEWRIGHT_DJANGO_MODULES_ROOT`, `GRAVEWRIGHT_SERVER_APPS` and `GRAVEWRIGHT_SERVER_APP_PATHS` lines of `.env` no longer
+  apply.
 
 ## Updating from 0.5.1 to 0.5.2
 

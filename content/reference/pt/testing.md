@@ -16,6 +16,20 @@ Execute na raiz após `uv sync --locked`. O projeto usa Django/unittest para Pyt
 
 ## Ambiente local controlado
 
+`tests/e2e/scene_levels.py` usa a fixture isolada do Map Builder para vínculos de
+andar em Cenas: reutilizar mapa existente, criar pelas quatro fontes, transferir
+tokens com alinhamento e acompanhantes e converter andares legados. Verifica a
+remoção dos controles antigos e formulários em inglês, português e espanhol a
+1440px e 390px. Use uma pasta nova e curta em `--output data/<execução>` e o
+`--browser-executable` gerenciado. As seções `start levels` de `module_api.py`
+preservam a cobertura espacial e de raster recortado da API legada.
+
+`tests/e2e/floor_spatial.py` usa a mesma fixture isolada para criação real de
+superfícies e escadas, projeção alinhada de tokens/imagens entre mapas, fechamento
+de aberturas, revogação de acesso, travessia automática durante combate e janelas
+de gerenciamento/edição EN/PT/ES em desktop/celular. Não usa dados do operador.
+
+
 Os testes carregam `.env` quando uma variável do processo não a substitui. Para testes HTTP locais, use um shell com estes valores em vez de herdar origem HTTPS de produção ou Redis externo:
 
 ```bash
@@ -50,14 +64,13 @@ uv run --locked python manage.py test gravewright.table.tests.test_frontend_api 
 uv run --locked python manage.py test gravewright.dice --noinput
 ```
 
-As verificações de release para apps Django e atualizações gerenciadas incluem:
+As verificações de release das atualizações gerenciadas incluem:
 
 ```bash
-uv run --locked python tests/e2e/django_marketplace.py
 uv run --locked python tests/e2e/automatic_updates.py --runner
 ```
 
-Esses cenários usam dados isolados e verificam dependências, rotas Django,
+Esse cenário usa dados isolados e verifica dependências, pacotes instalados,
 recuperação de falhas de migração, preservação nas atualizações e rollback `.old`.
 
 ## JavaScript
@@ -87,8 +100,53 @@ Os testes de módulos cobrem uploads multipart de imagens de cartas na
 inicialização, duração de ativação, permissões nativas e operações canceladas.
 A suíte Django `gravewright.modules.test_card_assets` também verifica validação
 de imagens, reutilização de recursos, isolamento de mesas e limpeza após falha.
+`test_live` e `test_cards` cobrem quem recebe os dados ao vivo e os cartões, seus
+limites, imagens, conflitos e duração; `test_private_files` cobre os arquivos privados de um pacote e quem lê cada um; `test_database` cobre as coleções: formato,
+leitores, consultas, páginas, conflitos e limites. `gravewright.administration.test_module_archives`
+cobre exportação, importação, cópias e snapshots delas.
+
+`tests/e2e/module_api.py` roda a [API de módulos](module-api.md) com um mestre, dois
+jogadores e um streamer na mesma mesa: falhas em `setup`, barra de ferramentas, chat,
+fichas, dados ao vivo por público e por visão, estilos que ficam no próprio item, janelas e palco, mapa e tokens, desenhos por posição, zoom, arraste e névoa, registros
+e a tela do dono, painéis,
+modo clássico, tela de 390 px, reconexão e desativação. Os pacotes são sintéticos e só
+existem no banco descartável. Defina `MODULE_API_SECTIONS` para rodar alguns dos casos,
+e use `--output` e `--browser-executable` como nos outros cenários.
+
+A seção `renderer_media` verifica pixels reais no WebGL para vídeo e quadros de
+atlas gerenciados, reprodução, busca na timeline, movimento reduzido e descarte.
+A seção `levels` verifica andares legados privados, seleção persistente por
+participante, atribuição de tokens, atualização em tempo real, criação/edição/remoção
+pela SDK e o seletor de andar no diretório de cenas em inglês, português e espanhol,
+em 1440px e 390px. Execute com
+`MODULE_API_SECTIONS='start renderer_media levels'`. No Linux, use um caminho de
+`--output` novo, curto e dentro da instalação para respeitar o limite do socket
+Unix do Chromium. O vídeo `tests/fixtures/renderer.webm` é uma amostra sintética de
+cor, sem áudio, de dois segundos; a validação em Chromium/WebM não comprova suporte
+a todos os navegadores, codecs ou plataformas.
+
+`tests/modules/render-media.test.mjs` cobre fontes compartilhadas, descarte,
+propriedade, limites de bytes/pixels e reprodução de atlas. Timelines e movimento
+reduzido são cobertos por `tests/modules/renderer.test.mjs`.
+`gravewright.maps.tests.test_levels` cobre permissões, revisões, recibos de repetição,
+projeções por andar, arquivos de campanha, snapshots e conteúdo legado no andar
+base. Execute testes Django com as configurações isoladas descritas acima.
 
 ## Cenários no navegador
+
+Os cenários de composição da SDK usam
+`MODULE_API_SECTIONS='start native_events subgraphs automation levels'` em
+`tests/e2e/module_api.py`. Exercitam eventos confirmados de configuração e recursos
+ocultos, invocação e materialização fixada de templates, repetição de gatilhos
+nativos, controles de eventos traduzidos e pixels WebGL de efeitos espaciais por
+uma abertura e após seu fechamento. Use uma pasta de saída nova e curta.
+A cobertura focada do servidor inclui `gravewright.modules.test_native_events`,
+`gravewright.modules.test_spatial_presentations`,
+`gravewright.maps.tests.test_blueprint_native_events` e
+`gravewright.maps.tests.test_blueprint_subgraphs`; testes junto aos blueprints e
+`tests/modules/synchronized-presentations.test.mjs` cobrem composição e ciclo de
+vida da reprodução. Essas fixtures não contêm regras de RPG de terceiros nem
+material musical.
 
 `tests/e2e/action_logging.py` usa dados descartáveis de campanha e a configuração
 de log do servidor de produção para verificar a opção de Diagnóstico, o padrão
@@ -404,7 +462,7 @@ verificar retentativas `busy`, prazos de comando e a aplicação de deltas.
 câmera e presença não recarregam os mapas mentais, e
 `tests/modules/http-client.test.mjs` cobre o reaproveitamento do token CSRF e sua
 única renovação depois de uma recusa. `gravewright.modules.tests` verifica que
-chamadas de módulo só gravam o lease da montagem na segunda metade da validade.
+a leitura de valores guardados responde enquanto outra escrita ocupa o banco.
 
 As regressões de escala das projeções usam `gravewright.cards.tests`,
 `gravewright.combat.test_projection_cost`, `gravewright.tokens.test_preview` e
@@ -464,7 +522,7 @@ salvamentos pendentes e falha/nova tentativa com persistência real. Também ace
 | Map Builder | `map_builder.py`, `map_builder_studio.py`, `map_builder_expansion.py`, `map_builder_dungeons.py`, `map_builder_hexes.py`, `map_builder_bundled_assets.py`, `map_builder_object_spray.py`, `map_builder_module_packs.py`; Django `gravewright.maps.tests.test_builder_projects`, `test_dungeons`, `test_builder_hexes`, `test_builder_expansion`, `test_builder_update`, `test_builder_render_expansion`, `test_builder_door_art` e `gravewright.administration.test_builder_archives` |
 | Efeitos e renderização | `effects.py`, `effect_editor.py`, `effect_pixels.py`, `light_rendering.py` |
 | Diários e dados | `journals.py`, `journal_types.py`, `dice.py`, `dice_validation.py` |
-| SDK e módulos de mesa | `frontend_api.py`, `table_modules.py`, `management.py`, `marketplace.py`, `modal_flush.py` |
+| SDK e módulos de mesa | `module_api.py`, `frontend_api.py`, `table_modules.py`, `management.py`, `marketplace.py`, `modal_flush.py` |
 | Áudio e chat | `audio_lifecycle.py`, `chat_controls.py` |
 
 `tests/e2e/map_builder_bundled_assets.py` usa uma campanha descartável para
@@ -1181,3 +1239,19 @@ workflow não comprova que ele passou para uma release.
 ## Launcher gráfico
 
 Veja a [validação do launcher](launcher.md#compilação-e-validação). Execute `python -m unittest discover -s tests/launcher -v`, `python tests/launcher/gui.py` com interface gráfica e `python tests/launcher/native.py` em cada sistema nativo suportado. O cenário nativo instala de verdade, verifica HTTP, encerra normalmente e reinicia offline em instalação descartável. O workflow de empacotamento também abre o executável e exige o marcador de inicialização da interface antes de disponibilizar artefatos.
+
+### SDK: efeitos, andares e transações
+
+`tests/modules/renderer.test.mjs` cobre máscaras, filtros, limites e descarte;
+`synchronized-presentations.test.mjs` cobre relógio, transporte e mixer nativo.
+O cenário `tests/e2e/module_api.py` tem seções `renderer_effects`,
+`synchronized_presentations` e `levels`: usam WebGL real, áudio PCM silencioso,
+quatro papéis, recarga, revisões e fechamento de aberturas. `MODULE_API_SECTIONS`
+permite selecionar essas seções junto com `start`. Use uma pasta de saída nova
+para cada execução; mudanças de migração exigem recriar o banco descartável.
+
+No servidor, rode `gravewright.modules.test_transaction_guarantees`,
+`gravewright.modules.test_presentations`, `gravewright.realtime.tests.test_outbox`
+e `gravewright.maps.tests.test_spatial_visibility`. Casos incluem permissões
+revogadas, replay, perda de entrega, revisão de storage, polígonos inválidos,
+recortes sem RGB oculto e preservação de dados em arquivos/snapshots.

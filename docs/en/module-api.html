@@ -1,0 +1,632 @@
+<!doctype html>
+<html lang="en" class="no-js"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Browser module API | Gravewright</title><meta name="description" content="The supported setup(api) browser extension contract."><meta name="theme-color" content="#0b0d10"><script>document.documentElement.classList.replace('no-js','js')</script><link rel="canonical" href="https://gravewright.com/docs/en/module-api.html"><link rel="alternate" hreflang="en" href="https://gravewright.com/docs/en/module-api.html"><link rel="alternate" hreflang="pt-BR" href="https://gravewright.com/docs/pt-BR/module-api.html"><link rel="alternate" hreflang="x-default" href="https://gravewright.com/docs/en/module-api.html"><meta property="og:type" content="article"><meta property="og:title" content="Browser module API | Gravewright"><meta property="og:description" content="The supported setup(api) browser extension contract."><meta property="og:url" content="https://gravewright.com/docs/en/module-api.html"><meta property="og:image" content="https://gravewright.com/assets/images/gravewright-share-dragon.jpg"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="../../assets/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../styles.css?v=1b6582bde219"><link rel="stylesheet" href="../../knowledge.css?v=07b641639c8c"><script src="../../script.js?v=4e8c8e2d9235" defer></script><script src="../../knowledge.js?v=929bf849c9f4" defer></script><script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Browser module API","description":"The supported setup(api) browser extension contract.","inLanguage":"en","url":"https://gravewright.com/docs/en/module-api.html","isPartOf":{"@type":"WebSite","name":"Gravewright","url":"https://gravewright.com"}}</script></head>
+<body class="knowledge-page" data-copy-label="Copy" data-copied-label="Copied" data-selected-label="Selected" data-copied-message="Copied to clipboard." data-selected-message="Text selected. Use your keyboard to copy."><a class="skip-link" href="#main-content">Skip to content</a><header class="site-header" data-header><div class="shell header-inner"><a class="brand" href="../../index.html"><span class="brand-icon"><img src="../../assets/icon.svg" width="34" height="34" alt=""></span><span>Gravewright</span></a><button class="menu-toggle" type="button" aria-controls="main-nav" aria-expanded="false" data-menu-toggle><span></span><span></span><span class="sr-only">Menu</span></button><nav class="main-nav" id="main-nav" data-nav aria-label="Main navigation"><a href="../../wiki/en/index.html">Product wiki</a><a href="index.html" aria-current="page">Developer docs</a><a href="ai.html">Build with AI</a><a class="language-link" data-language href="../pt-BR/module-api.html" lang="pt-BR" hreflang="pt-BR" aria-label="Language: English. Switch to Brazilian Portuguese"><span aria-hidden="true">EN / </span>PT-BR</a><a href="https://github.com/Gravewright/gravewright" class="nav-button">GitHub ↗</a></nav></div></header>
+<div class="kb-shell"><aside class="kb-sidebar"><div class="kb-search" data-search data-index="../../knowledge-search.json" data-locale="en" data-results-label="results" data-empty-label="No matches. Try another term or browse the topics below." data-loading-label="Searching…" data-error-label="Search is unavailable. Browse the navigation below."><label for="knowledge-search">Search the wiki and docs</label><div class="kb-search-control"><span aria-hidden="true">⌕</span><input id="knowledge-search" type="search" placeholder="Try “tokens”, “API” or “AI”…" autocomplete="off" aria-controls="search-results"><button type="button" data-search-clear aria-label="Clear search" hidden>×</button></div><p class="kb-search-status" role="status" aria-live="polite"></p><ol id="search-results" class="kb-search-results" hidden></ol><noscript><p>You can browse every guide below without JavaScript. Search requires JavaScript.</p></noscript></div><details class="kb-topic-menu" open><summary>Browse topics</summary><nav aria-label="Browse topics"><a href="index.html" class="kb-all-topics">All topics</a><details class="kb-nav-group" open><summary>Project reference<span>33</span></summary><ul><li><a href="module-api.html" aria-current="page">Browser module API</a></li><li><a href="module-upgrade.html">Module migration</a></li><li><a href="launcher.html">Graphical launcher</a></li><li><a href="mcp.html">MCP assistant and ComfyUI</a></li><li><a href="getting-started.html">Getting started</a></li><li><a href="architecture.html">Architecture</a></li><li><a href="code-map.html">Code map</a></li><li><a href="development.html">Development</a></li><li><a href="api.html">Public API reference</a></li><li><a href="modules.html">Systems and modules</a></li><li><a href="frontend.html">Frontend architecture</a></li><li><a href="testing.html">Testing</a></li><li><a href="configuration.html">Configuration</a></li><li><a href="deployment.html">Deployment</a></li><li><a href="windows-runner.html">Windows graphical installation</a></li><li><a href="linux-runner.html">Linux graphical installation</a></li><li><a href="macos-runner.html">macOS graphical installation</a></li><li><a href="wall-training.html">Wall detection and refinement</a></li><li><a href="map-builder.html">Map Builder reference</a></li><li><a href="universal-vtt.html">Universal VTT import and export</a></li><li><a href="user-guide.html">Application workflow reference</a></li><li><a href="campaign-management.html">Campaign management</a></li><li><a href="journals.html">Journals and resource links</a></li><li><a href="clocks.html">Progress clocks</a></li><li><a href="clues.html">Staged clues</a></li><li><a href="mindmaps.html">Mind maps</a></li><li><a href="merchants.html">Merchants</a></li><li><a href="treasure.html">Treasure chests and loot</a></li><li><a href="pdf-system.html">PDF System</a></li><li><a href="upgrading.html">Upgrade and recovery</a></li><li><a href="ethical-module-porting.html">Ethical module porting</a></li><li><a href="contributing.html">Contributing</a></li><li><a href="licensing.html">Licensing</a></li></ul></details><details class="kb-nav-group"><summary>Migrate older examples<span>64</span></summary><ul><li><a href="ai-create-system.html">How to use AI to create an RPG system — migration</a></li><li><a href="ai-create-module.html">How to use AI to create a browser module — migration</a></li><li><a href="ai-server-integration.html">How to use AI for a Python integration — migration</a></li><li><a href="tutorial-index.html">Learn to build modules and systems — migration</a></li><li><a href="tutorial-first-module.html">Create, install and update your first module — migration</a></li><li><a href="tutorial-capability-map.html">All extension capabilities and where to implement them — migration</a></li><li><a href="tutorial-complete-system.html">How to create a complete original system package — migration</a></li><li><a href="tutorial-journal-module.html">How to create a journal module — migration</a></li><li><a href="tutorial-create-journal.html">Create a journal from a module, from scratch — migration</a></li><li><a href="tutorial-sheet-module.html">How to create a module that acts on a sheet — migration</a></li><li><a href="tutorial-system-sheet.html">How to build and replace a complete system sheet — migration</a></li><li><a href="tutorial-compendium-module.html">How to create a compendium module — migration</a></li><li><a href="tutorial-system-compendiums.html">How to include compendiums in a system — migration</a></li><li><a href="tutorial-maps.html">How to create a scene tools module — migration</a></li><li><a href="tutorial-tokens.html">How to create a token tools module — migration</a></li><li><a href="tutorial-combat.html">How to create a combat tools module — migration</a></li><li><a href="tutorial-items.html">How to build item and inventory tools — migration</a></li><li><a href="tutorial-cards.html">How to build deck and card tools — migration</a></li><li><a href="tutorial-audio.html">How to build scene audio and soundtrack tools — migration</a></li><li><a href="tutorial-chat-dice.html">How to build chat, dice and ready-check tools — migration</a></li><li><a href="tutorial-quests.html">How to create quest automation and quest-board actions — migration</a></li><li><a href="tutorial-roll-tables.html">How to create, draw and reset weighted roll tables — migration</a></li><li><a href="tutorial-journal-management.html">How to create, organize and share journal documents — migration</a></li><li><a href="tutorial-actors.html">Build an actor-directory module — migration</a></li><li><a href="tutorial-storage.html">Persist module settings safely — migration</a></li><li><a href="tutorial-assets.html">Upload and use module and campaign files — migration</a></li><li><a href="tutorial-localization-events.html">Translate a module and react to changes — migration</a></li><li><a href="tutorial-sdk-operations.html">Maintain a module using the original host.call SDK — migration</a></li><li><a href="tutorial-customize-ui.html">Build Customize forms and native module windows — migration</a></li><li><a href="tutorial-server-integration.html">Create a trusted Django integration and server hooks — migration</a></li><li><a href="tutorial-language-package.html">How to create and activate an installation language package — migration</a></li><li><a href="tutorial-publish-module.html">How to version, sign and distribute a module — migration</a></li><li><a href="examples-index.html">Complete examples by kind — migration</a></li><li><a href="example-package-browser.html">Browser module: a campaign summary — migration</a></li><li><a href="example-package-system.html">System package: an editable character sheet — migration</a></li><li><a href="example-package-language.html">Language package: Portuguese and Spanish catalogs — migration</a></li><li><a href="example-package-django.html">Django package: an owner-only server endpoint — migration</a></li><li><a href="example-surface-token-conditions.html">token.conditions: Token marker summary — migration</a></li><li><a href="example-surface-dice-result.html">dice.result: Confirmed roll summary — migration</a></li><li><a href="example-surface-actor-directory.html">actor.directory: Readable actor counter — migration</a></li><li><a href="example-surface-actor-sheet.html">actor.sheet: Actor sheet revision inspector — migration</a></li><li><a href="example-surface-token-sheet.html">token.sheet: Linked or independent token inspector — migration</a></li><li><a href="example-surface-item-directory.html">item.directory: Item counts by type — migration</a></li><li><a href="example-surface-item-sheet.html">item.sheet: Item data inspector — migration</a></li><li><a href="example-surface-scene-directory.html">scene.directory: Scene broadcast status — migration</a></li><li><a href="example-surface-scene-controls.html">scene.controls: Scene information control — migration</a></li><li><a href="example-surface-scene-overlay.html">scene.overlay: Scene center marker — migration</a></li><li><a href="example-surface-scene-travel.html">scene.travel: Journey summary — migration</a></li><li><a href="example-surface-chat-log.html">chat.log: Visible chat statistics — migration</a></li><li><a href="example-surface-combat-tracker.html">combat.tracker: Current turn summary — migration</a></li><li><a href="example-surface-journal-sheet.html">journal.sheet: Journal outline — migration</a></li><li><a href="example-surface-preferences.html">preferences: Persistent personal density preference — migration</a></li><li><a href="example-surface-table-interface.html">table.interface: Authorized document search — migration</a></li><li><a href="examples-search-kinds.html">Search: all 7 kinds and the empty filter — migration</a></li><li><a href="examples-actor-image-kinds.html">Actor images: portrait and token — migration</a></li><li><a href="examples-compendium-entry-kinds.html">Compendium entries: all five kinds — migration</a></li><li><a href="examples-compendium-pack-kinds.html">Compendium packs: 3 installed and 7 local types — migration</a></li><li><a href="examples-blueprints.html">Blueprint examples for every object kind — migration</a></li><li><a href="example-blueprint-door.html">Blueprint kind door: open, close and preserve a lock — migration</a></li><li><a href="example-blueprint-lever.html">Blueprint kind lever: a two-state switch and an Empty Object — migration</a></li><li><a href="example-blueprint-torch.html">Blueprint kind torch: turn the mechanism and set the flame — migration</a></li><li><a href="example-blueprint-region.html">Blueprint kind region: a pressure plate with first/last occupancy — migration</a></li><li><a href="example-blueprint-connections.html">Connection kinds: execution and data, a complete graph — migration</a></li><li><a href="example-blueprint-nodes.html">All 49 Blueprint node types, with complete examples — migration</a></li></ul></details><details class="kb-nav-group"><summary>How to use AI<span>6</span></summary><ul><li><a href="ai-map-blueprint.html">How to use AI to plan a Smart Object</a></li><li><a href="ai-debug-bug.html">How to use AI to investigate a bug</a></li><li><a href="ai-write-tests.html">How to use AI to write useful tests</a></li><li><a href="ai-translate-extension.html">How to use AI to translate an extension</a></li><li><a href="ai-contribute-core.html">How to use AI to contribute to the core</a></li><li><a href="ai-mcp-map.html">Use AI to edit a map through MCP</a></li></ul></details></nav></details></aside><main id="main-content" class="kb-main"><nav class="kb-breadcrumb" aria-label="Breadcrumb"><a href="../../index.html">Home</a><span aria-hidden="true">/</span><a href="index.html">Developer docs</a><span aria-hidden="true">/</span><span>Browser module API</span></nav><article><header class="kb-article-header"><span class="kb-eyebrow">Project reference <span aria-hidden="true">/</span> 38 min read</span><h1>Browser module API</h1><p class="kb-lead">The supported setup(api) browser extension contract.</p></header><details class="kb-mobile-toc"><summary>On this page</summary><nav aria-label="On this page"><ul><li><a href="#rules-every-command-follows">Rules every command follows</a></li><li><a href="#areas">Areas</a></li><li><a href="#drawing-on-the-map">Drawing on the map</a></li><li><a href="#styles">Styles</a></li><li><a href="#screen">Screen</a></li><li><a href="#live-data">Live data</a></li><li><a href="#database">Database</a></li><li><a href="#durable-execution">Durable execution</a></li><li><a href="#pdf">PDF</a></li><li><a href="#the-rest">The rest</a></li><li><a href="#limits">Limits</a></li></ul></nav></details><div class="kb-prose"><p><a href="index.html">Documentation index</a> · <a href="../pt-BR/module-api.html">Português</a> · <a href="modules.html">Packages and operation</a> · <a href="api.html">Data methods</a></p>
+<p>A module is a package whose entry exports one function, <code>setup(api)</code>. Everything it can do in a
+table is in that <code>api</code>, grouped by the part of the table it concerns: <code>api.sheet</code>, <code>api.chat</code>,
+<code>api.map</code> and so on. This is the only API Gravewright has for modules, and its version is
+<strong>1.0.1</strong>. The code runs in the browser, in JavaScript; Python or Django modules are not accepted.</p>
+<div class="table-wrap"><table><thead><tr><th scope="col" style="text-align:left">Page</th><th scope="col" style="text-align:left">What it has</th></tr></thead><tbody><tr><td style="text-align:left">This one</td><td style="text-align:left">Screens, buttons, menus, drawing on the map, live data, database, PDF and limits</td></tr><tr><td style="text-align:left"><a href="api.html">Data methods</a></td><td style="text-align:left">Reading and changing actors, tokens, scenes, journals, combat and the rest of the table</td></tr><tr><td style="text-align:left"><a href="modules.html">Packages</a></td><td style="text-align:left">The manifest, systems, compendiums, images, languages, installation and publication</td></tr></tbody></table></div>
+<div class="code-block"><div class="code-toolbar"><span>javascript</span><button type="button" data-copy="code-1">Copy</button></div><pre tabindex="0"><code data-code="code-1" class="language-javascript">export default {
+  setup(api) {
+    api.sheet.addButton(&#39;Greet&#39;, async ({ actor }) =&gt; {
+      await api.chat.send(`Hello, ${actor.name}`);
+    });
+  },
+};</code></pre></div>
+<p>Nothing else needs to be exported. The entry is an ES module of the page, without isolation;
+read <a href="modules.html#trust-and-installation-boundaries">the trust boundary</a> before publishing one.</p>
+<ul><li><p><code>setup</code> may be asynchronous and has 15 seconds to finish.</p></li><li><p>Everything a module adds goes away by itself when the GM turns the module off, when the
+table&#39;s modules change or when the page closes. <code>api.onStop(fn)</code> is only for what the module
+created outside the API, such as a timer. <code>api.signal</code> is aborted at the same moment.</p></li><li><p>A module whose <code>setup</code> fails is turned off on that page alone. The others keep running and
+<strong>Settings → Extensions</strong> shows <em>Could not start.</em> next to it.</p></li><li><p>Modules start in the order of the table, and each keeps running when another is turned on
+or off.</p></li></ul>
+<h2 id="rules-every-command-follows">Rules every command follows</h2>
+<p><strong>Adding returns a handle.</strong> <code>handle.remove()</code> undoes the addition. Buttons and menu entries
+also have <code>handle.update({...})</code>, which changes only the fields given. Everything that shows on
+screen has <a href="#styles"><code>handle.style(...)</code></a>.</p>
+<p><strong>Buttons</strong> take a label and a function, or an object:</p>
+<div class="table-wrap"><table><thead><tr><th scope="col" style="text-align:left">Field</th><th scope="col" style="text-align:left">Meaning</th></tr></thead><tbody><tr><td style="text-align:left"><code>label</code></td><td style="text-align:left">Text, up to 120 characters. Required</td></tr><tr><td style="text-align:left"><code>run</code></td><td style="text-align:left">What the click does. Receives what was clicked, described in <a href="#areas">Areas</a></td></tr><tr><td style="text-align:left"><code>icon</code></td><td style="text-align:left"><code>game-icons/&lt;author&gt;/&lt;name&gt;</code> or <code>comigo/&lt;name&gt;</code> from the <a href="https://github.com/Gravewright/gravewright/blob/599e11c1354c20e5e7570c923c99abeb9db2cc34/gravewright/web/static/gravewright_web/vendor/rpg-icons/catalog.json">catalog</a>, or the path of an SVG in the package</td></tr><tr><td style="text-align:left"><code>for</code></td><td style="text-align:left">Who gets it: <code>gm</code> (default), <code>player</code> or <code>everyone</code></td></tr><tr><td style="text-align:left"><code>when</code></td><td style="text-align:left">A function; the button is shown while it answers true</td></tr><tr><td style="text-align:left"><code>key</code></td><td style="text-align:left">A shortcut such as <code>Shift+F</code>. The user can change it in the shortcuts of the table</td></tr><tr><td style="text-align:left"><code>active</code>, <code>badge</code>, <code>disabled</code>, <code>danger</code></td><td style="text-align:left">Pressed state, small counter, disabled and red</td></tr></tbody></table></div>
+<p>While <code>run</code> works, its button does not accept another click. If it fails, its message is shown
+to who clicked. A streamer never gets buttons or menu entries.</p>
+<p><strong>Sections</strong> are space of the module inside a part of the table: <code>addSection(render, {title, position, for, types})</code>. <code>position</code> is <code>top</code> or <code>bottom</code>. <code>render(root, instance)</code> draws in
+<code>root</code> and may return a cleanup function.</p>
+<p><strong>Replacing</strong> draws in the place of the native content: <code>replace(render)</code> or, in sheets and
+journals, <code>replace(types, render)</code>. When several modules replace the same thing, the GM&#39;s choice wins, then the
+module of the table&#39;s system, then the only one left; without any of these the native content
+stays. If <code>render</code> fails, the native content comes back in that window, and the next one tries again.</p>
+<p><strong>Errors</strong> have a <code>code</code>: <code>not_found</code>, <code>permission_denied</code>, <code>invalid_data</code>, <code>conflict</code>,
+<code>limit</code>, <code>unavailable</code>, <code>cancelled</code> or <code>stale_context</code>. A command an area does not have fails
+with <code>unavailable</code> and names it.</p>
+<p>Hiding a button does not protect anything. Every call to the server is checked there with the
+permissions of the member using the module.</p>
+<h2 id="areas">Areas</h2>
+<div class="table-wrap"><table><thead><tr><th scope="col" style="text-align:left">Area</th><th scope="col" style="text-align:left">What it is</th><th scope="col" style="text-align:left"><code>run</code> and <code>when</code> receive</th></tr></thead><tbody><tr><td style="text-align:left"><code>api.toolbar</code></td><td style="text-align:left">The GM&#39;s top bar and the tool bar</td><td style="text-align:left"><code>{}</code></td></tr><tr><td style="text-align:left"><code>api.sheet</code></td><td style="text-align:left">Open sheets of actors, tokens and items</td><td style="text-align:left"><code>{sheet, actor, token, item}</code></td></tr><tr><td style="text-align:left"><code>api.chat</code></td><td style="text-align:left">The chat panel; its menu is the one of a message</td><td style="text-align:left"><code>{}</code>; in the menu, <code>{message, roll}</code></td></tr><tr><td style="text-align:left"><code>api.dice</code></td><td style="text-align:left">The result of each roll in the chat</td><td style="text-align:left"><code>{message, roll}</code></td></tr><tr><td style="text-align:left"><code>api.combat</code></td><td style="text-align:left">The combat panel</td><td style="text-align:left"><code>{}</code></td></tr><tr><td style="text-align:left"><code>api.map</code></td><td style="text-align:left">The open scene</td><td style="text-align:left"><code>{scene, point}</code></td></tr><tr><td style="text-align:left"><code>api.tokens</code></td><td style="text-align:left">Tokens: context menu, and the <strong>Conditions</strong> window for buttons and sections</td><td style="text-align:left"><code>{token, tokens}</code></td></tr><tr><td style="text-align:left"><code>api.scenes</code>, <code>api.actors</code>, <code>api.items</code></td><td style="text-align:left">The panels of scenes, actors and items</td><td style="text-align:left"><code>{}</code></td></tr><tr><td style="text-align:left"><code>api.journals</code></td><td style="text-align:left">Open journals</td><td style="text-align:left"><code>{journal}</code></td></tr><tr><td style="text-align:left"><code>api.compendiums</code></td><td style="text-align:left">The compendium panel</td><td style="text-align:left"><code>{}</code></td></tr><tr><td style="text-align:left"><code>api.travel</code></td><td style="text-align:left">The <strong>Travel</strong> window</td><td style="text-align:left"><code>{}</code></td></tr><tr><td style="text-align:left"><code>api.settings</code></td><td style="text-align:left">The preferences of the table</td><td style="text-align:left">—</td></tr><tr><td style="text-align:left"><code>api.objects</code>, <code>api.cards</code>, <code>api.audio</code>, <code>api.trade</code>, <code>api.clocks</code>, <code>api.clues</code>, <code>api.mindmaps</code>, <code>api.mapBuilder</code>, <code>api.blueprints</code>, <code>api.library</code>, <code>api.system</code>, <code>api.ownership</code></td><td style="text-align:left">Data only</td><td style="text-align:left">—</td></tr></tbody></table></div>
+<p>The general commands and where each exists:</p>
+<div class="table-wrap"><table><thead><tr><th scope="col" style="text-align:left">Area</th><th scope="col" style="text-align:left"><code>onOpen</code> <code>onClose</code></th><th scope="col" style="text-align:left"><code>onChange</code></th><th scope="col" style="text-align:left"><code>open</code></th><th scope="col" style="text-align:left"><code>addButton</code></th><th scope="col" style="text-align:left"><code>addMenu</code></th><th scope="col" style="text-align:left"><code>addSection</code></th><th scope="col" style="text-align:left"><code>replace</code></th><th scope="col" style="text-align:left"><code>root</code></th></tr></thead><tbody><tr><td style="text-align:left"><code>toolbar</code></td><td style="text-align:left"></td><td style="text-align:left">✓</td><td style="text-align:left"></td><td style="text-align:left">✓</td><td style="text-align:left"></td><td style="text-align:left"></td><td style="text-align:left"></td><td style="text-align:left">✓</td></tr><tr><td style="text-align:left"><code>sheet</code></td><td style="text-align:left">✓</td><td style="text-align:left">✓</td><td style="text-align:left">✓</td><td style="text-align:left">✓</td><td style="text-align:left"></td><td style="text-align:left">✓</td><td style="text-align:left">✓</td><td style="text-align:left">in the sheet</td></tr><tr><td style="text-align:left"><code>chat</code></td><td style="text-align:left">✓</td><td style="text-align:left">✓</td><td style="text-align:left">✓</td><td style="text-align:left">✓</td><td style="text-align:left">✓</td><td style="text-align:left">✓</td><td style="text-align:left">✓</td><td style="text-align:left">✓</td></tr><tr><td style="text-align:left"><code>dice</code></td><td style="text-align:left"></td><td style="text-align:left"></td><td style="text-align:left"></td><td style="text-align:left">✓</td><td style="text-align:left">✓</td><td style="text-align:left">✓</td><td style="text-align:left">✓</td><td style="text-align:left">✓</td></tr><tr><td style="text-align:left"><code>combat</code>, <code>scenes</code>, <code>actors</code>, <code>items</code>, <code>journals</code></td><td style="text-align:left">✓</td><td style="text-align:left">✓</td><td style="text-align:left">✓</td><td style="text-align:left">✓</td><td style="text-align:left"></td><td style="text-align:left">✓</td><td style="text-align:left">✓</td><td style="text-align:left">✓</td></tr><tr><td style="text-align:left"><code>compendiums</code></td><td style="text-align:left">✓</td><td style="text-align:left">✓</td><td style="text-align:left">✓</td><td style="text-align:left">✓</td><td style="text-align:left"></td><td style="text-align:left">✓</td><td style="text-align:left"></td><td style="text-align:left">✓</td></tr><tr><td style="text-align:left"><code>map</code></td><td style="text-align:left">✓</td><td style="text-align:left">✓</td><td style="text-align:left">✓</td><td style="text-align:left">✓</td><td style="text-align:left">✓</td><td style="text-align:left">✓</td><td style="text-align:left"></td><td style="text-align:left">✓</td></tr><tr><td style="text-align:left"><code>tokens</code></td><td style="text-align:left"></td><td style="text-align:left">✓</td><td style="text-align:left"></td><td style="text-align:left">✓</td><td style="text-align:left">✓</td><td style="text-align:left">✓</td><td style="text-align:left"></td><td style="text-align:left"></td></tr><tr><td style="text-align:left"><code>travel</code></td><td style="text-align:left">✓</td><td style="text-align:left">✓</td><td style="text-align:left"></td><td style="text-align:left">✓</td><td style="text-align:left"></td><td style="text-align:left">✓</td><td style="text-align:left"></td><td style="text-align:left">✓</td></tr><tr><td style="text-align:left"><code>settings</code></td><td style="text-align:left">✓</td><td style="text-align:left"></td><td style="text-align:left">✓</td><td style="text-align:left"></td><td style="text-align:left"></td><td style="text-align:left">✓</td><td style="text-align:left"></td><td style="text-align:left">✓</td></tr><tr><td style="text-align:left"><code>objects</code>, <code>cards</code>, <code>audio</code>, <code>trade</code>, <code>clocks</code>, <code>clues</code>, <code>mindmaps</code></td><td style="text-align:left"></td><td style="text-align:left">✓</td><td style="text-align:left"></td><td style="text-align:left"></td><td style="text-align:left"></td><td style="text-align:left"></td><td style="text-align:left"></td><td style="text-align:left"></td></tr></tbody></table></div>
+<p><code>onOpen(fn)</code> runs for what is already open and for what opens later. <code>onChange(fn)</code> of an area
+with data runs once with the current state and again after each change; it follows the scene
+the member has open. For sheets it runs when the document changes, also while the connection was down, and for the map when the
+view moves. <code>root</code> is the element itself, for what no command covers; its content is not part
+of the API and may change.</p>
+<p>Each area with data also has its <a href="api.html#methods-and-payloads">data methods</a>, such as
+<code>api.actors.list()</code>, <code>api.combat.nextTurn()</code> and <code>api.audio.play(...)</code>.</p>
+<h3 id="toolbar">Toolbar</h3>
+<div class="code-block"><div class="code-toolbar"><span>javascript</span><button type="button" data-copy="code-2">Copy</button></div><pre tabindex="0"><code data-code="code-2" class="language-javascript">api.toolbar.addButton(&#39;Weather&#39;, () =&gt; weather.open());
+
+api.toolbar.addButton({
+  label: &#39;Stage&#39;, icon: &#39;game-icons/lorc/drama-masks&#39;,
+  tools: [
+    { id: &#39;place&#39;, label: &#39;Place&#39;, icon: &#39;icons/place.svg&#39; },
+    { id: &#39;clear&#39;, label: &#39;Clear&#39;, icon: &#39;icons/clear.svg&#39;, danger: true, run: () =&gt; clearStage() },
+  ],
+});
+api.toolbar.onChange(tool =&gt; { root.hidden = tool !== &#39;place&#39;; });</code></pre></div>
+<p>A button with <code>tools</code> is a workspace, as Lighting is: choosing it swaps the tools at the bottom.
+A tool with <code>run</code> acts at once. One without <code>run</code> stays chosen, and <code>api.toolbar.tool</code> answers
+its <code>id</code>. Native tools appear as <code>layer:tool</code>, such as <code>game:select</code>. <code>api.toolbar.select(tool)</code>
+chooses either kind. Only the GM has this bar; a workspace takes up to 12 tools.</p>
+<h3 id="sheets">Sheets</h3>
+<p><code>api.sheet.onOpen(sheet =&gt; ...)</code> receives each sheet as it opens. <code>{types}</code> limits a command to
+some document types.</p>
+<div class="table-wrap"><table><thead><tr><th scope="col" style="text-align:left">In a sheet</th><th scope="col" style="text-align:left"></th></tr></thead><tbody><tr><td style="text-align:left"><code>kind</code>, <code>actor</code>, <code>token</code>, <code>item</code></td><td style="text-align:left"><code>actor</code>, <code>token</code> or <code>item</code>, and the documents; those that do not apply are <code>null</code></td></tr><tr><td style="text-align:left"><code>data</code></td><td style="text-align:left">The content of the sheet, a copy for this module</td></tr><tr><td style="text-align:left"><code>canEdit</code>, <code>save(changes)</code></td><td style="text-align:left"><code>save</code> merges the given fields into <code>data</code>. Objects merge; lists and other values are replaced</td></tr><tr><td style="text-align:left"><code>addButton</code>, <code>addSection</code>, <code>addTab(title, render)</code>, <code>replace(render)</code></td><td style="text-align:left">Only in this sheet</td></tr><tr><td style="text-align:left"><code>onChange(fn)</code>, <code>onClose(fn)</code></td><td style="text-align:left">Only of this sheet</td></tr><tr><td style="text-align:left"><code>beforeClose(fn)</code></td><td style="text-align:left">Runs before the window closes. A promise is awaited and a failure keeps the sheet open</td></tr><tr><td style="text-align:left"><code>size({width, height})</code></td><td style="text-align:left">The size the window opens with, in pixels. <code>height: &#39;content&#39;</code> follows the content. The size the person gave the window wins</td></tr><tr><td style="text-align:left"><code>root</code></td><td style="text-align:left">The element</td></tr></tbody></table></div>
+<div class="code-block"><div class="code-toolbar"><span>javascript</span><button type="button" data-copy="code-3">Copy</button></div><pre tabindex="0"><code data-code="code-3" class="language-javascript">api.sheet.replace(&#39;hero&#39;, (root, sheet) =&gt; {
+  const health = document.createElement(&#39;input&#39;);
+  health.type = &#39;number&#39;; health.disabled = !sheet.canEdit;
+  const draw = () =&gt; { health.value = sheet.data.health ?? 0; };
+  health.onchange = () =&gt; sheet.save({ health: Number(health.value) });
+  root.append(health); draw();
+  sheet.onChange(draw);
+});</code></pre></div>
+<p><code>save</code> fails with <code>conflict</code> when somebody else changed the sheet first; the sheet is read
+again, <code>onChange</code> runs and the module decides whether to repeat. A sheet the GM only presents
+has <code>canEdit: false</code> and takes no buttons. <code>api.sheet.open</code> takes an actor&#39;s id, <code>{token: id}</code>
+or <code>{item: id}</code>.</p>
+<h3 id="chat-and-dice">Chat and dice</h3>
+<div class="code-block"><div class="code-toolbar"><span>javascript</span><button type="button" data-copy="code-4">Copy</button></div><pre tabindex="0"><code data-code="code-4" class="language-javascript">await api.chat.send(&#39;A bell rings.&#39;);
+api.chat.command(&#39;bell&#39;, { label: &#39;Ring the bell&#39;, run: ({ text }) =&gt; ring(text) });
+
+api.chat.action(&#39;defend&#39;, ({ message, data }) =&gt; defend(data.tokenId));
+await api.chat.addCard({
+  title: &#39;Attack&#39;, text: &#39;The ogre swings its club.&#39;, image: { actor: ogreId },
+  buttons: [{ label: &#39;Defend&#39;, action: &#39;defend&#39;, data: { tokenId }, for: &#39;player&#39; }],
+});
+
+api.dice.onRoll(({ roll, author }) =&gt; { if (roll.total === 20) celebrate(author); });</code></pre></div>
+<ul><li><p><strong>Messages.</strong> <code>api.chat.onMessage(fn)</code> receives each message on the screen, history included,
+with <code>id</code>, <code>text</code>, <code>author</code>, <code>roll</code>, <code>card</code>, <code>visibility</code>, <code>sceneId</code> and <code>at</code>. The message has
+its own <code>addButton</code> and <code>addSection</code>.</p></li><li><p><strong>Rolls.</strong> <code>api.dice.onRoll(fn)</code> receives only new rolls. <code>roll.total</code> is the number the chat
+shows, or <code>null</code> when the result is not one number; <code>roll.expression</code>, <code>roll.result</code> and
+<code>roll.batch</code> have the details.</p></li><li><p><strong>Commands.</strong> <code>/bell some text</code> runs the command only in the browser of who typed it and is not
+sent. Names use lowercase letters, digits and hyphens; those of the table (<code>roll</code>, <code>r</code>, <code>rs</code>,
+<code>gmroll</code>, <code>w</code>, <code>gm</code>, <code>me</code>) are taken.</p></li><li><p><strong>Cards.</strong> A card is a message, readable also with the module turned off. Its buttons name an
+action and <code>api.chat.action(name, fn)</code> says what it does, so they still work after a reload.
+<code>image</code> is <code>{actor: id}</code>, <code>{token: id}</code> or a picture of the package. <code>audience</code> is <code>everyone</code>,
+<code>gm</code> or <code>{players: [ids]}</code>. A card takes 6 buttons, a title of 120 characters and a text of
+1,800; the <code>data</code> of a button takes 2 KB. <code>style</code> is a file of <a href="#styles"><code>api.styles.load</code></a>.</p></li></ul>
+<h3 id="map-and-tokens">Map and tokens</h3>
+<p>Points are <code>{x, y}</code> in pixels of the scene.</p>
+<div class="table-wrap"><table><thead><tr><th scope="col" style="text-align:left">Command</th><th scope="col" style="text-align:left"></th></tr></thead><tbody><tr><td style="text-align:left"><code>api.map.scene</code></td><td style="text-align:left"><code>{id, name, width, height, grid}</code> of the open scene, or <code>null</code></td></tr><tr><td style="text-align:left"><code>api.map.pick(&#39;point&#39;)</code>, <code>pick(&#39;token&#39;)</code></td><td style="text-align:left">Asks the user to click; answers the choice, or <code>null</code> when it is given up</td></tr><tr><td style="text-align:left"><code>api.map.attach(point, element, options)</code></td><td style="text-align:left">Holds an element at a point as the map moves</td></tr><tr><td style="text-align:left"><code>api.tokens.attach(token, element, options)</code></td><td style="text-align:left">Holds an element beside a token as it moves. It hides while the token is not visible to this member</td></tr><tr><td style="text-align:left"><code>api.map.focus(point)</code></td><td style="text-align:left">Centers the view of this page</td></tr><tr><td style="text-align:left"><code>api.map.toScreen(point)</code>, <code>toMap(point)</code></td><td style="text-align:left">Between the scene and the board on the screen</td></tr><tr><td style="text-align:left"><code>api.map.root</code></td><td style="text-align:left">A transparent layer of this module over the map. It lets clicks through</td></tr><tr><td style="text-align:left"><code>api.tokens.selected</code>, <code>onSelect(fn)</code></td><td style="text-align:left">The selected tokens</td></tr><tr><td style="text-align:left"><code>api.tokens.onMove(({token}) =&gt; ...)</code></td><td style="text-align:left">A token changed cell</td></tr></tbody></table></div>
+<p>Options of <code>attach</code>: <code>side</code> (<code>top</code>, <code>bottom</code>, <code>left</code>, <code>right</code>, <code>center</code>), <code>offset</code> in pixels,
+<code>scale</code> (<code>screen</code> keeps the size, <code>map</code> follows the zoom) and <code>clickable</code>. The other side is used
+when the chosen one does not fit. The handle has <code>update({point, side, offset})</code>, <code>style(...)</code> and <code>remove()</code>.</p>
+<p><code>api.map.addMenu</code> is the right click on an empty point with the selection tool.
+<code>api.map.addButton</code> and <code>addSection</code> stay in the corner of the map. <code>api.tokens.deathMarker</code>
+is described with the <a href="api.html#death-markers">data methods</a>.</p>
+<h2 id="drawing-on-the-map">Drawing on the map</h2>
+<p><code>api.renderer</code> draws shapes, text, images, videos and animated sprites inside the board, on the graphics card. Each page draws for
+itself: nothing is saved or sent. Send the data with <a href="#live-data"><code>api.live</code></a> or <a href="#database"><code>api.database</code></a>
+and draw from it on each page.</p>
+<div class="code-block"><div class="code-toolbar"><span>javascript</span><button type="button" data-copy="code-5">Copy</button></div><pre tabindex="0"><code data-code="code-5" class="language-javascript">api.map.onOpen(async () =&gt; {
+  const layer = api.renderer.addLayer({ id: &#39;auras&#39;, position: &#39;belowTokens&#39; });
+  const aura = layer.draw({ shape: &#39;circle&#39;, radius: 100, fill: &#39;#7C3AED40&#39;, stroke: &#39;#7C3AED&#39; });
+  aura.attach({ token: tokenId });
+  aura.animate({ to: { scale: 1.1 }, duration: 900, repeat: Infinity, yoyo: true });
+});</code></pre></div>
+<p><strong>Layers</strong> belong to the open scene and end with it, also when its size or grid changes. One added in
+<code>setup</code> goes to the scene that is open, or to the first that opens. To draw in every scene, add the layers in
+<code>api.map.onOpen</code>.</p>
+<div class="table-wrap"><table><thead><tr><th scope="col" style="text-align:left">Command</th><th scope="col" style="text-align:left"></th></tr></thead><tbody><tr><td style="text-align:left"><code>api.renderer.addLayer({id, position, order, visible, opacity})</code></td><td style="text-align:left">A layer of this module. <code>order</code> goes from −100 to 100 among the layers of the same position</td></tr><tr><td style="text-align:left"><code>api.renderer.getLayer(id)</code></td><td style="text-align:left">The layer, or <code>null</code></td></tr><tr><td style="text-align:left"><code>layer.draw({shape, ...})</code>, <code>addText({...})</code>, <code>addSprite({...})</code></td><td style="text-align:left">Adds an object</td></tr><tr><td style="text-align:left"><code>layer.update({order, visible, opacity})</code>, <code>clear()</code>, <code>remove()</code></td><td style="text-align:left">Changes it, empties it or ends it</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th scope="col" style="text-align:left"><code>position</code></th><th scope="col" style="text-align:left">Where it is</th></tr></thead><tbody><tr><td style="text-align:left"><code>aboveMap</code></td><td style="text-align:left">Over the map and its grid, under the images placed by the GM</td></tr><tr><td style="text-align:left"><code>belowTokens</code></td><td style="text-align:left">Under the tokens</td></tr><tr><td style="text-align:left"><code>aboveTokens</code></td><td style="text-align:left">Over the tokens, always inside what the member can see</td></tr></tbody></table></div>
+<p>The fog and the darkness of the scene cover the three as they cover the map.</p>
+<p><strong>Objects.</strong> <code>x</code> and <code>y</code> are pixels of the scene and mark the center of circles, ellipses, rectangles, texts
+and images; <code>anchor</code> (a number or <code>{x, y}</code>, from 0 to 1) moves that point in the last three. The points of a polygon or
+line are relative to <code>x</code>, <code>y</code>.</p>
+<div class="table-wrap"><table><thead><tr><th scope="col" style="text-align:left">Object</th><th scope="col" style="text-align:left">Fields</th></tr></thead><tbody><tr><td style="text-align:left"><code>circle</code></td><td style="text-align:left"><code>radius</code></td></tr><tr><td style="text-align:left"><code>ellipse</code>, <code>rect</code></td><td style="text-align:left"><code>width</code>, <code>height</code>; <code>anchor</code> in <code>rect</code></td></tr><tr><td style="text-align:left"><code>polygon</code>, <code>line</code></td><td style="text-align:left"><code>points</code>, a list of <code>{x, y}</code></td></tr><tr><td style="text-align:left">Text</td><td style="text-align:left"><code>text</code>, <code>font</code>, <code>size</code>, <code>bold</code>, <code>color</code>, <code>align</code>, <code>maxWidth</code>, <code>anchor</code></td></tr><tr><td style="text-align:left">Image</td><td style="text-align:left"><code>asset</code>, <code>width</code>, <code>height</code>, <code>anchor</code></td></tr><tr><td style="text-align:left">Shapes and texts</td><td style="text-align:left"><code>fill</code> (not in lines and texts), <code>stroke</code>, <code>strokeWidth</code></td></tr><tr><td style="text-align:left">All</td><td style="text-align:left"><code>x</code>, <code>y</code>, <code>rotation</code> in degrees, <code>scale</code>, <code>scaleX</code>, <code>scaleY</code>, <code>opacity</code>, <code>visible</code></td></tr></tbody></table></div>
+<p>Colors are <code>#RGB</code>, <code>#RRGGBB</code> or <code>#RRGGBBAA</code>. <code>asset</code> is the address of an image of this site, such as
+<code>api.assets.url(&#39;icons/skull.svg&#39;)</code>; other sites are refused.</p>
+<div class="table-wrap"><table><thead><tr><th scope="col" style="text-align:left">Command of an object</th><th scope="col" style="text-align:left"></th></tr></thead><tbody><tr><td style="text-align:left"><code>update({...})</code></td><td style="text-align:left">Changes only the fields given</td></tr><tr><td style="text-align:left"><code>attach({token: id}, {offset, scale})</code>, <code>attach({x, y}, ...)</code></td><td style="text-align:left">Follows the token, while it is dragged too, or stays at a point. <code>scale</code> is <code>map</code> (default) or <code>screen</code>, which keeps the size at any zoom</td></tr><tr><td style="text-align:left"><code>detach()</code>, <code>remove()</code></td><td style="text-align:left">Leaves it where it is, or removes it</td></tr><tr><td style="text-align:left"><code>animate({to, duration, easing, repeat, yoyo})</code></td><td style="text-align:left">Changes <code>x</code>, <code>y</code>, <code>rotation</code>, <code>scale</code>, <code>scaleX</code>, <code>scaleY</code> and <code>opacity</code> over <code>duration</code> milliseconds</td></tr></tbody></table></div>
+<p>What is attached to a token hides while this member does not see the token. An attached object takes no <code>x</code>
+and <code>y</code>: use <code>offset</code>.</p>
+<p><code>easing</code> accepts the curves listed below; <code>animate</code> defaults to <code>easeInOut</code>. <code>repeat</code> is how many more times it plays, or
+<code>Infinity</code>; <code>yoyo</code> goes back on every other one. The animation has <code>pause()</code>, <code>resume()</code>, <code>cancel()</code> and the
+promise <code>finished</code>, which answers <code>finished</code> or <code>cancelled</code>. A newer change to a property cancels the
+animation that was changing it. With the reduced motion of the system, an animation goes straight to its end and an
+endless one does not move.</p>
+<p>A command on something that ended fails with <code>stale_context</code>. A layer that cannot be drawn is removed and
+reported; the board and the other layers stay. Drawings take no clicks: use <code>api.map.pick</code>, <code>api.map.addMenu</code>
+or <code>api.map.attach</code> for them. The module does not receive the graphics engine.</p>
+<h3 id="timelines-and-managed-media">Timelines and managed media</h3>
+<p>Feature flags: <code>renderer.timelines.v1</code> and <code>renderer.media.v1</code> in
+<code>api.capabilities().modules.features</code>. All times below are milliseconds.</p>
+<div class="code-block"><div class="code-toolbar"><span>javascript</span><button type="button" data-copy="code-6">Copy</button></div><pre tabindex="0"><code data-code="code-6" class="language-javascript">const source = api.renderer.load({ type: &#39;video&#39;, url: api.assets.url(&#39;effects/beam.webm&#39;) });
+await source.ready;
+const layer = api.renderer.addLayer({ id: &#39;beam&#39;, position: &#39;aboveTokens&#39; });
+const beam = layer.addVideo({ source, x: 200, y: 200, width: 80, loop: false });
+await beam.ready;
+const sequence = api.renderer.timeline({
+  tracks: [{ target: beam, keyframes: [
+    { at: 0, opacity: 0, scaleX: 1 },
+    { at: 200, opacity: 1, scaleX: 2, easing: &#39;easeOutCubic&#39; },
+    { at: 800, opacity: 0, scaleX: 1 },
+  ] }],
+  markers: [{ at: 200, name: &#39;bright&#39; }],
+});
+await beam.play();
+sequence.play();
+await sequence.finished;
+beam.remove();
+source.release();</code></pre></div>
+<p><code>timeline({tracks, markers?})</code> starts paused. Tracks run in parallel; each names an
+object of this module and at least two strictly increasing keyframes, starting at
+zero. Each animated property must occur in the first frame. Frames accept <code>x</code>, <code>y</code>,
+<code>rotation</code>, <code>scale</code>, <code>scaleX</code>, <code>scaleY</code> and <code>opacity</code>; attached objects cannot animate
+<code>x</code> or <code>y</code>. A property&#39;s next explicit stop supplies its interpolation curve.
+Curves for timelines and <code>animate</code> are <code>linear</code>, <code>easeIn</code>, <code>easeOut</code>, <code>easeInOut</code>,
+<code>easeInCubic</code>, <code>easeOutCubic</code>, <code>easeInOutCubic</code> and <code>step</code>. Per-axis scales multiply <code>scale</code>.</p>
+<p>The handle has <code>play()</code>, <code>pause()</code>, <code>seek(time)</code>, <code>cancel()</code>, <code>duration</code>, <code>position</code>,
+<code>finished</code> and <code>onMarker(handler)</code> (returns <code>remove()</code>). <code>finished</code> resolves once to
+<code>finished</code> or <code>cancelled</code>; an ended timeline cannot restart. Seeking samples visuals
+without firing markers. Forward playback emits crossed markers; they are local
+presentation cues, never receipts for gameplay changes. A conflicting update or
+animation, removal of a target, scene/floor change or module shutdown cancels the
+whole timeline. Reduced motion settles playing timelines at their final values.</p>
+<p><code>renderer.load({type, url, ...})</code> returns <code>{ready, metadata, release()}</code>. The resource
+belongs to its module. URLs must be authenticated same-origin HTTP(S); redirects
+and foreign URLs are refused. Types and consumers:</p>
+<div class="table-wrap"><table><thead><tr><th scope="col" style="text-align:left">Source</th><th scope="col" style="text-align:left">Creation and controls</th></tr></thead><tbody><tr><td style="text-align:left"><code>image</code></td><td style="text-align:left"><code>layer.addSprite({source, width?, height?, anchor?, ...placement})</code>; <code>ready</code></td></tr><tr><td style="text-align:left"><code>video</code></td><td style="text-align:left"><code>layer.addVideo({source, loop?, ...})</code>; <code>ready</code>, <code>play()</code>, <code>pause()</code>, <code>seek(time)</code>, <code>duration</code>, <code>position</code></td></tr><tr><td style="text-align:left"><code>atlas</code></td><td style="text-align:left"><code>layer.addAnimatedSprite({source, clip?, loop?, ...})</code>; the same playback controls</td></tr></tbody></table></div>
+<p>An atlas supplies <code>frames: [{x, y, width, height}]</code> in integer source pixels,
+<code>fps</code> (1–60, default 24), and optional <code>clips: {name: [frameIndices]}</code>. Without <code>clip</code>,
+all frames play in order. Playback starts paused. Metadata includes <code>type</code>, <code>width</code>,
+<code>height</code>, <code>duration</code>, <code>bytes</code>, <code>frames</code> and clip names; atlas playback duration depends
+on the chosen clip. Images support PNG, JPEG, WebP, AVIF and GIF; videos support
+WebM, MP4 and Ogg video when the browser supports their codec. Packages may include
+<code>.webm</code>, <code>.mp4</code> and <code>.ogv</code>. Decoder failures reject <code>ready</code> and remove failed objects.</p>
+<p>Videos are muted; audio remains in the table mixer. Hidden layers, hidden token
+attachments, hidden tabs and reduced motion suspend playback. Native image/video
+elements, blobs and GPU objects never enter the package API. <code>release()</code> is
+idempotent; displayed objects keep their source until removal. Closing a scene
+destroys its objects, decoders and textures; module shutdown also releases sources.</p>
+<p>Limits: 8 timelines per module/32 per table; 32 tracks, 128 keyframes per track,
+128 markers, and 10 minutes per timeline. Tracks count against the existing
+animation quota even while paused. Media permits 16 handles per module/64 per table,
+32 MiB per source, 4096 pixels per dimension and 16 Mi decoded pixels per source;
+shared decoded sources plus playback canvases have a 64 Mi-pixel budget. Videos
+are limited to 4 per module/8 per table and 10 minutes each. Atlases permit 512 frames
+and 32 clips of up to 512 indices each. Media objects also count toward image/object
+quotas. These timelines are local; shared presentations use <code>api.live.play</code>.</p>
+<h3 id="masks-and-filters">Masks and filters</h3>
+<p>Features <code>renderer.masks.v1</code> and <code>renderer.filters.v1</code> provide
+<code>setMask(definition | null)</code> and <code>setFilters(definitions)</code> on every layer object.
+Masks use local coordinates before placement, scale and rotation; for sprites,
+these are source pixels relative to the anchor. Accepted shapes:</p>
+<div class="code-block"><div class="code-toolbar"><span>javascript</span><button type="button" data-copy="code-7">Copy</button></div><pre tabindex="0"><code data-code="code-7" class="language-javascript">object.setMask({shape: &#39;rect&#39;, x: 0, y: 0, width: 100, height: 80});
+object.setMask({shape: &#39;circle&#39;, x: 0, y: 0, radius: 40});
+object.setMask({shape: &#39;polygon&#39;, points: [{x: 0, y: 0}, {x: 80, y: 0}, {x: 0, y: 80}]});
+object.setFilters([{type: &#39;blur&#39;, value: 4}, {type: &#39;tint&#39;, color: &#39;#66AAFF&#39;}]);
+object.setMask(null); // Remove the module mask.
+object.setFilters([]);</code></pre></div>
+<p><code>brightness</code>, <code>contrast</code> and <code>saturation</code> take <code>value</code> from 0 to 4, with 1 neutral;
+<code>hue</code> takes degrees from -180 to 180; <code>blur</code>, 0 to 16; <code>tint</code>, a <code>#RRGGBB</code> <code>color</code>.
+Limits are 4 filters per object, 32 per module and 128 per table, and 256 vertices
+per mask. Intermediate buffers are bounded by the viewport and approximately
+4 million pixels. Filters run before the custom mask; host vision, fog and
+permissions still apply afterward. Filters cannot reveal hidden tokens or accept
+arbitrary shaders. Removing the object releases its resources.</p>
+<h3 id="overlapping-scene-levels">Overlapping scene levels</h3>
+<p>Feature <code>scenes.levels.v1</code> exposes <code>api.scenes.levels</code> and the current <code>api.map.level</code>
+(also <code>api.map.scene.levelId</code>). <code>api.map.setLevel(levelId, options)</code> selects a view;
+<code>null</code> selects the original base level. A change closes the old map context and
+opens the new one, disposing renderer contributions. Use <code>map.onOpen</code> to recreate them.
+The native <strong>Scene levels</strong> control uses the same server commands and shared modals.
+See <a href="api.html#scene-levels">level data methods</a> for placement, revisions and permissions.</p>
+<h2 id="styles">Styles</h2>
+<div class="code-block"><div class="code-toolbar"><span>javascript</span><button type="button" data-copy="code-8">Copy</button></div><pre tabindex="0"><code data-code="code-8" class="language-javascript">const style = api.styles.load(&#39;styles/greeting.css&#39;);
+
+api.chat.addButton(&#39;Greet&#39;, () =&gt; api.chat.send(&#39;Hello, adventurers!&#39;)).style(style);
+api.sheet.addSection(draw).style(style);
+api.tokens.addMenu(&#39;Make it speak&#39;, speak).style({ color: &#39;var(--accent)&#39; });</code></pre></div>
+<p><code>.style(...)</code> takes a file loaded with <code>api.styles.load</code>, an object with CSS properties, or both,
+and answers the same reference. Any CSS is accepted.</p>
+<div class="table-wrap"><table><thead><tr><th scope="col" style="text-align:left">Where</th><th scope="col" style="text-align:left">What <code>:scope</code> is</th></tr></thead><tbody><tr><td style="text-align:left"><code>addButton</code>, <code>addMenu</code></td><td style="text-align:left">The button or the menu entry</td></tr><tr><td style="text-align:left"><code>addSection</code>, <code>addTab</code>, <code>replace</code></td><td style="text-align:left">The section, the content of the tab, the replacement</td></tr><tr><td style="text-align:left"><code>api.toolbar.addButton</code></td><td style="text-align:left">The button in the top bar. Each of its <code>tools</code> has a <code>style</code> field, with a style, an object or a list of them</td></tr><tr><td style="text-align:left"><code>api.map.attach</code>, <code>api.tokens.attach</code></td><td style="text-align:left">The attached element</td></tr><tr><td style="text-align:left"><code>api.screen.window</code>, <code>modal</code>, <code>stage</code></td><td style="text-align:left">The whole window, title bar included, or the stage</td></tr><tr><td style="text-align:left"><code>api.chat.addCard({style})</code></td><td style="text-align:left">The whole message, on the page of each reader. Only a loaded file</td></tr></tbody></table></div>
+<p><strong>A file</strong> reaches only the items it was given to and what is inside them, so its selectors need
+no prefix:</p>
+<div class="code-block"><div class="code-toolbar"><span>css</span><button type="button" data-copy="code-9">Copy</button></div><pre tabindex="0"><code data-code="code-9" class="language-css">:scope { background: #5b2a2a; }
+:scope:hover { background: #7a3838; }
+.title { font-weight: 700; }
+@media (width &lt; 600px) { :scope { font-size: 13px; } }</code></pre></div>
+<ul><li><p>Addresses in <code>url()</code> start from the file. <code>@import</code> is refused: load each file.</p></li><li><p>The names of <code>@keyframes</code> and <code>@font-face</code> belong to the page. Start them with a name of the module.</p></li><li><p><code>load</code> answers <code>{path, ready, applyTo, remove}</code>. <code>ready</code> is a promise that fails when the file is
+not in the package. <code>applyTo(element)</code> styles an element the module created, such as a form or
+something in <code>api.map.root</code>.</p></li></ul>
+<p><strong>An object</strong> uses property names in camelCase, <code>--names</code> as they are, and <code>hover</code>, <code>active</code>,
+<code>focus</code> and <code>disabled</code> for those states. Values are CSS texts; a number is written without a unit.</p>
+<div class="code-block"><div class="code-toolbar"><span>javascript</span><button type="button" data-copy="code-10">Copy</button></div><pre tabindex="0"><code data-code="code-10" class="language-javascript">const button = api.chat.addButton(&#39;Whisper&#39;, open).style(style, { opacity: 0.8, hover: { opacity: 1 } });
+button.style({ opacity: null });
+button.style(null);</code></pre></div>
+<p>Each call adds to the previous ones. <code>null</code> in a property removes it, and <code>.style(null)</code> removes
+everything. An object wins over a file, and both win over the style of the table. Between files,
+the one loaded last wins.</p>
+<p>The colors and sizes of the table are variables, such as <code>--surface</code>, <code>--text</code>, <code>--text-muted</code>,
+<code>--border</code>, <code>--accent</code>, <code>--danger-text</code>, <code>--space-2</code> and <code>--radius-sm</code>. They follow its theme.</p>
+<p><code>api.screen.confirm</code> has no <code>.style()</code>, and <a href="#drawing-on-the-map"><code>api.renderer</code></a> has its own options.</p>
+<h2 id="screen">Screen</h2>
+<div class="table-wrap"><table><thead><tr><th scope="col" style="text-align:left">Command</th><th scope="col" style="text-align:left"></th></tr></thead><tbody><tr><td style="text-align:left"><code>api.screen.window({title, width, render, canClose, onClose})</code></td><td style="text-align:left">A movable window with the frame of the table. Answers <code>{open, close, update, style, isOpen}</code>; it opens with <code>open()</code></td></tr><tr><td style="text-align:left"><code>api.screen.modal({title, width, render, canClose, onClose})</code></td><td style="text-align:left">The same over a blocked table, opened at once</td></tr><tr><td style="text-align:left"><code>api.screen.form({fields, values, submit})</code></td><td style="text-align:left">A form element to place anywhere</td></tr><tr><td style="text-align:left"><code>api.screen.confirm({title, text, name, label})</code></td><td style="text-align:left">The table&#39;s question before a removal; answers <code>true</code> or <code>false</code></td></tr><tr><td style="text-align:left"><code>api.screen.stage({...})</code></td><td style="text-align:left">One scene over the map or the table, below</td></tr><tr><td style="text-align:left"><code>api.screen.aside(run)</code></td><td style="text-align:left">Takes the open sheets, windows and modals off the map while <code>run</code> works, and answers what it answers</td></tr></tbody></table></div>
+<p><code>render(body, window)</code> draws and may return a cleanup.</p>
+<p>While <code>canClose()</code> answers <code>false</code> the window stays open to ×, Escape and <code>close()</code>. It may also
+answer a promise, such as a save: the window waits for it, and stays open when it answers <code>false</code> or
+fails. <code>close()</code> answers a promise that tells whether the window is gone. <code>close(true)</code> closes it
+anyway, and so does turning the module off.</p>
+<div class="code-block"><div class="code-toolbar"><span>javascript</span><button type="button" data-copy="code-11">Copy</button></div><pre tabindex="0"><code data-code="code-11" class="language-javascript">api.screen.modal({ title: api.t(&#39;Notes&#39;), render, canClose: () =&gt; saveNotes() });
+
+const point = await api.screen.aside(() =&gt; api.map.pick(&#39;point&#39;));</code></pre></div>
+<div class="code-block"><div class="code-toolbar"><span>javascript</span><button type="button" data-copy="code-12">Copy</button></div><pre tabindex="0"><code data-code="code-12" class="language-javascript">const panel = api.screen.window({
+  title: api.t(&#39;Weather&#39;),
+  render(body) {
+    body.append(api.screen.form({
+      fields: [
+        { id: &#39;sky&#39;, type: &#39;select&#39;, label: api.t(&#39;Sky&#39;), options: [&#39;Clear&#39;, &#39;Rain&#39;] },
+        { id: &#39;wind&#39;, type: &#39;range&#39;, label: api.t(&#39;Wind&#39;), min: 0, max: 10, step: 1 },
+      ],
+      submit: { label: api.t(&#39;Apply&#39;), run: values =&gt; sky.set(values) },
+    }));
+  },
+});</code></pre></div>
+<p>Field types: <code>text</code>, <code>textarea</code>, <code>number</code>, <code>range</code>, <code>toggle</code>, <code>select</code>, <code>color</code>, <code>image</code>,
+<code>sound</code>, <code>actor</code> and <code>token</code>. The last four list what the member can read: <code>actor</code>, <code>token</code> and <code>sound</code>
+answer an id, and <code>image</code> answers <code>{actor: id}</code>. A field also takes <code>required</code>, <code>min</code>, <code>max</code>,
+<code>step</code>, <code>default</code>, <code>placeholder</code> and, for <code>select</code>, <code>options</code> as texts or <code>{label, value}</code>. An
+error thrown by <code>submit.run</code> appears in the form.</p>
+<p><strong>The stage</strong> shows one thing to everybody. With a <code>source</code>, it opens on each page that
+receives the value and closes when the value ends:</p>
+<div class="code-block"><div class="code-toolbar"><span>javascript</span><button type="button" data-copy="code-13">Copy</button></div><pre tabindex="0"><code data-code="code-13" class="language-javascript">const line = api.live.value(&#39;line&#39;, { audience: &#39;everyone&#39; });
+api.screen.stage({
+  source: line, cover: &#39;map&#39;, backdrop: &#39;dim&#39;, enter: 300, exit: 300,
+  render(root, { text }) { root.textContent = text; },
+});
+await line.set({ text: &#39;Who goes there?&#39; }, { expires: 8000 });</code></pre></div>
+<p><code>cover</code> is <code>map</code> or <code>table</code>; <code>backdrop</code> is <code>none</code>, <code>dim</code> or <code>blur</code>. Only one stage is open at a
+time. The GM can always close it, for everybody; a player can close one without a <code>source</code>. The
+fades respect the reduced motion of the system.</p>
+<h2 id="live-data">Live data</h2>
+<p>What a module writes in <code>api.live</code> reaches the pages of its audience at once, and those that open
+or reconnect later while it lasts.</p>
+<div class="code-block"><div class="code-toolbar"><span>javascript</span><button type="button" data-copy="code-14">Copy</button></div><pre tabindex="0"><code data-code="code-14" class="language-javascript">const speech = api.live.value(&#39;speech&#39;, { audience: &#39;everyone&#39;, expires: 8000 });
+await speech.set({ text: &#39;Halt!&#39; });
+speech.onChange(value =&gt; { bubble.hidden = !value; if (value) bubble.textContent = value.text; });
+
+const omens = api.live.list(&#39;omens&#39;, { audience: { scene: sceneId } });
+const id = await omens.add({ name: &#39;Raven&#39; });
+await omens.update(id, omen =&gt; ({ ...omen, seen: true }));
+await omens.remove(id);</code></pre></div>
+<div class="table-wrap"><table><thead><tr><th scope="col" style="text-align:left">Command</th><th scope="col" style="text-align:left"></th></tr></thead><tbody><tr><td style="text-align:left"><code>value.get()</code>, <code>set(value)</code>, <code>update(fn)</code>, <code>clear()</code>, <code>onChange(fn)</code></td><td style="text-align:left">One value, or <code>null</code></td></tr><tr><td style="text-align:left"><code>list.items</code>, <code>add(value)</code>, <code>update(id, fn)</code>, <code>remove(id)</code>, <code>clear()</code>, <code>onChange(fn)</code></td><td style="text-align:left">Up to 200 items, each with its <code>id</code>; <code>onChange</code> receives <code>{items, added, changed, removed}</code></td></tr><tr><td style="text-align:left"><code>api.live.image({actor: id})</code>, <code>image({token: id})</code></td><td style="text-align:left">A picture inside a value. Whoever receives the value can see it, also without access to the actor</td></tr></tbody></table></div>
+<p><code>audience</code> is <code>gm</code> (the default), <code>everyone</code>, <code>{players: [ids]}</code>, <code>{scene: id}</code> or
+<code>{seesToken: id}</code>. The last one follows sight: the value reaches a player when the token appears
+and leaves when it goes out of sight. A GM receives everything. The server decides, and a member
+outside the audience is not told that the value exists.</p>
+<p>Only the GM writes. <code>expires</code> is in milliseconds, up to 30 days. <code>update(fn)</code> reads again and
+repeats when somebody else wrote first. A value has 16 KB, a module 1 MB per table and 10 writes
+per second.</p>
+<p>What must last belongs in storage, or in the <a href="#database">database</a> when it is many records:</p>
+<div class="table-wrap"><table><thead><tr><th scope="col" style="text-align:left">Storage</th><th scope="col" style="text-align:left">Scope</th><th scope="col" style="text-align:left">Who writes</th></tr></thead><tbody><tr><td style="text-align:left"><code>api.storage.user</code></td><td style="text-align:left">Module, table and user</td><td style="text-align:left">The user</td></tr><tr><td style="text-align:left"><code>api.storage.table</code></td><td style="text-align:left">Module and table</td><td style="text-align:left">The GM; members read</td></tr><tr><td style="text-align:left"><code>api.storage.local</code></td><td style="text-align:left">Module and browser, shared by its users and tables</td><td style="text-align:left">Anyone there</td></tr></tbody></table></div>
+<p><code>get(key)</code> of the first two answers <code>{value, revision}</code> or <code>null</code>, and <code>list(prefix)</code> the keys with their revisions.
+<code>set(key, value, {expectedRevision})</code> and <code>delete(key, {expectedRevision})</code> take the revision that
+was read, or <code>null</code> to create, and fail with <code>conflict</code> when it changed. A value has 256 KB and a
+scope 4 MB. <code>storage.local</code> has only <code>get(key)</code>, <code>set(key, value)</code> and <code>delete(key)</code> with the value itself.
+Stored values outlive turning the module off and updating it.</p>
+<h3 id="synchronized-audiovisual-presentations">Synchronized audiovisual presentations</h3>
+<p>Feature <code>live.presentations.v1</code> adds <code>api.live.play(definition, options)</code>,
+<code>api.live.presentations()</code> and <code>api.live.clock()</code>. Only a GM publishes or controls
+presentations; players receive authorized projections, and streamers do not send
+preparation acknowledgements. Video remains muted; sound uses authorized native
+mixer tracks, including master volume, channels and mute.</p>
+<div class="code-block"><div class="code-toolbar"><span>javascript</span><button type="button" data-copy="code-15">Copy</button></div><pre tabindex="0"><code data-code="code-15" class="language-javascript">const show = await api.live.play({
+  sceneId: api.map.scene.id, levelId: api.map.level, duration: 5000,
+  objects: [{id: &#39;pulse&#39;, kind: &#39;circle&#39;, options: {x: 300, y: 300, radius: 40, fill: &#39;#66AAFF&#39;},
+    keyframes: [{at: 0, opacity: 0}, {at: 500, opacity: 1}, {at: 5000, opacity: 0}]}],
+  sounds: [{trackId, at: 0, until: 5000, gain: 0.3}]
+}, {audience: &#39;everyone&#39;, preparationMs: 1000, onUnready: &#39;start&#39;, lateJoin: &#39;seek&#39;});
+await show.pause();
+await show.resume();
+await show.cancel();
+const timing = await api.live.clock();</code></pre></div>
+<p><code>definition</code> contains <code>sceneId</code>, optional <code>levelId</code> (base by default), <code>duration</code> in
+milliseconds, and <code>objects</code>/<code>sounds</code>. Each object declares <code>id</code>, <code>kind</code>, <code>options</code>,
+and may declare <code>at</code>, <code>until</code>, <code>keyframes</code>, <code>mask</code> and <code>filters</code>. Kinds: <code>rect</code>,
+<code>circle</code>, <code>ellipse</code>, <code>polygon</code>, <code>line</code>, <code>text</code>, <code>sprite</code>, <code>video</code>, <code>animatedSprite</code>.
+Media uses <code>source: {path: &#39;assets/clip.webm&#39;}</code> within its own package; atlases also
+supply <code>frames</code>, <code>clips</code> and <code>fps</code>. Arbitrary URLs are refused. Sounds use
+<code>{trackId, at?, until?, gain?, loop?}</code>. Limits per definition are 64 objects, 8 sounds,
+64 KiB and 10 minutes, with at most 32 keyframe tracks, 32 filters, 16 media sources
+and 4 videos. Each track accepts 64 keyframes, or 63 when a nonzero object start
+requires an initial hold frame. Local renderer/media quotas still apply. At most
+4 active presentations per module and 16 per campaign are allowed; the campaign
+retains at most 128 presentations and 4,096 receipts within the one-day retention
+period. A presentation accepts at most 100 readiness memberships.</p>
+<p>Audiences follow <code>api.live</code>. <code>preparationMs</code> accepts 100–10,000 ms. The server fixes
+<code>startsAt</code> and the deadline; <code>onUnready: &#39;start&#39; | &#39;cancel&#39;</code> decides what happens
+without acknowledgements from all eligible members, including disconnected members.
+<code>lateJoin: &#39;seek&#39; | &#39;restart&#39; | &#39;skip&#39;</code> controls late arrival; a local restart still
+ends with the authoritative presentation lifetime. <code>play</code> returns
+<code>{id, state, revision, finished, pause, resume, cancel}</code>; controls accept
+<code>{expectedRevision?, requestId?}</code> and reject stale revisions. Reuse <code>requestId</code> only
+to retry the same command after a lost response. Reconnection restores persisted
+transport; scene changes, lost audience and disposal stop local resources.
+Descriptions and receipts have one-day retention.</p>
+<p><code>show.local</code> and <code>presentations()[i].local</code> report preparation, failure and
+<code>audioBlocked</code>. Blocked autoplay requires interaction with the existing audio
+controls. Clock negotiation repeats every 30 seconds during playback and on
+reconnection; hidden tabs suspend local playback.</p>
+<p><code>clock()</code> negotiates server samples and returns
+<code>{offset, uncertainty, roundTrip, sampledAt}</code> in milliseconds. Synchronization is
+approximate and subject to latency, decoding, hidden tabs and browser autoplay
+policy; sample-exact audio alignment is not promised. <code>presentations()</code> snapshots
+provide authorized state and position calculated at the time of the read.</p>
+<h3 id="effects-spanning-floor-planes">Effects spanning floor planes</h3>
+<p>Feature <code>live.spatialPresentations.v1</code> extends <code>api.live.play</code> with
+<code>definition.spatial</code>. All planes share the same objects, XY coordinates, timeline
+and sound playback:</p>
+<div class="code-block"><div class="code-toolbar"><span>javascript</span><button type="button" data-copy="code-16">Copy</button></div><pre tabindex="0"><code data-code="code-16" class="language-javascript">const column = await api.live.play({
+  sceneId: api.map.scene.id, duration: 4000,
+  spatial: {
+    planes: [{levelId: null, elevation: 0}, {levelId: upperFloorId, elevation: 3}],
+    bounds: {x: 180, y: 180, width: 60, height: 60}
+  },
+  objects: [{id: &#39;column&#39;, kind: &#39;rect&#39;,
+    options: {x: 210, y: 210, width: 60, height: 60, fill: &#39;#66AAFF&#39;}}]
+}, {audience: &#39;everyone&#39;});</code></pre></div>
+<p>Use one to four distinct authorized floor planes. Elevations use the scene&#39;s
+physical units; bounds and object coordinates use scene pixels. The server
+projects only the area visible from the recipient&#39;s selected floor, applying
+surfaces, openings, walls, observer range and source/destination fog. Private floors
+are excluded before projection. Players receive the selected floor and its
+visibility mask, without the authored plane list or private floor identities.
+A participant without an authorized observer receives no spatial effect; a
+streamer does not borrow a player&#39;s observer.</p>
+<p>Coverage uses a conservative grid of at most 32 by 32 cells and up to four
+authorized observers, with the existing geometry budget. Small openings may be
+omitted; this is not exact per-pixel visibility. Cached projections are invalidated
+by relevant geometry, fog, floor and observer changes, without recalculating
+visibility on each animation frame.</p>
+<p><code>presentations()</code> exposes <code>projection.visible</code> for a spatial presentation. Closing
+an opening or losing visibility clears local graphics and sound. The server mask
+also clips authored animation, masks and filters to the authorized bounds. One
+presentation creates one playback, even where visible planes overlap. Sound
+follows visual eligibility; this contract does not calculate propagation between
+floors. These are shared projections onto explicit planes, without a continuous
+Z trajectory or a 3D camera.</p>
+<h2 id="database">Database</h2>
+<p>Records a module keeps at each table: factions, areas, notes. The collections and their fields are
+declared in the manifest:</p>
+<div class="code-block"><div class="code-toolbar"><span>json</span><button type="button" data-copy="code-17">Copy</button></div><pre tabindex="0"><code data-code="code-17" class="language-json">&quot;database&quot;: {
+  &quot;version&quot;: 1,
+  &quot;collections&quot;: {
+    &quot;factions&quot;: {
+      &quot;read&quot;: &quot;gm&quot;,
+      &quot;fields&quot;: {
+        &quot;name&quot;: { &quot;type&quot;: &quot;string&quot;, &quot;required&quot;: true, &quot;maxLength&quot;: 80 },
+        &quot;reputation&quot;: { &quot;type&quot;: &quot;number&quot;, &quot;min&quot;: -100, &quot;max&quot;: 100 },
+        &quot;leader&quot;: { &quot;type&quot;: &quot;actor&quot; }
+      },
+      &quot;indexes&quot;: [{ &quot;fields&quot;: [&quot;name&quot;], &quot;unique&quot;: true }]
+    }
+  }
+}</code></pre></div>
+<div class="code-block"><div class="code-toolbar"><span>javascript</span><button type="button" data-copy="code-18">Copy</button></div><pre tabindex="0"><code data-code="code-18" class="language-javascript">const factions = api.database.collection(&#39;factions&#39;);
+const guild = await factions.insert({ name: &#39;Merchants Guild&#39;, reputation: 25 });
+const { items, nextCursor } = await factions.find(
+  { reputation: { $gte: 10 } },
+  { orderBy: [{ field: &#39;reputation&#39;, direction: &#39;desc&#39; }], limit: 25 });
+await factions.update(guild.id, { reputation: 35 }, { ifVersion: guild.version });</code></pre></div>
+<div class="table-wrap"><table><thead><tr><th scope="col" style="text-align:left">Command</th><th scope="col" style="text-align:left"></th></tr></thead><tbody><tr><td style="text-align:left"><code>insert(data, {owner})</code></td><td style="text-align:left">The new record. <code>owner</code> is a user&#39;s id, only in collections with <code>read: &quot;owner&quot;</code></td></tr><tr><td style="text-align:left"><code>get(id)</code></td><td style="text-align:left">The record, or <code>null</code></td></tr><tr><td style="text-align:left"><code>find(filter, {orderBy, limit, cursor})</code></td><td style="text-align:left"><code>{items, nextCursor}</code>, 50 records by default and up to 100. Give <code>nextCursor</code> back in <code>cursor</code> for the next page</td></tr><tr><td style="text-align:left"><code>count(filter)</code></td><td style="text-align:left">How many the member can read</td></tr><tr><td style="text-align:left"><code>update(id, patch, {ifVersion, owner})</code></td><td style="text-align:left">The record after the change. Only the given fields change, and <code>null</code> empties one</td></tr><tr><td style="text-align:left"><code>remove(id, {ifVersion})</code></td><td style="text-align:left">Removes it</td></tr></tbody></table></div>
+<p>A record has every declared field, <code>null</code> when empty, and <code>id</code>, <code>version</code>, <code>createdAt</code> and <code>updatedAt</code>
+(milliseconds); <code>ownerId</code> too with <code>read: &quot;owner&quot;</code>. <code>update</code> and <code>remove</code> need the version that was read
+and fail with <code>conflict</code> when it changed: read again and decide.</p>
+<p><strong>Fields</strong> are <code>string</code>, <code>number</code>, <code>boolean</code>, <code>timestamp</code> (milliseconds), <code>object</code>, <code>array</code>, and the
+references <code>actor</code>, <code>token</code>, <code>item</code>, <code>scene</code> and <code>journal</code>, which keep the id of a document of the table. Each takes
+<code>required</code>; a text takes <code>maxLength</code>, and a number <code>min</code> and <code>max</code>. A field that is not declared is refused. The only
+indexes are <code>unique</code>: two records may not repeat those fields, except empty ones.</p>
+<p><strong>Filters</strong> compare fields by equality, or with <code>$in</code>, <code>$gt</code>, <code>$gte</code>, <code>$lt</code> and <code>$lte</code>; all of them must be true.
+<code>orderBy</code> takes up to 3 fields, and empty ones come last. Texts are ordered by the code of their first 100 characters:
+capitals first, accents last. <code>object</code> and <code>array</code> are not compared, and references only by equality and <code>$in</code>.
+A filter has up to about 7,000 characters.</p>
+<p><strong>Who reads</strong> is in the collection: <code>gm</code> (the default), <code>owner</code> (the GM and the owner of the record) or <code>everyone</code>. <strong>Only
+the GM writes.</strong> The server decides: to anyone else, a record they may not read does not exist, in
+<code>count</code> too. A reference to a document this member may not read comes as <code>null</code>, and filtering by it finds nothing.
+Do not put what players must not know in the other fields of a collection they read.</p>
+<p>Changes do not reach the other pages by themselves. After writing, tell them with <code>api.live</code>.</p>
+<p><strong>A new release</strong> may add optional fields and collections and widen limits. Other changes make the package install as usual, but the
+collection becomes read-only at the tables that already have records of the older format, and writing fails with
+<code>unavailable</code>. Showing old records to more people is one of those changes.</p>
+<p>Records stay when the module is turned off, updated or removed. The owner of the installation deletes them
+in <strong>Administration → Campaigns → Module data</strong>. Campaign exports, copies and snapshots carry them, with
+<code>api.storage.table</code>. In an imported or copied campaign the records have new ids, references point to the new documents and
+records have no owner.</p>
+<h2 id="durable-execution">Durable execution</h2>
+<p>SDK 1.0 includes <code>api.events</code>, <code>api.workflows</code> and <code>api.operations</code>. They use native
+permissions and persisted state; package handlers still run in an authorized browser.
+Feature names and limits are in <code>api.capabilities().modules</code>.</p>
+<h3 id="committed-events">Committed events</h3>
+<p><code>api.events.read({types, sceneId?, cursor?, limit?})</code> returns
+<code>{events, cursor, hasMore, baseline?}</code>. Opening without a cursor captures the authorized
+baseline and its continuation together. A scene filter includes token, door and
+combat state for the selected types. Document types add <code>baseline.documents</code>
+(up to 100 revision entries from at most 256 candidates) and
+<code>baseline.documentsPartial: true</code>. Complete the current state through the resource
+APIs and merge revisions while consuming the captured cursor; this bounded list
+does not claim to enumerate every document. Campaign-wide workflow subscriptions
+also include authorized publications. The type catalog is exposed at
+<code>api.capabilities().modules.eventTypes</code>: <code>tokens.moved</code>, <code>tokens.created</code>,
+<code>tokens.removed</code>, <code>tokens.changed</code>, <code>doors.changed</code>, <code>combat.changed</code>, <code>sheets.changed</code>,
+<code>items.changed</code>, <code>journals.changed</code>, <code>scenes.changed</code> and <code>workflows.published</code>.
+Events have <code>id</code>, <code>type</code>,
+<code>schemaVersion</code>, <code>operationId</code>, <code>occurredAt</code>, <code>resource</code>, <code>revision</code> and <code>data</code>.
+Movement coordinates use token grid coordinates; the accepted path includes its
+start and end. A native teleport reports its final position and <code>teleported: true</code>
+without presenting the jump as a walked path; only GMs and authorized controllers
+receive the stored path. Door and combat facts also filter hidden resources.</p>
+<p><code>subscribe(filter, async page =&gt; {})</code> drains the same pages in order and returns
+<code>{ready, cursor, remove()}</code>. The consumer must complete before its cursor advances;
+deduplicate event IDs when retrying. Polling resumes persisted facts after reconnection,
+including multiple transitions between reads. These events cannot cancel a commit.</p>
+<p>The journal starts when a baseline is opened. Retention is bounded by seven days and
+10,000 events per campaign; each member/module keeps at most 128 opaque continuation
+handles. An expired, evicted or differently scoped cursor returns <code>stale_context</code>;
+open a new baseline explicitly. Subscriptions never silently skip missing history.
+Permissions are checked again on every read. An invisible event changes neither the
+returned cursor nor <code>hasMore</code> for that reader.</p>
+<p>Feature <code>events.documents.v1</code> adds document and token-configuration facts. These
+carry resource identity and revision metadata; they do not copy sheets, journal
+contents, item data or configuration values. Read the resource through its normal
+API to obtain its current authorized projection. A retry of the original command
+does not publish another fact, and a rolled-back operation publishes none. Native
+blueprint triggers have a separate catalog from these committed facts; consult
+<code>api.blueprints.capabilities()</code> before composing a graph.</p>
+<div class="table-wrap"><table><thead><tr><th scope="col" style="text-align:left">Fact</th><th scope="col" style="text-align:left">Resource</th></tr></thead><tbody><tr><td style="text-align:left"><code>sheets.changed</code></td><td style="text-align:left">Actor sheet or independent token sheet</td></tr><tr><td style="text-align:left"><code>items.changed</code></td><td style="text-align:left">Native item document</td></tr><tr><td style="text-align:left"><code>journals.changed</code></td><td style="text-align:left">Native journal document</td></tr><tr><td style="text-align:left"><code>scenes.changed</code></td><td style="text-align:left">Scene document</td></tr><tr><td style="text-align:left"><code>tokens.changed</code></td><td style="text-align:left">Token configuration or conditions</td></tr></tbody></table></div>
+<p>An event records a confirmed transition, not a grant of access or a snapshot that
+can replace the resource&#39;s normal API. Granting access later does not disclose
+earlier private transitions; losing access also removes those facts from subsequent
+reads. Use <code>onChange</code> for current projections and committed events when the distinct
+operations between reads matter.</p>
+<p>Document facts use <code>data: {change, version, sheetVersion?}</code>; <code>change</code> is <code>created</code>,
+<code>updated</code>, <code>removed</code> or <code>activated</code>. The metadata baseline is deliberately partial
+regardless of how many private resources exist. Capturing a command permits at
+most 2,048 recipient projections across its before/after states; exceeding the
+budget rejects the command and rolls back its changes. The catalog covers the
+declared native document commands, sheet saves (including native trade), token
+configuration/conditions and direct permission changes. Bulk imports and folder
+cascades do not synthesize per-document facts.</p>
+<h3 id="atomic-operations">Atomic operations</h3>
+<p><code>api.operations.commit({commands, preconditions?}, {requestId?, signal?})</code> is GM-only in this delivery.
+Each command has a unique <code>key</code>, an <code>operation</code> and a native <code>payload</code>. The allowlist is
+<code>actors.saveSheet</code>, <code>tokens.configure</code>, <code>tokens.addCondition</code>, <code>tokens.removeCondition</code>,
+<code>database.insert</code> and <code>database.update</code>. Database payloads include <code>collection</code>.
+Token commands take one <code>tokenIds</code> entry and <code>expectedVersion</code>; configuration accepts
+only <code>rotation</code> and <code>appearance</code>. Sheet and record payloads retain their native revisions.</p>
+<p>Up to 32 commands and 1 MiB are committed together, including native receipts. Any
+failure rolls back the batch. The result contains <code>id</code>, keyed <code>results</code>, <code>reversible</code>
+and <code>revertedBy</code>. <code>get(requestId)</code> resolves a lost response. Retrying the same request
+with different content fails with <code>conflict</code>; module namespaces remain separate.</p>
+<p><code>revert(id, {requestId?, signal?})</code> creates a new operation only if every resource still
+has the recorded revision. Sheet saves, supported token configuration and record updates
+have inverses; inserts and condition changes currently make a batch non-reversible.
+No reversal silently overwrites later work. Rolls, uploads and network actions are not
+batch commands.</p>
+<p>Receipts are limited to 10,000 records and 64 MiB per module/campaign. Reaching a quota
+returns <code>limit</code> and rolls back the new operation; it does not discard existing history.</p>
+<p>With <code>operations.preconditions.v1</code>, up to 64 <code>preconditions</code> protect resources read
+while calculating a batch, even when the batch does not write them. Each has
+<code>resource: {kind, id}</code> and <code>expectedVersion</code>; kinds are <code>actor</code>, <code>token</code>, <code>item</code>,
+<code>journal</code> and <code>scene</code>. Actor/token guards may also include <code>expectedSheetVersion</code>.
+Records use <code>{kind: &#39;record&#39;, collection, id}</code>. Module storage uses
+<code>{resource: {kind: &#39;storage&#39;, scope: &#39;table&#39; | &#39;user&#39;, key}, expectedRevision}</code>,
+where a null revision requires absence. The server checks access before revisions,
+inside the write transaction. A conflict requires rereading and recalculating with
+a new logical request ID. Retrying an already committed batch returns its receipt
+without rechecking now-obsolete preconditions.</p>
+<h3 id="workflows">Workflows</h3>
+<p>Declare <code>workflows</code> in the package manifest. Each named type declares <code>version</code>,
+<code>coordinator</code> (<code>owner</code> or <code>gm</code>), an <code>input</code> JSON schema, <code>steps</code> and optional <code>timeout</code>
+(seconds, default 3600, maximum 86400). Up to 32 types with 64 named steps each are allowed.
+A step declares <code>kind</code> (<code>checkpoint</code>, <code>ask</code>, <code>roll</code>, <code>commit</code>, <code>publish</code>) and optional response/data
+<code>schema</code>. Schemas accept bounded object/array/scalar constraints, without references or
+regular expressions. Input, responses and checkpoints are limited to 64 KiB.</p>
+<div class="table-wrap"><table><thead><tr><th scope="col" style="text-align:left">Method</th><th scope="col" style="text-align:left">Result or effect</th></tr></thead><tbody><tr><td style="text-align:left"><code>start({provider, name, input}, options)</code></td><td style="text-align:left">Persist a request, with caller retry identity</td></tr><tr><td style="text-align:left"><code>get(id)</code>, <code>list({name?})</code></td><td style="text-align:left">Authorized state, or up to 100 pending executions</td></tr><tr><td style="text-align:left"><code>subscribe(id, handler)</code></td><td style="text-align:left">State updates; returns <code>ready</code> and <code>remove()</code></td></tr><tr><td style="text-align:left"><code>accept(id, {expectedVersion}, options)</code></td><td style="text-align:left">GM approval of a player&#39;s GM-coordinated request</td></tr><tr><td style="text-align:left"><code>respond(id, {stepId, expectedVersion, value}, options)</code></td><td style="text-align:left">The designated participant answers a declared step</td></tr><tr><td style="text-align:left"><code>cancel(id, {expectedVersion}, options)</code></td><td style="text-align:left">The owner or GM cancels pending work</td></tr><tr><td style="text-align:left"><code>register(name, async context =&gt; result)</code></td><td style="text-align:left">Register this page&#39;s executor; returns <code>remove()</code></td></tr></tbody></table></div>
+<p>A player&#39;s GM-coordinated request waits for <code>accept</code>. Registration does not approve it.
+Only one page holds the renewable 30-second execution lease. A newer lease generation
+fences the previous page, including a different GM. Turning the module off aborts its
+browser work; persisted checkpoints remain, and another authorized executor can resume.</p>
+<p>The context exposes <code>id</code>, <code>input</code>, <code>checkpointValue</code>, <code>steps</code>, <code>signal</code>,
+<code>checkpoint(stepId, data)</code>, <code>ask(stepId, {recipient, prompt, timeout?})</code>,
+<code>roll(stepId, expression, payload?)</code>, <code>commit(stepId, batch)</code> and <code>publish(stepId, data)</code>. A handler reenters from
+its saved state; repeat a completed step with the same data to retrieve its result.
+The native roll and step receipt commit together, so changing coordinator does not roll
+again. Prompts and replies reach their participant and coordinators; private checkpoints
+and results are not automatically published to other players. Timeout is failure, never
+approval. An incompatible declaration cannot resume an older execution.</p>
+<p>A declared <code>publish</code> step uses <code>context.publish(stepId, {value, audience, references?})</code>.
+Audiences are <code>{owner: true}</code>, <code>{gm: true}</code> or <code>{users: [userId, ...]}</code> (up to 32).
+Optional <code>references</code> hold up to 32 <code>{kind, id}</code> native resources. The immutable
+publication is committed with the step receipt and returns <code>{publicationId}</code>;
+repeating the same step returns the same identity. <code>get</code>/<code>list</code> expose authorized
+<code>publications: [{id, stepId, schemaVersion: 1, value}]</code> without exposing private
+checkpoints. Current audience membership and referenced-resource access are checked
+again on reads and committed <code>workflows.published</code> events.
+Publication-only recipients discover executions through those events or an execution
+ID; <code>list</code> retains its existing pending coordinator/participant scope. An initial
+event read requesting <code>workflows.published</code> without <code>sceneId</code> includes authorized
+<code>baseline.publications</code>, up to the requested page limit.</p>
+<p>Control operations retain up to 256 retry identities per execution. Reuse the same
+request ID and payload after a lost acceptance, response, cancellation or completion
+acknowledgement. A stale event cursor stops its subscription and requires an explicit
+new baseline.</p>
+<p>Each execution stores at most 1 MiB; the module/campaign limit is 10,000 executions
+and 64 MiB. Existing state is preserved when a write exceeds a limit. Full database
+backups retain executions and receipts; copying a campaign does not replay pending work.
+Restoring a content snapshot invalidates old operation receipts and event cursors and
+fails pending workflows. Old receipt IDs remain reserved, so replay fails with
+<code>stale_context</code> instead of applying the old operation to restored documents.</p>
+<h3 id="notification-recovery">Notification recovery</h3>
+<p>Native mutations persist notification intent in the same transaction. After commit,
+the host sends current authorized projections. Reconnection and socket heartbeats
+retry pending deliveries; an internal <code>recover_notifications</code> management command
+supports maintenance recovery. Stable outbox IDs and receipts prevent repeating the
+domain mutation; transport delivery is at least once, not exactly once. Clients
+must still deduplicate facts and refresh current state. Each pass handles at most
+100 entries; automatic retries stop after 20 attempts, with explicit <code>--force</code>
+recovery available. Pending entries are bounded at 10,000 per campaign and are preserved for explicit
+recovery; after seven days they also require <code>--force</code>. Delivered history is retained
+for seven days. A full queue rejects a new mutation with <code>limit</code> and rolls it back.</p>
+<h2 id="pdf">PDF</h2>
+<p><code>api.pdf</code> opens PDFs with the reader the table uses in journals: pages, zoom and search.</p>
+<div class="code-block"><div class="code-toolbar"><span>javascript</span><button type="button" data-copy="code-19">Copy</button></div><pre tabindex="0"><code data-code="code-19" class="language-javascript">const pages = api.pdf.open({ title: api.t(&#39;Atlas&#39;), source: &#39;atlas.pdf&#39;, page: 12 });
+
+const atlas = await api.pdf.read(&#39;atlas.pdf&#39;);
+root.append(await atlas.draw(1, { width: 600 }));
+atlas.close();</code></pre></div>
+<div class="table-wrap"><table><thead><tr><th scope="col" style="text-align:left">Command</th><th scope="col" style="text-align:left">What it does</th></tr></thead><tbody><tr><td style="text-align:left"><code>open({title, source, page, width, download, onPage, onClose})</code></td><td style="text-align:left">A window with the reader. Answers what <code>api.screen.window</code> does, and <code>{page, pages, ready, goTo(page)}</code></td></tr><tr><td style="text-align:left"><code>show(root, source)</code> or <code>show(root, {source, title, page, download, onPage})</code></td><td style="text-align:left">The reader inside an element of the module, which sets its height. Answers <code>{page, pages, ready, goTo(page), remove()}</code></td></tr><tr><td style="text-align:left"><code>read(source)</code></td><td style="text-align:left">The document, for a module that draws its own reader: <code>pages</code>, <code>text(page)</code>, <code>draw(page, {width})</code>, which answers a canvas, and <code>close()</code></td></tr></tbody></table></div>
+<p><code>source</code> is a path in the package, an address of this site, such as the PDF of a journal or a
+<a href="#private-files">private file</a>, or the bytes as <code>Blob</code> or <code>ArrayBuffer</code>. <code>ready</code> resolves when the
+first page is on the screen and fails with <code>not_found</code>, <code>permission_denied</code> or <code>invalid_data</code>; the
+reader shows the error by itself. <code>download: true</code> adds a button that saves the file.</p>
+<h2 id="the-rest">The rest</h2>
+<div class="table-wrap"><table><thead><tr><th scope="col" style="text-align:left"></th><th scope="col" style="text-align:left"></th></tr></thead><tbody><tr><td style="text-align:left"><code>api.id</code>, <code>api.version</code>, <code>api.me</code></td><td style="text-align:left">The module, the API version, and <code>{id, role}</code> with <code>gm</code>, <code>player</code> or <code>streamer</code></td></tr><tr><td style="text-align:left"><code>api.t(text, params)</code>, <code>api.i18n</code></td><td style="text-align:left">The <a href="#translations">translations</a> of the module</td></tr><tr><td style="text-align:left"><code>api.assets.url</code>, <code>text</code>, <code>json</code>, <code>bytes</code></td><td style="text-align:left">Files of the package, by relative path</td></tr><tr><td style="text-align:left"><code>api.assets.private</code></td><td style="text-align:left">The <a href="#private-files">private files</a> of the package</td></tr><tr><td style="text-align:left"><code>api.styles.load(path)</code></td><td style="text-align:left">A CSS file of the package, for <a href="#styles"><code>.style()</code></a></td></tr><tr><td style="text-align:left"><code>api.table</code></td><td style="text-align:left"><code>present</code>, <code>presentation</code>, <code>search</code>, <code>lobby</code>, <code>updateLobby</code></td></tr><tr><td style="text-align:left"><code>api.capabilities()</code></td><td style="text-align:left">A copy of the contract. It grants nothing</td></tr><tr><td style="text-align:left"><code>api.onReady(fn)</code></td><td style="text-align:left">Runs once the table is open and the person is past its entry window; at once when it already is</td></tr><tr><td style="text-align:left"><code>api.onStop(fn)</code>, <code>api.signal</code></td><td style="text-align:left">The end of the module</td></tr></tbody></table></div>
+<h3 id="private-files">Private files</h3>
+<p>The files listed in <code>privateFiles</code> of the <a href="modules.html#private-files">manifest</a> reach only who may
+read them at this table. <code>api.assets.private</code> has the same <code>url</code>, <code>text</code>, <code>json</code> and <code>bytes</code>, and
+<code>list()</code>, which answers the paths this member may read now. The address works wherever the page
+takes one:</p>
+<div class="code-block"><div class="code-toolbar"><span>javascript</span><button type="button" data-copy="code-20">Copy</button></div><pre tabindex="0"><code data-code="code-20" class="language-javascript">const mine = await api.assets.private.list();
+if (mine.includes(&#39;art/castle.webp&#39;)) image.src = api.assets.private.url(&#39;art/castle.webp&#39;);</code></pre></div>
+<p>A file that the member may not read fails with <code>not_found</code>. When it follows a compendium,
+<code>api.compendiums.onChange</code> tells when to ask for <code>list()</code> again.</p>
+<h3 id="translations">Translations</h3>
+<div class="code-block"><div class="code-toolbar"><span>javascript</span><button type="button" data-copy="code-21">Copy</button></div><pre tabindex="0"><code data-code="code-21" class="language-javascript">setup(api) {
+  api.i18n.register({
+    en: { &#39;greeting&#39;: &#39;Welcome, {name}&#39; },
+    &#39;pt-BR&#39;: { &#39;greeting&#39;: &#39;Boas-vindas, {name}&#39; },
+  });
+  title.textContent = api.t(&#39;greeting&#39;, { name: &#39;Arin&#39; });
+}</code></pre></div>
+<p>A text is looked up in the exact language, its base language, English and, at last, the key itself.
+English is required, and the placeholders must be the same in every language. A catalog can come from
+<code>await api.assets.json(&#39;locales/messages.json&#39;)</code>. <code>api.i18n</code> also has <code>locale</code>, <code>has(key)</code>,
+<code>number(value, options)</code> and <code>onChange(fn)</code>. Catalogs belong to their module and need no
+permission. Labels the module gives to buttons, windows and sections are shown as given:
+translate them first.</p>
+<h2 id="limits">Limits</h2>
+<p>40 buttons and menu entries per module over the areas, and 40 more in each window; 12 tools per workspace;
+50 fields per form.</p>
+<div class="table-wrap"><table><thead><tr><th scope="col" style="text-align:left">Drawing</th><th scope="col" style="text-align:left">A module</th><th scope="col" style="text-align:left">All modules of a page</th></tr></thead><tbody><tr><td style="text-align:left">Layers</td><td style="text-align:left">8</td><td style="text-align:left">32</td></tr><tr><td style="text-align:left">Objects</td><td style="text-align:left">500, of them 256 images</td><td style="text-align:left">2,000</td></tr><tr><td style="text-align:left">Animations running</td><td style="text-align:left">64</td><td style="text-align:left">256</td></tr><tr><td style="text-align:left">Points of a polygon or line</td><td style="text-align:left">256</td><td style="text-align:left"></td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th scope="col" style="text-align:left">Database</th><th scope="col" style="text-align:left">A module at a table</th></tr></thead><tbody><tr><td style="text-align:left">Collections</td><td style="text-align:left">16, with 4 indexes each</td></tr><tr><td style="text-align:left">Records</td><td style="text-align:left">10,000 per collection, 32 KB each, 16 MB in all</td></tr><tr><td style="text-align:left">Writes</td><td style="text-align:left">10 per second</td></tr></tbody></table></div>
+<p>A module keeps up to 8 PDFs open.</p>
+<p>Above them the command fails with <code>limit</code> or <code>invalid_data</code>.</p></div></article><nav class="kb-pagination" aria-label="Continue reading"><span></span><a href="module-upgrade.html"><span>Next →</span><strong>Module migration</strong></a></nav><aside class="kb-ai-callout"><span class="kb-eyebrow">Build with AI</span><h2>How to use AI for this task</h2><p>Give the assistant the relevant files, a concrete goal and the validation steps. These guides include prompts you can adapt.</p><div class="kb-ai-links"><a href="ai-create-system.html">How to use AI to create an RPG system</a><a href="ai-create-module.html">How to use AI to create a browser module</a><a href="ai.html">Explore all AI guides →</a></div></aside><div class="kb-sources"><p>Source in the project</p><a href="https://github.com/Gravewright/gravewright/blob/599e11c1354c20e5e7570c923c99abeb9db2cc34/docs/en/module-api.md">docs/en/module-api.md</a><a href="https://github.com/Gravewright/gravewright/blob/599e11c1354c20e5e7570c923c99abeb9db2cc34/docs/pt-BR/module-api.md">docs/pt-BR/module-api.md</a></div><footer class="kb-page-footer"><p>Based on Gravewright <strong>0.6.1</strong> · <a href="https://github.com/Gravewright/gravewright/commit/599e11c1354c20e5e7570c923c99abeb9db2cc34">599e11c</a></p><a href="#main-content">Back to top ↑</a></footer></main><aside class="kb-toc"><nav aria-label="On this page"><p>On this page</p><ul><li><a href="#rules-every-command-follows">Rules every command follows</a></li><li><a href="#areas">Areas</a></li><li><a href="#drawing-on-the-map">Drawing on the map</a></li><li><a href="#styles">Styles</a></li><li><a href="#screen">Screen</a></li><li><a href="#live-data">Live data</a></li><li><a href="#database">Database</a></li><li><a href="#durable-execution">Durable execution</a></li><li><a href="#pdf">PDF</a></li><li><a href="#the-rest">The rest</a></li><li><a href="#limits">Limits</a></li></ul></nav><div class="kb-reference-version"><span>Reference version</span><strong>0.6.1</strong><span>Developer docs</span></div></aside></div><div class="toast" role="status" aria-live="polite" data-toast></div></body></html>

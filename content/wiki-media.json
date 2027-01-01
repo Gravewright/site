@@ -883,5 +883,45 @@
     "articleSlugs": [
       "character-sheets"
     ]
+  },
+  {
+    "id": "floor-stairs-061",
+    "file": "assets/images/floor-stairs-061.png",
+    "width": 1440,
+    "height": 1000,
+    "alt": {
+      "en": "Gravewright 0.6.1 stair settings: departure, destination, return link and player following. Synthetic test campaign; English interface.",
+      "pt": "Escadas no Gravewright 0.6.1: saída, destino, retorno e acompanhamento do jogador. Campanha sintética de teste; interface em inglês."
+    },
+    "caption": {
+      "en": "Gravewright 0.6.1 stair settings: departure, destination, return link and player following. Synthetic test campaign; English interface.",
+      "pt": "Escadas no Gravewright 0.6.1: saída, destino, retorno e acompanhamento do jogador. Campanha sintética de teste; interface em inglês."
+    },
+    "articleSlugs": [
+      "floors",
+      "release-0-6-1"
+    ],
+    "version": "0.6.1",
+    "origin": "Native Chromium capture from tests/e2e/floor_spatial.py against the isolated 0.6.1 release checkout (599e11c); synthetic accounts and maps, no operator campaign data."
+  },
+  {
+    "id": "floor-surface-061",
+    "file": "assets/images/floor-surface-061.png",
+    "width": 1440,
+    "height": 1000,
+    "alt": {
+      "en": "Gravewright 0.6.1 floor surface settings with elevations, channels and geometry preview. Synthetic test campaign; English interface.",
+      "pt": "Superfície do andar no Gravewright 0.6.1 com alturas, canais e prévia geométrica. Campanha sintética de teste; interface em inglês."
+    },
+    "caption": {
+      "en": "Gravewright 0.6.1 floor surface settings with elevations, channels and geometry preview. Synthetic test campaign; English interface.",
+      "pt": "Superfície do andar no Gravewright 0.6.1 com alturas, canais e prévia geométrica. Campanha sintética de teste; interface em inglês."
+    },
+    "articleSlugs": [
+      "floors",
+      "release-0-6-1"
+    ],
+    "version": "0.6.1",
+    "origin": "Native Chromium capture from tests/e2e/floor_spatial.py against the isolated 0.6.1 release checkout (599e11c); synthetic accounts and maps, no operator campaign data."
   }
 ]

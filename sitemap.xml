@@ -5,6 +5,9 @@
   <url><loc>https://gravewright.com/wiki/en/index.html</loc></url>
   <url><loc>https://gravewright.com/docs/en/index.html</loc></url>
   <url><loc>https://gravewright.com/docs/en/ai.html</loc></url>
+  <url><loc>https://gravewright.com/wiki/en/release-0-6-1.html</loc></url>
+  <url><loc>https://gravewright.com/wiki/en/floors.html</loc></url>
+  <url><loc>https://gravewright.com/wiki/en/release-0-6-0.html</loc></url>
   <url><loc>https://gravewright.com/wiki/en/release-0-5-2.html</loc></url>
   <url><loc>https://gravewright.com/wiki/en/release-0-5-1.html</loc></url>
   <url><loc>https://gravewright.com/wiki/en/release-0-5-0.html</loc></url>
@@ -40,6 +43,48 @@
   <url><loc>https://gravewright.com/wiki/en/backups-updates.html</loc></url>
   <url><loc>https://gravewright.com/wiki/en/procedural-maps.html</loc></url>
   <url><loc>https://gravewright.com/wiki/en/gm-assistant.html</loc></url>
+  <url><loc>https://gravewright.com/docs/en/module-api.html</loc></url>
+  <url><loc>https://gravewright.com/docs/en/module-upgrade.html</loc></url>
+  <url><loc>https://gravewright.com/docs/en/launcher.html</loc></url>
+  <url><loc>https://gravewright.com/docs/en/mcp.html</loc></url>
+  <url><loc>https://gravewright.com/docs/en/getting-started.html</loc></url>
+  <url><loc>https://gravewright.com/docs/en/architecture.html</loc></url>
+  <url><loc>https://gravewright.com/docs/en/code-map.html</loc></url>
+  <url><loc>https://gravewright.com/docs/en/development.html</loc></url>
+  <url><loc>https://gravewright.com/docs/en/api.html</loc></url>
+  <url><loc>https://gravewright.com/docs/en/modules.html</loc></url>
+  <url><loc>https://gravewright.com/docs/en/frontend.html</loc></url>
+  <url><loc>https://gravewright.com/docs/en/testing.html</loc></url>
+  <url><loc>https://gravewright.com/docs/en/configuration.html</loc></url>
+  <url><loc>https://gravewright.com/docs/en/deployment.html</loc></url>
+  <url><loc>https://gravewright.com/docs/en/windows-runner.html</loc></url>
+  <url><loc>https://gravewright.com/docs/en/linux-runner.html</loc></url>
+  <url><loc>https://gravewright.com/docs/en/macos-runner.html</loc></url>
+  <url><loc>https://gravewright.com/docs/en/wall-training.html</loc></url>
+  <url><loc>https://gravewright.com/docs/en/map-builder.html</loc></url>
+  <url><loc>https://gravewright.com/docs/en/universal-vtt.html</loc></url>
+  <url><loc>https://gravewright.com/docs/en/user-guide.html</loc></url>
+  <url><loc>https://gravewright.com/docs/en/campaign-management.html</loc></url>
+  <url><loc>https://gravewright.com/docs/en/journals.html</loc></url>
+  <url><loc>https://gravewright.com/docs/en/clocks.html</loc></url>
+  <url><loc>https://gravewright.com/docs/en/clues.html</loc></url>
+  <url><loc>https://gravewright.com/docs/en/mindmaps.html</loc></url>
+  <url><loc>https://gravewright.com/docs/en/merchants.html</loc></url>
+  <url><loc>https://gravewright.com/docs/en/treasure.html</loc></url>
+  <url><loc>https://gravewright.com/docs/en/pdf-system.html</loc></url>
+  <url><loc>https://gravewright.com/docs/en/upgrading.html</loc></url>
+  <url><loc>https://gravewright.com/docs/en/ethical-module-porting.html</loc></url>
+  <url><loc>https://gravewright.com/docs/en/contributing.html</loc></url>
+  <url><loc>https://gravewright.com/docs/en/licensing.html</loc></url>
+  <url><loc>https://gravewright.com/docs/en/ai-create-system.html</loc></url>
+  <url><loc>https://gravewright.com/docs/en/ai-create-module.html</loc></url>
+  <url><loc>https://gravewright.com/docs/en/ai-server-integration.html</loc></url>
+  <url><loc>https://gravewright.com/docs/en/ai-map-blueprint.html</loc></url>
+  <url><loc>https://gravewright.com/docs/en/ai-debug-bug.html</loc></url>
+  <url><loc>https://gravewright.com/docs/en/ai-write-tests.html</loc></url>
+  <url><loc>https://gravewright.com/docs/en/ai-translate-extension.html</loc></url>
+  <url><loc>https://gravewright.com/docs/en/ai-contribute-core.html</loc></url>
+  <url><loc>https://gravewright.com/docs/en/ai-mcp-map.html</loc></url>
   <url><loc>https://gravewright.com/docs/en/tutorial-index.html</loc></url>
   <url><loc>https://gravewright.com/docs/en/tutorial-first-module.html</loc></url>
   <url><loc>https://gravewright.com/docs/en/tutorial-capability-map.html</loc></url>
@@ -101,49 +146,12 @@
   <url><loc>https://gravewright.com/docs/en/example-blueprint-region.html</loc></url>
   <url><loc>https://gravewright.com/docs/en/example-blueprint-connections.html</loc></url>
   <url><loc>https://gravewright.com/docs/en/example-blueprint-nodes.html</loc></url>
-  <url><loc>https://gravewright.com/docs/en/launcher.html</loc></url>
-  <url><loc>https://gravewright.com/docs/en/mcp.html</loc></url>
-  <url><loc>https://gravewright.com/docs/en/getting-started.html</loc></url>
-  <url><loc>https://gravewright.com/docs/en/architecture.html</loc></url>
-  <url><loc>https://gravewright.com/docs/en/code-map.html</loc></url>
-  <url><loc>https://gravewright.com/docs/en/development.html</loc></url>
-  <url><loc>https://gravewright.com/docs/en/api.html</loc></url>
-  <url><loc>https://gravewright.com/docs/en/modules.html</loc></url>
-  <url><loc>https://gravewright.com/docs/en/frontend.html</loc></url>
-  <url><loc>https://gravewright.com/docs/en/testing.html</loc></url>
-  <url><loc>https://gravewright.com/docs/en/configuration.html</loc></url>
-  <url><loc>https://gravewright.com/docs/en/deployment.html</loc></url>
-  <url><loc>https://gravewright.com/docs/en/windows-runner.html</loc></url>
-  <url><loc>https://gravewright.com/docs/en/linux-runner.html</loc></url>
-  <url><loc>https://gravewright.com/docs/en/macos-runner.html</loc></url>
-  <url><loc>https://gravewright.com/docs/en/wall-training.html</loc></url>
-  <url><loc>https://gravewright.com/docs/en/map-builder.html</loc></url>
-  <url><loc>https://gravewright.com/docs/en/universal-vtt.html</loc></url>
-  <url><loc>https://gravewright.com/docs/en/user-guide.html</loc></url>
-  <url><loc>https://gravewright.com/docs/en/campaign-management.html</loc></url>
-  <url><loc>https://gravewright.com/docs/en/journals.html</loc></url>
-  <url><loc>https://gravewright.com/docs/en/clocks.html</loc></url>
-  <url><loc>https://gravewright.com/docs/en/clues.html</loc></url>
-  <url><loc>https://gravewright.com/docs/en/mindmaps.html</loc></url>
-  <url><loc>https://gravewright.com/docs/en/merchants.html</loc></url>
-  <url><loc>https://gravewright.com/docs/en/treasure.html</loc></url>
-  <url><loc>https://gravewright.com/docs/en/pdf-system.html</loc></url>
-  <url><loc>https://gravewright.com/docs/en/upgrading.html</loc></url>
-  <url><loc>https://gravewright.com/docs/en/ethical-module-porting.html</loc></url>
-  <url><loc>https://gravewright.com/docs/en/contributing.html</loc></url>
-  <url><loc>https://gravewright.com/docs/en/licensing.html</loc></url>
-  <url><loc>https://gravewright.com/docs/en/ai-create-system.html</loc></url>
-  <url><loc>https://gravewright.com/docs/en/ai-create-module.html</loc></url>
-  <url><loc>https://gravewright.com/docs/en/ai-server-integration.html</loc></url>
-  <url><loc>https://gravewright.com/docs/en/ai-map-blueprint.html</loc></url>
-  <url><loc>https://gravewright.com/docs/en/ai-debug-bug.html</loc></url>
-  <url><loc>https://gravewright.com/docs/en/ai-write-tests.html</loc></url>
-  <url><loc>https://gravewright.com/docs/en/ai-translate-extension.html</loc></url>
-  <url><loc>https://gravewright.com/docs/en/ai-contribute-core.html</loc></url>
-  <url><loc>https://gravewright.com/docs/en/ai-mcp-map.html</loc></url>
   <url><loc>https://gravewright.com/wiki/pt-BR/index.html</loc></url>
   <url><loc>https://gravewright.com/docs/pt-BR/index.html</loc></url>
   <url><loc>https://gravewright.com/docs/pt-BR/ai.html</loc></url>
+  <url><loc>https://gravewright.com/wiki/pt-BR/release-0-6-1.html</loc></url>
+  <url><loc>https://gravewright.com/wiki/pt-BR/floors.html</loc></url>
+  <url><loc>https://gravewright.com/wiki/pt-BR/release-0-6-0.html</loc></url>
   <url><loc>https://gravewright.com/wiki/pt-BR/release-0-5-2.html</loc></url>
   <url><loc>https://gravewright.com/wiki/pt-BR/release-0-5-1.html</loc></url>
   <url><loc>https://gravewright.com/wiki/pt-BR/release-0-5-0.html</loc></url>
@@ -179,6 +187,48 @@
   <url><loc>https://gravewright.com/wiki/pt-BR/backups-updates.html</loc></url>
   <url><loc>https://gravewright.com/wiki/pt-BR/procedural-maps.html</loc></url>
   <url><loc>https://gravewright.com/wiki/pt-BR/gm-assistant.html</loc></url>
+  <url><loc>https://gravewright.com/docs/pt-BR/module-api.html</loc></url>
+  <url><loc>https://gravewright.com/docs/pt-BR/module-upgrade.html</loc></url>
+  <url><loc>https://gravewright.com/docs/pt-BR/launcher.html</loc></url>
+  <url><loc>https://gravewright.com/docs/pt-BR/mcp.html</loc></url>
+  <url><loc>https://gravewright.com/docs/pt-BR/getting-started.html</loc></url>
+  <url><loc>https://gravewright.com/docs/pt-BR/architecture.html</loc></url>
+  <url><loc>https://gravewright.com/docs/pt-BR/code-map.html</loc></url>
+  <url><loc>https://gravewright.com/docs/pt-BR/development.html</loc></url>
+  <url><loc>https://gravewright.com/docs/pt-BR/api.html</loc></url>
+  <url><loc>https://gravewright.com/docs/pt-BR/modules.html</loc></url>
+  <url><loc>https://gravewright.com/docs/pt-BR/frontend.html</loc></url>
+  <url><loc>https://gravewright.com/docs/pt-BR/testing.html</loc></url>
+  <url><loc>https://gravewright.com/docs/pt-BR/configuration.html</loc></url>
+  <url><loc>https://gravewright.com/docs/pt-BR/deployment.html</loc></url>
+  <url><loc>https://gravewright.com/docs/pt-BR/windows-runner.html</loc></url>
+  <url><loc>https://gravewright.com/docs/pt-BR/linux-runner.html</loc></url>
+  <url><loc>https://gravewright.com/docs/pt-BR/macos-runner.html</loc></url>
+  <url><loc>https://gravewright.com/docs/pt-BR/wall-training.html</loc></url>
+  <url><loc>https://gravewright.com/docs/pt-BR/map-builder.html</loc></url>
+  <url><loc>https://gravewright.com/docs/pt-BR/universal-vtt.html</loc></url>
+  <url><loc>https://gravewright.com/docs/pt-BR/user-guide.html</loc></url>
+  <url><loc>https://gravewright.com/docs/pt-BR/campaign-management.html</loc></url>
+  <url><loc>https://gravewright.com/docs/pt-BR/journals.html</loc></url>
+  <url><loc>https://gravewright.com/docs/pt-BR/clocks.html</loc></url>
+  <url><loc>https://gravewright.com/docs/pt-BR/clues.html</loc></url>
+  <url><loc>https://gravewright.com/docs/pt-BR/mindmaps.html</loc></url>
+  <url><loc>https://gravewright.com/docs/pt-BR/merchants.html</loc></url>
+  <url><loc>https://gravewright.com/docs/pt-BR/treasure.html</loc></url>
+  <url><loc>https://gravewright.com/docs/pt-BR/pdf-system.html</loc></url>
+  <url><loc>https://gravewright.com/docs/pt-BR/upgrading.html</loc></url>
+  <url><loc>https://gravewright.com/docs/pt-BR/ethical-module-porting.html</loc></url>
+  <url><loc>https://gravewright.com/docs/pt-BR/contributing.html</loc></url>
+  <url><loc>https://gravewright.com/docs/pt-BR/licensing.html</loc></url>
+  <url><loc>https://gravewright.com/docs/pt-BR/ai-create-system.html</loc></url>
+  <url><loc>https://gravewright.com/docs/pt-BR/ai-create-module.html</loc></url>
+  <url><loc>https://gravewright.com/docs/pt-BR/ai-server-integration.html</loc></url>
+  <url><loc>https://gravewright.com/docs/pt-BR/ai-map-blueprint.html</loc></url>
+  <url><loc>https://gravewright.com/docs/pt-BR/ai-debug-bug.html</loc></url>
+  <url><loc>https://gravewright.com/docs/pt-BR/ai-write-tests.html</loc></url>
+  <url><loc>https://gravewright.com/docs/pt-BR/ai-translate-extension.html</loc></url>
+  <url><loc>https://gravewright.com/docs/pt-BR/ai-contribute-core.html</loc></url>
+  <url><loc>https://gravewright.com/docs/pt-BR/ai-mcp-map.html</loc></url>
   <url><loc>https://gravewright.com/docs/pt-BR/tutorial-index.html</loc></url>
   <url><loc>https://gravewright.com/docs/pt-BR/tutorial-first-module.html</loc></url>
   <url><loc>https://gravewright.com/docs/pt-BR/tutorial-capability-map.html</loc></url>
@@ -240,44 +290,4 @@
   <url><loc>https://gravewright.com/docs/pt-BR/example-blueprint-region.html</loc></url>
   <url><loc>https://gravewright.com/docs/pt-BR/example-blueprint-connections.html</loc></url>
   <url><loc>https://gravewright.com/docs/pt-BR/example-blueprint-nodes.html</loc></url>
-  <url><loc>https://gravewright.com/docs/pt-BR/launcher.html</loc></url>
-  <url><loc>https://gravewright.com/docs/pt-BR/mcp.html</loc></url>
-  <url><loc>https://gravewright.com/docs/pt-BR/getting-started.html</loc></url>
-  <url><loc>https://gravewright.com/docs/pt-BR/architecture.html</loc></url>
-  <url><loc>https://gravewright.com/docs/pt-BR/code-map.html</loc></url>
-  <url><loc>https://gravewright.com/docs/pt-BR/development.html</loc></url>
-  <url><loc>https://gravewright.com/docs/pt-BR/api.html</loc></url>
-  <url><loc>https://gravewright.com/docs/pt-BR/modules.html</loc></url>
-  <url><loc>https://gravewright.com/docs/pt-BR/frontend.html</loc></url>
-  <url><loc>https://gravewright.com/docs/pt-BR/testing.html</loc></url>
-  <url><loc>https://gravewright.com/docs/pt-BR/configuration.html</loc></url>
-  <url><loc>https://gravewright.com/docs/pt-BR/deployment.html</loc></url>
-  <url><loc>https://gravewright.com/docs/pt-BR/windows-runner.html</loc></url>
-  <url><loc>https://gravewright.com/docs/pt-BR/linux-runner.html</loc></url>
-  <url><loc>https://gravewright.com/docs/pt-BR/macos-runner.html</loc></url>
-  <url><loc>https://gravewright.com/docs/pt-BR/wall-training.html</loc></url>
-  <url><loc>https://gravewright.com/docs/pt-BR/map-builder.html</loc></url>
-  <url><loc>https://gravewright.com/docs/pt-BR/universal-vtt.html</loc></url>
-  <url><loc>https://gravewright.com/docs/pt-BR/user-guide.html</loc></url>
-  <url><loc>https://gravewright.com/docs/pt-BR/campaign-management.html</loc></url>
-  <url><loc>https://gravewright.com/docs/pt-BR/journals.html</loc></url>
-  <url><loc>https://gravewright.com/docs/pt-BR/clocks.html</loc></url>
-  <url><loc>https://gravewright.com/docs/pt-BR/clues.html</loc></url>
-  <url><loc>https://gravewright.com/docs/pt-BR/mindmaps.html</loc></url>
-  <url><loc>https://gravewright.com/docs/pt-BR/merchants.html</loc></url>
-  <url><loc>https://gravewright.com/docs/pt-BR/treasure.html</loc></url>
-  <url><loc>https://gravewright.com/docs/pt-BR/pdf-system.html</loc></url>
-  <url><loc>https://gravewright.com/docs/pt-BR/upgrading.html</loc></url>
-  <url><loc>https://gravewright.com/docs/pt-BR/ethical-module-porting.html</loc></url>
-  <url><loc>https://gravewright.com/docs/pt-BR/contributing.html</loc></url>
-  <url><loc>https://gravewright.com/docs/pt-BR/licensing.html</loc></url>
-  <url><loc>https://gravewright.com/docs/pt-BR/ai-create-system.html</loc></url>
-  <url><loc>https://gravewright.com/docs/pt-BR/ai-create-module.html</loc></url>
-  <url><loc>https://gravewright.com/docs/pt-BR/ai-server-integration.html</loc></url>
-  <url><loc>https://gravewright.com/docs/pt-BR/ai-map-blueprint.html</loc></url>
-  <url><loc>https://gravewright.com/docs/pt-BR/ai-debug-bug.html</loc></url>
-  <url><loc>https://gravewright.com/docs/pt-BR/ai-write-tests.html</loc></url>
-  <url><loc>https://gravewright.com/docs/pt-BR/ai-translate-extension.html</loc></url>
-  <url><loc>https://gravewright.com/docs/pt-BR/ai-contribute-core.html</loc></url>
-  <url><loc>https://gravewright.com/docs/pt-BR/ai-mcp-map.html</loc></url>
 </urlset>

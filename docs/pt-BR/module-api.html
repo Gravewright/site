@@ -1,0 +1,637 @@
+<!doctype html>
+<html lang="pt-BR" class="no-js"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>API de módulos no navegador | Gravewright</title><meta name="description" content="O contrato suportado de extensões no navegador com setup(api)."><meta name="theme-color" content="#0b0d10"><script>document.documentElement.classList.replace('no-js','js')</script><link rel="canonical" href="https://gravewright.com/docs/pt-BR/module-api.html"><link rel="alternate" hreflang="en" href="https://gravewright.com/docs/en/module-api.html"><link rel="alternate" hreflang="pt-BR" href="https://gravewright.com/docs/pt-BR/module-api.html"><link rel="alternate" hreflang="x-default" href="https://gravewright.com/docs/en/module-api.html"><meta property="og:type" content="article"><meta property="og:title" content="API de módulos no navegador | Gravewright"><meta property="og:description" content="O contrato suportado de extensões no navegador com setup(api)."><meta property="og:url" content="https://gravewright.com/docs/pt-BR/module-api.html"><meta property="og:image" content="https://gravewright.com/assets/images/gravewright-share-dragon.jpg"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="../../assets/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../styles.css?v=1b6582bde219"><link rel="stylesheet" href="../../knowledge.css?v=07b641639c8c"><script src="../../script.js?v=4e8c8e2d9235" defer></script><script src="../../knowledge.js?v=929bf849c9f4" defer></script><script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"API de módulos no navegador","description":"O contrato suportado de extensões no navegador com setup(api).","inLanguage":"pt-BR","url":"https://gravewright.com/docs/pt-BR/module-api.html","isPartOf":{"@type":"WebSite","name":"Gravewright","url":"https://gravewright.com"}}</script></head>
+<body class="knowledge-page" data-copy-label="Copiar" data-copied-label="Copiado" data-selected-label="Selecionado" data-copied-message="Copiado para a área de transferência." data-selected-message="Texto selecionado. Use o teclado para copiar."><a class="skip-link" href="#main-content">Pular para o conteúdo</a><header class="site-header" data-header><div class="shell header-inner"><a class="brand" href="../../pt-br.html"><span class="brand-icon"><img src="../../assets/icon.svg" width="34" height="34" alt=""></span><span>Gravewright</span></a><button class="menu-toggle" type="button" aria-controls="main-nav" aria-expanded="false" data-menu-toggle><span></span><span></span><span class="sr-only">Menu</span></button><nav class="main-nav" id="main-nav" data-nav aria-label="Navegação principal"><a href="../../wiki/pt-BR/index.html">Wiki do produto</a><a href="index.html" aria-current="page">Docs para devs</a><a href="ai.html">Desenvolva com IA</a><a class="language-link" data-language href="../en/module-api.html" lang="en" hreflang="en" aria-label="Idioma: português brasileiro. Mudar para inglês"><span aria-hidden="true">PT-BR / </span>EN</a><a href="https://github.com/Gravewright/gravewright" class="nav-button">GitHub ↗</a></nav></div></header>
+<div class="kb-shell"><aside class="kb-sidebar"><div class="kb-search" data-search data-index="../../knowledge-search.json" data-locale="pt" data-results-label="resultados" data-empty-label="Nenhum resultado. Tente outro termo ou navegue pelos assuntos abaixo." data-loading-label="Buscando…" data-error-label="A busca está indisponível. Use a navegação abaixo."><label for="knowledge-search">Buscar na wiki e na documentação</label><div class="kb-search-control"><span aria-hidden="true">⌕</span><input id="knowledge-search" type="search" placeholder="Tente “tokens”, “API” ou “IA”…" autocomplete="off" aria-controls="search-results"><button type="button" data-search-clear aria-label="Limpar busca" hidden>×</button></div><p class="kb-search-status" role="status" aria-live="polite"></p><ol id="search-results" class="kb-search-results" hidden></ol><noscript><p>Todos os guias abaixo funcionam sem JavaScript. A busca precisa de JavaScript.</p></noscript></div><details class="kb-topic-menu" open><summary>Explorar assuntos</summary><nav aria-label="Explorar assuntos"><a href="index.html" class="kb-all-topics">Todos os assuntos</a><details class="kb-nav-group" open><summary>Referência do projeto<span>33</span></summary><ul><li><a href="module-api.html" aria-current="page">API de módulos no navegador</a></li><li><a href="module-upgrade.html">Migração de módulos</a></li><li><a href="launcher.html">Launcher gráfico</a></li><li><a href="mcp.html">Assistente MCP e ComfyUI</a></li><li><a href="getting-started.html">Primeiros passos</a></li><li><a href="architecture.html">Arquitetura</a></li><li><a href="code-map.html">Mapa do código</a></li><li><a href="development.html">Desenvolvimento</a></li><li><a href="api.html">Referência da API pública</a></li><li><a href="modules.html">Sistemas e módulos</a></li><li><a href="frontend.html">Arquitetura do frontend</a></li><li><a href="testing.html">Testes</a></li><li><a href="configuration.html">Configuração</a></li><li><a href="deployment.html">Implantação</a></li><li><a href="windows-runner.html">Instalação gráfica no Windows</a></li><li><a href="linux-runner.html">Instalação gráfica no Linux</a></li><li><a href="macos-runner.html">Instalação gráfica no macOS</a></li><li><a href="wall-training.html">Detecção e refino de paredes</a></li><li><a href="map-builder.html">Referência do Map Builder</a></li><li><a href="universal-vtt.html">Importação e exportação Universal VTT</a></li><li><a href="user-guide.html">Referência dos fluxos da aplicação</a></li><li><a href="campaign-management.html">Gestão de campanha</a></li><li><a href="journals.html">Diários e vínculos de recursos</a></li><li><a href="clocks.html">Relógios de progresso</a></li><li><a href="clues.html">Pistas por etapas</a></li><li><a href="mindmaps.html">Mapas mentais</a></li><li><a href="merchants.html">Mercadores</a></li><li><a href="treasure.html">Baús de tesouro e saque</a></li><li><a href="pdf-system.html">PDF System</a></li><li><a href="upgrading.html">Atualização e recuperação</a></li><li><a href="ethical-module-porting.html">Portabilidade ética de módulos</a></li><li><a href="contributing.html">Contribuição</a></li><li><a href="licensing.html">Licenciamento</a></li></ul></details><details class="kb-nav-group"><summary>Migre exemplos antigos<span>64</span></summary><ul><li><a href="ai-create-system.html">Como usar a IA para criar um sistema de RPG — migração</a></li><li><a href="ai-create-module.html">Como usar a IA para criar um módulo de interface — migração</a></li><li><a href="ai-server-integration.html">Como usar a IA para criar uma integração Python — migração</a></li><li><a href="tutorial-index.html">Aprenda a criar módulos e sistemas — migração</a></li><li><a href="tutorial-first-module.html">Criar, instalar e atualizar seu primeiro módulo — migração</a></li><li><a href="tutorial-capability-map.html">Todas as capacidades de extensão e onde implementá-las — migração</a></li><li><a href="tutorial-complete-system.html">Como criar um pacote de sistema original completo — migração</a></li><li><a href="tutorial-journal-module.html">Como criar um módulo de diário — migração</a></li><li><a href="tutorial-create-journal.html">Como criar um diário do zero por um módulo — migração</a></li><li><a href="tutorial-sheet-module.html">Como criar um módulo que atua na ficha — migração</a></li><li><a href="tutorial-system-sheet.html">Como criar e substituir uma ficha completa de sistema — migração</a></li><li><a href="tutorial-compendium-module.html">Como criar um módulo de compêndio — migração</a></li><li><a href="tutorial-system-compendiums.html">Como incluir compêndios em um sistema — migração</a></li><li><a href="tutorial-maps.html">Como criar um módulo de ferramentas de cena — migração</a></li><li><a href="tutorial-tokens.html">Como criar um módulo de ferramentas de token — migração</a></li><li><a href="tutorial-combat.html">Como criar um módulo de ferramentas de combate — migração</a></li><li><a href="tutorial-items.html">Como criar ferramentas de itens e inventário — migração</a></li><li><a href="tutorial-cards.html">Como criar ferramentas de cartas e baralhos — migração</a></li><li><a href="tutorial-audio.html">Como criar ferramentas de áudio e trilha da cena — migração</a></li><li><a href="tutorial-chat-dice.html">Como criar ferramentas de chat, dados e prontidão — migração</a></li><li><a href="tutorial-quests.html">Como criar automações de missões e ações de quadro — migração</a></li><li><a href="tutorial-roll-tables.html">Como criar, sortear e restaurar tabelas de rolagem — migração</a></li><li><a href="tutorial-journal-management.html">Como criar, organizar e compartilhar documentos de diário — migração</a></li><li><a href="tutorial-actors.html">Criar um módulo de personagens e pastas — migração</a></li><li><a href="tutorial-storage.html">Salvar configurações e preferências do módulo — migração</a></li><li><a href="tutorial-assets.html">Enviar e usar arquivos de módulos e campanhas — migração</a></li><li><a href="tutorial-localization-events.html">Traduzir um módulo e reagir a eventos — migração</a></li><li><a href="tutorial-sdk-operations.html">Manter módulo que usa o SDK original host.call — migração</a></li><li><a href="tutorial-customize-ui.html">Criar formulários Customize e janelas nativas do módulo — migração</a></li><li><a href="tutorial-server-integration.html">Criar integração Django confiável e hooks de servidor — migração</a></li><li><a href="tutorial-language-package.html">Como criar e ativar um pacote de idioma da instalação — migração</a></li><li><a href="tutorial-publish-module.html">Como versionar, assinar e distribuir um módulo — migração</a></li><li><a href="examples-index.html">Exemplos completos por kind — migração</a></li><li><a href="example-package-browser.html">Módulo de navegador: resumo da campanha — migração</a></li><li><a href="example-package-system.html">Pacote de sistema: ficha de personagem editável — migração</a></li><li><a href="example-package-language.html">Pacote de idioma: catálogos em português e espanhol — migração</a></li><li><a href="example-package-django.html">Pacote Django: endpoint exclusivo do proprietário — migração</a></li><li><a href="example-surface-token-conditions.html">token.conditions: Resumo dos marcadores do token — migração</a></li><li><a href="example-surface-dice-result.html">dice.result: Resumo da rolagem confirmada — migração</a></li><li><a href="example-surface-actor-directory.html">actor.directory: Contador de atores legíveis — migração</a></li><li><a href="example-surface-actor-sheet.html">actor.sheet: Inspetor de revisão da ficha — migração</a></li><li><a href="example-surface-token-sheet.html">token.sheet: Inspetor de token vinculado ou independente — migração</a></li><li><a href="example-surface-item-directory.html">item.directory: Contagem de itens por tipo — migração</a></li><li><a href="example-surface-item-sheet.html">item.sheet: Inspetor de dados do item — migração</a></li><li><a href="example-surface-scene-directory.html">scene.directory: Estado de transmissão das cenas — migração</a></li><li><a href="example-surface-scene-controls.html">scene.controls: Controle de informações da cena — migração</a></li><li><a href="example-surface-scene-overlay.html">scene.overlay: Marcador do centro da cena — migração</a></li><li><a href="example-surface-scene-travel.html">scene.travel: Resumo da jornada — migração</a></li><li><a href="example-surface-chat-log.html">chat.log: Estatísticas do chat visível — migração</a></li><li><a href="example-surface-combat-tracker.html">combat.tracker: Resumo do turno atual — migração</a></li><li><a href="example-surface-journal-sheet.html">journal.sheet: Estrutura do diário — migração</a></li><li><a href="example-surface-preferences.html">preferences: Preferência pessoal persistente de densidade — migração</a></li><li><a href="example-surface-table-interface.html">table.interface: Busca de documentos autorizados — migração</a></li><li><a href="examples-search-kinds.html">Busca: os 7 kinds e o filtro vazio — migração</a></li><li><a href="examples-actor-image-kinds.html">Imagens de ator: portrait e token — migração</a></li><li><a href="examples-compendium-entry-kinds.html">Entradas de compêndio: os cinco kinds — migração</a></li><li><a href="examples-compendium-pack-kinds.html">Packs de compêndio: 3 tipos instalados e 7 locais — migração</a></li><li><a href="examples-blueprints.html">Exemplos de Blueprint para cada kind de objeto — migração</a></li><li><a href="example-blueprint-door.html">Blueprint kind door: abrir, fechar e preservar a trava — migração</a></li><li><a href="example-blueprint-lever.html">Blueprint kind lever: interruptor de dois estados e Empty Object — migração</a></li><li><a href="example-blueprint-torch.html">Blueprint kind torch: girar o mecanismo e controlar a chama — migração</a></li><li><a href="example-blueprint-region.html">Blueprint kind region: placa de pressão com primeiro/último ocupante — migração</a></li><li><a href="example-blueprint-connections.html">Kinds de conexão: execution e data, um grafo completo — migração</a></li><li><a href="example-blueprint-nodes.html">Os 49 tipos de nó de Blueprint, com exemplos completos — migração</a></li></ul></details><details class="kb-nav-group"><summary>Como usar a IA<span>6</span></summary><ul><li><a href="ai-map-blueprint.html">Como usar a IA para planejar um Objeto Inteligente</a></li><li><a href="ai-debug-bug.html">Como usar a IA para investigar um bug</a></li><li><a href="ai-write-tests.html">Como usar a IA para escrever testes úteis</a></li><li><a href="ai-translate-extension.html">Como usar a IA para traduzir uma extensão</a></li><li><a href="ai-contribute-core.html">Como usar a IA para contribuir com o core</a></li><li><a href="ai-mcp-map.html">Usar IA para editar um mapa pelo MCP</a></li></ul></details></nav></details></aside><main id="main-content" class="kb-main"><nav class="kb-breadcrumb" aria-label="Caminho da página"><a href="../../pt-br.html">Início</a><span aria-hidden="true">/</span><a href="index.html">Docs para devs</a><span aria-hidden="true">/</span><span>API de módulos no navegador</span></nav><article><header class="kb-article-header"><span class="kb-eyebrow">Referência do projeto <span aria-hidden="true">/</span> 39 min de leitura</span><h1>API de módulos no navegador</h1><p class="kb-lead">O contrato suportado de extensões no navegador com setup(api).</p></header><details class="kb-mobile-toc"><summary>Nesta página</summary><nav aria-label="Nesta página"><ul><li><a href="#regras-que-valem-para-todo-comando">Regras que valem para todo comando</a></li><li><a href="#areas">Áreas</a></li><li><a href="#desenho-no-mapa">Desenho no mapa</a></li><li><a href="#estilos">Estilos</a></li><li><a href="#tela">Tela</a></li><li><a href="#dados-ao-vivo">Dados ao vivo</a></li><li><a href="#banco-de-dados">Banco de dados</a></li><li><a href="#execucao-persistente">Execução persistente</a></li><li><a href="#pdf">PDF</a></li><li><a href="#o-restante">O restante</a></li><li><a href="#limites">Limites</a></li></ul></nav></details><div class="kb-prose"><p><a href="index.html">Índice da documentação</a> · <a href="../en/module-api.html">English</a> · <a href="modules.html">Pacotes e operação</a> · <a href="api.html">Métodos de dados</a></p>
+<p>Um módulo é um pacote cuja entrada exporta uma função, <code>setup(api)</code>. Tudo o que ele pode fazer em
+uma mesa está nessa <code>api</code>, separado pela parte da mesa a que se refere: <code>api.sheet</code>, <code>api.chat</code>,
+<code>api.map</code> e assim por diante. Esta é a única API do Gravewright para módulos, e a versão dela é
+<strong>1.0.1</strong>. O código roda no navegador, em JavaScript; módulos em Python ou Django não são aceitos.</p>
+<div class="table-wrap"><table><thead><tr><th scope="col" style="text-align:left">Página</th><th scope="col" style="text-align:left">O que traz</th></tr></thead><tbody><tr><td style="text-align:left">Esta</td><td style="text-align:left">Telas, botões, menus, desenho no mapa, dados ao vivo, banco de dados, PDF e limites</td></tr><tr><td style="text-align:left"><a href="api.html">Métodos de dados</a></td><td style="text-align:left">Ler e mudar atores, tokens, cenas, diários, combate e o restante da mesa</td></tr><tr><td style="text-align:left"><a href="modules.html">Pacotes</a></td><td style="text-align:left">O manifesto, sistemas, compêndios, imagens, idiomas, instalação e publicação</td></tr></tbody></table></div>
+<div class="code-block"><div class="code-toolbar"><span>javascript</span><button type="button" data-copy="code-1">Copiar</button></div><pre tabindex="0"><code data-code="code-1" class="language-javascript">export default {
+  setup(api) {
+    api.sheet.addButton(&#39;Cumprimentar&#39;, async ({ actor }) =&gt; {
+      await api.chat.send(`Olá, ${actor.name}`);
+    });
+  },
+};</code></pre></div>
+<p>Nada mais precisa ser exportado. A entrada é um módulo ES da página, sem isolamento; leia os
+<a href="modules.html#confianca-e-limites-da-instalacao">limites de confiança</a> antes de publicar.</p>
+<ul><li><p><code>setup</code> pode ser assíncrona e tem 15 segundos para terminar.</p></li><li><p>Tudo o que o módulo acrescenta some sozinho quando o mestre desliga o módulo, quando os módulos
+da mesa mudam ou quando a página fecha. <code>api.onStop(fn)</code> serve só para o que o módulo criou fora
+da API, como um temporizador. <code>api.signal</code> é cancelado no mesmo momento.</p></li><li><p>Um módulo cuja <code>setup</code> falha é desligado só naquela página. Os outros continuam, e
+<strong>Configurações → Extensões</strong> mostra <em>Could not start.</em> ao lado dele.</p></li><li><p>Os módulos começam na ordem da mesa, e cada um continua rodando quando outro é ligado ou
+desligado.</p></li></ul>
+<h2 id="regras-que-valem-para-todo-comando">Regras que valem para todo comando</h2>
+<p><strong>Acrescentar devolve uma referência.</strong> <code>handle.remove()</code> desfaz. Botões e entradas de menu têm
+também <code>handle.update({...})</code>, que muda só os campos informados. Tudo o que aparece na tela tem
+<a href="#estilos"><code>handle.style(...)</code></a>.</p>
+<p><strong>Botões</strong> recebem um rótulo e uma função, ou um objeto:</p>
+<div class="table-wrap"><table><thead><tr><th scope="col" style="text-align:left">Campo</th><th scope="col" style="text-align:left">Significado</th></tr></thead><tbody><tr><td style="text-align:left"><code>label</code></td><td style="text-align:left">Texto, até 120 caracteres. Obrigatório</td></tr><tr><td style="text-align:left"><code>run</code></td><td style="text-align:left">O que o clique faz. Recebe o que foi clicado, descrito em <a href="#areas">Áreas</a></td></tr><tr><td style="text-align:left"><code>icon</code></td><td style="text-align:left"><code>game-icons/&lt;autor&gt;/&lt;nome&gt;</code> ou <code>comigo/&lt;nome&gt;</code> do <a href="https://github.com/Gravewright/gravewright/blob/599e11c1354c20e5e7570c923c99abeb9db2cc34/gravewright/web/static/gravewright_web/vendor/rpg-icons/catalog.json">catálogo</a>, ou o caminho de um SVG do pacote</td></tr><tr><td style="text-align:left"><code>for</code></td><td style="text-align:left">Para quem é: <code>gm</code> (padrão), <code>player</code> ou <code>everyone</code></td></tr><tr><td style="text-align:left"><code>when</code></td><td style="text-align:left">Uma função; o botão aparece enquanto ela responde verdadeiro</td></tr><tr><td style="text-align:left"><code>key</code></td><td style="text-align:left">Um atalho como <code>Shift+F</code>. A pessoa pode trocá-lo nos atalhos da mesa</td></tr><tr><td style="text-align:left"><code>active</code>, <code>badge</code>, <code>disabled</code>, <code>danger</code></td><td style="text-align:left">Estado pressionado, contador pequeno, desabilitado e vermelho</td></tr></tbody></table></div>
+<p>Enquanto <code>run</code> trabalha, o botão não aceita outro clique. Se ela falhar, a mensagem aparece para
+quem clicou. Um streamer nunca recebe botões nem entradas de menu.</p>
+<p><strong>Seções</strong> são um espaço do módulo dentro de uma parte da mesa: <code>addSection(render, {title, position, for, types})</code>. <code>position</code> é <code>top</code> ou <code>bottom</code>. <code>render(root, instance)</code> desenha em <code>root</code>
+e pode devolver uma função de limpeza.</p>
+<p><strong>Substituir</strong> desenha no lugar do conteúdo nativo: <code>replace(render)</code> ou, nas fichas e nos
+diários, <code>replace(types, render)</code>. Quando vários módulos substituem a mesma coisa, vale a escolha
+do mestre, depois o módulo do sistema da mesa, depois o único que sobrar; sem nada disso, fica o
+conteúdo nativo. Se <code>render</code> falhar, o conteúdo nativo volta naquela janela, e a próxima tenta de novo.</p>
+<p><strong>Erros</strong> têm um <code>code</code>: <code>not_found</code>, <code>permission_denied</code>, <code>invalid_data</code>, <code>conflict</code>, <code>limit</code>,
+<code>unavailable</code>, <code>cancelled</code> ou <code>stale_context</code>. Um comando que a área não tem falha com
+<code>unavailable</code> e diz qual é.</p>
+<p>Esconder um botão não protege nada. Toda chamada ao servidor é conferida lá, com as permissões de
+quem está usando o módulo.</p>
+<h2 id="areas">Áreas</h2>
+<div class="table-wrap"><table><thead><tr><th scope="col" style="text-align:left">Área</th><th scope="col" style="text-align:left">O que é</th><th scope="col" style="text-align:left">O que <code>run</code> e <code>when</code> recebem</th></tr></thead><tbody><tr><td style="text-align:left"><code>api.toolbar</code></td><td style="text-align:left">A barra de cima do mestre e a barra de ferramentas</td><td style="text-align:left"><code>{}</code></td></tr><tr><td style="text-align:left"><code>api.sheet</code></td><td style="text-align:left">Fichas abertas de atores, tokens e itens</td><td style="text-align:left"><code>{sheet, actor, token, item}</code></td></tr><tr><td style="text-align:left"><code>api.chat</code></td><td style="text-align:left">O painel do chat; o menu é o de uma mensagem</td><td style="text-align:left"><code>{}</code>; no menu, <code>{message, roll}</code></td></tr><tr><td style="text-align:left"><code>api.dice</code></td><td style="text-align:left">O resultado de cada rolagem no chat</td><td style="text-align:left"><code>{message, roll}</code></td></tr><tr><td style="text-align:left"><code>api.combat</code></td><td style="text-align:left">O painel de combate</td><td style="text-align:left"><code>{}</code></td></tr><tr><td style="text-align:left"><code>api.map</code></td><td style="text-align:left">A cena aberta</td><td style="text-align:left"><code>{scene, point}</code></td></tr><tr><td style="text-align:left"><code>api.tokens</code></td><td style="text-align:left">Tokens: menu de contexto e, para botões e seções, a janela <strong>Condições</strong></td><td style="text-align:left"><code>{token, tokens}</code></td></tr><tr><td style="text-align:left"><code>api.scenes</code>, <code>api.actors</code>, <code>api.items</code></td><td style="text-align:left">Os painéis de cenas, atores e itens</td><td style="text-align:left"><code>{}</code></td></tr><tr><td style="text-align:left"><code>api.journals</code></td><td style="text-align:left">Diários abertos</td><td style="text-align:left"><code>{journal}</code></td></tr><tr><td style="text-align:left"><code>api.compendiums</code></td><td style="text-align:left">O painel de compêndios</td><td style="text-align:left"><code>{}</code></td></tr><tr><td style="text-align:left"><code>api.travel</code></td><td style="text-align:left">A janela <strong>Viagem</strong></td><td style="text-align:left"><code>{}</code></td></tr><tr><td style="text-align:left"><code>api.settings</code></td><td style="text-align:left">As preferências da mesa</td><td style="text-align:left">—</td></tr><tr><td style="text-align:left"><code>api.objects</code>, <code>api.cards</code>, <code>api.audio</code>, <code>api.trade</code>, <code>api.clocks</code>, <code>api.clues</code>, <code>api.mindmaps</code>, <code>api.mapBuilder</code>, <code>api.blueprints</code>, <code>api.library</code>, <code>api.system</code>, <code>api.ownership</code></td><td style="text-align:left">Só dados</td><td style="text-align:left">—</td></tr></tbody></table></div>
+<p>Os comandos gerais e onde cada um existe:</p>
+<div class="table-wrap"><table><thead><tr><th scope="col" style="text-align:left">Área</th><th scope="col" style="text-align:left"><code>onOpen</code> <code>onClose</code></th><th scope="col" style="text-align:left"><code>onChange</code></th><th scope="col" style="text-align:left"><code>open</code></th><th scope="col" style="text-align:left"><code>addButton</code></th><th scope="col" style="text-align:left"><code>addMenu</code></th><th scope="col" style="text-align:left"><code>addSection</code></th><th scope="col" style="text-align:left"><code>replace</code></th><th scope="col" style="text-align:left"><code>root</code></th></tr></thead><tbody><tr><td style="text-align:left"><code>toolbar</code></td><td style="text-align:left"></td><td style="text-align:left">✓</td><td style="text-align:left"></td><td style="text-align:left">✓</td><td style="text-align:left"></td><td style="text-align:left"></td><td style="text-align:left"></td><td style="text-align:left">✓</td></tr><tr><td style="text-align:left"><code>sheet</code></td><td style="text-align:left">✓</td><td style="text-align:left">✓</td><td style="text-align:left">✓</td><td style="text-align:left">✓</td><td style="text-align:left"></td><td style="text-align:left">✓</td><td style="text-align:left">✓</td><td style="text-align:left">na ficha</td></tr><tr><td style="text-align:left"><code>chat</code></td><td style="text-align:left">✓</td><td style="text-align:left">✓</td><td style="text-align:left">✓</td><td style="text-align:left">✓</td><td style="text-align:left">✓</td><td style="text-align:left">✓</td><td style="text-align:left">✓</td><td style="text-align:left">✓</td></tr><tr><td style="text-align:left"><code>dice</code></td><td style="text-align:left"></td><td style="text-align:left"></td><td style="text-align:left"></td><td style="text-align:left">✓</td><td style="text-align:left">✓</td><td style="text-align:left">✓</td><td style="text-align:left">✓</td><td style="text-align:left">✓</td></tr><tr><td style="text-align:left"><code>combat</code>, <code>scenes</code>, <code>actors</code>, <code>items</code>, <code>journals</code></td><td style="text-align:left">✓</td><td style="text-align:left">✓</td><td style="text-align:left">✓</td><td style="text-align:left">✓</td><td style="text-align:left"></td><td style="text-align:left">✓</td><td style="text-align:left">✓</td><td style="text-align:left">✓</td></tr><tr><td style="text-align:left"><code>compendiums</code></td><td style="text-align:left">✓</td><td style="text-align:left">✓</td><td style="text-align:left">✓</td><td style="text-align:left">✓</td><td style="text-align:left"></td><td style="text-align:left">✓</td><td style="text-align:left"></td><td style="text-align:left">✓</td></tr><tr><td style="text-align:left"><code>map</code></td><td style="text-align:left">✓</td><td style="text-align:left">✓</td><td style="text-align:left">✓</td><td style="text-align:left">✓</td><td style="text-align:left">✓</td><td style="text-align:left">✓</td><td style="text-align:left"></td><td style="text-align:left">✓</td></tr><tr><td style="text-align:left"><code>tokens</code></td><td style="text-align:left"></td><td style="text-align:left">✓</td><td style="text-align:left"></td><td style="text-align:left">✓</td><td style="text-align:left">✓</td><td style="text-align:left">✓</td><td style="text-align:left"></td><td style="text-align:left"></td></tr><tr><td style="text-align:left"><code>travel</code></td><td style="text-align:left">✓</td><td style="text-align:left">✓</td><td style="text-align:left"></td><td style="text-align:left">✓</td><td style="text-align:left"></td><td style="text-align:left">✓</td><td style="text-align:left"></td><td style="text-align:left">✓</td></tr><tr><td style="text-align:left"><code>settings</code></td><td style="text-align:left">✓</td><td style="text-align:left"></td><td style="text-align:left">✓</td><td style="text-align:left"></td><td style="text-align:left"></td><td style="text-align:left">✓</td><td style="text-align:left"></td><td style="text-align:left">✓</td></tr><tr><td style="text-align:left"><code>objects</code>, <code>cards</code>, <code>audio</code>, <code>trade</code>, <code>clocks</code>, <code>clues</code>, <code>mindmaps</code></td><td style="text-align:left"></td><td style="text-align:left">✓</td><td style="text-align:left"></td><td style="text-align:left"></td><td style="text-align:left"></td><td style="text-align:left"></td><td style="text-align:left"></td><td style="text-align:left"></td></tr></tbody></table></div>
+<p><code>onOpen(fn)</code> roda para o que já está aberto e para o que abrir depois. O <code>onChange(fn)</code> de uma área
+com dados roda uma vez com o estado atual e de novo a cada mudança; ele acompanha a cena que a
+pessoa tem aberta. Nas fichas, roda quando o documento muda, também durante uma queda de conexão; no mapa, quando a visão se move.
+<code>root</code> é o próprio elemento, para o que nenhum comando cobre; o conteúdo dele não faz parte da API
+e pode mudar.</p>
+<p>Cada área com dados tem também os <a href="api.html#metodos-e-payloads">métodos de dados</a> dela, como
+<code>api.actors.list()</code>, <code>api.combat.nextTurn()</code> e <code>api.audio.play(...)</code>.</p>
+<h3 id="barra-de-ferramentas">Barra de ferramentas</h3>
+<div class="code-block"><div class="code-toolbar"><span>javascript</span><button type="button" data-copy="code-2">Copiar</button></div><pre tabindex="0"><code data-code="code-2" class="language-javascript">api.toolbar.addButton(&#39;Clima&#39;, () =&gt; weather.open());
+
+api.toolbar.addButton({
+  label: &#39;Palco&#39;, icon: &#39;game-icons/lorc/drama-masks&#39;,
+  tools: [
+    { id: &#39;place&#39;, label: &#39;Colocar&#39;, icon: &#39;icons/place.svg&#39; },
+    { id: &#39;clear&#39;, label: &#39;Limpar&#39;, icon: &#39;icons/clear.svg&#39;, danger: true, run: () =&gt; clearStage() },
+  ],
+});
+api.toolbar.onChange(tool =&gt; { root.hidden = tool !== &#39;place&#39;; });</code></pre></div>
+<p>Um botão com <code>tools</code> é um espaço de trabalho, como a Iluminação: escolhê-lo troca as ferramentas
+de baixo. Uma ferramenta com <code>run</code> age na hora. Sem <code>run</code>, ela fica escolhida, e <code>api.toolbar.tool</code>
+responde o <code>id</code> dela. As ferramentas nativas aparecem como <code>camada:ferramenta</code>, por exemplo
+<code>game:select</code>. <code>api.toolbar.select(tool)</code> escolhe qualquer uma delas. Só o mestre tem essa barra;
+um espaço de trabalho tem até 12 ferramentas.</p>
+<h3 id="fichas">Fichas</h3>
+<p><code>api.sheet.onOpen(sheet =&gt; ...)</code> recebe cada ficha quando ela abre. <code>{types}</code> limita um comando a
+alguns tipos de documento.</p>
+<div class="table-wrap"><table><thead><tr><th scope="col" style="text-align:left">Em uma ficha</th><th scope="col" style="text-align:left"></th></tr></thead><tbody><tr><td style="text-align:left"><code>kind</code>, <code>actor</code>, <code>token</code>, <code>item</code></td><td style="text-align:left"><code>actor</code>, <code>token</code> ou <code>item</code>, e os documentos; os que não se aplicam são <code>null</code></td></tr><tr><td style="text-align:left"><code>data</code></td><td style="text-align:left">O conteúdo da ficha, uma cópia para este módulo</td></tr><tr><td style="text-align:left"><code>canEdit</code>, <code>save(changes)</code></td><td style="text-align:left"><code>save</code> junta os campos informados a <code>data</code>. Objetos se juntam; listas e outros valores são trocados</td></tr><tr><td style="text-align:left"><code>addButton</code>, <code>addSection</code>, <code>addTab(title, render)</code>, <code>replace(render)</code></td><td style="text-align:left">Só nesta ficha</td></tr><tr><td style="text-align:left"><code>onChange(fn)</code>, <code>onClose(fn)</code></td><td style="text-align:left">Só desta ficha</td></tr><tr><td style="text-align:left"><code>beforeClose(fn)</code></td><td style="text-align:left">Roda antes de a janela fechar. Uma promessa é aguardada, e uma falha mantém a ficha aberta</td></tr><tr><td style="text-align:left"><code>size({width, height})</code></td><td style="text-align:left">O tamanho com que a janela abre, em pixels. <code>height: &#39;content&#39;</code> acompanha o conteúdo. Vale antes o tamanho que a pessoa deu à janela</td></tr><tr><td style="text-align:left"><code>root</code></td><td style="text-align:left">O elemento</td></tr></tbody></table></div>
+<div class="code-block"><div class="code-toolbar"><span>javascript</span><button type="button" data-copy="code-3">Copiar</button></div><pre tabindex="0"><code data-code="code-3" class="language-javascript">api.sheet.replace(&#39;hero&#39;, (root, sheet) =&gt; {
+  const health = document.createElement(&#39;input&#39;);
+  health.type = &#39;number&#39;; health.disabled = !sheet.canEdit;
+  const draw = () =&gt; { health.value = sheet.data.health ?? 0; };
+  health.onchange = () =&gt; sheet.save({ health: Number(health.value) });
+  root.append(health); draw();
+  sheet.onChange(draw);
+});</code></pre></div>
+<p><code>save</code> falha com <code>conflict</code> quando outra pessoa mudou a ficha antes; a ficha é lida de novo,
+<code>onChange</code> roda e o módulo decide se repete. Uma ficha que o mestre só apresenta tem
+<code>canEdit: false</code> e não recebe botões. <code>api.sheet.open</code> recebe o id de um ator, <code>{token: id}</code> ou
+<code>{item: id}</code>.</p>
+<h3 id="chat-e-dados">Chat e dados</h3>
+<div class="code-block"><div class="code-toolbar"><span>javascript</span><button type="button" data-copy="code-4">Copiar</button></div><pre tabindex="0"><code data-code="code-4" class="language-javascript">await api.chat.send(&#39;Um sino toca.&#39;);
+api.chat.command(&#39;sino&#39;, { label: &#39;Tocar o sino&#39;, run: ({ text }) =&gt; ring(text) });
+
+api.chat.action(&#39;defend&#39;, ({ message, data }) =&gt; defend(data.tokenId));
+await api.chat.addCard({
+  title: &#39;Ataque&#39;, text: &#39;O ogro brande o porrete.&#39;, image: { actor: ogreId },
+  buttons: [{ label: &#39;Defender&#39;, action: &#39;defend&#39;, data: { tokenId }, for: &#39;player&#39; }],
+});
+
+api.dice.onRoll(({ roll, author }) =&gt; { if (roll.total === 20) celebrate(author); });</code></pre></div>
+<ul><li><p><strong>Mensagens.</strong> <code>api.chat.onMessage(fn)</code> recebe cada mensagem que está na tela, inclusive o
+histórico, com <code>id</code>, <code>text</code>, <code>author</code>, <code>roll</code>, <code>card</code>, <code>visibility</code>, <code>sceneId</code> e <code>at</code>. A mensagem
+tem seus próprios <code>addButton</code> e <code>addSection</code>.</p></li><li><p><strong>Rolagens.</strong> <code>api.dice.onRoll(fn)</code> recebe só rolagens novas. <code>roll.total</code> é o número que o chat
+mostra, ou <code>null</code> quando o resultado não é um número só; <code>roll.expression</code>, <code>roll.result</code> e
+<code>roll.batch</code> trazem os detalhes.</p></li><li><p><strong>Comandos.</strong> <code>/sino algum texto</code> roda o comando só no navegador de quem digitou e não é enviado.
+Nomes usam letras minúsculas sem acento, dígitos e hífens; os da mesa (<code>roll</code>, <code>r</code>, <code>rs</code>,
+<code>gmroll</code>, <code>w</code>, <code>gm</code>, <code>me</code>) já estão ocupados.</p></li><li><p><strong>Cartões.</strong> Um cartão é uma mensagem, legível também com o módulo desligado. Os botões dizem o
+nome de uma ação, e <code>api.chat.action(nome, fn)</code> diz o que ela faz; por isso continuam funcionando
+depois de recarregar. <code>image</code> é <code>{actor: id}</code>, <code>{token: id}</code> ou uma imagem do pacote. <code>audience</code>
+é <code>everyone</code>, <code>gm</code> ou <code>{players: [ids]}</code>. Um cartão tem até 6 botões, título de 120 caracteres e
+texto de 1.800; o <code>data</code> de um botão tem até 2 KB. <code>style</code> é um arquivo do
+<a href="#estilos"><code>api.styles.load</code></a>.</p></li></ul>
+<h3 id="mapa-e-tokens">Mapa e tokens</h3>
+<p>Pontos são <code>{x, y}</code> em pixels da cena.</p>
+<div class="table-wrap"><table><thead><tr><th scope="col" style="text-align:left">Comando</th><th scope="col" style="text-align:left"></th></tr></thead><tbody><tr><td style="text-align:left"><code>api.map.scene</code></td><td style="text-align:left"><code>{id, name, width, height, grid}</code> da cena aberta, ou <code>null</code></td></tr><tr><td style="text-align:left"><code>api.map.pick(&#39;point&#39;)</code>, <code>pick(&#39;token&#39;)</code></td><td style="text-align:left">Pede um clique à pessoa; responde a escolha, ou <code>null</code> se ela desistir</td></tr><tr><td style="text-align:left"><code>api.map.attach(point, element, options)</code></td><td style="text-align:left">Prende um elemento a um ponto enquanto o mapa se move</td></tr><tr><td style="text-align:left"><code>api.tokens.attach(token, element, options)</code></td><td style="text-align:left">Prende um elemento ao lado de um token enquanto ele se move. Some enquanto este membro não vê o token</td></tr><tr><td style="text-align:left"><code>api.map.focus(point)</code></td><td style="text-align:left">Centraliza a visão desta página</td></tr><tr><td style="text-align:left"><code>api.map.toScreen(point)</code>, <code>toMap(point)</code></td><td style="text-align:left">Entre a cena e o tabuleiro na tela</td></tr><tr><td style="text-align:left"><code>api.map.root</code></td><td style="text-align:left">Uma camada transparente deste módulo sobre o mapa. Os cliques passam por ela</td></tr><tr><td style="text-align:left"><code>api.tokens.selected</code>, <code>onSelect(fn)</code></td><td style="text-align:left">Os tokens selecionados</td></tr><tr><td style="text-align:left"><code>api.tokens.onMove(({token}) =&gt; ...)</code></td><td style="text-align:left">Um token mudou de célula</td></tr></tbody></table></div>
+<p>Opções de <code>attach</code>: <code>side</code> (<code>top</code>, <code>bottom</code>, <code>left</code>, <code>right</code>, <code>center</code>), <code>offset</code> em pixels, <code>scale</code>
+(<code>screen</code> mantém o tamanho, <code>map</code> acompanha o zoom) e <code>clickable</code>. O lado oposto é usado quando o
+escolhido não cabe. A referência tem <code>update({point, side, offset})</code>, <code>style(...)</code> e <code>remove()</code>.</p>
+<p><code>api.map.addMenu</code> é o clique direito em um ponto vazio com a ferramenta de seleção.
+<code>api.map.addButton</code> e <code>addSection</code> ficam no canto do mapa. <code>api.tokens.deathMarker</code> está descrito
+com os <a href="api.html#marcadores-de-morte">métodos de dados</a>.</p>
+<h2 id="desenho-no-mapa">Desenho no mapa</h2>
+<p><code>api.renderer</code> desenha formas, textos, imagens, vídeos e sprites animados dentro do tabuleiro, na placa de vídeo. Cada página desenha
+para si: nada é salvo nem enviado. Envie os dados com <a href="#dados-ao-vivo"><code>api.live</code></a> ou
+<a href="#banco-de-dados"><code>api.database</code></a> e desenhe a partir deles em cada página.</p>
+<div class="code-block"><div class="code-toolbar"><span>javascript</span><button type="button" data-copy="code-5">Copiar</button></div><pre tabindex="0"><code data-code="code-5" class="language-javascript">api.map.onOpen(async () =&gt; {
+  const layer = api.renderer.addLayer({ id: &#39;auras&#39;, position: &#39;belowTokens&#39; });
+  const aura = layer.draw({ shape: &#39;circle&#39;, radius: 100, fill: &#39;#7C3AED40&#39;, stroke: &#39;#7C3AED&#39; });
+  aura.attach({ token: tokenId });
+  aura.animate({ to: { scale: 1.1 }, duration: 900, repeat: Infinity, yoyo: true });
+});</code></pre></div>
+<p><strong>As camadas</strong> pertencem à cena aberta e acabam com ela, também quando o tamanho ou a grade dela muda. Uma camada
+criada em <code>setup</code> vai para a cena que está aberta, ou para a primeira que abrir. Para desenhar em todas as
+cenas, crie as camadas em <code>api.map.onOpen</code>.</p>
+<div class="table-wrap"><table><thead><tr><th scope="col" style="text-align:left">Comando</th><th scope="col" style="text-align:left"></th></tr></thead><tbody><tr><td style="text-align:left"><code>api.renderer.addLayer({id, position, order, visible, opacity})</code></td><td style="text-align:left">Uma camada deste módulo. <code>order</code> vai de −100 a 100 entre as camadas da mesma posição</td></tr><tr><td style="text-align:left"><code>api.renderer.getLayer(id)</code></td><td style="text-align:left">A camada, ou <code>null</code></td></tr><tr><td style="text-align:left"><code>layer.draw({shape, ...})</code>, <code>addText({...})</code>, <code>addSprite({...})</code></td><td style="text-align:left">Acrescenta um objeto</td></tr><tr><td style="text-align:left"><code>layer.update({order, visible, opacity})</code>, <code>clear()</code>, <code>remove()</code></td><td style="text-align:left">Muda, esvazia ou encerra a camada</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th scope="col" style="text-align:left"><code>position</code></th><th scope="col" style="text-align:left">Onde fica</th></tr></thead><tbody><tr><td style="text-align:left"><code>aboveMap</code></td><td style="text-align:left">Sobre o mapa e a grade, sob as imagens colocadas pelo mestre</td></tr><tr><td style="text-align:left"><code>belowTokens</code></td><td style="text-align:left">Sob os tokens</td></tr><tr><td style="text-align:left"><code>aboveTokens</code></td><td style="text-align:left">Sobre os tokens, sempre dentro do que o membro enxerga</td></tr></tbody></table></div>
+<p>A névoa e a escuridão da cena cobrem as três como cobrem o mapa.</p>
+<p><strong>Objetos.</strong> <code>x</code> e <code>y</code> são pixels da cena e marcam o centro de círculos, elipses, retângulos, textos e
+imagens; <code>anchor</code> (um número ou <code>{x, y}</code>, de 0 a 1) muda esse ponto nos três últimos. Os pontos de um polígono ou linha são
+relativos a <code>x</code>, <code>y</code>.</p>
+<div class="table-wrap"><table><thead><tr><th scope="col" style="text-align:left">Objeto</th><th scope="col" style="text-align:left">Campos</th></tr></thead><tbody><tr><td style="text-align:left"><code>circle</code></td><td style="text-align:left"><code>radius</code></td></tr><tr><td style="text-align:left"><code>ellipse</code>, <code>rect</code></td><td style="text-align:left"><code>width</code>, <code>height</code>; <code>anchor</code> em <code>rect</code></td></tr><tr><td style="text-align:left"><code>polygon</code>, <code>line</code></td><td style="text-align:left"><code>points</code>, uma lista de <code>{x, y}</code></td></tr><tr><td style="text-align:left">Texto</td><td style="text-align:left"><code>text</code>, <code>font</code>, <code>size</code>, <code>bold</code>, <code>color</code>, <code>align</code>, <code>maxWidth</code>, <code>anchor</code></td></tr><tr><td style="text-align:left">Imagem</td><td style="text-align:left"><code>asset</code>, <code>width</code>, <code>height</code>, <code>anchor</code></td></tr><tr><td style="text-align:left">Formas e textos</td><td style="text-align:left"><code>fill</code> (não em linhas e textos), <code>stroke</code>, <code>strokeWidth</code></td></tr><tr><td style="text-align:left">Todos</td><td style="text-align:left"><code>x</code>, <code>y</code>, <code>rotation</code> em graus, <code>scale</code>, <code>scaleX</code>, <code>scaleY</code>, <code>opacity</code>, <code>visible</code></td></tr></tbody></table></div>
+<p>As cores são <code>#RGB</code>, <code>#RRGGBB</code> ou <code>#RRGGBBAA</code>. <code>asset</code> é o endereço de uma imagem deste site, como
+<code>api.assets.url(&#39;icons/skull.svg&#39;)</code>; outros sites são recusados.</p>
+<div class="table-wrap"><table><thead><tr><th scope="col" style="text-align:left">Comando de um objeto</th><th scope="col" style="text-align:left"></th></tr></thead><tbody><tr><td style="text-align:left"><code>update({...})</code></td><td style="text-align:left">Muda só os campos dados</td></tr><tr><td style="text-align:left"><code>attach({token: id}, {offset, scale})</code>, <code>attach({x, y}, ...)</code></td><td style="text-align:left">Acompanha o token, também durante o arraste, ou fica em um ponto. <code>scale</code> é <code>map</code> (o padrão) ou <code>screen</code>, que mantém o tamanho em qualquer zoom</td></tr><tr><td style="text-align:left"><code>detach()</code>, <code>remove()</code></td><td style="text-align:left">Deixa onde está, ou remove</td></tr><tr><td style="text-align:left"><code>animate({to, duration, easing, repeat, yoyo})</code></td><td style="text-align:left">Muda <code>x</code>, <code>y</code>, <code>rotation</code>, <code>scale</code>, <code>scaleX</code>, <code>scaleY</code> e <code>opacity</code> ao longo de <code>duration</code> milissegundos</td></tr></tbody></table></div>
+<p>O que está preso a um token some enquanto este membro não vê o token. Um objeto preso não aceita <code>x</code> e <code>y</code>: use
+<code>offset</code>.</p>
+<p><code>easing</code> aceita as curvas listadas abaixo; <code>animate</code> usa <code>easeInOut</code> por padrão. <code>repeat</code> é quantas vezes mais ela toca, ou
+<code>Infinity</code>; <code>yoyo</code> volta a cada segunda vez. A animação tem <code>pause()</code>, <code>resume()</code>, <code>cancel()</code> e a promessa
+<code>finished</code>, que responde <code>finished</code> ou <code>cancelled</code>. Uma mudança mais nova em uma propriedade cancela a animação que a
+mudava. Com a redução de movimento do sistema, a animação vai direto ao fim, e uma sem fim não se move.</p>
+<p>Um comando em algo que já acabou falha com <code>stale_context</code>. Uma camada que não pode ser desenhada é removida
+e informada; o tabuleiro e as outras camadas continuam. Os desenhos não recebem cliques: use <code>api.map.pick</code>,
+<code>api.map.addMenu</code> ou <code>api.map.attach</code>. O módulo não recebe o motor gráfico.</p>
+<h3 id="timelines-e-midia-gerenciada">Timelines e mídia gerenciada</h3>
+<p>Flags: <code>renderer.timelines.v1</code> e <code>renderer.media.v1</code> em
+<code>api.capabilities().modules.features</code>. Todos os tempos abaixo usam milissegundos.</p>
+<div class="code-block"><div class="code-toolbar"><span>javascript</span><button type="button" data-copy="code-6">Copiar</button></div><pre tabindex="0"><code data-code="code-6" class="language-javascript">const source = api.renderer.load({ type: &#39;video&#39;, url: api.assets.url(&#39;effects/beam.webm&#39;) });
+await source.ready;
+const layer = api.renderer.addLayer({ id: &#39;beam&#39;, position: &#39;aboveTokens&#39; });
+const beam = layer.addVideo({ source, x: 200, y: 200, width: 80, loop: false });
+await beam.ready;
+const sequence = api.renderer.timeline({
+  tracks: [{ target: beam, keyframes: [
+    { at: 0, opacity: 0, scaleX: 1 },
+    { at: 200, opacity: 1, scaleX: 2, easing: &#39;easeOutCubic&#39; },
+    { at: 800, opacity: 0, scaleX: 1 },
+  ] }],
+  markers: [{ at: 200, name: &#39;bright&#39; }],
+});
+await beam.play();
+sequence.play();
+await sequence.finished;
+beam.remove();
+source.release();</code></pre></div>
+<p><code>timeline({tracks, markers?})</code> começa pausada. As trilhas são paralelas; cada uma
+referencia um objeto deste módulo e pelo menos dois quadros-chave em ordem crescente,
+começando em zero. Toda propriedade animada precisa aparecer no primeiro quadro.
+Os quadros aceitam <code>x</code>, <code>y</code>, <code>rotation</code>, <code>scale</code>, <code>scaleX</code>, <code>scaleY</code> e <code>opacity</code>;
+objetos presos a tokens não podem animar <code>x</code> ou <code>y</code>. A próxima parada explícita de
+cada propriedade fornece a curva de interpolação. Timelines e <code>animate</code> aceitam
+<code>linear</code>, <code>easeIn</code>, <code>easeOut</code>, <code>easeInOut</code>, <code>easeInCubic</code>, <code>easeOutCubic</code>,
+<code>easeInOutCubic</code> e <code>step</code>. As escalas por eixo multiplicam <code>scale</code>.</p>
+<p>O handle oferece <code>play()</code>, <code>pause()</code>, <code>seek(time)</code>, <code>cancel()</code>, <code>duration</code>, <code>position</code>,
+<code>finished</code> e <code>onMarker(handler)</code> (retorna <code>remove()</code>). <code>finished</code> resolve uma vez como
+<code>finished</code> ou <code>cancelled</code>; uma timeline encerrada não reinicia. A busca reposiciona
+os elementos sem disparar marcadores. A reprodução emite os marcadores atravessados;
+eles são sinais locais de apresentação, não recibos de alterações mecânicas.
+Atualização ou animação conflitante, remoção de um alvo, troca de cena/andar ou
+desativação do módulo cancela a timeline inteira. A redução de movimento leva as
+timelines em reprodução aos valores finais.</p>
+<p><code>renderer.load({type, url, ...})</code> retorna <code>{ready, metadata, release()}</code>. O recurso
+pertence ao módulo. URLs precisam usar HTTP(S) autenticado da mesma origem;
+redirecionamentos e URLs externas são recusados. Tipos e consumidores:</p>
+<div class="table-wrap"><table><thead><tr><th scope="col" style="text-align:left">Fonte</th><th scope="col" style="text-align:left">Criação e controles</th></tr></thead><tbody><tr><td style="text-align:left"><code>image</code></td><td style="text-align:left"><code>layer.addSprite({source, width?, height?, anchor?, ...placement})</code>; <code>ready</code></td></tr><tr><td style="text-align:left"><code>video</code></td><td style="text-align:left"><code>layer.addVideo({source, loop?, ...})</code>; <code>ready</code>, <code>play()</code>, <code>pause()</code>, <code>seek(time)</code>, <code>duration</code>, <code>position</code></td></tr><tr><td style="text-align:left"><code>atlas</code></td><td style="text-align:left"><code>layer.addAnimatedSprite({source, clip?, loop?, ...})</code>; os mesmos controles de reprodução</td></tr></tbody></table></div>
+<p>Um atlas fornece <code>frames: [{x, y, width, height}]</code> em pixels inteiros da imagem,
+<code>fps</code> (1–60, padrão 24) e, opcionalmente, <code>clips: {name: [frameIndices]}</code>. Sem <code>clip</code>,
+todos os quadros tocam em ordem. A reprodução começa pausada. Os metadados incluem
+<code>type</code>, <code>width</code>, <code>height</code>, <code>duration</code>, <code>bytes</code>, <code>frames</code> e nomes dos clipes; a duração
+da reprodução do atlas depende do clipe escolhido. Imagens aceitam PNG, JPEG, WebP,
+AVIF e GIF; vídeos aceitam WebM, MP4 e Ogg vídeo quando o navegador suporta seu codec.
+Pacotes podem incluir <code>.webm</code>, <code>.mp4</code> e <code>.ogv</code>. Falhas de decodificação rejeitam
+<code>ready</code> e removem o objeto que falhou.</p>
+<p>Vídeos ficam sem som; o áudio continua no mixer da mesa. Camadas ocultas, anexos a
+tokens ocultos, abas ocultas e redução de movimento suspendem a reprodução.
+Elementos nativos, blobs e objetos da GPU não entram na API do pacote. <code>release()</code>
+é idempotente; objetos em uso retêm sua fonte até a remoção. Fechar a cena destrói
+objetos, decodificadores e texturas; desativar o módulo também libera as fontes.</p>
+<p>Limites: 8 timelines por módulo/32 por mesa; 32 trilhas, 128 quadros-chave por trilha,
+128 marcadores e 10 minutos por timeline. As trilhas consomem a cota existente de
+animações mesmo pausadas. Mídia aceita 16 handles por módulo/64 por mesa, 32 MiB por
+fonte, 4096 pixels por dimensão e 16 Mi pixels decodificados por fonte; fontes
+compartilhadas e canvases de reprodução têm orçamento total de 64 Mi pixels.
+Vídeos: 4 por módulo/8 por mesa, até 10 minutos cada. Atlases: 512 quadros e 32
+clipes de até 512 índices cada. Objetos de mídia também consomem as cotas de
+imagens/objetos. Estas timelines são locais; apresentações compartilhadas usam <code>api.live.play</code>.</p>
+<h3 id="mascaras-e-filtros">Máscaras e filtros</h3>
+<p>As flags <code>renderer.masks.v1</code> e <code>renderer.filters.v1</code> habilitam, em qualquer objeto
+retornado por uma camada, <code>setMask(definition | null)</code> e <code>setFilters(definitions)</code>.
+A máscara usa coordenadas locais, antes da posição, escala e rotação; em sprites,
+essas coordenadas são pixels da fonte relativos à âncora. Formatos aceitos:</p>
+<div class="code-block"><div class="code-toolbar"><span>javascript</span><button type="button" data-copy="code-7">Copiar</button></div><pre tabindex="0"><code data-code="code-7" class="language-javascript">object.setMask({shape: &#39;rect&#39;, x: 0, y: 0, width: 100, height: 80});
+object.setMask({shape: &#39;circle&#39;, x: 0, y: 0, radius: 40});
+object.setMask({shape: &#39;polygon&#39;, points: [{x: 0, y: 0}, {x: 80, y: 0}, {x: 0, y: 80}]});
+object.setFilters([{type: &#39;blur&#39;, value: 4}, {type: &#39;tint&#39;, color: &#39;#66AAFF&#39;}]);
+object.setMask(null); // Remove a máscara do módulo.
+object.setFilters([]);</code></pre></div>
+<p><code>brightness</code>, <code>contrast</code> e <code>saturation</code> aceitam <code>value</code> entre 0 e 4, com 1 neutro;
+<code>hue</code>, graus entre -180 e 180; <code>blur</code>, 0 a 16; <code>tint</code>, <code>color</code> no formato <code>#RRGGBB</code>.
+São até 4 filtros por objeto, 32 por módulo e 128 por mesa, e até 256 vértices por
+máscara. Buffers intermediários ficam limitados ao viewport e a aproximadamente
+4 milhões de pixels. Os filtros agem antes da máscara personalizada; visão, névoa
+e permissões do host continuam sendo aplicadas depois. Nenhum filtro revela um
+token oculto ou recebe shaders arbitrários. Remover o objeto libera seus recursos.</p>
+<h3 id="andares-sobrepostos">Andares sobrepostos</h3>
+<p>A flag <code>scenes.levels.v1</code> expõe <code>api.scenes.levels</code> e o andar atual <code>api.map.level</code>
+(também <code>api.map.scene.levelId</code>). <code>api.map.setLevel(levelId, options)</code> seleciona a
+visualização; <code>null</code> seleciona o andar base original. A troca fecha o contexto do
+mapa anterior e abre o novo, descartando contribuições do renderer. Use <code>map.onOpen</code>
+para recriá-las. O controle nativo <strong>Andares da cena</strong> usa os mesmos comandos do
+servidor e os modais compartilhados. Veja os <a href="api.html#andares-da-cena">métodos de andares</a>
+para posicionamento, revisões e permissões.</p>
+<h2 id="estilos">Estilos</h2>
+<div class="code-block"><div class="code-toolbar"><span>javascript</span><button type="button" data-copy="code-8">Copiar</button></div><pre tabindex="0"><code data-code="code-8" class="language-javascript">const style = api.styles.load(&#39;estilos/cumprimento.css&#39;);
+
+api.chat.addButton(&#39;Cumprimentar&#39;, () =&gt; api.chat.send(&#39;Olá, aventureiros!&#39;)).style(style);
+api.sheet.addSection(draw).style(style);
+api.tokens.addMenu(&#39;Fazer falar&#39;, speak).style({ color: &#39;var(--accent)&#39; });</code></pre></div>
+<p><code>.style(...)</code> recebe um arquivo carregado com <code>api.styles.load</code>, um objeto com propriedades CSS, ou
+os dois, e responde a mesma referência. Qualquer CSS é aceito.</p>
+<div class="table-wrap"><table><thead><tr><th scope="col" style="text-align:left">Onde</th><th scope="col" style="text-align:left">O que é <code>:scope</code></th></tr></thead><tbody><tr><td style="text-align:left"><code>addButton</code>, <code>addMenu</code></td><td style="text-align:left">O botão ou a entrada do menu</td></tr><tr><td style="text-align:left"><code>addSection</code>, <code>addTab</code>, <code>replace</code></td><td style="text-align:left">A seção, o conteúdo da aba, a substituição</td></tr><tr><td style="text-align:left"><code>api.toolbar.addButton</code></td><td style="text-align:left">O botão da barra de cima. Cada uma das <code>tools</code> tem um campo <code>style</code>, com um estilo, um objeto ou uma lista deles</td></tr><tr><td style="text-align:left"><code>api.map.attach</code>, <code>api.tokens.attach</code></td><td style="text-align:left">O elemento preso</td></tr><tr><td style="text-align:left"><code>api.screen.window</code>, <code>modal</code>, <code>stage</code></td><td style="text-align:left">A janela inteira, com a barra de título, ou o palco</td></tr><tr><td style="text-align:left"><code>api.chat.addCard({style})</code></td><td style="text-align:left">A mensagem inteira, na página de cada leitor. Só um arquivo carregado</td></tr></tbody></table></div>
+<p><strong>Um arquivo</strong> alcança só os itens que o receberam e o que está dentro deles; por isso os seletores
+não precisam de prefixo:</p>
+<div class="code-block"><div class="code-toolbar"><span>css</span><button type="button" data-copy="code-9">Copiar</button></div><pre tabindex="0"><code data-code="code-9" class="language-css">:scope { background: #5b2a2a; }
+:scope:hover { background: #7a3838; }
+.titulo { font-weight: 700; }
+@media (width &lt; 600px) { :scope { font-size: 13px; } }</code></pre></div>
+<ul><li><p>Endereços em <code>url()</code> partem do arquivo. <code>@import</code> é recusado: carregue cada arquivo.</p></li><li><p>Os nomes de <code>@keyframes</code> e <code>@font-face</code> valem para a página. Comece-os com um nome do módulo.</p></li><li><p><code>load</code> responde <code>{path, ready, applyTo, remove}</code>. <code>ready</code> é uma promessa que falha quando o arquivo
+não está no pacote. <code>applyTo(element)</code> aplica o estilo a um elemento que o módulo criou, como um
+formulário ou algo em <code>api.map.root</code>.</p></li></ul>
+<p><strong>Um objeto</strong> usa os nomes das propriedades em camelCase, <code>--nomes</code> como são, e <code>hover</code>, <code>active</code>,
+<code>focus</code> e <code>disabled</code> para esses estados. Os valores são textos CSS; um número é escrito sem unidade.</p>
+<div class="code-block"><div class="code-toolbar"><span>javascript</span><button type="button" data-copy="code-10">Copiar</button></div><pre tabindex="0"><code data-code="code-10" class="language-javascript">const button = api.chat.addButton(&#39;Sussurrar&#39;, open).style(style, { opacity: 0.8, hover: { opacity: 1 } });
+button.style({ opacity: null });
+button.style(null);</code></pre></div>
+<p>Cada chamada soma às anteriores. <code>null</code> em uma propriedade a remove, e <code>.style(null)</code> remove tudo.
+Um objeto vence um arquivo, e os dois vencem o estilo da mesa. Entre arquivos, vence o carregado por
+último.</p>
+<p>As cores e medidas da mesa são variáveis, como <code>--surface</code>, <code>--text</code>, <code>--text-muted</code>, <code>--border</code>,
+<code>--accent</code>, <code>--danger-text</code>, <code>--space-2</code> e <code>--radius-sm</code>. Elas acompanham o tema.</p>
+<p><code>api.screen.confirm</code> não tem <code>.style()</code>, e o <a href="#desenho-no-mapa"><code>api.renderer</code></a> tem as próprias opções.</p>
+<h2 id="tela">Tela</h2>
+<div class="table-wrap"><table><thead><tr><th scope="col" style="text-align:left">Comando</th><th scope="col" style="text-align:left"></th></tr></thead><tbody><tr><td style="text-align:left"><code>api.screen.window({title, width, render, canClose, onClose})</code></td><td style="text-align:left">Uma janela móvel com a moldura da mesa. Responde <code>{open, close, update, style, isOpen}</code>; abre com <code>open()</code></td></tr><tr><td style="text-align:left"><code>api.screen.modal({title, width, render, canClose, onClose})</code></td><td style="text-align:left">O mesmo sobre a mesa bloqueada, aberto na hora</td></tr><tr><td style="text-align:left"><code>api.screen.form({fields, values, submit})</code></td><td style="text-align:left">Um formulário para colocar em qualquer lugar</td></tr><tr><td style="text-align:left"><code>api.screen.confirm({title, text, name, label})</code></td><td style="text-align:left">A pergunta da mesa antes de remover; responde <code>true</code> ou <code>false</code></td></tr><tr><td style="text-align:left"><code>api.screen.stage({...})</code></td><td style="text-align:left">Uma cena só sobre o mapa ou a mesa, abaixo</td></tr><tr><td style="text-align:left"><code>api.screen.aside(run)</code></td><td style="text-align:left">Tira as fichas, janelas e modais abertos de cima do mapa enquanto <code>run</code> trabalha, e responde o que ele responder</td></tr></tbody></table></div>
+<p><code>render(body, window)</code> desenha e pode devolver uma limpeza.</p>
+<p>Enquanto <code>canClose()</code> responde <code>false</code>, a janela continua aberta ao ×, ao Escape e a <code>close()</code>. Ele
+também pode responder uma promessa, como uma gravação: a janela espera, e continua aberta se ela
+responder <code>false</code> ou falhar. <code>close()</code> responde uma promessa que diz se a janela saiu. <code>close(true)</code>
+fecha mesmo assim, e desativar o módulo também.</p>
+<div class="code-block"><div class="code-toolbar"><span>javascript</span><button type="button" data-copy="code-11">Copiar</button></div><pre tabindex="0"><code data-code="code-11" class="language-javascript">api.screen.modal({ title: api.t(&#39;Notes&#39;), render, canClose: () =&gt; saveNotes() });
+
+const point = await api.screen.aside(() =&gt; api.map.pick(&#39;point&#39;));</code></pre></div>
+<div class="code-block"><div class="code-toolbar"><span>javascript</span><button type="button" data-copy="code-12">Copiar</button></div><pre tabindex="0"><code data-code="code-12" class="language-javascript">const panel = api.screen.window({
+  title: api.t(&#39;Weather&#39;),
+  render(body) {
+    body.append(api.screen.form({
+      fields: [
+        { id: &#39;sky&#39;, type: &#39;select&#39;, label: api.t(&#39;Sky&#39;), options: [&#39;Clear&#39;, &#39;Rain&#39;] },
+        { id: &#39;wind&#39;, type: &#39;range&#39;, label: api.t(&#39;Wind&#39;), min: 0, max: 10, step: 1 },
+      ],
+      submit: { label: api.t(&#39;Apply&#39;), run: values =&gt; sky.set(values) },
+    }));
+  },
+});</code></pre></div>
+<p>Tipos de campo: <code>text</code>, <code>textarea</code>, <code>number</code>, <code>range</code>, <code>toggle</code>, <code>select</code>, <code>color</code>, <code>image</code>,
+<code>sound</code>, <code>actor</code> e <code>token</code>. Os quatro últimos listam o que o membro pode ler: <code>actor</code>, <code>token</code> e <code>sound</code>
+respondem um id, e <code>image</code> responde <code>{actor: id}</code>. Um campo aceita ainda <code>required</code>, <code>min</code>, <code>max</code>,
+<code>step</code>, <code>default</code>, <code>placeholder</code> e, no <code>select</code>, <code>options</code> como textos ou <code>{label, value}</code>. Um erro
+lançado por <code>submit.run</code> aparece no formulário.</p>
+<p><strong>O palco</strong> mostra uma coisa a todos. Com um <code>source</code>, ele abre em cada página que recebe o valor
+e fecha quando o valor acaba:</p>
+<div class="code-block"><div class="code-toolbar"><span>javascript</span><button type="button" data-copy="code-13">Copiar</button></div><pre tabindex="0"><code data-code="code-13" class="language-javascript">const line = api.live.value(&#39;line&#39;, { audience: &#39;everyone&#39; });
+api.screen.stage({
+  source: line, cover: &#39;map&#39;, backdrop: &#39;dim&#39;, enter: 300, exit: 300,
+  render(root, { text }) { root.textContent = text; },
+});
+await line.set({ text: &#39;Quem vem lá?&#39; }, { expires: 8000 });</code></pre></div>
+<p><code>cover</code> é <code>map</code> ou <code>table</code>; <code>backdrop</code> é <code>none</code>, <code>dim</code> ou <code>blur</code>. Só um palco fica aberto por vez.
+O mestre sempre pode fechá-lo, para todos; um jogador pode fechar o que não tem <code>source</code>. As
+transições respeitam a redução de movimento do sistema.</p>
+<h2 id="dados-ao-vivo">Dados ao vivo</h2>
+<p>O que um módulo escreve em <code>api.live</code> chega na hora às páginas do público dele, e às que abrirem ou
+reconectarem depois enquanto durar.</p>
+<div class="code-block"><div class="code-toolbar"><span>javascript</span><button type="button" data-copy="code-14">Copiar</button></div><pre tabindex="0"><code data-code="code-14" class="language-javascript">const speech = api.live.value(&#39;speech&#39;, { audience: &#39;everyone&#39;, expires: 8000 });
+await speech.set({ text: &#39;Alto lá!&#39; });
+speech.onChange(value =&gt; { bubble.hidden = !value; if (value) bubble.textContent = value.text; });
+
+const omens = api.live.list(&#39;omens&#39;, { audience: { scene: sceneId } });
+const id = await omens.add({ name: &#39;Corvo&#39; });
+await omens.update(id, omen =&gt; ({ ...omen, seen: true }));
+await omens.remove(id);</code></pre></div>
+<div class="table-wrap"><table><thead><tr><th scope="col" style="text-align:left">Comando</th><th scope="col" style="text-align:left"></th></tr></thead><tbody><tr><td style="text-align:left"><code>value.get()</code>, <code>set(value)</code>, <code>update(fn)</code>, <code>clear()</code>, <code>onChange(fn)</code></td><td style="text-align:left">Um valor, ou <code>null</code></td></tr><tr><td style="text-align:left"><code>list.items</code>, <code>add(value)</code>, <code>update(id, fn)</code>, <code>remove(id)</code>, <code>clear()</code>, <code>onChange(fn)</code></td><td style="text-align:left">Até 200 itens, cada um com seu <code>id</code>; <code>onChange</code> recebe <code>{items, added, changed, removed}</code></td></tr><tr><td style="text-align:left"><code>api.live.image({actor: id})</code>, <code>image({token: id})</code></td><td style="text-align:left">Uma imagem dentro de um valor. Quem recebe o valor pode vê-la, também sem acesso ao ator</td></tr></tbody></table></div>
+<p><code>audience</code> é <code>gm</code> (o padrão), <code>everyone</code>, <code>{players: [ids]}</code>, <code>{scene: id}</code> ou <code>{seesToken: id}</code>. O
+último acompanha a visão: o valor chega ao jogador quando o token aparece e some quando ele sai da
+vista. O mestre recebe tudo. Quem decide é o servidor, e um membro fora do público não fica sabendo
+que o valor existe.</p>
+<p>Só o mestre escreve. <code>expires</code> é em milissegundos, até 30 dias. <code>update(fn)</code> lê de novo e repete
+quando outra pessoa escreveu antes. Um valor tem até 16 KB, um módulo até 1 MB por mesa e 10
+escritas por segundo.</p>
+<p>O que precisa durar fica no armazenamento, ou no <a href="#banco-de-dados">banco de dados</a> quando são muitos registros:</p>
+<div class="table-wrap"><table><thead><tr><th scope="col" style="text-align:left">Armazenamento</th><th scope="col" style="text-align:left">Alcance</th><th scope="col" style="text-align:left">Quem escreve</th></tr></thead><tbody><tr><td style="text-align:left"><code>api.storage.user</code></td><td style="text-align:left">Módulo, mesa e usuário</td><td style="text-align:left">O próprio usuário</td></tr><tr><td style="text-align:left"><code>api.storage.table</code></td><td style="text-align:left">Módulo e mesa</td><td style="text-align:left">O mestre; os membros leem</td></tr><tr><td style="text-align:left"><code>api.storage.local</code></td><td style="text-align:left">Módulo e navegador, comum a usuários e mesas dele</td><td style="text-align:left">Qualquer um ali</td></tr></tbody></table></div>
+<p>Nos dois primeiros, <code>get(key)</code> responde <code>{value, revision}</code> ou <code>null</code>, e <code>list(prefix)</code> as chaves com
+suas revisões. <code>set(key, value, {expectedRevision})</code> e <code>delete(key, {expectedRevision})</code> recebem a
+revisão que foi lida, ou <code>null</code> para criar, e falham com <code>conflict</code> se ela mudou. Um valor tem até
+256 KB, e um alcance até 4 MB. <code>storage.local</code> tem só <code>get(key)</code>, <code>set(key, value)</code> e <code>delete(key)</code>,
+com o próprio valor. Os valores guardados continuam depois de desligar ou atualizar o módulo.</p>
+<h3 id="apresentacoes-audiovisuais-sincronizadas">Apresentações audiovisuais sincronizadas</h3>
+<p>A flag <code>live.presentations.v1</code> adiciona <code>api.live.play(definition, options)</code>,
+<code>api.live.presentations()</code> e <code>api.live.clock()</code>. Somente o mestre publica ou controla
+apresentações; jogadores recebem a projeção autorizada, e streamers não enviam
+confirmações de preparação. Vídeos permanecem mudos; sons usam faixas autorizadas
+do mixer nativo, incluindo volume principal, canais e mute.</p>
+<div class="code-block"><div class="code-toolbar"><span>javascript</span><button type="button" data-copy="code-15">Copiar</button></div><pre tabindex="0"><code data-code="code-15" class="language-javascript">const show = await api.live.play({
+  sceneId: api.map.scene.id, levelId: api.map.level, duration: 5000,
+  objects: [{id: &#39;pulse&#39;, kind: &#39;circle&#39;, options: {x: 300, y: 300, radius: 40, fill: &#39;#66AAFF&#39;},
+    keyframes: [{at: 0, opacity: 0}, {at: 500, opacity: 1}, {at: 5000, opacity: 0}]}],
+  sounds: [{trackId, at: 0, until: 5000, gain: 0.3}]
+}, {audience: &#39;everyone&#39;, preparationMs: 1000, onUnready: &#39;start&#39;, lateJoin: &#39;seek&#39;});
+await show.pause();
+await show.resume();
+await show.cancel();
+const timing = await api.live.clock();</code></pre></div>
+<p><code>definition</code> contém <code>sceneId</code>, <code>levelId</code> opcional (base por padrão), <code>duration</code> em
+milissegundos e <code>objects</code>/<code>sounds</code>. Cada objeto declara <code>id</code>, <code>kind</code>, <code>options</code>, e
+pode declarar <code>at</code>, <code>until</code>, <code>keyframes</code>, <code>mask</code> e <code>filters</code>. Tipos: <code>rect</code>, <code>circle</code>,
+<code>ellipse</code>, <code>polygon</code>, <code>line</code>, <code>text</code>, <code>sprite</code>, <code>video</code>, <code>animatedSprite</code>.
+Mídia usa <code>source: {path: &#39;assets/clip.webm&#39;}</code> dentro do próprio pacote; atlas também
+informa <code>frames</code>, <code>clips</code> e <code>fps</code>. URLs arbitrárias não são aceitas. Sons usam
+<code>{trackId, at?, until?, gain?, loop?}</code>. São até 64 objetos, 8 sons, 64 KiB e 10 minutos
+por definição, com até 32 trilhas de keyframes, 32 filtros, 16 fontes de mídia e
+4 vídeos. Cada trilha aceita 64 keyframes, ou 63 quando um início diferente de
+zero exige um quadro inicial de espera. Cotas locais de renderer e mídia continuam
+valendo. Há até 4 apresentações ativas por módulo e 16 por campanha; a campanha
+retém até 128 apresentações e 4.096 recibos no período de retenção de um dia.
+Uma apresentação aceita até 100 membros para confirmação de preparação.</p>
+<p>As audiências seguem <code>api.live</code>. <code>preparationMs</code> aceita 100–10.000 ms. O servidor
+fixa <code>startsAt</code> e o prazo; <code>onUnready: &#39;start&#39; | &#39;cancel&#39;</code> decide o que ocorre sem
+todas as confirmações dos membros elegíveis, inclusive os desconectados.
+<code>lateJoin: &#39;seek&#39; | &#39;restart&#39; | &#39;skip&#39;</code> define a entrada tardia; um reinício local
+ainda termina com o período de execução definido pelo servidor. <code>play</code> retorna
+<code>{id, state, revision, finished, pause, resume, cancel}</code>; os controles aceitam
+<code>{expectedRevision?, requestId?}</code> e rejeitam revisão obsoleta. Reuse <code>requestId</code>
+apenas para repetir o mesmo comando após perder a resposta. Reconexão recupera o
+transporte persistido; troca de cena, perda de audiência e descarte encerram os
+recursos locais. As descrições e recibos têm retenção de um dia.</p>
+<p><code>show.local</code> e <code>presentations()[i].local</code> informam preparação, falha e
+<code>audioBlocked</code>. Autoplay bloqueado exige a interação com os controles de áudio
+existentes. A negociação do relógio é repetida a cada 30 segundos durante a
+apresentação e na reconexão; abas ocultas suspendem a execução local.</p>
+<p><code>clock()</code> negocia amostras com o servidor e retorna
+<code>{offset, uncertainty, roundTrip, sampledAt}</code> em milissegundos. É sincronização
+aproximada, sujeita à latência, decodificação, aba oculta e política de autoplay
+do navegador; não promete alinhamento exato de amostras de áudio. O snapshot de
+<code>presentations()</code> informa o estado autorizado e a posição calculada na leitura.</p>
+<h3 id="efeitos-atravessando-planos-de-andares">Efeitos atravessando planos de andares</h3>
+<p>O recurso <code>live.spatialPresentations.v1</code> estende <code>api.live.play</code> com
+<code>definition.spatial</code>. Todos os planos compartilham objetos, coordenadas XY,
+timeline e reprodução de som:</p>
+<div class="code-block"><div class="code-toolbar"><span>javascript</span><button type="button" data-copy="code-16">Copiar</button></div><pre tabindex="0"><code data-code="code-16" class="language-javascript">const column = await api.live.play({
+  sceneId: api.map.scene.id, duration: 4000,
+  spatial: {
+    planes: [{levelId: null, elevation: 0}, {levelId: upperFloorId, elevation: 3}],
+    bounds: {x: 180, y: 180, width: 60, height: 60}
+  },
+  objects: [{id: &#39;column&#39;, kind: &#39;rect&#39;,
+    options: {x: 210, y: 210, width: 60, height: 60, fill: &#39;#66AAFF&#39;}}]
+}, {audience: &#39;everyone&#39;});</code></pre></div>
+<p>Use de um a quatro planos de andares autorizados e distintos. Elevações usam as
+unidades físicas da cena; limites e coordenadas dos objetos usam pixels da cena.
+O servidor projeta somente a área visível a partir do andar selecionado pelo
+destinatário, considerando superfícies, aberturas, paredes, alcance do observador e
+névoa de origem/destino. Andares privados são excluídos antes da projeção. Jogadores
+recebem o andar selecionado e sua máscara de visibilidade, sem a lista autoral de
+planos nem identidades de andares privados. Um participante sem observador
+autorizado não recebe o efeito espacial; o streamer não usa o observador de outro
+jogador.</p>
+<p>A cobertura usa uma grade conservadora de até 32 por 32 células e até quatro
+observadores autorizados, com o orçamento existente de geometria. Aberturas
+pequenas podem ser omitidas; não é visibilidade exata por pixel. Mudanças relevantes
+de geometria, névoa, andar e observador invalidam o cache da projeção, sem
+recalcular a visibilidade a cada quadro da animação.</p>
+<p><code>presentations()</code> expõe <code>projection.visible</code> para apresentações espaciais. Fechar
+uma abertura ou perder visibilidade remove gráficos e som locais. A máscara do
+servidor também recorta animação, máscaras e filtros autorais aos limites
+autorizados. Uma apresentação cria uma única reprodução, mesmo onde planos
+visíveis se sobrepõem. O som acompanha a elegibilidade visual; esse contrato não
+calcula propagação entre andares. São projeções compartilhadas em planos
+explícitos, sem trajetória Z contínua nem câmera 3D.</p>
+<h2 id="banco-de-dados">Banco de dados</h2>
+<p>Registros que um módulo guarda em cada mesa: facções, áreas, anotações. As coleções e os campos são
+declarados no manifesto:</p>
+<div class="code-block"><div class="code-toolbar"><span>json</span><button type="button" data-copy="code-17">Copiar</button></div><pre tabindex="0"><code data-code="code-17" class="language-json">&quot;database&quot;: {
+  &quot;version&quot;: 1,
+  &quot;collections&quot;: {
+    &quot;factions&quot;: {
+      &quot;read&quot;: &quot;gm&quot;,
+      &quot;fields&quot;: {
+        &quot;name&quot;: { &quot;type&quot;: &quot;string&quot;, &quot;required&quot;: true, &quot;maxLength&quot;: 80 },
+        &quot;reputation&quot;: { &quot;type&quot;: &quot;number&quot;, &quot;min&quot;: -100, &quot;max&quot;: 100 },
+        &quot;leader&quot;: { &quot;type&quot;: &quot;actor&quot; }
+      },
+      &quot;indexes&quot;: [{ &quot;fields&quot;: [&quot;name&quot;], &quot;unique&quot;: true }]
+    }
+  }
+}</code></pre></div>
+<div class="code-block"><div class="code-toolbar"><span>javascript</span><button type="button" data-copy="code-18">Copiar</button></div><pre tabindex="0"><code data-code="code-18" class="language-javascript">const factions = api.database.collection(&#39;factions&#39;);
+const guild = await factions.insert({ name: &#39;Guilda dos Mercadores&#39;, reputation: 25 });
+const { items, nextCursor } = await factions.find(
+  { reputation: { $gte: 10 } },
+  { orderBy: [{ field: &#39;reputation&#39;, direction: &#39;desc&#39; }], limit: 25 });
+await factions.update(guild.id, { reputation: 35 }, { ifVersion: guild.version });</code></pre></div>
+<div class="table-wrap"><table><thead><tr><th scope="col" style="text-align:left">Comando</th><th scope="col" style="text-align:left"></th></tr></thead><tbody><tr><td style="text-align:left"><code>insert(data, {owner})</code></td><td style="text-align:left">O registro novo. <code>owner</code> é o id de um usuário, só em coleções com <code>read: &quot;owner&quot;</code></td></tr><tr><td style="text-align:left"><code>get(id)</code></td><td style="text-align:left">O registro, ou <code>null</code></td></tr><tr><td style="text-align:left"><code>find(filter, {orderBy, limit, cursor})</code></td><td style="text-align:left"><code>{items, nextCursor}</code>, 50 registros por padrão e até 100. Devolva <code>nextCursor</code> em <code>cursor</code> para a próxima página</td></tr><tr><td style="text-align:left"><code>count(filter)</code></td><td style="text-align:left">Quantos o membro pode ler</td></tr><tr><td style="text-align:left"><code>update(id, patch, {ifVersion, owner})</code></td><td style="text-align:left">O registro depois da mudança. Só mudam os campos dados, e <code>null</code> esvazia um campo</td></tr><tr><td style="text-align:left"><code>remove(id, {ifVersion})</code></td><td style="text-align:left">Remove</td></tr></tbody></table></div>
+<p>Um registro tem todos os campos declarados, com <code>null</code> nos vazios, e <code>id</code>, <code>version</code>, <code>createdAt</code> e
+<code>updatedAt</code> (em milissegundos); com <code>read: &quot;owner&quot;</code>, também <code>ownerId</code>. <code>update</code> e <code>remove</code> precisam da versão que foi lida
+e falham com <code>conflict</code> se ela mudou: leia de novo e decida.</p>
+<p><strong>Os campos</strong> são <code>string</code>, <code>number</code>, <code>boolean</code>, <code>timestamp</code> (milissegundos), <code>object</code>, <code>array</code> e as referências
+<code>actor</code>, <code>token</code>, <code>item</code>, <code>scene</code> e <code>journal</code>, que guardam o id de um documento da mesa. Cada um aceita <code>required</code>; um texto
+aceita <code>maxLength</code>, e um número, <code>min</code> e <code>max</code>. Um campo não declarado é recusado. Os únicos índices são os <code>unique</code>: dois
+registros não podem repetir aqueles campos, exceto os vazios.</p>
+<p><strong>Os filtros</strong> comparam campos por igualdade, ou com <code>$in</code>, <code>$gt</code>, <code>$gte</code>, <code>$lt</code> e <code>$lte</code>; todos precisam ser verdadeiros.
+<code>orderBy</code> aceita até 3 campos, e os vazios vêm por último. Textos são ordenados pelo código dos 100 primeiros
+caracteres: maiúsculas antes, acentos depois. <code>object</code> e <code>array</code> não são comparados, e referências só por igualdade e <code>$in</code>.
+Um filtro tem até cerca de 7.000 caracteres.</p>
+<p><strong>Quem lê</strong> está na coleção: <code>gm</code> (o padrão), <code>owner</code> (o mestre e o dono do registro) ou <code>everyone</code>. <strong>Só o mestre
+escreve.</strong> Quem decide é o servidor: para os outros, um registro que não podem ler não existe, também em <code>count</code>. Uma
+referência a um documento que este membro não pode ler chega como <code>null</code>, e filtrar por ela não encontra nada. Não
+coloque o que os jogadores não podem saber nos outros campos de uma coleção que eles leem.</p>
+<p>As mudanças não chegam sozinhas às outras páginas. Depois de escrever, avise com <code>api.live</code>.</p>
+<p><strong>Uma versão nova</strong> pode acrescentar campos opcionais e coleções e aumentar limites. Com outras mudanças, o pacote é
+instalado normalmente, mas a coleção fica só para leitura nas mesas que já têm registros do formato antigo, e escrever falha
+com <code>unavailable</code>. Mostrar registros antigos a mais pessoas é uma dessas mudanças.</p>
+<p>Os registros continuam quando o módulo é desligado, atualizado ou removido. O dono da instalação os apaga em
+<strong>Administração → Campanhas → Dados de módulos</strong>. Exportações, cópias e snapshots da campanha os levam, junto
+com <code>api.storage.table</code>. Em uma campanha importada ou copiada, os registros têm ids novos, as referências apontam para os
+documentos novos e os registros ficam sem dono.</p>
+<h2 id="execucao-persistente">Execução persistente</h2>
+<p>A SDK 1.0 inclui <code>api.events</code>, <code>api.workflows</code> e <code>api.operations</code>. Elas usam
+permissões nativas e estado persistido; os handlers do pacote continuam no navegador
+de um participante autorizado. Recursos e limites estão em <code>api.capabilities().modules</code>.</p>
+<h3 id="eventos-confirmados">Eventos confirmados</h3>
+<p><code>api.events.read({types, sceneId?, cursor?, limit?})</code> retorna
+<code>{events, cursor, hasMore, baseline?}</code>. Abrir sem cursor captura a base autorizada e sua
+continuação juntas. Com filtro de cena, a base inclui tokens, portas e combate
+dos tipos selecionados. Tipos de documentos acrescentam <code>baseline.documents</code>
+(até 100 revisões de no máximo 256 candidatos) e <code>baseline.documentsPartial: true</code>.
+Complete o estado atual pelas APIs dos recursos e combine as revisões enquanto
+consome o cursor capturado; essa lista limitada não enumera necessariamente todos
+os documentos. Inscrições de workflows da campanha inteira também incluem
+publicações autorizadas. O catálogo está em
+<code>api.capabilities().modules.eventTypes</code>: <code>tokens.moved</code>, <code>tokens.created</code>,
+<code>tokens.removed</code>, <code>tokens.changed</code>, <code>doors.changed</code>, <code>combat.changed</code>, <code>sheets.changed</code>,
+<code>items.changed</code>, <code>journals.changed</code>, <code>scenes.changed</code> e <code>workflows.published</code>.
+Eventos têm <code>id</code>, <code>type</code>, <code>schemaVersion</code>,
+<code>operationId</code>, <code>occurredAt</code>, <code>resource</code>, <code>revision</code> e <code>data</code>. Coordenadas de movimento
+usam a grade dos tokens; o trajeto aceito inclui início e fim. Um teleporte nativo
+informa a posição final e <code>teleported: true</code>, sem representar o salto como caminhada; apenas mestres e controladores autorizados recebem o trajeto
+armazenado. Fatos de portas e combate também filtram recursos ocultos.</p>
+<p><code>subscribe(filter, async page =&gt; {})</code> percorre essas mesmas páginas em ordem e retorna
+<code>{ready, cursor, remove()}</code>. O consumidor deve terminar antes que seu cursor avance;
+deduplique IDs ao repetir a leitura. A consulta periódica recupera fatos persistidos
+após reconexão, inclusive várias transições entre leituras. Esses eventos não cancelam
+um commit.</p>
+<p>O diário começa quando uma base é aberta. A retenção tem limites de sete dias e
+10.000 eventos por campanha; cada membro/módulo mantém até 128 continuações opacas.
+Cursor expirado, removido por limite ou de outro escopo retorna <code>stale_context</code>;
+abra uma nova base explicitamente. Inscrições não pulam histórico perdido em silêncio.
+Permissões são verificadas a cada leitura. Um evento invisível não muda o cursor
+retornado nem <code>hasMore</code> para aquele leitor.</p>
+<p>O recurso <code>events.documents.v1</code> acrescenta fatos de documentos e configuração de
+tokens. Eles contêm identidade e revisões do recurso, sem copiar fichas, conteúdo
+de diários, dados de itens ou valores de configuração. Consulte a API normal do
+recurso para obter sua projeção autorizada atual. Repetir o comando original não
+publica outro fato; uma operação revertida por falha não publica nenhum. Gatilhos
+nativos de blueprints têm um catálogo separado desses fatos confirmados; consulte
+<code>api.blueprints.capabilities()</code> antes de compor um grafo.</p>
+<div class="table-wrap"><table><thead><tr><th scope="col" style="text-align:left">Fato</th><th scope="col" style="text-align:left">Recurso</th></tr></thead><tbody><tr><td style="text-align:left"><code>sheets.changed</code></td><td style="text-align:left">Ficha de ator ou ficha independente de token</td></tr><tr><td style="text-align:left"><code>items.changed</code></td><td style="text-align:left">Documento nativo de item</td></tr><tr><td style="text-align:left"><code>journals.changed</code></td><td style="text-align:left">Documento nativo de diário</td></tr><tr><td style="text-align:left"><code>scenes.changed</code></td><td style="text-align:left">Documento de cena</td></tr><tr><td style="text-align:left"><code>tokens.changed</code></td><td style="text-align:left">Configuração ou condições de token</td></tr></tbody></table></div>
+<p>Um evento registra uma transição confirmada; não concede acesso nem substitui a
+API normal do recurso por uma cópia de seu estado. Receber acesso depois não
+revela transições privadas anteriores; perder acesso também retira esses fatos
+das leituras seguintes. Use <code>onChange</code> para projeções atuais e eventos confirmados
+quando as operações distintas entre leituras importarem.</p>
+<p>Fatos de documentos usam <code>data: {change, version, sheetVersion?}</code>; <code>change</code> é
+<code>created</code>, <code>updated</code>, <code>removed</code> ou <code>activated</code>. A base de metadados é parcial
+independentemente da quantidade de recursos privados. A captura de um comando
+permite no máximo 2.048 projeções de destinatários entre os estados anterior e
+posterior; exceder o orçamento recusa o comando e desfaz suas alterações. O
+catálogo cobre os comandos nativos declarados de documentos, gravações de fichas
+(inclusive comércio nativo), configuração/condições de tokens e alterações diretas
+de permissões. Importações em lote e cascatas de pastas não geram fatos por documento.</p>
+<h3 id="operacoes-atomicas">Operações atômicas</h3>
+<p><code>api.operations.commit({commands, preconditions?}, {requestId?, signal?})</code> é exclusivo do mestre nesta
+entrega. Cada comando tem <code>key</code> única, <code>operation</code> e <code>payload</code> nativo. A lista permitida
+é <code>actors.saveSheet</code>, <code>tokens.configure</code>, <code>tokens.addCondition</code>, <code>tokens.removeCondition</code>,
+<code>database.insert</code> e <code>database.update</code>. Payloads do banco incluem <code>collection</code>.
+Comandos de token recebem um único <code>tokenIds</code> e <code>expectedVersion</code>; configuração aceita
+apenas <code>rotation</code> e <code>appearance</code>. Fichas e registros conservam suas revisões nativas.</p>
+<p>Até 32 comandos e 1 MiB são confirmados juntos, incluindo recibos nativos. Qualquer
+falha desfaz o lote. O resultado contém <code>id</code>, <code>results</code> por chave, <code>reversible</code> e
+<code>revertedBy</code>. <code>get(requestId)</code> resolve uma resposta perdida. Repetir o mesmo pedido
+com conteúdo diferente falha com <code>conflict</code>; os namespaces dos módulos são separados.</p>
+<p><code>revert(id, {requestId?, signal?})</code> cria uma nova operação apenas se todos os recursos
+conservarem as revisões registradas. Gravação de ficha, configuração de token suportada
+e atualização de registro têm inversos; inserções e condições tornam o lote não reversível
+nesta entrega. Reversões não sobrescrevem mudanças posteriores silenciosamente.
+Rolagens, uploads e ações de rede não são comandos de lote.</p>
+<p>Recibos têm limites de 10.000 registros e 64 MiB por módulo/campanha. Atingir uma cota
+retorna <code>limit</code> e desfaz a nova operação; não descarta o histórico existente.</p>
+<p>Com <code>operations.preconditions.v1</code>, até 64 <code>preconditions</code> protegem recursos lidos
+para calcular o lote, mesmo sem alterá-los. Cada uma informa
+<code>resource: {kind, id}</code> e <code>expectedVersion</code>; os tipos são <code>actor</code>, <code>token</code>, <code>item</code>,
+<code>journal</code> e <code>scene</code>. Actor/token também aceitam <code>expectedSheetVersion</code>.
+Registros usam <code>{kind: &#39;record&#39;, collection, id}</code>. Storage do módulo usa
+<code>{resource: {kind: &#39;storage&#39;, scope: &#39;table&#39; | &#39;user&#39;, key}, expectedRevision}</code>,
+com revisão nula exigindo ausência. O servidor verifica acesso antes das revisões,
+dentro da transação de escrita. Um conflito exige reler e recalcular com um novo
+ID de operação lógica. Repetir um lote já confirmado retorna seu recibo sem
+reavaliar precondições que ficaram antigas após o commit.</p>
+<h3 id="workflows">Workflows</h3>
+<p>Declare <code>workflows</code> no manifesto do pacote. Cada tipo nomeado declara <code>version</code>,
+<code>coordinator</code> (<code>owner</code> ou <code>gm</code>), schema JSON de <code>input</code>, <code>steps</code> e <code>timeout</code> opcional
+(segundos, padrão 3600, máximo 86400). São permitidos até 32 tipos com 64 etapas nomeadas
+cada. A etapa declara <code>kind</code> (<code>checkpoint</code>, <code>ask</code>, <code>roll</code>, <code>commit</code>, <code>publish</code>) e <code>schema</code> opcional
+para resposta/dados. Schemas aceitam restrições limitadas de objetos, arrays e escalares,
+sem referências ou expressões regulares. Entradas, respostas e checkpoints têm até 64 KiB.</p>
+<div class="table-wrap"><table><thead><tr><th scope="col" style="text-align:left">Método</th><th scope="col" style="text-align:left">Resultado ou efeito</th></tr></thead><tbody><tr><td style="text-align:left"><code>start({provider, name, input}, options)</code></td><td style="text-align:left">Persiste um pedido, com identidade de repetição do chamador</td></tr><tr><td style="text-align:left"><code>get(id)</code>, <code>list({name?})</code></td><td style="text-align:left">Estado autorizado ou até 100 execuções pendentes</td></tr><tr><td style="text-align:left"><code>subscribe(id, handler)</code></td><td style="text-align:left">Atualizações de estado; retorna <code>ready</code> e <code>remove()</code></td></tr><tr><td style="text-align:left"><code>accept(id, {expectedVersion}, options)</code></td><td style="text-align:left">Mestre aprova pedido de jogador que exige sua coordenação</td></tr><tr><td style="text-align:left"><code>respond(id, {stepId, expectedVersion, value}, options)</code></td><td style="text-align:left">Participante designado responde a uma etapa declarada</td></tr><tr><td style="text-align:left"><code>cancel(id, {expectedVersion}, options)</code></td><td style="text-align:left">Dono ou mestre cancela o trabalho pendente</td></tr><tr><td style="text-align:left"><code>register(name, async context =&gt; result)</code></td><td style="text-align:left">Registra o executor desta página; retorna <code>remove()</code></td></tr></tbody></table></div>
+<p>Um pedido de jogador que exige mestre aguarda <code>accept</code>. Registrar um executor não o
+aprova. Apenas uma página detém a concessão renovável de 30 segundos. Uma nova geração
+impede escritas da página anterior, inclusive de outro mestre. Desligar o módulo aborta
+seu trabalho no navegador; checkpoints permanecem, e outro executor autorizado pode retomar.</p>
+<p>O contexto expõe <code>id</code>, <code>input</code>, <code>checkpointValue</code>, <code>steps</code>, <code>signal</code>,
+<code>checkpoint(stepId, data)</code>, <code>ask(stepId, {recipient, prompt, timeout?})</code>,
+<code>roll(stepId, expression, payload?)</code>, <code>commit(stepId, batch)</code> e <code>publish(stepId, data)</code>. O handler reentra a partir
+do estado salvo; repetir uma etapa concluída com os mesmos dados recupera seu resultado.
+A rolagem nativa e o recibo da etapa são confirmados juntos, por isso trocar o coordenador
+não rola novamente. Perguntas e respostas chegam ao participante e aos coordenadores;
+checkpoints e resultados privados não são publicados automaticamente aos demais jogadores.
+Expiração é falha, nunca aprovação. Uma declaração incompatível não retoma execução antiga.</p>
+<p>Uma etapa declarada <code>publish</code> usa <code>context.publish(stepId, {value, audience, references?})</code>.
+Audiências: <code>{owner: true}</code>, <code>{gm: true}</code> ou <code>{users: [userId, ...]}</code> (até 32).
+<code>references</code> opcional contém até 32 recursos nativos <code>{kind, id}</code>. A publicação
+imutável é confirmada junto com o recibo da etapa e retorna <code>{publicationId}</code>;
+repetir a mesma etapa conserva a identidade. <code>get</code>/<code>list</code> expõem
+<code>publications: [{id, stepId, schemaVersion: 1, value}]</code> autorizadas, sem revelar
+checkpoints privados. Participação na audiência e acesso aos recursos referenciados
+são reavaliados nas leituras e nos eventos confirmados <code>workflows.published</code>.
+Destinatários apenas da publicação descobrem execuções por esses eventos ou pelo ID
+da execução; <code>list</code> conserva seu escopo de pendências do coordenador/participante.
+Uma leitura inicial de eventos que solicita <code>workflows.published</code> sem <code>sceneId</code>
+inclui <code>baseline.publications</code> autorizadas, até o limite de página solicitado.</p>
+<p>Operações de controle conservam até 256 identidades de repetição por execução. Reutilize
+o mesmo ID e payload após perder a confirmação de aprovação, resposta, cancelamento
+ou conclusão. Um cursor de evento expirado encerra a inscrição e exige nova base explícita.</p>
+<p>Cada execução armazena até 1 MiB; o limite por módulo/campanha é de 10.000 execuções
+e 64 MiB. O estado existente é preservado quando uma escrita excede o limite. Backups
+completos do banco conservam execuções e recibos; copiar uma campanha não repete trabalho pendente.
+Restaurar um snapshot de conteúdo invalida recibos e cursores antigos e encerra como
+falha os workflows pendentes. IDs de recibo continuam reservados: a repetição falha
+com <code>stale_context</code> em vez de reaplicar a operação aos documentos restaurados.</p>
+<h3 id="recuperacao-de-notificacoes">Recuperação de notificações</h3>
+<p>Mutações nativas persistem a intenção de notificar na mesma transação. Após o commit,
+o host envia projeções autorizadas atuais. Reconexão e heartbeats do socket repetem
+entregas pendentes; o comando interno <code>recover_notifications</code> permite recuperação
+de manutenção. IDs estáveis e recibos evitam repetir a mutação do domínio; a entrega
+é pelo menos uma vez, sem promessa de entrega única. Clientes ainda devem deduplicar
+fatos e atualizar o estado. Cada passagem processa até 100 entradas; tentativas
+automáticas param após 20 falhas, com recuperação explícita por <code>--force</code>.
+O limite é de 10.000 entradas pendentes por campanha, preservadas para recuperação
+explícita; após sete dias elas também exigem <code>--force</code>. O histórico já entregue é
+retido por sete dias. Uma fila cheia rejeita a nova mutação com <code>limit</code> e a desfaz.</p>
+<h2 id="pdf">PDF</h2>
+<p><code>api.pdf</code> abre PDFs com o leitor que a mesa usa nos diários: páginas, zoom e pesquisa.</p>
+<div class="code-block"><div class="code-toolbar"><span>javascript</span><button type="button" data-copy="code-19">Copiar</button></div><pre tabindex="0"><code data-code="code-19" class="language-javascript">const pages = api.pdf.open({ title: api.t(&#39;Atlas&#39;), source: &#39;atlas.pdf&#39;, page: 12 });
+
+const atlas = await api.pdf.read(&#39;atlas.pdf&#39;);
+root.append(await atlas.draw(1, { width: 600 }));
+atlas.close();</code></pre></div>
+<div class="table-wrap"><table><thead><tr><th scope="col" style="text-align:left">Comando</th><th scope="col" style="text-align:left">O que faz</th></tr></thead><tbody><tr><td style="text-align:left"><code>open({title, source, page, width, download, onPage, onClose})</code></td><td style="text-align:left">Uma janela com o leitor. Responde o mesmo que <code>api.screen.window</code>, e <code>{page, pages, ready, goTo(page)}</code></td></tr><tr><td style="text-align:left"><code>show(root, source)</code> ou <code>show(root, {source, title, page, download, onPage})</code></td><td style="text-align:left">O leitor dentro de um elemento do módulo, que define a altura. Responde <code>{page, pages, ready, goTo(page), remove()}</code></td></tr><tr><td style="text-align:left"><code>read(source)</code></td><td style="text-align:left">O documento, para um módulo que desenha o próprio leitor: <code>pages</code>, <code>text(page)</code>, <code>draw(page, {width})</code>, que responde um canvas, e <code>close()</code></td></tr></tbody></table></div>
+<p><code>source</code> é um caminho no pacote, um endereço deste site, como o PDF de um diário ou um
+<a href="#arquivos-privados">arquivo privado</a>, ou os bytes em <code>Blob</code> ou <code>ArrayBuffer</code>. <code>ready</code> termina
+quando a primeira página está na tela e falha com <code>not_found</code>, <code>permission_denied</code> ou
+<code>invalid_data</code>; o próprio leitor mostra o erro. <code>download: true</code> acrescenta um botão que salva o
+arquivo.</p>
+<h2 id="o-restante">O restante</h2>
+<div class="table-wrap"><table><thead><tr><th scope="col" style="text-align:left"></th><th scope="col" style="text-align:left"></th></tr></thead><tbody><tr><td style="text-align:left"><code>api.id</code>, <code>api.version</code>, <code>api.me</code></td><td style="text-align:left">O módulo, a versão da API e <code>{id, role}</code> com <code>gm</code>, <code>player</code> ou <code>streamer</code></td></tr><tr><td style="text-align:left"><code>api.t(text, params)</code>, <code>api.i18n</code></td><td style="text-align:left">As <a href="#traducoes">traduções</a> do módulo</td></tr><tr><td style="text-align:left"><code>api.assets.url</code>, <code>text</code>, <code>json</code>, <code>bytes</code></td><td style="text-align:left">Arquivos do pacote, por caminho relativo</td></tr><tr><td style="text-align:left"><code>api.assets.private</code></td><td style="text-align:left">Os <a href="#arquivos-privados">arquivos privados</a> do pacote</td></tr><tr><td style="text-align:left"><code>api.styles.load(path)</code></td><td style="text-align:left">Um arquivo CSS do pacote, para o <a href="#estilos"><code>.style()</code></a></td></tr><tr><td style="text-align:left"><code>api.table</code></td><td style="text-align:left"><code>present</code>, <code>presentation</code>, <code>search</code>, <code>lobby</code>, <code>updateLobby</code></td></tr><tr><td style="text-align:left"><code>api.capabilities()</code></td><td style="text-align:left">Uma cópia do contrato. Não concede nada</td></tr><tr><td style="text-align:left"><code>api.onReady(fn)</code></td><td style="text-align:left">Roda uma vez, com a mesa aberta e a janela de entrada já fechada; na hora, se já estiver</td></tr><tr><td style="text-align:left"><code>api.onStop(fn)</code>, <code>api.signal</code></td><td style="text-align:left">O fim do módulo</td></tr></tbody></table></div>
+<h3 id="arquivos-privados">Arquivos privados</h3>
+<p>Os arquivos listados em <code>privateFiles</code> no <a href="modules.html#arquivos-privados">manifesto</a> só chegam a quem
+pode lê-los nesta mesa. <code>api.assets.private</code> tem os mesmos <code>url</code>, <code>text</code>, <code>json</code> e <code>bytes</code>, e
+<code>list()</code>, que responde os caminhos que a pessoa pode ler agora. O endereço vale onde a página aceita
+um:</p>
+<div class="code-block"><div class="code-toolbar"><span>javascript</span><button type="button" data-copy="code-20">Copiar</button></div><pre tabindex="0"><code data-code="code-20" class="language-javascript">const mine = await api.assets.private.list();
+if (mine.includes(&#39;art/castle.webp&#39;)) image.src = api.assets.private.url(&#39;art/castle.webp&#39;);</code></pre></div>
+<p>Um arquivo que a pessoa não pode ler falha com <code>not_found</code>. Quando ele segue um compêndio,
+<code>api.compendiums.onChange</code> avisa a hora de consultar <code>list()</code> de novo.</p>
+<h3 id="traducoes">Traduções</h3>
+<div class="code-block"><div class="code-toolbar"><span>javascript</span><button type="button" data-copy="code-21">Copiar</button></div><pre tabindex="0"><code data-code="code-21" class="language-javascript">setup(api) {
+  api.i18n.register({
+    en: { &#39;greeting&#39;: &#39;Welcome, {name}&#39; },
+    &#39;pt-BR&#39;: { &#39;greeting&#39;: &#39;Boas-vindas, {name}&#39; },
+  });
+  title.textContent = api.t(&#39;greeting&#39;, { name: &#39;Arin&#39; });
+}</code></pre></div>
+<p>Um texto é procurado no idioma exato, no idioma base, em inglês e, por fim, vale a própria chave. O
+inglês é obrigatório, e os marcadores precisam ser os mesmos em todos os idiomas. O catálogo pode vir
+de <code>await api.assets.json(&#39;locales/messages.json&#39;)</code>. <code>api.i18n</code> tem ainda <code>locale</code>, <code>has(key)</code>,
+<code>number(value, options)</code> e <code>onChange(fn)</code>. Catálogos pertencem ao seu módulo e não pedem permissão.
+Os rótulos que o módulo dá a botões, janelas e seções aparecem como foram dados: traduza antes.</p>
+<h2 id="limites">Limites</h2>
+<p>40 botões e entradas de menu por módulo nas áreas, e mais 40 em cada janela; 12 ferramentas por
+espaço de trabalho; 50 campos por formulário.</p>
+<div class="table-wrap"><table><thead><tr><th scope="col" style="text-align:left">Desenho</th><th scope="col" style="text-align:left">Um módulo</th><th scope="col" style="text-align:left">Todos os módulos de uma página</th></tr></thead><tbody><tr><td style="text-align:left">Camadas</td><td style="text-align:left">8</td><td style="text-align:left">32</td></tr><tr><td style="text-align:left">Objetos</td><td style="text-align:left">500, dos quais 256 imagens</td><td style="text-align:left">2.000</td></tr><tr><td style="text-align:left">Animações em andamento</td><td style="text-align:left">64</td><td style="text-align:left">256</td></tr><tr><td style="text-align:left">Pontos de um polígono ou linha</td><td style="text-align:left">256</td><td style="text-align:left"></td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th scope="col" style="text-align:left">Banco de dados</th><th scope="col" style="text-align:left">Um módulo em uma mesa</th></tr></thead><tbody><tr><td style="text-align:left">Coleções</td><td style="text-align:left">16, com 4 índices cada</td></tr><tr><td style="text-align:left">Registros</td><td style="text-align:left">10.000 por coleção, 32 KB cada, 16 MB ao todo</td></tr><tr><td style="text-align:left">Escritas</td><td style="text-align:left">10 por segundo</td></tr></tbody></table></div>
+<p>Um módulo mantém até 8 PDFs abertos.</p>
+<p>Acima disso, o comando falha com <code>limit</code> ou <code>invalid_data</code>.</p></div></article><nav class="kb-pagination" aria-label="Continue a leitura"><span></span><a href="module-upgrade.html"><span>Próximo →</span><strong>Migração de módulos</strong></a></nav><aside class="kb-ai-callout"><span class="kb-eyebrow">Desenvolva com IA</span><h2>Como usar a IA para esta tarefa</h2><p>Forneça os arquivos relevantes, um objetivo concreto e os passos de validação. Estes guias trazem prompts adaptáveis.</p><div class="kb-ai-links"><a href="ai-create-system.html">Como usar a IA para criar um sistema de RPG</a><a href="ai-create-module.html">Como usar a IA para criar um módulo de interface</a><a href="ai.html">Ver todos os guias de IA →</a></div></aside><div class="kb-sources"><p>Fonte no projeto</p><a href="https://github.com/Gravewright/gravewright/blob/599e11c1354c20e5e7570c923c99abeb9db2cc34/docs/en/module-api.md">docs/en/module-api.md</a><a href="https://github.com/Gravewright/gravewright/blob/599e11c1354c20e5e7570c923c99abeb9db2cc34/docs/pt-BR/module-api.md">docs/pt-BR/module-api.md</a></div><footer class="kb-page-footer"><p>Baseado no Gravewright <strong>0.6.1</strong> · <a href="https://github.com/Gravewright/gravewright/commit/599e11c1354c20e5e7570c923c99abeb9db2cc34">599e11c</a></p><a href="#main-content">Voltar ao topo ↑</a></footer></main><aside class="kb-toc"><nav aria-label="Nesta página"><p>Nesta página</p><ul><li><a href="#regras-que-valem-para-todo-comando">Regras que valem para todo comando</a></li><li><a href="#areas">Áreas</a></li><li><a href="#desenho-no-mapa">Desenho no mapa</a></li><li><a href="#estilos">Estilos</a></li><li><a href="#tela">Tela</a></li><li><a href="#dados-ao-vivo">Dados ao vivo</a></li><li><a href="#banco-de-dados">Banco de dados</a></li><li><a href="#execucao-persistente">Execução persistente</a></li><li><a href="#pdf">PDF</a></li><li><a href="#o-restante">O restante</a></li><li><a href="#limites">Limites</a></li></ul></nav><div class="kb-reference-version"><span>Versão de referência</span><strong>0.6.1</strong><span>Docs para devs</span></div></aside></div><div class="toast" role="status" aria-live="polite" data-toast></div></body></html>

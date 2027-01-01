@@ -101,7 +101,7 @@ const knowledge = JSON.parse(await readFile(resolve(root, 'content/knowledge-man
 const searchIndex = JSON.parse(await readFile(resolve(root, 'knowledge-search.json'), 'utf8'));
 assert.equal(knowledge.version, publicVersion, 'Project reference and public version differ');
 assert(/^[a-f0-9]{40}$/.test(knowledge.sourceRevision), 'Missing pinned project revision');
-const contracts = JSON.parse(await readFile(resolve(root, 'content/extension-contracts.json'), 'utf8'));
+const contracts = JSON.parse(await readFile(resolve(root, 'content/module-contracts.json'), 'utf8'));
 assert.equal(contracts.hostVersion, knowledge.version, 'SDK snapshot and project reference versions differ');
 assert.equal(contracts.sourceRevision, knowledge.sourceRevision, 'SDK snapshot and project reference revisions differ');
 assert(knowledge.pages.length > 60, 'Missing wiki/docs articles');

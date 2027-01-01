@@ -1,6 +1,6 @@
 {
-  "version": "0.5.2",
-  "sourceRevision": "ee3ecdbafca052c56fcec90c30b7a0386e4a320a",
+  "version": "0.6.1",
+  "sourceRevision": "599e11c1354c20e5e7570c923c99abeb9db2cc34",
   "pages": [
     {
       "path": "wiki/en/index.html",
@@ -19,6 +19,27 @@
       "locale": "en",
       "area": "docs",
       "hub": true
+    },
+    {
+      "path": "wiki/en/release-0-6-1.html",
+      "locale": "en",
+      "area": "wiki",
+      "slug": "release-0-6-1",
+      "images": 2
+    },
+    {
+      "path": "wiki/en/floors.html",
+      "locale": "en",
+      "area": "wiki",
+      "slug": "floors",
+      "images": 2
+    },
+    {
+      "path": "wiki/en/release-0-6-0.html",
+      "locale": "en",
+      "area": "wiki",
+      "slug": "release-0-6-0",
+      "images": 0
     },
     {
       "path": "wiki/en/release-0-5-2.html",
@@ -263,6 +284,300 @@
       "locale": "en",
       "area": "wiki",
       "slug": "gm-assistant",
+      "images": 0
+    },
+    {
+      "path": "docs/en/module-api.html",
+      "locale": "en",
+      "area": "docs",
+      "slug": "module-api",
+      "images": 0
+    },
+    {
+      "path": "docs/en/module-upgrade.html",
+      "locale": "en",
+      "area": "docs",
+      "slug": "module-upgrade",
+      "images": 0
+    },
+    {
+      "path": "docs/en/launcher.html",
+      "locale": "en",
+      "area": "docs",
+      "slug": "launcher",
+      "images": 0
+    },
+    {
+      "path": "docs/en/mcp.html",
+      "locale": "en",
+      "area": "docs",
+      "slug": "mcp",
+      "images": 0
+    },
+    {
+      "path": "docs/en/getting-started.html",
+      "locale": "en",
+      "area": "docs",
+      "slug": "getting-started",
+      "images": 1
+    },
+    {
+      "path": "docs/en/architecture.html",
+      "locale": "en",
+      "area": "docs",
+      "slug": "architecture",
+      "images": 0
+    },
+    {
+      "path": "docs/en/code-map.html",
+      "locale": "en",
+      "area": "docs",
+      "slug": "code-map",
+      "images": 0
+    },
+    {
+      "path": "docs/en/development.html",
+      "locale": "en",
+      "area": "docs",
+      "slug": "development",
+      "images": 0
+    },
+    {
+      "path": "docs/en/api.html",
+      "locale": "en",
+      "area": "docs",
+      "slug": "api",
+      "images": 0
+    },
+    {
+      "path": "docs/en/modules.html",
+      "locale": "en",
+      "area": "docs",
+      "slug": "modules",
+      "images": 0
+    },
+    {
+      "path": "docs/en/frontend.html",
+      "locale": "en",
+      "area": "docs",
+      "slug": "frontend",
+      "images": 0
+    },
+    {
+      "path": "docs/en/testing.html",
+      "locale": "en",
+      "area": "docs",
+      "slug": "testing",
+      "images": 0
+    },
+    {
+      "path": "docs/en/configuration.html",
+      "locale": "en",
+      "area": "docs",
+      "slug": "configuration",
+      "images": 0
+    },
+    {
+      "path": "docs/en/deployment.html",
+      "locale": "en",
+      "area": "docs",
+      "slug": "deployment",
+      "images": 0
+    },
+    {
+      "path": "docs/en/windows-runner.html",
+      "locale": "en",
+      "area": "docs",
+      "slug": "windows-runner",
+      "images": 0
+    },
+    {
+      "path": "docs/en/linux-runner.html",
+      "locale": "en",
+      "area": "docs",
+      "slug": "linux-runner",
+      "images": 0
+    },
+    {
+      "path": "docs/en/macos-runner.html",
+      "locale": "en",
+      "area": "docs",
+      "slug": "macos-runner",
+      "images": 0
+    },
+    {
+      "path": "docs/en/wall-training.html",
+      "locale": "en",
+      "area": "docs",
+      "slug": "wall-training",
+      "images": 0
+    },
+    {
+      "path": "docs/en/map-builder.html",
+      "locale": "en",
+      "area": "docs",
+      "slug": "map-builder",
+      "images": 2
+    },
+    {
+      "path": "docs/en/universal-vtt.html",
+      "locale": "en",
+      "area": "docs",
+      "slug": "universal-vtt",
+      "images": 1
+    },
+    {
+      "path": "docs/en/user-guide.html",
+      "locale": "en",
+      "area": "docs",
+      "slug": "user-guide",
+      "images": 0
+    },
+    {
+      "path": "docs/en/campaign-management.html",
+      "locale": "en",
+      "area": "docs",
+      "slug": "campaign-management",
+      "images": 1
+    },
+    {
+      "path": "docs/en/journals.html",
+      "locale": "en",
+      "area": "docs",
+      "slug": "journals",
+      "images": 2
+    },
+    {
+      "path": "docs/en/clocks.html",
+      "locale": "en",
+      "area": "docs",
+      "slug": "clocks",
+      "images": 1
+    },
+    {
+      "path": "docs/en/clues.html",
+      "locale": "en",
+      "area": "docs",
+      "slug": "clues",
+      "images": 1
+    },
+    {
+      "path": "docs/en/mindmaps.html",
+      "locale": "en",
+      "area": "docs",
+      "slug": "mindmaps",
+      "images": 1
+    },
+    {
+      "path": "docs/en/merchants.html",
+      "locale": "en",
+      "area": "docs",
+      "slug": "merchants",
+      "images": 0
+    },
+    {
+      "path": "docs/en/treasure.html",
+      "locale": "en",
+      "area": "docs",
+      "slug": "treasure",
+      "images": 0
+    },
+    {
+      "path": "docs/en/pdf-system.html",
+      "locale": "en",
+      "area": "docs",
+      "slug": "pdf-system",
+      "images": 1
+    },
+    {
+      "path": "docs/en/upgrading.html",
+      "locale": "en",
+      "area": "docs",
+      "slug": "upgrading",
+      "images": 0
+    },
+    {
+      "path": "docs/en/ethical-module-porting.html",
+      "locale": "en",
+      "area": "docs",
+      "slug": "ethical-module-porting",
+      "images": 0
+    },
+    {
+      "path": "docs/en/contributing.html",
+      "locale": "en",
+      "area": "docs",
+      "slug": "contributing",
+      "images": 0
+    },
+    {
+      "path": "docs/en/licensing.html",
+      "locale": "en",
+      "area": "docs",
+      "slug": "licensing",
+      "images": 0
+    },
+    {
+      "path": "docs/en/ai-create-system.html",
+      "locale": "en",
+      "area": "docs",
+      "slug": "ai-create-system",
+      "images": 0
+    },
+    {
+      "path": "docs/en/ai-create-module.html",
+      "locale": "en",
+      "area": "docs",
+      "slug": "ai-create-module",
+      "images": 0
+    },
+    {
+      "path": "docs/en/ai-server-integration.html",
+      "locale": "en",
+      "area": "docs",
+      "slug": "ai-server-integration",
+      "images": 0
+    },
+    {
+      "path": "docs/en/ai-map-blueprint.html",
+      "locale": "en",
+      "area": "docs",
+      "slug": "ai-map-blueprint",
+      "images": 2
+    },
+    {
+      "path": "docs/en/ai-debug-bug.html",
+      "locale": "en",
+      "area": "docs",
+      "slug": "ai-debug-bug",
+      "images": 0
+    },
+    {
+      "path": "docs/en/ai-write-tests.html",
+      "locale": "en",
+      "area": "docs",
+      "slug": "ai-write-tests",
+      "images": 0
+    },
+    {
+      "path": "docs/en/ai-translate-extension.html",
+      "locale": "en",
+      "area": "docs",
+      "slug": "ai-translate-extension",
+      "images": 0
+    },
+    {
+      "path": "docs/en/ai-contribute-core.html",
+      "locale": "en",
+      "area": "docs",
+      "slug": "ai-contribute-core",
+      "images": 0
+    },
+    {
+      "path": "docs/en/ai-mcp-map.html",
+      "locale": "en",
+      "area": "docs",
+      "slug": "ai-mcp-map",
       "images": 0
     },
     {
@@ -648,7 +963,7 @@
       "locale": "en",
       "area": "docs",
       "slug": "examples-blueprints",
-      "images": 1
+      "images": 0
     },
     {
       "path": "docs/en/example-blueprint-door.html",
@@ -693,286 +1008,6 @@
       "images": 0
     },
     {
-      "path": "docs/en/launcher.html",
-      "locale": "en",
-      "area": "docs",
-      "slug": "launcher",
-      "images": 0
-    },
-    {
-      "path": "docs/en/mcp.html",
-      "locale": "en",
-      "area": "docs",
-      "slug": "mcp",
-      "images": 0
-    },
-    {
-      "path": "docs/en/getting-started.html",
-      "locale": "en",
-      "area": "docs",
-      "slug": "getting-started",
-      "images": 1
-    },
-    {
-      "path": "docs/en/architecture.html",
-      "locale": "en",
-      "area": "docs",
-      "slug": "architecture",
-      "images": 0
-    },
-    {
-      "path": "docs/en/code-map.html",
-      "locale": "en",
-      "area": "docs",
-      "slug": "code-map",
-      "images": 0
-    },
-    {
-      "path": "docs/en/development.html",
-      "locale": "en",
-      "area": "docs",
-      "slug": "development",
-      "images": 0
-    },
-    {
-      "path": "docs/en/api.html",
-      "locale": "en",
-      "area": "docs",
-      "slug": "api",
-      "images": 0
-    },
-    {
-      "path": "docs/en/modules.html",
-      "locale": "en",
-      "area": "docs",
-      "slug": "modules",
-      "images": 0
-    },
-    {
-      "path": "docs/en/frontend.html",
-      "locale": "en",
-      "area": "docs",
-      "slug": "frontend",
-      "images": 0
-    },
-    {
-      "path": "docs/en/testing.html",
-      "locale": "en",
-      "area": "docs",
-      "slug": "testing",
-      "images": 0
-    },
-    {
-      "path": "docs/en/configuration.html",
-      "locale": "en",
-      "area": "docs",
-      "slug": "configuration",
-      "images": 0
-    },
-    {
-      "path": "docs/en/deployment.html",
-      "locale": "en",
-      "area": "docs",
-      "slug": "deployment",
-      "images": 0
-    },
-    {
-      "path": "docs/en/windows-runner.html",
-      "locale": "en",
-      "area": "docs",
-      "slug": "windows-runner",
-      "images": 0
-    },
-    {
-      "path": "docs/en/linux-runner.html",
-      "locale": "en",
-      "area": "docs",
-      "slug": "linux-runner",
-      "images": 0
-    },
-    {
-      "path": "docs/en/macos-runner.html",
-      "locale": "en",
-      "area": "docs",
-      "slug": "macos-runner",
-      "images": 0
-    },
-    {
-      "path": "docs/en/wall-training.html",
-      "locale": "en",
-      "area": "docs",
-      "slug": "wall-training",
-      "images": 0
-    },
-    {
-      "path": "docs/en/map-builder.html",
-      "locale": "en",
-      "area": "docs",
-      "slug": "map-builder",
-      "images": 2
-    },
-    {
-      "path": "docs/en/universal-vtt.html",
-      "locale": "en",
-      "area": "docs",
-      "slug": "universal-vtt",
-      "images": 1
-    },
-    {
-      "path": "docs/en/user-guide.html",
-      "locale": "en",
-      "area": "docs",
-      "slug": "user-guide",
-      "images": 0
-    },
-    {
-      "path": "docs/en/campaign-management.html",
-      "locale": "en",
-      "area": "docs",
-      "slug": "campaign-management",
-      "images": 1
-    },
-    {
-      "path": "docs/en/journals.html",
-      "locale": "en",
-      "area": "docs",
-      "slug": "journals",
-      "images": 2
-    },
-    {
-      "path": "docs/en/clocks.html",
-      "locale": "en",
-      "area": "docs",
-      "slug": "clocks",
-      "images": 1
-    },
-    {
-      "path": "docs/en/clues.html",
-      "locale": "en",
-      "area": "docs",
-      "slug": "clues",
-      "images": 1
-    },
-    {
-      "path": "docs/en/mindmaps.html",
-      "locale": "en",
-      "area": "docs",
-      "slug": "mindmaps",
-      "images": 1
-    },
-    {
-      "path": "docs/en/merchants.html",
-      "locale": "en",
-      "area": "docs",
-      "slug": "merchants",
-      "images": 0
-    },
-    {
-      "path": "docs/en/treasure.html",
-      "locale": "en",
-      "area": "docs",
-      "slug": "treasure",
-      "images": 0
-    },
-    {
-      "path": "docs/en/pdf-system.html",
-      "locale": "en",
-      "area": "docs",
-      "slug": "pdf-system",
-      "images": 1
-    },
-    {
-      "path": "docs/en/upgrading.html",
-      "locale": "en",
-      "area": "docs",
-      "slug": "upgrading",
-      "images": 0
-    },
-    {
-      "path": "docs/en/ethical-module-porting.html",
-      "locale": "en",
-      "area": "docs",
-      "slug": "ethical-module-porting",
-      "images": 0
-    },
-    {
-      "path": "docs/en/contributing.html",
-      "locale": "en",
-      "area": "docs",
-      "slug": "contributing",
-      "images": 0
-    },
-    {
-      "path": "docs/en/licensing.html",
-      "locale": "en",
-      "area": "docs",
-      "slug": "licensing",
-      "images": 0
-    },
-    {
-      "path": "docs/en/ai-create-system.html",
-      "locale": "en",
-      "area": "docs",
-      "slug": "ai-create-system",
-      "images": 0
-    },
-    {
-      "path": "docs/en/ai-create-module.html",
-      "locale": "en",
-      "area": "docs",
-      "slug": "ai-create-module",
-      "images": 0
-    },
-    {
-      "path": "docs/en/ai-server-integration.html",
-      "locale": "en",
-      "area": "docs",
-      "slug": "ai-server-integration",
-      "images": 0
-    },
-    {
-      "path": "docs/en/ai-map-blueprint.html",
-      "locale": "en",
-      "area": "docs",
-      "slug": "ai-map-blueprint",
-      "images": 2
-    },
-    {
-      "path": "docs/en/ai-debug-bug.html",
-      "locale": "en",
-      "area": "docs",
-      "slug": "ai-debug-bug",
-      "images": 0
-    },
-    {
-      "path": "docs/en/ai-write-tests.html",
-      "locale": "en",
-      "area": "docs",
-      "slug": "ai-write-tests",
-      "images": 0
-    },
-    {
-      "path": "docs/en/ai-translate-extension.html",
-      "locale": "en",
-      "area": "docs",
-      "slug": "ai-translate-extension",
-      "images": 0
-    },
-    {
-      "path": "docs/en/ai-contribute-core.html",
-      "locale": "en",
-      "area": "docs",
-      "slug": "ai-contribute-core",
-      "images": 0
-    },
-    {
-      "path": "docs/en/ai-mcp-map.html",
-      "locale": "en",
-      "area": "docs",
-      "slug": "ai-mcp-map",
-      "images": 0
-    },
-    {
       "path": "wiki/pt-BR/index.html",
       "locale": "pt",
       "area": "wiki",
@@ -989,6 +1024,27 @@
       "locale": "pt",
       "area": "docs",
       "hub": true
+    },
+    {
+      "path": "wiki/pt-BR/release-0-6-1.html",
+      "locale": "pt",
+      "area": "wiki",
+      "slug": "release-0-6-1",
+      "images": 2
+    },
+    {
+      "path": "wiki/pt-BR/floors.html",
+      "locale": "pt",
+      "area": "wiki",
+      "slug": "floors",
+      "images": 2
+    },
+    {
+      "path": "wiki/pt-BR/release-0-6-0.html",
+      "locale": "pt",
+      "area": "wiki",
+      "slug": "release-0-6-0",
+      "images": 0
     },
     {
       "path": "wiki/pt-BR/release-0-5-2.html",
@@ -1233,6 +1289,300 @@
       "locale": "pt",
       "area": "wiki",
       "slug": "gm-assistant",
+      "images": 0
+    },
+    {
+      "path": "docs/pt-BR/module-api.html",
+      "locale": "pt",
+      "area": "docs",
+      "slug": "module-api",
+      "images": 0
+    },
+    {
+      "path": "docs/pt-BR/module-upgrade.html",
+      "locale": "pt",
+      "area": "docs",
+      "slug": "module-upgrade",
+      "images": 0
+    },
+    {
+      "path": "docs/pt-BR/launcher.html",
+      "locale": "pt",
+      "area": "docs",
+      "slug": "launcher",
+      "images": 0
+    },
+    {
+      "path": "docs/pt-BR/mcp.html",
+      "locale": "pt",
+      "area": "docs",
+      "slug": "mcp",
+      "images": 0
+    },
+    {
+      "path": "docs/pt-BR/getting-started.html",
+      "locale": "pt",
+      "area": "docs",
+      "slug": "getting-started",
+      "images": 1
+    },
+    {
+      "path": "docs/pt-BR/architecture.html",
+      "locale": "pt",
+      "area": "docs",
+      "slug": "architecture",
+      "images": 0
+    },
+    {
+      "path": "docs/pt-BR/code-map.html",
+      "locale": "pt",
+      "area": "docs",
+      "slug": "code-map",
+      "images": 0
+    },
+    {
+      "path": "docs/pt-BR/development.html",
+      "locale": "pt",
+      "area": "docs",
+      "slug": "development",
+      "images": 0
+    },
+    {
+      "path": "docs/pt-BR/api.html",
+      "locale": "pt",
+      "area": "docs",
+      "slug": "api",
+      "images": 0
+    },
+    {
+      "path": "docs/pt-BR/modules.html",
+      "locale": "pt",
+      "area": "docs",
+      "slug": "modules",
+      "images": 0
+    },
+    {
+      "path": "docs/pt-BR/frontend.html",
+      "locale": "pt",
+      "area": "docs",
+      "slug": "frontend",
+      "images": 0
+    },
+    {
+      "path": "docs/pt-BR/testing.html",
+      "locale": "pt",
+      "area": "docs",
+      "slug": "testing",
+      "images": 0
+    },
+    {
+      "path": "docs/pt-BR/configuration.html",
+      "locale": "pt",
+      "area": "docs",
+      "slug": "configuration",
+      "images": 0
+    },
+    {
+      "path": "docs/pt-BR/deployment.html",
+      "locale": "pt",
+      "area": "docs",
+      "slug": "deployment",
+      "images": 0
+    },
+    {
+      "path": "docs/pt-BR/windows-runner.html",
+      "locale": "pt",
+      "area": "docs",
+      "slug": "windows-runner",
+      "images": 0
+    },
+    {
+      "path": "docs/pt-BR/linux-runner.html",
+      "locale": "pt",
+      "area": "docs",
+      "slug": "linux-runner",
+      "images": 0
+    },
+    {
+      "path": "docs/pt-BR/macos-runner.html",
+      "locale": "pt",
+      "area": "docs",
+      "slug": "macos-runner",
+      "images": 0
+    },
+    {
+      "path": "docs/pt-BR/wall-training.html",
+      "locale": "pt",
+      "area": "docs",
+      "slug": "wall-training",
+      "images": 0
+    },
+    {
+      "path": "docs/pt-BR/map-builder.html",
+      "locale": "pt",
+      "area": "docs",
+      "slug": "map-builder",
+      "images": 2
+    },
+    {
+      "path": "docs/pt-BR/universal-vtt.html",
+      "locale": "pt",
+      "area": "docs",
+      "slug": "universal-vtt",
+      "images": 1
+    },
+    {
+      "path": "docs/pt-BR/user-guide.html",
+      "locale": "pt",
+      "area": "docs",
+      "slug": "user-guide",
+      "images": 0
+    },
+    {
+      "path": "docs/pt-BR/campaign-management.html",
+      "locale": "pt",
+      "area": "docs",
+      "slug": "campaign-management",
+      "images": 1
+    },
+    {
+      "path": "docs/pt-BR/journals.html",
+      "locale": "pt",
+      "area": "docs",
+      "slug": "journals",
+      "images": 2
+    },
+    {
+      "path": "docs/pt-BR/clocks.html",
+      "locale": "pt",
+      "area": "docs",
+      "slug": "clocks",
+      "images": 1
+    },
+    {
+      "path": "docs/pt-BR/clues.html",
+      "locale": "pt",
+      "area": "docs",
+      "slug": "clues",
+      "images": 1
+    },
+    {
+      "path": "docs/pt-BR/mindmaps.html",
+      "locale": "pt",
+      "area": "docs",
+      "slug": "mindmaps",
+      "images": 1
+    },
+    {
+      "path": "docs/pt-BR/merchants.html",
+      "locale": "pt",
+      "area": "docs",
+      "slug": "merchants",
+      "images": 0
+    },
+    {
+      "path": "docs/pt-BR/treasure.html",
+      "locale": "pt",
+      "area": "docs",
+      "slug": "treasure",
+      "images": 0
+    },
+    {
+      "path": "docs/pt-BR/pdf-system.html",
+      "locale": "pt",
+      "area": "docs",
+      "slug": "pdf-system",
+      "images": 1
+    },
+    {
+      "path": "docs/pt-BR/upgrading.html",
+      "locale": "pt",
+      "area": "docs",
+      "slug": "upgrading",
+      "images": 0
+    },
+    {
+      "path": "docs/pt-BR/ethical-module-porting.html",
+      "locale": "pt",
+      "area": "docs",
+      "slug": "ethical-module-porting",
+      "images": 0
+    },
+    {
+      "path": "docs/pt-BR/contributing.html",
+      "locale": "pt",
+      "area": "docs",
+      "slug": "contributing",
+      "images": 0
+    },
+    {
+      "path": "docs/pt-BR/licensing.html",
+      "locale": "pt",
+      "area": "docs",
+      "slug": "licensing",
+      "images": 0
+    },
+    {
+      "path": "docs/pt-BR/ai-create-system.html",
+      "locale": "pt",
+      "area": "docs",
+      "slug": "ai-create-system",
+      "images": 0
+    },
+    {
+      "path": "docs/pt-BR/ai-create-module.html",
+      "locale": "pt",
+      "area": "docs",
+      "slug": "ai-create-module",
+      "images": 0
+    },
+    {
+      "path": "docs/pt-BR/ai-server-integration.html",
+      "locale": "pt",
+      "area": "docs",
+      "slug": "ai-server-integration",
+      "images": 0
+    },
+    {
+      "path": "docs/pt-BR/ai-map-blueprint.html",
+      "locale": "pt",
+      "area": "docs",
+      "slug": "ai-map-blueprint",
+      "images": 2
+    },
+    {
+      "path": "docs/pt-BR/ai-debug-bug.html",
+      "locale": "pt",
+      "area": "docs",
+      "slug": "ai-debug-bug",
+      "images": 0
+    },
+    {
+      "path": "docs/pt-BR/ai-write-tests.html",
+      "locale": "pt",
+      "area": "docs",
+      "slug": "ai-write-tests",
+      "images": 0
+    },
+    {
+      "path": "docs/pt-BR/ai-translate-extension.html",
+      "locale": "pt",
+      "area": "docs",
+      "slug": "ai-translate-extension",
+      "images": 0
+    },
+    {
+      "path": "docs/pt-BR/ai-contribute-core.html",
+      "locale": "pt",
+      "area": "docs",
+      "slug": "ai-contribute-core",
+      "images": 0
+    },
+    {
+      "path": "docs/pt-BR/ai-mcp-map.html",
+      "locale": "pt",
+      "area": "docs",
+      "slug": "ai-mcp-map",
       "images": 0
     },
     {
@@ -1618,7 +1968,7 @@
       "locale": "pt",
       "area": "docs",
       "slug": "examples-blueprints",
-      "images": 1
+      "images": 0
     },
     {
       "path": "docs/pt-BR/example-blueprint-door.html",
@@ -1660,286 +2010,6 @@
       "locale": "pt",
       "area": "docs",
       "slug": "example-blueprint-nodes",
-      "images": 0
-    },
-    {
-      "path": "docs/pt-BR/launcher.html",
-      "locale": "pt",
-      "area": "docs",
-      "slug": "launcher",
-      "images": 0
-    },
-    {
-      "path": "docs/pt-BR/mcp.html",
-      "locale": "pt",
-      "area": "docs",
-      "slug": "mcp",
-      "images": 0
-    },
-    {
-      "path": "docs/pt-BR/getting-started.html",
-      "locale": "pt",
-      "area": "docs",
-      "slug": "getting-started",
-      "images": 1
-    },
-    {
-      "path": "docs/pt-BR/architecture.html",
-      "locale": "pt",
-      "area": "docs",
-      "slug": "architecture",
-      "images": 0
-    },
-    {
-      "path": "docs/pt-BR/code-map.html",
-      "locale": "pt",
-      "area": "docs",
-      "slug": "code-map",
-      "images": 0
-    },
-    {
-      "path": "docs/pt-BR/development.html",
-      "locale": "pt",
-      "area": "docs",
-      "slug": "development",
-      "images": 0
-    },
-    {
-      "path": "docs/pt-BR/api.html",
-      "locale": "pt",
-      "area": "docs",
-      "slug": "api",
-      "images": 0
-    },
-    {
-      "path": "docs/pt-BR/modules.html",
-      "locale": "pt",
-      "area": "docs",
-      "slug": "modules",
-      "images": 0
-    },
-    {
-      "path": "docs/pt-BR/frontend.html",
-      "locale": "pt",
-      "area": "docs",
-      "slug": "frontend",
-      "images": 0
-    },
-    {
-      "path": "docs/pt-BR/testing.html",
-      "locale": "pt",
-      "area": "docs",
-      "slug": "testing",
-      "images": 0
-    },
-    {
-      "path": "docs/pt-BR/configuration.html",
-      "locale": "pt",
-      "area": "docs",
-      "slug": "configuration",
-      "images": 0
-    },
-    {
-      "path": "docs/pt-BR/deployment.html",
-      "locale": "pt",
-      "area": "docs",
-      "slug": "deployment",
-      "images": 0
-    },
-    {
-      "path": "docs/pt-BR/windows-runner.html",
-      "locale": "pt",
-      "area": "docs",
-      "slug": "windows-runner",
-      "images": 0
-    },
-    {
-      "path": "docs/pt-BR/linux-runner.html",
-      "locale": "pt",
-      "area": "docs",
-      "slug": "linux-runner",
-      "images": 0
-    },
-    {
-      "path": "docs/pt-BR/macos-runner.html",
-      "locale": "pt",
-      "area": "docs",
-      "slug": "macos-runner",
-      "images": 0
-    },
-    {
-      "path": "docs/pt-BR/wall-training.html",
-      "locale": "pt",
-      "area": "docs",
-      "slug": "wall-training",
-      "images": 0
-    },
-    {
-      "path": "docs/pt-BR/map-builder.html",
-      "locale": "pt",
-      "area": "docs",
-      "slug": "map-builder",
-      "images": 2
-    },
-    {
-      "path": "docs/pt-BR/universal-vtt.html",
-      "locale": "pt",
-      "area": "docs",
-      "slug": "universal-vtt",
-      "images": 1
-    },
-    {
-      "path": "docs/pt-BR/user-guide.html",
-      "locale": "pt",
-      "area": "docs",
-      "slug": "user-guide",
-      "images": 0
-    },
-    {
-      "path": "docs/pt-BR/campaign-management.html",
-      "locale": "pt",
-      "area": "docs",
-      "slug": "campaign-management",
-      "images": 1
-    },
-    {
-      "path": "docs/pt-BR/journals.html",
-      "locale": "pt",
-      "area": "docs",
-      "slug": "journals",
-      "images": 2
-    },
-    {
-      "path": "docs/pt-BR/clocks.html",
-      "locale": "pt",
-      "area": "docs",
-      "slug": "clocks",
-      "images": 1
-    },
-    {
-      "path": "docs/pt-BR/clues.html",
-      "locale": "pt",
-      "area": "docs",
-      "slug": "clues",
-      "images": 1
-    },
-    {
-      "path": "docs/pt-BR/mindmaps.html",
-      "locale": "pt",
-      "area": "docs",
-      "slug": "mindmaps",
-      "images": 1
-    },
-    {
-      "path": "docs/pt-BR/merchants.html",
-      "locale": "pt",
-      "area": "docs",
-      "slug": "merchants",
-      "images": 0
-    },
-    {
-      "path": "docs/pt-BR/treasure.html",
-      "locale": "pt",
-      "area": "docs",
-      "slug": "treasure",
-      "images": 0
-    },
-    {
-      "path": "docs/pt-BR/pdf-system.html",
-      "locale": "pt",
-      "area": "docs",
-      "slug": "pdf-system",
-      "images": 1
-    },
-    {
-      "path": "docs/pt-BR/upgrading.html",
-      "locale": "pt",
-      "area": "docs",
-      "slug": "upgrading",
-      "images": 0
-    },
-    {
-      "path": "docs/pt-BR/ethical-module-porting.html",
-      "locale": "pt",
-      "area": "docs",
-      "slug": "ethical-module-porting",
-      "images": 0
-    },
-    {
-      "path": "docs/pt-BR/contributing.html",
-      "locale": "pt",
-      "area": "docs",
-      "slug": "contributing",
-      "images": 0
-    },
-    {
-      "path": "docs/pt-BR/licensing.html",
-      "locale": "pt",
-      "area": "docs",
-      "slug": "licensing",
-      "images": 0
-    },
-    {
-      "path": "docs/pt-BR/ai-create-system.html",
-      "locale": "pt",
-      "area": "docs",
-      "slug": "ai-create-system",
-      "images": 0
-    },
-    {
-      "path": "docs/pt-BR/ai-create-module.html",
-      "locale": "pt",
-      "area": "docs",
-      "slug": "ai-create-module",
-      "images": 0
-    },
-    {
-      "path": "docs/pt-BR/ai-server-integration.html",
-      "locale": "pt",
-      "area": "docs",
-      "slug": "ai-server-integration",
-      "images": 0
-    },
-    {
-      "path": "docs/pt-BR/ai-map-blueprint.html",
-      "locale": "pt",
-      "area": "docs",
-      "slug": "ai-map-blueprint",
-      "images": 2
-    },
-    {
-      "path": "docs/pt-BR/ai-debug-bug.html",
-      "locale": "pt",
-      "area": "docs",
-      "slug": "ai-debug-bug",
-      "images": 0
-    },
-    {
-      "path": "docs/pt-BR/ai-write-tests.html",
-      "locale": "pt",
-      "area": "docs",
-      "slug": "ai-write-tests",
-      "images": 0
-    },
-    {
-      "path": "docs/pt-BR/ai-translate-extension.html",
-      "locale": "pt",
-      "area": "docs",
-      "slug": "ai-translate-extension",
-      "images": 0
-    },
-    {
-      "path": "docs/pt-BR/ai-contribute-core.html",
-      "locale": "pt",
-      "area": "docs",
-      "slug": "ai-contribute-core",
-      "images": 0
-    },
-    {
-      "path": "docs/pt-BR/ai-mcp-map.html",
-      "locale": "pt",
-      "area": "docs",
-      "slug": "ai-mcp-map",
       "images": 0
     }
   ]

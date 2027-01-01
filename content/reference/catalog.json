@@ -1,7 +1,43 @@
 {
-  "sourceRevision": "ee3ecdbafca052c56fcec90c30b7a0386e4a320a",
-  "version": "0.5.2",
+  "sourceRevision": "599e11c1354c20e5e7570c923c99abeb9db2cc34",
+  "version": "0.6.1",
   "articles": [
+    {
+      "slug": "module-api",
+      "group": "reference",
+      "sourcePaths": [
+        "docs/en/module-api.md",
+        "docs/pt-BR/module-api.md"
+      ],
+      "en": {
+        "title": "Browser module API",
+        "summary": "The supported setup(api) browser extension contract.",
+        "file": "content/reference/en/module-api.md"
+      },
+      "pt": {
+        "title": "API de módulos no navegador",
+        "summary": "O contrato suportado de extensões no navegador com setup(api).",
+        "file": "content/reference/pt/module-api.md"
+      }
+    },
+    {
+      "slug": "module-upgrade",
+      "group": "reference",
+      "sourcePaths": [
+        "docs/en/module-upgrade.md",
+        "docs/pt-BR/module-upgrade.md"
+      ],
+      "en": {
+        "title": "Module migration",
+        "summary": "Port packages from the retired API without discarding stored data.",
+        "file": "content/reference/en/module-upgrade.md"
+      },
+      "pt": {
+        "title": "Migração de módulos",
+        "summary": "Adapte pacotes da API anterior sem descartar dados salvos.",
+        "file": "content/reference/pt/module-upgrade.md"
+      }
+    },
     {
       "slug": "launcher",
       "group": "reference",
@@ -119,12 +155,12 @@
       ],
       "en": {
         "title": "Public API reference",
-        "summary": "Python API, browser domain API, SDK operations, payloads and error contracts.",
+        "summary": "Native service contracts, payloads and errors; browser extensions use the module API.",
         "file": "content/reference/en/api.md"
       },
       "pt": {
         "title": "Referência da API pública",
-        "summary": "API Python, API de domínio do navegador, operações do SDK, payloads e erros.",
+        "summary": "Contratos de serviços nativos, payloads e erros; extensões usam a API de módulos.",
         "file": "content/reference/pt/api.md"
       }
     },

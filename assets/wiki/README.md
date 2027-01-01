@@ -113,3 +113,24 @@ The published host commit, original artwork, isolated fixture, native UI actions
 lossless pixel checks and licenses are documented in
 [the demonstration record](../demo/README.md#published-032-interface-captures-and-recording).
 Hashes are in [the machine-readable record](../demo/scripts/media-032-provenance.json).
+
+
+## Floors in 0.6.1 / Andares na 0.6.1
+
+These unmodified PNG captures come from `tests/e2e/floor_spatial.py` running the
+isolated 0.6.1 release checkout (`599e11c1354c20e5e7570c923c99abeb9db2cc34`).
+Both use the English interface at 1440 × 1000. Accounts, maps, tokens and campaign
+names are synthetic fixtures. No operator database, private campaign, rulebook
+or third-party artwork was used. The author approved these test captures for the
+product wiki. They show native controls, not generated or composited UI.
+
+Estas capturas PNG sem alteração vêm do teste `floor_spatial.py` executado no
+checkout isolado da 0.6.1. Ambas mostram a interface inglesa em 1440 × 1000.
+Contas, mapas, tokens e nomes são fixtures sintéticas, sem dados privados,
+livros ou arte de terceiros. As capturas foram autorizadas para a wiki e mostram
+controles nativos, sem interface gerada ou composição de imagens.
+
+| File / Arquivo | SHA-256 |
+| --- | --- |
+| `assets/images/floor-stairs-061.png` | `719d207dd6267089d2d6ac0dc62bef1a61925b0b6a47cc4c64c1fd1b78793149` |
+| `assets/images/floor-surface-061.png` | `9a9f62f15c2111ccfec15a894cd27e44bf56a548c0a4b2c6943790b43145634a` |

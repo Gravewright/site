@@ -8,13 +8,15 @@ import { execFileSync } from 'node:child_process';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const guides = [
+  ['module-api', 'Browser module API', 'API de módulos no navegador', 'The supported setup(api) browser extension contract.', 'O contrato suportado de extensões no navegador com setup(api).'],
+  ['module-upgrade', 'Module migration', 'Migração de módulos', 'Port packages from the retired API without discarding stored data.', 'Adapte pacotes da API anterior sem descartar dados salvos.'],
   ['launcher', 'Graphical launcher', 'Launcher gráfico', 'Portable graphical installation, start, stop and repair.', 'Instalação gráfica portátil, início, encerramento e reparo.'],
   ['mcp', 'MCP assistant and ComfyUI', 'Assistente MCP e ComfyUI', 'Configure map editing, Smart Objects and optional image generation.', 'Configure edição de mapas, Objetos Inteligentes e geração opcional de imagens.'],
   ['getting-started', 'Getting started', 'Primeiros passos', 'Installation, prerequisites, first launch and source checkout setup.', 'Instalação, pré-requisitos, primeira execução e preparação do código-fonte.'],
   ['architecture', 'Architecture', 'Arquitetura', 'Runtime boundaries, domain services, permissions and persistence.', 'Camadas de execução, serviços de domínio, permissões e persistência.'],
   ['code-map', 'Code map', 'Mapa do código', 'Find the files and domain responsible for each application workflow.', 'Encontre os arquivos e o domínio responsáveis por cada fluxo da aplicação.'],
   ['development', 'Development', 'Desenvolvimento', 'Development workflow, migrations, generated contracts and release preparation.', 'Fluxo de desenvolvimento, migrações, contratos gerados e preparação de releases.'],
-  ['api', 'Public API reference', 'Referência da API pública', 'Python API, browser domain API, SDK operations, payloads and error contracts.', 'API Python, API de domínio do navegador, operações do SDK, payloads e erros.'],
+  ['api', 'Public API reference', 'Referência da API pública', 'Native service contracts, payloads and errors; browser extensions use the module API.', 'Contratos de serviços nativos, payloads e erros; extensões usam a API de módulos.'],
   ['modules', 'Systems and modules', 'Sistemas e módulos', 'Installable packages, system declarations, browser lifecycle, signing and SDK contracts.', 'Pacotes instaláveis, declaração de sistemas, ciclo do navegador, assinatura e contratos do SDK.'],
   ['frontend', 'Frontend architecture', 'Arquitetura do frontend', 'Jinja2, Datastar, native JavaScript, PixiJS, styles and asset preparation.', 'Jinja2, Datastar, JavaScript nativo, PixiJS, estilos e preparação de assets.'],
   ['testing', 'Testing', 'Testes', 'Django, node:test, Playwright and native validation with disposable data.', 'Django, node:test, Playwright e validação nativa com dados descartáveis.'],
