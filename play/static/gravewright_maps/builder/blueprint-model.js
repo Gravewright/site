@@ -15,9 +15,10 @@ export function blueprintStatesFor(kind = 'door') {
 /** New event entry points only start execution; state decisions belong to nodes. */
 export function blueprintVerbEventsFor(kind = 'door') {
     blueprintStatesFor(kind);
-    if (kind === 'door') return ['interact', 'destroy'];
+    const native = ['scene:activate', 'token:configure'];
+    if (kind === 'door') return ['interact', 'destroy', ...native];
     const presence = ['presence:enter', 'presence:exit', 'destroy'];
-    return kind === 'region' ? presence : ['interact', ...presence];
+    return kind === 'region' ? [...presence, 'movement:beforeEnter', ...native] : ['interact', ...presence, ...native];
 }
 export function blueprintEventsFor(kind = 'door', blueprint = null) {
     return [...blueprintVerbEventsFor(kind),
@@ -31,6 +32,9 @@ export function blueprintEventMetadata(event, kind = 'door') {
         destroy: { label: 'On destroy', code: 'onDestroy' },
         'presence:enter': { label: 'On area enter', code: 'onAreaEnter' },
         'presence:exit': { label: 'On area exit', code: 'onAreaExited' },
+        'movement:beforeEnter': { label: 'Before area enter', code: 'beforeAreaEnter' },
+        'scene:activate': { label: 'On scene activation', code: 'onSceneActivate' },
+        'token:configure': { label: 'On token configuration', code: 'onTokenConfigure' },
     };
     if (Object.hasOwn(definitions, event)) return { event, ...definitions[event] };
     if (isBlueprintSignalEvent(event)) return { event, label: 'On signal', code: 'onSignal', name: event.slice(7) };
@@ -168,7 +172,8 @@ const verbOutputs = blueprintVerbEventsFor().map(eventOutput);
 const objectOutputs = blueprintVerbEventsFor('lever').map(eventOutput);
 const regionOutputs = blueprintVerbEventsFor('region').map(eventOutput);
 // Node types added with version 2; version 1 documents keep their original vocabulary.
-const versionTwoTypes = ['shaderControl','sequence', 'sprite', 'property', 'compare', 'all', 'any', 'reference', 'reveal', 'barrier', 'soundControl', 'flame',
+export const movementGateTypes = Object.freeze(['event', 'stopMovement', 'condition', 'sequence', 'property', 'compare', 'all', 'any', 'compareValue', 'eventContext']);
+const versionTwoTypes = ['stopMovement', 'shaderControl','sequence', 'sprite', 'property', 'compare', 'all', 'any', 'reference', 'reveal', 'barrier', 'soundControl', 'flame',
     'getVariable', 'setVariable', 'compareValue', 'emitEvent', ...controlNodeTypes, 'delay', 'timer', 'switch', 'random',
     'elementGroup', 'lightReference', 'soundReference', 'eventContext', 'move', 'rotate', 'setInteraction', 'setRegion',
     'showMessage', 'showHandout', 'requestRoll', 'setQuestStatus', 'cameraFocus', 'teleport', 'setVisibility', 'setAppearance', 'interact', 'clockControl', 'clueControl', 'openMindMap', 'mindMapNode'];
@@ -251,6 +256,7 @@ export const blueprintContract = freeze({
         openMindMap: { category: 'action', label: 'Open mind map', inputs: [executionInput], outputs: [executionNext] },
         mindMapNode: { category: 'action', label: 'Control mind-map topic', inputs: [executionInput], outputs: [executionNext] },
         cameraFocus: { category: 'action', label: 'Focus camera', inputs: [executionInput], outputs: [executionNext] },
+        stopMovement: { category: 'action', label: 'Stop movement', inputs: [executionInput], outputs: [executionNext] },
         teleport: { category: 'action', label: 'Teleport token', inputs: [executionInput], outputs: [executionNext] },
         setVisibility: { category: 'action', label: 'Set visibility', inputs: [executionInput, elementTargets], outputs: [executionNext] },
         setAppearance: { category: 'action', label: 'Set appearance', inputs: [executionInput, elementTargets], outputs: [executionNext] },
@@ -299,7 +305,7 @@ export function upgradeBlueprint(blueprint) {
     return result;
 }
 export function eventGraph(event) {
-    if (!['interact', 'destroy', 'presence:enter', 'presence:exit'].includes(event) && !isBlueprintSignalEvent(event)) throw new Error('Invalid blueprint event.');
+    if (!['interact', 'destroy', 'presence:enter', 'presence:exit', 'movement:beforeEnter', 'scene:activate', 'token:configure'].includes(event) && !isBlueprintSignalEvent(event)) throw new Error('Invalid blueprint event.');
     return { nodes: [{ id: 'event', type: 'event', event, x: 40, y: 60 }], edges: [] };
 }
 /** Execution ports include the stable case/branch identifiers of configured choices. */
@@ -368,11 +374,24 @@ const nodeFields = {
     move: ['dx', 'dy'], rotate: ['degrees'], setInteraction: ['enabled'], setRegion: ['enabled'],
     showMessage: ['text', 'audience'], showHandout: ['journalId', 'audience'], cameraFocus: ['focusX', 'focusY', 'audience'],
     requestRoll: ['expression', 'label', 'visibility', 'audience'], setQuestStatus: ['journalId', 'status'],
-    teleport: ['destinationId'], setVisibility: ['visible'], setAppearance: ['assetId'],
+    stopMovement: [], teleport: ['destinationId'], setVisibility: ['visible'], setAppearance: ['assetId'],
 };
 function exactFields(value, fields) {
     return value && typeof value === 'object' && !Array.isArray(value)
         && Object.keys(value).length === fields.length && fields.every(key => Object.hasOwn(value, key));
+}
+/** Materialized calls retain informational pins, never hidden executable code. */
+function validateBlueprintInstances(rows) {
+    if (!Array.isArray(rows) || rows.length > 32) throw new Error('Invalid blueprint subgraph.');
+    const seen = new Set();
+    for (const row of rows) {
+        if (!exactFields(row, ['event', 'id', 'templateId', 'templateVersion', 'nodeIds'])
+            || typeof row.event !== 'string' || typeof row.id !== 'string' || !nodeIdPattern.test(row.id)
+            || !validUuid(row.templateId) || !Number.isInteger(row.templateVersion) || row.templateVersion < 1 || row.templateVersion > 2147483647
+            || !Array.isArray(row.nodeIds) || row.nodeIds.length > 32 || row.nodeIds.some(id => typeof id !== 'string' || !nodeIdPattern.test(id))
+            || new Set(row.nodeIds).size !== row.nodeIds.length || seen.has(`${row.event}:${row.id}`)) throw new Error('Invalid blueprint subgraph.');
+        seen.add(`${row.event}:${row.id}`);
+    }
 }
 // Optional fields: an image sprite names its asset; an authorized Change state
 // carries ``players: true``, which lets a player-started chain lock or unlock.
@@ -393,6 +412,7 @@ function validateGraph(graph, event, version) {
         if (!node || !Object.hasOwn(nodeFields, node.type) || version === 1 && versionTwoTypes.includes(node.type) || !exactFields(node, fieldsOf(node))
             || typeof node.id !== 'string' || !nodeIdPattern.test(node.id) || seen.has(node.id)
             || !Number.isFinite(node.x) || !Number.isFinite(node.y) || Math.min(node.x, node.y) < 0 || Math.max(node.x, node.y) > 5000) throw new Error('Invalid blueprint node.');
+        if (event === 'movement:beforeEnter' ? !movementGateTypes.includes(node.type) : node.type === 'stopMovement') throw new Error('Invalid blueprint node.');
         seen.add(node.id);
         if(node.type==='shaderControl'){
             if(!validUuid(node.targetId))throw Error('Choose a shader from this map.');
@@ -472,7 +492,12 @@ export function validateBlueprintImageTargets(blueprint, element) {
 export function validateBlueprint(blueprint, { assets = [], materials = assets, lights = [], shaders = [], sounds = [], clocks, clues, mindmaps, element } = {}) {
     supportedBlueprint(blueprint);
     const states = blueprintStatesFor(blueprint.kind);
-    if (!exactFields(blueprint, ['version', 'kind', 'states', 'graphs']) || !exactFields(blueprint.states, states)) throw new Error('Invalid blueprint state.');
+    const documentFields = ['version', 'kind', 'states', 'graphs'];
+    if (Object.hasOwn(blueprint, 'instances')) {
+        documentFields.push('instances');
+        validateBlueprintInstances(blueprint.instances);
+    }
+    if (!exactFields(blueprint, documentFields) || !exactFields(blueprint.states, states)) throw new Error('Invalid blueprint state.');
     const ids = rows => new Set(rows.map(row => row.id));
     const assetIds = ids(assets), materialIds = ids(materials), lightIds = ids(lights), soundIds = ids(sounds);
     for (const state of states) {
@@ -603,7 +628,7 @@ export function simulateGraph(blueprint, event, currentState, previousState = cu
             return;
         }
         if (['light', 'shaderControl', 'sound', 'state', 'interact', 'sprite', 'reveal', 'barrier', 'soundControl', 'flame', 'setVariable', 'emitEvent', 'timer',
-            'move', 'rotate', 'setInteraction', 'setRegion', 'showMessage', 'showHandout', 'requestRoll', 'setQuestStatus', 'cameraFocus', 'teleport', 'setVisibility', 'setAppearance', 'clockControl', 'clueControl', 'openMindMap', 'mindMapNode'].includes(node.type)) {
+            'stopMovement', 'move', 'rotate', 'setInteraction', 'setRegion', 'showMessage', 'showHandout', 'requestRoll', 'setQuestStatus', 'cameraFocus', 'teleport', 'setVisibility', 'setAppearance', 'clockControl', 'clueControl', 'openMindMap', 'mindMapNode'].includes(node.type)) {
             const action = structuredClone(node), aim = source(node.id, 'target');
             if (aim) action.target = structuredClone(value(aim));
             const input = node.type === 'setVariable' && source(node.id, 'value');

@@ -42,6 +42,29 @@ with a maximum of 10 uses. The native modal displays the read-only code;
 before submitting the removal. The campaign service rechecks the caller's GM
 membership and refuses removal of another GM or the caller's own membership.
 
+### Participants at the table
+
+The participants list at the top of the table shows players and GMs, connected or
+away; the number on its button counts only who is connected. Each player has two GM
+actions there:
+
+- **Link sheet** chooses the character that player plays. From then on, their chat
+  messages, rolls, cards, trades and initiative are signed by the character, with the
+  name the sheet has at that moment. Earlier messages keep the name they were sent
+  with. The player also becomes an owner of the sheet; choosing **No character**
+  removes the link and keeps that permission. Deleting the sheet removes the link.
+- **Expel from table** ends the player's access at once. An invitation that is still
+  valid lets them join again; revoke it to prevent that.
+
+A whisper accepts the character's name, and also the player's own name unless someone
+else at the table is shown with it. Every GM is
+signed **GM** in the chat, earlier messages included, whatever the account is called, and
+`/w GM` reaches only the GMs.
+`tests/e2e/participants.py` covers both actions.
+
+The owner authorized this on 2027-01-02 as a bounded exception to the feature freeze in
+`AGENTS.md`: these two actions and the chat names, and nothing else.
+
 Journals and quests use the same document models and editors as the game.
 The management area does not introduce a separate note format or quest system.
 GM-only diary pages and private documents retain their existing audience rules.

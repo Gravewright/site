@@ -841,6 +841,9 @@ Vínculos têm direção: retornar exige um vínculo no destino. O movimento val
 de um token controlado para na primeira entrada de escada e transfere aquele
 token atomicamente, preservando o encontro compartilhado. O destino precisa estar
 acessível e habilitado e aceitar filtros, altura, limites, paredes e ocupação.
+Quando nenhuma célula livre cabe inteira na chegada, o token ocupa a livre mais
+próxima, a até dois tamanhos dele, nunca do outro lado de uma parede; sem nenhuma,
+o movimento é recusado.
 O acompanhamento muda somente o destino persistente do jogador que moveu o token.
 Registros de chegada impedem retorno imediato até o token sair e entrar novamente.
 
@@ -940,10 +943,18 @@ const result = await api.objects.update({area: 'surfaces', action: 'create', dat
 const sight = await api.visibility.query({observerId, targetId, channel: 'vision'});
 ```
 
-`kind` é `floor` ou `ceiling`. Polígonos são convexos, simples e têm até 64 vértices;
-as até 16 aberturas têm até 32 vértices cada, ficam estritamente dentro da superfície
-e não se sobrepõem. `bottom <= top` admite um plano sem espessura. São até 128
+`kind` é `floor` ou `ceiling`. O polígono da superfície é convexo, simples e tem até 64
+vértices. As até 16 aberturas têm até 64 vértices cada e ficam estritamente dentro da
+superfície. Uma abertura pode ser côncava, mas suas arestas não se cruzam nem se tocam.
+Aberturas podem se encostar ou se sobrepor; cada uma mantém sua borda opaca. `bottom <= top` admite um plano sem espessura. São até 128
 superfícies por cena; canais omitidos usam `block`, e `enabled` usa `true`.
+O campo opcional `passage` aceita `both`, `down` ou `none` e faz as aberturas de uma
+superfície `floor` moverem tokens entre mapas relacionados. Ele vale quando a superfície
+alcança a altura inferior do mapa. Um movimento controlado para na primeira abertura em que
+entra e transfere o token, com a mesma resposta `floorTransition`, as mesmas regras de acesso
+e a mesma repetição segura das escadas. `down` leva ao andar de baixo; `both` também leva
+para cima quem passa embaixo da abertura, até o lugar livre mais próximo ao lado dela. Sem o
+campo, vale `down`; `none` afeta só a visão.
 Para atravessar a fronteira de um andar, uma superfície `floor` desse andar deve
 abranger sua cota inferior e autorizar a passagem pela abertura ou pelo canal.
 Uma imagem transparente sozinha nunca autoriza visão.

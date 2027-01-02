@@ -1,6 +1,6 @@
 import { detachWindow, restoreWindow } from '/static/gravewright_table/window-controls.js';
 import { writeReference } from '/static/gravewright_table/references.js';
-import { confirmRemoval, openFormModal, modalText } from '/static/gravewright_table/form-modal.js';
+import { confirmRemoval, openFormModal, modalText, showError } from '/static/gravewright_table/form-modal.js';
 import { mountModal } from '/static/gravewright_table/modal.js';
 import {
   beginTreeDrag,
@@ -48,7 +48,8 @@ export function context(event, items, label = "Directory actions") {
     b.setAttribute("role", "menuitem");
     b.disabled = !!item.disabled;
     if (item.danger) b.className = "is-danger";
-    b.append(icon(item.icon), document.createTextNode(item.label));
+    b.append(typeof item.icon === "string" ? icon(item.icon) : item.icon || "", document.createTextNode(item.label));
+    item.dress?.(b);
     b.onclick = async (e) => {
       e.stopPropagation();
       el.remove();
@@ -114,10 +115,7 @@ let state = {
 const command = (action, data) =>
   window.gravewrightRealtime.resourceCommand("actors", action, data);
 function error(message) {
-  if (!panel) return;
-  const el = panel.querySelector("[role=alert]");
-  el.textContent = message;
-  show(el, true);
+  if (panel) showError(message, {owner: panel});
 }
 function form(id, title, save) {
   dialog?.close();

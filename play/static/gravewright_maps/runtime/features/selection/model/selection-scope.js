@@ -1,13 +1,13 @@
 // features/selection/model/selection-scope.js
-import { imageInWorkspace } from "../../images/model/image-layer.js";
+import { isGMImage, canMoveImageToGame } from "../../images/model/image-layer.js";
+var isSupport = (object) => object.kind === "zone" || object.kind === "image" && isGMImage(object.data);
 function objectInSelectionWorkspace(object, layer = "game") {
-  if (object.kind === "token")
-    return ["game", "gm"].includes(layer) && (object.data.layer || (object.data.hidden ? "gm" : "game")) === layer;
   if (object.kind === "image")
-    return ["composition", "gm"].includes(layer) && imageInWorkspace(object.data, layer);
-  const layers = { card: "game", wall: "walls", light: "lighting", particle: "effects", shader: "effects", sound: "audio", zone: "gm" };
+    return layer === "composition" ? canMoveImageToGame(object.data) : layer === "game" && isSupport(object);
+  const layers = { token: "game", card: "game", zone: "game", wall: "walls", light: "lighting", particle: "effects", shader: "effects", sound: "audio" };
   return layers[object.kind] === layer;
 }
 export {
+  isSupport,
   objectInSelectionWorkspace
 };

@@ -2,9 +2,9 @@
 
 [English](README.md) · [Português (Brasil)](README.pt-BR.md)
 
-The public download and technical reference target **Gravewright 0.6.1 Alpha**,
-commit **599e11c1354c20e5e7570c923c99abeb9db2cc34**. [All changes](wiki/en/release-0-6-1.html) ·
-[Download and checksums](https://github.com/Gravewright/gravewright/releases/tag/v0.6.1).
+The public download and technical reference target **Gravewright 0.6.2 Alpha**,
+commit **1e01c47d105aa45f4e5f504899daab85f37228a7**. [All changes](wiki/en/release-0-6-2.html) ·
+[Download and checksums](https://github.com/Gravewright/gravewright/releases/tag/v0.6.2).
 
 The site is bilingual English/Brazilian Portuguese. It publishes generated files
 through GitHub Pages at `gravewright.com`. Its package version mirrors the public
@@ -15,7 +15,8 @@ VTT download version; it is not an independent application release.
 Floors use ordinary maps in the Scenes directory, with independent artwork,
 grids, objects, tokens, fog and permissions. Reuse an existing map or create one
 through an empty map, upload, Map Builder or Universal VTT. Openings permit
-server-authorized token views and clipped lower-map artwork; stairs transfer
+server-authorized token views and clipped lower-map artwork, and take tokens to the
+floor below. Openings and stairs are drawn on the map. Stairs transfer
 tokens atomically and can follow their controlling players. Related floors keep
 one encounter and its history. Legacy content converts only after confirmation.
 
@@ -25,7 +26,7 @@ openings may stay hidden, and native light/audio remain local. The project is in
 feature freeze while preparing its first stable release. **The API is not frozen,
 and this release remains Alpha.**
 
-[Translator 0.2.1](https://github.com/Gravewright/translator/releases/tag/v0.2.1)
+[Translator 0.2.2](https://github.com/Gravewright/translator/releases/tag/v0.2.2)
 covers the floor controls in English, Brazilian Portuguese and Spanish. Authored
 campaign content remains unchanged. Optional game systems and other modules
 keep their own releases and declared host/API requirements; this site update
@@ -41,16 +42,16 @@ systems keep sheets, items, rules, translations and assets in one package.
 
 Earlier tutorial/example URLs remain available as migration pages. Their sources
 and ZIPs remain in the repository, with their original version declarations;
-they have not been ported or validated for VTT 0.6.1. The old
+they have not been ported or validated for VTT 0.6.2. The old
 `content/extension-contracts.json` is their historical 0.5.2/SDK 1.4.0 fixture.
 The current committed browser contract is `content/module-contracts.json`.
 Independent example tests check the retained examples, not current-host support.
 
 ## Demo and media versions
 
-**Demo** still opens the original **0.5.2** tabletop at `/play/`, with a private
-Moonfall campaign stored in the visitor's browser. Its separate source pin in
-`scripts/browser-lock.json` is unchanged. It does not demonstrate 0.6.1 floors.
+**Demo** opens the original **0.6.2** tabletop at `/play/`, with a private
+Moonfall campaign stored in the visitor's browser. Its source pin is in
+`scripts/browser-lock.json`. Campaigns saved by earlier demos are kept.
 See [browser architecture](docs/en/browser-instance.md).
 
 Captures retain the versions and licenses recorded in `content/media.json`,
@@ -90,8 +91,8 @@ updater. Data and managed tools stay in the extracted installation.
 Run `scripts/test-site.py --browser /path/to/chromium` after building and starting
 the local server. It checks both languages, responsive layouts, downloads,
 current/migration guides, search, clipboard and no-JavaScript navigation. Results
-stay under ignored `test-results/`. The demo has separate browser tests; this
-release does not claim a rebuilt demo or native VTT validation from site checks.
+stay under ignored `test-results/`. The demo has separate browser tests;
+site checks do not validate the native VTT.
 
 ## Checks
 

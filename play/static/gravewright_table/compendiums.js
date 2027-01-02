@@ -1,7 +1,7 @@
 import { gravewright } from '/static/gravewright_modules/frontend-api.js';
 import { mountModal } from './modal.js';
 import { withIcon } from './ui-icons.js';
-import { openFormModal } from './form-modal.js';
+import { openFormModal, showError } from './form-modal.js';
 import { openPermissions } from './permissions.js';
 import { compendiumTree, folderPath } from './compendium-tree.js';
 import { compendiumDocument, renderCompendiumContent } from './compendium-preview.js';
@@ -22,10 +22,9 @@ export function mountCompendiums(root, initial) {
   const opened=new Set(), openFolders=new Set(), previews=new Map(), container=node('section','gw-compendiums');
   const toolbar=node('div','gw-compendiums__toolbar'),filters=node('div','gw-compendiums__filters'),search=node('input'),type=node('select'),pack=node('select');
   search.type='search';
-  const error=node('p','gw-compendiums__error');error.setAttribute('role','alert');error.hidden=true;
   const list=node('div','gw-compendiums__list');
-  filters.append(type,pack);toolbar.append(search);container.append(toolbar,filters,error,list);root.replaceChildren(container);
-  function fail(cause){error.textContent=cause.message;error.hidden=false;}
+  filters.append(type,pack);toolbar.append(search);container.append(toolbar,filters,list);root.replaceChildren(container);
+  const fail=cause=>showError(cause.message,{owner:root});
   function button(label,action){const b=node('button','',label);b.type='button';b.onclick=()=>Promise.resolve().then(action).catch(fail);return b;}
   const create=gm?button('',()=>{
     let created;
@@ -54,7 +53,7 @@ export function mountCompendiums(root, initial) {
   }
   async function importEntry(packId,id){
     const key=packId+':'+id;if(!gm||busy.has(key))return;
-    busy.add(key);error.hidden=true;pending(packId,id);
+    busy.add(key);pending(packId,id);
     try{return await gravewright.compendiums.import({packId,id});}
     finally{busy.delete(key);pending(packId,id);}
   }

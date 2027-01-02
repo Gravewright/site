@@ -145,8 +145,8 @@ license files. The builder and dependency versions are available in `scripts/`.
 Moonfall uses only the original artwork and PDF documented in
 `assets/demo/README.md`.
 
-The official Translator 0.2.0 package is bundled unchanged under MIT, with
-`LICENSE.txt` inside `play/packages/translator-0.2.0.zip`. Its release URL and
+The official Translator 0.2.2 package is bundled unchanged under MIT, with
+`LICENSE.txt` inside `play/packages/translator-0.2.2.zip`. Its release URL and
 SHA-256 are recorded in `scripts/browser-lock.json`.
 
 ## Editorial redesign and responsive copies

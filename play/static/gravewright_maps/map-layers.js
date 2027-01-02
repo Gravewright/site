@@ -1,5 +1,7 @@
 /** Maps inside maps, as the scene list shows them (gravewright/maps/layers.py). */
 
+import { alignedPoint, mapGrid } from './map-shapes.js';
+
 /** As in gravewright/maps/layers.py. */
 export const MAX_LAYERS = 8;
 
@@ -34,4 +36,11 @@ export function layerOrder(maps) {
   const add = (map, depth) => { rows.push({ map, depth }); for (const child of maps) if (child.parentId === map.id) add(child, depth + 1); };
   for (const map of maps) if (!known.has(map.parentId)) add(map, 0);
   return rows;
+}
+
+/** Map a cell position through the building's physical frame without moving artwork. */
+export function alignedPosition(source, target, base, token) {
+  const from = mapGrid(source), to = mapGrid(target);
+  const [x, y] = alignedPoint(source, target, base, [from.x + token.gridX * from.cell, from.y + token.gridY * from.cell]);
+  return { x: (x - to.x) / to.cell, y: (y - to.y) / to.cell };
 }

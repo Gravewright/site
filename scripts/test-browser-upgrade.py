@@ -77,7 +77,7 @@ async def detect_walls(page, frame, scene):
     assert not analysis_downloads(), 'Opening the tabletop must not download the wall detection libraries'
     # Shortcuts are bound shortly after the board; wait for the layer they select.
     for _ in range(40):
-        await frame.locator('body').press('F6')
+        await frame.locator('body').press('F5')
         if await frame.locator('#table-workspace').get_attribute('data-table-layer') == 'walls': break
         await page.wait_for_timeout(250)
     started = time.perf_counter()
@@ -186,7 +186,12 @@ async def run(browser_path, previous):
                 print(f'Saved campaign moved from {before} to {VERSION} with its chat and tokens', flush=True)
             else:
                 campaign = await frame.locator('#table-workspace').get_attribute('data-table-id')
-            assert await frame.evaluate("window.gravewright.capabilities().surfaces.includes('token.conditions')")
+            # The scene menu of the current release, with its titled groups.
+            await frame.evaluate('gravewrightMaps.showDirectory()')
+            await frame.locator('.game-directory__scene').first.click(button='right')
+            await expect(frame.get_by_role('menuitem', name='Edit with MapBuilder', exact=True)).to_be_visible()
+            await expect(frame.get_by_role('menuitem', name='Floor openings', exact=True)).to_be_disabled()
+            await page.keyboard.press('Escape')
             await detect_walls(page, frame, await synthetic_map(frame, campaign, errors))
             assert not await page.locator('#error').inner_text()
             assert not errors, errors

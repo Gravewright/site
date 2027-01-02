@@ -2,10 +2,10 @@
 
 [Documentation](../README.md) · [Português](../pt-BR/upgrading.md)
 
-This guide covers **Gravewright 0.6.0 — Alpha**. Users install and update through
+This guide covers **Gravewright 0.6.2 — Alpha**. Users install and update through
 the native application and complete Windows, Linux or macOS packages.
-`Gravewright-0.6.0-django.zip` is an internal payload for compatible managed
-updates, not a public installer. See the [release notes](../releases/0.6.0.md).
+`Gravewright-0.6.2-django.zip` is an internal payload for compatible managed
+updates, not a public installer. See the [release notes](../releases/0.6.2.md).
 
 ## Before upgrading
 
@@ -91,6 +91,20 @@ A host already reporting **0.5.2** will not receive a reissued 0.5.2 through
 version discovery. Use the manual upgrade procedure with the replacement ZIP
 and its own checksum. Do not downgrade a database by swapping older source over
 it; recovery requires matching source, database and media.
+
+## Updating from 0.6.1 to 0.6.2
+
+Apply the compatible update through the native application or Administration. Migration
+`gravewright_campaigns` 0009 adds the optional link between a player and a sheet; nobody is
+linked automatically. There are no new dependencies. Update Translator to 0.2.2 and reload
+table tabs afterwards.
+
+- Floor openings saved in 0.6.1 only showed the floor below. They now also take a token
+  that enters them down to it. To keep one for sight only, open **Floor openings** and choose
+  **View only** under **Token passage**.
+- The **GM** tab left the top bar, so the shortcuts now run from F1 to F6. Keys you
+  reassigned in the shortcut settings keep your choice.
+- A campaign archive with concave or touching openings may be refused by 0.6.1.
 
 ## Updating from 0.5.2 to 0.6.0
 

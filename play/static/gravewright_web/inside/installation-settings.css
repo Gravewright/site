@@ -35,3 +35,21 @@
 .campaign-hub__profile svg{width:16px;height:16px}
 .campaign-hub__profile:hover,.campaign-hub__profile--active{border-color:var(--accent);color:var(--text)}
 @media(max-width:760px){.installation-settings__panel{grid-template-columns:minmax(0,1fr)}.campaign-hub__profile span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}}
+/* Users: every account, one per line; the actions wrap below it on narrow screens. */
+.installation-users{display:grid;gap:var(--space-4);min-width:0}
+.installation-users__bar{display:flex;flex-wrap:wrap;gap:var(--space-2)}
+.installation-users__bar input{flex:1 1 200px;width:auto !important}
+.installation-users__bar svg{width:16px;height:16px}
+.installation-users__list{display:grid;margin:var(--space-0);padding:var(--space-0);list-style:none;font-size:var(--text-md);color:var(--text)}
+.installation-users__row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 140px;gap:var(--space-2) var(--space-4);align-items:center;padding:var(--space-3) var(--space-0);border-bottom:var(--border-hairline)}
+.installation-users__person,.installation-users__facts{display:grid;gap:var(--space-half);min-width:0;overflow-wrap:anywhere}
+.installation-users__person span,.installation-users__facts{color:var(--text-muted)}
+.installation-users__row--online [data-state]{color:var(--accent)}
+.installation-users__row--blocked [data-state]{color:var(--danger-text)}
+.installation-users__row--blocked .installation-users__person{opacity:.6}
+.installation-users__actions{display:flex;text-align:end;gap:var(--space-1);justify-content:flex-end;color:var(--text-muted)}
+.installation-users__actions button{display:grid;place-items:center;width:32px;height:32px;padding:var(--space-0);border:var(--border-hairline);border-radius:var(--radius-sm);background:transparent;color:var(--text-muted);cursor:pointer}
+.installation-users__actions button:is(:hover,:focus-visible){border-color:var(--accent);color:var(--text)}
+.installation-users__actions button[aria-pressed=true],.installation-users__actions [data-user-action=delete]:is(:hover,:focus-visible){border-color:var(--danger-text);color:var(--danger-text)}
+.installation-users__actions svg{width:16px;height:16px}
+@media(max-width:760px){.installation-users__row{grid-template-columns:minmax(0,1fr)}.installation-users__actions{justify-content:flex-start}}

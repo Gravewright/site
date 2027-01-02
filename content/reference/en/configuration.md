@@ -44,6 +44,32 @@ The MCP endpoint and the assistant run programs on the server computer, so they
 are switched on in `.env` and not in the VTT. Installing a module from a ZIP file
 needs no catalog.
 
+## Users
+
+**Settings → Users** lists every account of the installation: name, email, tables
+and last sign-in, or **Online** while the person has a table open. Guests of a
+streamer link are not accounts and stay out of the list. Each change applies at
+once, without **Save settings**.
+
+| Action | Effect |
+| --- | --- |
+| Create account | A participant account that can sign in right away. It still joins tables with a join code |
+| Edit | Changes the name and the email used to sign in |
+| New password | Replaces the password and signs the person out everywhere |
+| Block / Unblock | Signs the person out and refuses new sign-ins. Tables, sheets and messages stay as they are, and **Unblock** restores access |
+| Delete | Removes the account from every table. Sheets and chat messages stay. An account that owns tables cannot be deleted |
+
+The owner's own account is changed in **Profile**, which asks for the current
+password. Accounts with Django administration privileges belong to whoever runs
+the server and cannot be changed here. Registration at `/register` stays open, so
+a blocked person can still create another account; it has no access to any table
+without a join code. Every action is recorded in **Administration → Diagnostics**.
+
+The rules are in `gravewright/administration/users.py` and the endpoints under
+`/api/admin/users`, for the owner only. This tab is an exception to the feature
+freeze requested by the owner on 2027-01-02. It covers account control and adds
+no roles or invitations. `tests/e2e/installation_users.py` covers it.
+
 ## Settings in the VTT
 
 The installation owner opens **Settings** from the top bar. The screen has one

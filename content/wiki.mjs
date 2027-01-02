@@ -1,4 +1,5 @@
-// Product procedures derived from the public Gravewright 0.6.1 project.
+// Product procedures derived from the public Gravewright 0.6.2 project.
+import { release062 } from './release-062.mjs';
 import { release061 } from './release-061.mjs';
 import { release060 } from './release-060.mjs';
 import { floors } from './floors.mjs';
@@ -20,6 +21,7 @@ const article = (slug, group, sourcePaths, en, pt, related = [], mediaIds = []) 
 const text = (title, summary, body) => ({ title, summary, body });
 
 export const wikiArticles = [
+  release062,
   release061,
   floors,
   release060,
@@ -183,6 +185,19 @@ Campaign dialogs and the other host forms use the same themed fields, upload con
 
 Successful entry by a new member increments the code's use count. If joining fails, check expiration, revocation, remaining uses and the campaign associated with the code. An account on the server does not automatically become a member of every campaign.
 
+## Link a player to a sheet or remove a player
+
+Open the participants list at the top of the table. It also shows who is away.
+
+1. **Link sheet** chooses the character of a player. The player becomes an owner of that sheet, and the chat signs new messages and rolls with the character's name. Choose **No character** to undo it; the sheet permission remains.
+2. **Expel from table** asks first and ends the player's access at once. A valid code still lets them join again, so revoke it when you do not want that.
+
+Every GM is signed **GM** in the chat. \`/w GM\` reaches only the GMs.
+
+## Control the accounts of the installation
+
+The installation owner opens **Settings → Users** at **/inside** to create, edit, block and delete accounts and to set a new password. Blocking keeps the person's tables, sheets and messages. An account that owns tables can only be blocked. Registration at **/register** stays open; a new account still needs a code to enter a table.
+
 ## Prepare for the session
 
 Choose **Manage campaign** on the campaign card to prepare its native documents, sheets and planning tools without entering the table. The [campaign manager](wiki:campaign-management) is available to campaign GMs, including co-GMs; it does not broadcast a scene or create table presence.
@@ -220,6 +235,19 @@ Os modais de campanha e os demais formulários do host compartilham campos, uplo
 5. Revogue o código quando ele não for mais necessário.
 
 A entrada bem-sucedida de um novo membro incrementa o contador de usos. Se falhar, confira expiração, revogação, usos restantes e campanha associada. Ter conta no servidor não torna a pessoa membro de todas as campanhas.
+
+## Vincule um jogador a uma ficha ou remova um jogador
+
+Abra a lista de participantes no topo da mesa. Ela também mostra quem está desconectado.
+
+1. **Vincular ficha** escolhe o personagem do jogador. Ele se torna dono da ficha, e o chat passa a mostrar o nome do personagem nas novas mensagens e rolagens. Escolha **Nenhum personagem** para desfazer; a permissão da ficha continua.
+2. **Expulsar da mesa** pede confirmação e encerra o acesso na hora. Um código válido ainda permite entrar de novo, então revogue-o se não quiser isso.
+
+Todo mestre aparece como **GM** no chat. \`/w GM\` chega só aos mestres.
+
+## Controle as contas da instalação
+
+O proprietário da instalação abre **Configurações → Usuários** em **/inside** para criar, editar, bloquear e excluir contas e definir uma nova senha. Bloquear preserva as mesas, fichas e mensagens da pessoa. Uma conta dona de mesas só pode ser bloqueada. O cadastro em **/register** continua aberto; uma conta nova ainda precisa de um código para entrar em uma mesa.
 
 ## Prepare a sessão
 
@@ -548,7 +576,7 @@ Open **Table settings → Preferences → Customize the dock**. Reorder or hide 
 
 Open **Measurement**, choose a line or area shape and drag on the map. Enable **Title** for the selected marking and type in the field beside its displayed dimensions. For example, label an area **Dangerous ground**. Completed measurements and titles are saved with the campaign and reach authorized viewers of the scene; the title follows movement and zoom and stays visible after closing the tool.
 
-Use **Draw** (default shortcut **B**) to open Mini Paint. Players can edit, erase and clear their own drawings and measurements; GMs can edit everyone's. Work created in the GM layer stays private to GMs. Streamers can view public work but cannot edit it. **Clear my drawings** removes only the player's drawings; a GM's **Clear layer** affects the active layer. Concurrent edits preserve other participants' work, and a conflict refreshes the scene before another attempt.
+Use **Draw** (default shortcut **B**) to open Mini Paint. Players can edit, erase and clear their own drawings and measurements; GMs can edit everyone's. Work marked **GM only** stays private to GMs. Streamers can view public work but cannot edit it. **Clear my drawings** removes only the player's drawings; a GM's **Clear layer** affects the active layer. Concurrent edits preserve other participants' work, and a conflict refreshes the scene before another attempt.
 
 ## Reconnect and finish
 
@@ -615,7 +643,7 @@ Abra **Configurações da mesa → Preferências → Personalizar a dock**. Reor
 
 Abra **Medição**, escolha uma linha ou forma de área e arraste no mapa. Habilite **Título** na marcação selecionada e escreva no campo junto das dimensões exibidas. Por exemplo, identifique uma área como **Terreno perigoso**. Medições concluídas e títulos ficam salvos na campanha e chegam a quem está autorizado a ver a cena; o título acompanha o movimento e zoom e continua visível depois de fechar a ferramenta.
 
-Use **Desenhar** (atalho padrão **B**) para abrir o Mini Paint. Jogadores editam, apagam e limpam os próprios desenhos e medições; mestres podem editar os de todos. Trabalho criado na camada GM fica privado para mestres. Streamers veem o conteúdo público sem poder editar. **Limpar meus desenhos** remove só os desenhos do jogador; **Limpar camada**, para o mestre, afeta a camada ativa. Edições simultâneas preservam o trabalho alheio, e um conflito atualiza a cena antes de outra tentativa.
+Use **Desenhar** (atalho padrão **B**) para abrir o Mini Paint. Jogadores editam, apagam e limpam os próprios desenhos e medições; mestres podem editar os de todos. Trabalho marcado como **Somente o mestre** fica privado para mestres. Streamers veem o conteúdo público sem poder editar. **Limpar meus desenhos** remove só os desenhos do jogador; **Limpar camada**, para o mestre, afeta a camada ativa. Edições simultâneas preservam o trabalho alheio, e um conflito atualiza a cena antes de outra tentativa.
 
 ## Reconecte e encerre
 
@@ -668,6 +696,10 @@ Choose **Scenes → New scene → Empty map**. Enter the scene name, background 
 4. To reunite the table, choose **Activate for players** on the common scene. This clears individual destinations and activates it for everyone.
 
 The **GM** badge shows the scene you are viewing, including a private preview; it does not mean that every player sees it. If one player still sees another map, check their individual destination and scene access before reactivating or uploading anything.
+
+## Keep something hidden
+
+Use **Hide token** or **Bring to the game** in the token menu, **Hide** in the Images tab, and **GM only** for drawings and measurements. What is hidden stays in the game at 30% opacity for the GM and is never sent to the players.
 
 ## Manage generated scenes carefully
 
@@ -728,6 +760,10 @@ Escolha **Cenas → Nova cena → Mapa vazio**. Informe o nome da cena, a cor de
 4. Para reunir a mesa, escolha **Ativar para jogadores** na cena comum. Isso limpa os destinos individuais e ativa a cena para todos.
 
 O indicador **GM** mostra a cena que você está vendo, inclusive uma prévia privada; ele não indica que todos os jogadores a veem. Se uma pessoa continuar em outro mapa, confira seu destino individual e o acesso à cena antes de reativar ou reenviar arquivos.
+
+## Mantenha algo oculto
+
+Use **Ocultar token** ou **Trazer para o jogo** no menu do token, **Ocultar** na aba Imagens e **Somente o mestre** em desenhos e medições. O que está oculto continua no jogo a 30% de opacidade para o mestre e nunca é enviado aos jogadores.
 
 ## Cuide das cenas geradas
 
@@ -1531,7 +1567,7 @@ Only a current campaign GM can edit Builder projects. Open **Scenes → New scen
 
 ## Open an existing scene or Universal VTT map
 
-Use **Edit Scene** on the table to open the current scene's linked project or adopt its compatible native geometry. Adoption and **Import Universal VTT** share the native scene adapter. A Builder import creates a linked scene and editable project; a scene-directory import creates only the scene, which can be adopted later. A flattened background remains one image: source brushes and artwork layers cannot be reconstructed. Review import warnings and test the grid, doors and lights before player activation. See [Universal VTT](wiki:universal-vtt).
+Use **Edit with MapBuilder** in the scene menu to open the current scene's linked project or adopt its compatible native geometry. Adoption and **Import Universal VTT** share the native scene adapter. A Builder import creates a linked scene and editable project; a scene-directory import creates only the scene, which can be adopted later. A flattened background remains one image: source brushes and artwork layers cannot be reconstructed. Review import warnings and test the grid, doors and lights before player activation. See [Universal VTT](wiki:universal-vtt).
 
 ## Generate a map or ask the assistant
 
@@ -1644,7 +1680,7 @@ Somente um mestre atual da campanha pode editar projetos. Abra **Cenas → Nova 
 
 ## Abra uma cena existente ou mapa Universal VTT
 
-Use **Editar cena** na mesa para abrir o projeto vinculado à cena atual ou adotar sua geometria nativa compatível. A adoção e **Importar Universal VTT** compartilham o adaptador nativo de cenas. Importar pelo Builder cria cena vinculada e projeto editável; pelo diretório cria apenas a cena, adotável depois. O fundo achatado continua uma imagem: pinceladas e camadas de arte originais não podem ser reconstruídas. Confira os avisos e teste grade, portas e luzes antes de ativar para jogadores. Veja [Universal VTT](wiki:universal-vtt).
+Use **Editar com MapBuilder** no menu da cena para abrir o projeto vinculado à cena atual ou adotar sua geometria nativa compatível. A adoção e **Importar Universal VTT** compartilham o adaptador nativo de cenas. Importar pelo Builder cria cena vinculada e projeto editável; pelo diretório cria apenas a cena, adotável depois. O fundo achatado continua uma imagem: pinceladas e camadas de arte originais não podem ser reconstruídas. Confira os avisos e teste grade, portas e luzes antes de ativar para jogadores. Veja [Universal VTT](wiki:universal-vtt).
 
 ## Gere um mapa ou peça ao assistente
 

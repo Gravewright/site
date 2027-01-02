@@ -512,7 +512,7 @@ function tokenController(element, options) {
     const previous = new Map(displayed.value.map((t) => [t.id, t]));
     const from = rows.map((t) => {
       const old = previous.get(t.id);
-      return old && !tokenTeleported(old, t) && old.hidden === t.hidden && !movementBlocked(old, t, props.walls, props.cell) ? old : t;
+      return old && !old.crossLevel && !t.crossLevel && !tokenTeleported(old, t) && old.hidden === t.hidden && !movementBlocked(old, t, props.walls, props.cell) ? old : t;
     });
     const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches || renderingPreferences.current().capabilities.motion === "none";
     if (immediate || reduced || !rows.some((t, i) => t.gridX !== from[i].gridX || t.gridY !== from[i].gridY)) {
@@ -751,8 +751,8 @@ function tokenController(element, options) {
     publish(first);
     routeFrame = requestAnimationFrame(tick);
   }
-  const onLayer = (t) => (t.layer || (t.hidden ? "gm" : "game")) === (props.layer || "game");
-  const selectable = (tokens) => tokens.filter(onLayer);
+  const onLayer = (t) => !t.crossLevel && (props.layer || "game") === "game";
+  const selectable = (tokens) => tokens.filter(onLayer).sort((a, b) => Number(b.hidden) - Number(a.hidden));
   const selection = derive(() => props.tokens.filter((t) => onLayer(t) && selected.value.includes(t.id)));
   const interactive = derive(() => props.tool === "select");
   let closed = false, queue = Promise.resolve(), drag;
@@ -1053,7 +1053,7 @@ function tokenController(element, options) {
     animate(merged(to));
     void run(async () => {
       const accepted2 = [], starts = [];
-      let failed = 0;
+      let failed = 0, left;
       for (const t of to) {
         const old = from.find((v) => v.id === t.id);
         try {
@@ -1063,6 +1063,7 @@ function tokenController(element, options) {
             expectedVersion: old.version,
             path: paths.get(t.id)
           });
+          left = result.floorTransition;
           const moved = result.tokens.find((token) => token.id === t.id);
           if (moved) {
             accepted2.push(moved);
@@ -1085,6 +1086,7 @@ function tokenController(element, options) {
         ];
         redo.value = [];
       }
+      if (left && to.length === 1) emit("floor", left.destinationSceneId, to[0].id);
       return { recover: failed > 0 };
     });
   }

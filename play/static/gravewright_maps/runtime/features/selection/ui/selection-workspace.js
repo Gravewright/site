@@ -1,5 +1,5 @@
 // features/selection/ui/selection-workspace.js
-import { confirmSelectionRemoval, modalText } from "/static/gravewright_table/form-modal.js";
+import { confirmSelectionRemoval } from "/static/gravewright_table/form-modal.js";
 import { withIcon } from "/static/gravewright_table/ui-icons.js";
 import { sceneObjects, hit, corners, centerOf, rotationCenter, transformedPoint } from "../model/objects.js";
 import { applySelection, transformMeasures } from "../model/selection-commands.js";
@@ -9,7 +9,7 @@ import { previewBoardImage } from "../../images/model/image-preview.js";
 import { resizeLight } from "../../lighting/model/light-resize.js";
 import { text as gwText } from "../../../shared/config/i18n/text.js";
 import { isGMImage, canMoveImageToGame } from "../../images/model/image-layer.js";
-import { objectInSelectionWorkspace } from "../model/selection-scope.js";
+import { objectInSelectionWorkspace, isSupport } from "../model/selection-scope.js";
 function createSelection(surface, board, map, gm, api, stateAPI, measurements) {
   const abort = new AbortController(), signal = abort.signal, svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
   svg.classList.add("selection-workspace");
@@ -34,7 +34,14 @@ function createSelection(surface, board, map, gm, api, stateAPI, measurements) {
     const b = surface.getBoundingClientRect(), v = board.viewport();
     return { x: (e.clientX - b.left - v.x) / v.scale, y: (e.clientY - b.top - v.y) / v.scale };
   };
-  const pick = (p) => all().reverse().find((o) => hit(o, p, 5 / board.viewport().scale));
+  const pick = (p) => {
+    const rows = all().reverse().filter((o) => hit(o, p, 5 / board.viewport().scale));
+    return rows[0]?.kind === "token" && rows.find((o) => o.kind === "token" && !o.data.hidden) || rows[0];
+  };
+  const under = (o) => isSupport(o) && (stateAPI.getPath("_layer") || "game") === "game";
+  const swept = () => all().filter((o) => !under(o));
+  const hides = (o) => o.kind === "token" ? !!o.data.hidden : o.kind === "image" && isGMImage(o.data);
+  const hideable = (o) => o.kind === "token" || o.kind === "image" && canMoveImageToGame(o.data);
   const stop = (e) => {
     e.preventDefault();
     e.stopImmediatePropagation();
@@ -45,6 +52,7 @@ function createSelection(surface, board, map, gm, api, stateAPI, measurements) {
     return n;
   }
   function paint() {
+    document.querySelector("#table-workspace")?.toggleAttribute("data-private-selection", active() && chosen().some((o) => isSupport(o) || hides(o)));
     svg.replaceChildren();
     if (!active()) return;
     const v = board.viewport();
@@ -134,14 +142,15 @@ function createSelection(surface, board, map, gm, api, stateAPI, measurements) {
       surface.setPointerCapture(e.pointerId);
       return;
     }
-    const o = pick(p);
+    const found = pick(p), support = found && under(found) && !selected.includes(found.key) ? found : void 0;
+    const o = support ? void 0 : found;
     if (e.ctrlKey && !mixed() || o?.kind === "token" && !mixed() && !e.shiftKey) return;
     stop(e);
     cancel();
     notice.hidden = true;
     if (o) select(e.shiftKey ? selected.includes(o.key) ? selected.filter((k) => k !== o.key) : [...selected, o.key] : selected.includes(o.key) ? selected : [o.key]);
     else if (!e.shiftKey) select([]);
-    drag = { id: e.pointerId, from: p, to: p, objects: chosen(), additive: [...selected], moving: !!o };
+    drag = { id: e.pointerId, from: p, to: p, objects: chosen(), additive: [...selected], moving: !!o, support };
     surface.setPointerCapture(e.pointerId);
     if (!o) pingTimer = setTimeout(() => {
       if (drag) window.gravewrightMaps?.ping(p, e.shiftKey);
@@ -178,7 +187,7 @@ function createSelection(surface, board, map, gm, api, stateAPI, measurements) {
       publish();
     } else {
       const a = drag.from, b = lastPoint;
-      select([.../* @__PURE__ */ new Set([...drag.additive, ...all().filter((o) => corners(o).every((p) => p.x >= Math.min(a.x, b.x) && p.x <= Math.max(a.x, b.x) && p.y >= Math.min(a.y, b.y) && p.y <= Math.max(a.y, b.y))).map((o) => o.key)])]);
+      select([.../* @__PURE__ */ new Set([...drag.additive, ...swept().filter((o) => corners(o).every((p) => p.x >= Math.min(a.x, b.x) && p.x <= Math.max(a.x, b.x) && p.y >= Math.min(a.y, b.y) && p.y <= Math.max(a.y, b.y))).map((o) => o.key)])]);
     }
   }
   function up(e) {
@@ -187,6 +196,13 @@ function createSelection(surface, board, map, gm, api, stateAPI, measurements) {
     if (drag.source && !moved) {
       stop(e);
       cancel();
+      return;
+    }
+    if (drag.support && !moved) {
+      const keys = [...drag.additive, drag.support.key];
+      stop(e);
+      cancel();
+      select(keys);
       return;
     }
     move(e);
@@ -325,11 +341,24 @@ function createSelection(surface, board, map, gm, api, stateAPI, measurements) {
   function confirmDelete() {
     dialog = confirmSelectionRemoval(chosen().length, () => execute("delete")) ?? dialog;
   }
+  let secondary, waiting;
+  const travelled = (e) => !!secondary && Math.hypot(e.clientX - secondary.x, e.clientY - secondary.y) > 3;
+  function panning(e) {
+    if (!(e.buttons & 2)) return travelled(e);
+    waiting?.abort();
+    waiting = new AbortController();
+    window.addEventListener("pointerup", (up2) => {
+      waiting.abort();
+      if (!travelled(up2) && !signal.aborted) context(up2);
+    }, { capture: true, signal: waiting.signal });
+    return true;
+  }
   function context(e) {
     if (!active() || ignored(e)) return;
     const o = pick(point(e));
     if (!o || o.kind === "token" && !mixed()) return;
     stop(e);
+    if (under(o) && !selected.includes(o.key) && panning(e)) return;
     cancel();
     lastPoint = point(e);
     if (!selected.includes(o.key)) select([o.key]);
@@ -353,8 +382,8 @@ function createSelection(surface, board, map, gm, api, stateAPI, measurements) {
     if (chosen().length === 1 && (!["image", "card", "zone"].includes(o.kind) || o.kind === "zone" && o.data.region)) add(gwText("Edit"), "PencilSimple", () => editObject(o, e));
     add("Rotate selection \u221290\xB0", "ArrowCounterClockwise", () => rotate(-90));
     add("Rotate selection +90\xB0", "ArrowClockwise", () => rotate(90));
-    if (chosen().some((o2) => o2.kind === "image" && !isGMImage(o2.data))) add(modalText("Move to GM image layer"), "EyeSlash", () => void execute("hide"));
-    if (chosen().some((o2) => o2.kind === "image" && isGMImage(o2.data) && canMoveImageToGame(o2.data))) add(modalText("Move to image layer"), "Eye", () => void execute("show"));
+    if (gm && chosen().some((o2) => hideable(o2) && !hides(o2))) add(gwText("Hide"), "EyeSlash", () => void execute("hide"));
+    if (gm && chosen().some((o2) => hideable(o2) && hides(o2))) add(gwText("Bring to the game"), "Eye", () => void execute("show"));
     if (chosen().some((o2) => o2.kind === "card")) add("Flip selected cards", "ArrowsLeftRight", () => void execute("flip"));
     add("Delete selection", "Trash", confirmDelete);
     document.body.append(menu);
@@ -391,7 +420,7 @@ function createSelection(surface, board, map, gm, api, stateAPI, measurements) {
     const k = e.key.toLowerCase();
     if ((e.ctrlKey || e.metaKey) && k === "a") {
       stop(e);
-      select(all().map((o) => o.key));
+      select(swept().map((o) => o.key));
     } else if (k === "escape" && (mixed() || drag || preview)) {
       stop(e);
       cancel();
@@ -409,6 +438,9 @@ function createSelection(surface, board, map, gm, api, stateAPI, measurements) {
     }
   }
   for (const [event, handler] of [["pointerdown", down], ["pointermove", move], ["pointerup", up], ["pointercancel", cancel], ["contextmenu", context], ["dblclick", double]]) surface.addEventListener(event, handler, { capture: true, signal });
+  surface.addEventListener("pointerdown", (e) => {
+    if (e.button === 2) secondary = { x: e.clientX, y: e.clientY };
+  }, { capture: true, signal });
   surface.addEventListener("wheel", (e) => {
     if (active() && e.shiftKey && chosen().length) {
       stop(e);
@@ -443,6 +475,8 @@ function createSelection(surface, board, map, gm, api, stateAPI, measurements) {
     paint();
   }, destroy() {
     abort.abort();
+    waiting?.abort();
+    document.querySelector("#table-workspace")?.removeAttribute("data-private-selection");
     cancel();
     dialog?.close();
     svg.remove();

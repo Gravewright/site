@@ -1,15 +1,14 @@
 // features/images/ui/lever-controls.js
 import { createInteractiveImageHitTest, interactiveImageKind, canInteractWithImage } from "../model/lever-interaction.js";
 import { text as gwText, onTextChange } from "../../../shared/config/i18n/text.js";
-import { imageInWorkspace } from "../model/image-layer.js";
 function createLeverControls(surface, board, gm, api, stateAPI) {
   const abort = new AbortController(), signal = abort.signal, pending = /* @__PURE__ */ new Set(), nodes = /* @__PURE__ */ new Map();
   const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
   svg.classList.add("smart-image-controls");
   surface.append(svg);
-  let state = api.state, hit = createInteractiveImageHitTest(state.images, gm, stateAPI.getPath("_layer")), hovered;
+  let state = api.state, hit = createInteractiveImageHitTest(state.images, gm), hovered;
   const ignored = "button,input,textarea,select,[contenteditable=true],[data-image-resize],.gw-window,.directory-context-menu,.game-dock,.door-controls,.smart-image-controls,.image-workspace,.token-workspace [role=button],.token-workspace [role=img],.card-placement,.scene-sources,.wall-workspace";
-  const active = () => stateAPI.getPath("_tool") === "select" && ["game", "gm"].includes(stateAPI.getPath("_layer")) && document.querySelector("#table-workspace")?.dataset.role !== "streamer" && !document.querySelector(".grid-calibration-panel");
+  const active = () => stateAPI.getPath("_tool") === "select" && stateAPI.getPath("_layer") === "game" && document.querySelector("#table-workspace")?.dataset.role !== "streamer" && !document.querySelector(".grid-calibration-panel");
   const node = (tag, attributes = {}) => {
     const element = document.createElementNS(svg.namespaceURI, tag);
     for (const [key, value] of Object.entries(attributes)) element.setAttribute(key, value);
@@ -90,7 +89,7 @@ function createLeverControls(surface, board, gm, api, stateAPI) {
   async function operate(image, action2 = "interact") {
     if (!active() || pending.has(image.id)) return;
     image = state.images.find((row) => row.id === image.id);
-    if (!canInteractWithImage(image, gm) || !imageInWorkspace(image, stateAPI.getPath("_layer")) || action2 === "torch-light" && !image.torch) return;
+    if (!canInteractWithImage(image, gm) || action2 === "torch-light" && !image.torch) return;
     pending.add(image.id);
     render();
     try {
@@ -181,7 +180,7 @@ function createLeverControls(surface, board, gm, api, stateAPI) {
   return {
     update(next) {
       state = next;
-      hit = createInteractiveImageHitTest(state.images, gm, stateAPI.getPath("_layer"));
+      hit = createInteractiveImageHitTest(state.images, gm);
       render();
     },
     destroy() {

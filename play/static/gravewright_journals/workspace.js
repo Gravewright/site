@@ -1,5 +1,5 @@
 import { mountModal } from '/static/gravewright_table/modal.js';
-import { confirmRemoval, openFormModal, modalText } from '/static/gravewright_table/form-modal.js';
+import { confirmRemoval, openFormModal, modalText, showError } from '/static/gravewright_table/form-modal.js';
 import { mergePatch, getPath } from '/static/gravewright_web/vendor/datastar-1.0.3.js';
 import { detachWindow, restoreWindow } from '/static/gravewright_table/window-controls.js';
 import { richText, emptyDoc } from './editor.js';
@@ -33,7 +33,7 @@ try {
     closedFolders = new Set(JSON.parse(localStorage.getItem(storedKey) || '[]'));
 }
 catch { }
-function directoryError(text = '') { const el = panel.querySelector('[data-journal-error]'); el.textContent = text; show(el, !!text); }
+const directoryError = text => showError(text, {owner: panel});
 function dismiss() { menu?.remove(); menu = undefined; }
 function context(event, items, cls = 'journal-context') {
     event.preventDefault();

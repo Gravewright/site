@@ -22,10 +22,29 @@
 .gw-folder--drop { border-color: var(--folder-color); background: color-mix(in srgb, var(--folder-color) 22%, rgb(14 17 19 / 72%)); box-shadow: inset 0 0 0 var(--size-1) color-mix(in srgb, var(--folder-color) 40%, transparent); }
 .gw-folder-item--active { border-color: color-mix(in srgb, var(--folder-color, var(--accent)) 38%, var(--border)); background: color-mix(in srgb, var(--folder-color, var(--accent)) 10%, rgb(14 17 19 / 72%)); }
 
-.gw-folder-menu { position: fixed; z-index: 1400; display: grid; width: 205px; margin: var(--space-0); padding: var(--space-2); border: var(--size-1) solid var(--border); border-radius: var(--radius-sm); background: var(--surface); box-shadow: 0 var(--size-13) var(--size-34) rgb(0 0 0 / 45%); list-style: none; }
+.gw-folder-menu { position: fixed; z-index: 1400; display: grid; box-sizing: border-box; width: 248px; max-height: calc(100dvh - 2 * var(--space-2)); overflow-y: auto; margin: var(--space-0); padding: var(--space-2); border: var(--size-1) solid var(--border); border-radius: var(--radius-sm); background: var(--surface); box-shadow: 0 var(--size-13) var(--size-34) rgb(0 0 0 / 45%); list-style: none; }
 .gw-folder-menu button { display: flex; min-height: var(--size-34); padding: var(--space-0) var(--space-2); align-items: center; gap: var(--space-2); border: 0; border-radius: var(--radius-sm); background: transparent; color: var(--text); font: inherit; font-size: var(--text-md); text-align: left; }
 .gw-folder-menu button:hover, .gw-folder-menu button:focus-visible { background: var(--surface-raised); outline: none; }
-.gw-folder-menu svg { width: var(--size-16); height: var(--size-16); color: var(--accent); }
+.gw-folder-menu hr { width: 100%; height: 0; margin: var(--space-1) 0; border: 0; border-top: var(--size-1) solid var(--border); }
+.gw-folder-menu button:disabled { opacity: .4; cursor: not-allowed; background: transparent; }
+.gw-folder-menu__group { display: grid; align-content: start; }
+.gw-folder-menu__group + .gw-folder-menu__group { margin-top: var(--space-1); padding-top: var(--space-1); border-top: var(--size-1) solid var(--border); }
+.gw-folder-menu__title { padding: var(--space-1) var(--space-2); color: var(--text-muted); font-size: var(--text-sm); font-weight: 600; }
+/* A long menu uses the width of a small screen instead of running past its height. */
+@media (max-width: 600px), (max-height: 820px) {
+  .gw-folder-menu--grouped { width: min(480px, calc(100vw - 2 * var(--space-2))); }
+  .gw-folder-menu--grouped .gw-folder-menu__group { grid-template-columns: repeat(auto-fill, minmax(144px, 1fr)); }
+  .gw-folder-menu--grouped .gw-folder-menu__title { grid-column: 1 / -1; }
+  .gw-folder-menu--grouped button { min-height: 40px; line-height: var(--leading-tight, 1.2); }
+}
+/* A phone on its side: the groups also sit in pairs, and the last one closes the menu. */
+@media (max-height: 480px) and (min-width: 560px) {
+  .gw-folder-menu--grouped { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--space-3); width: min(800px, calc(100vw - 2 * var(--space-2))); }
+  .gw-folder-menu--grouped .gw-folder-menu__group { grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); }
+  .gw-folder-menu--grouped .gw-folder-menu__group:nth-child(2) { margin-top: var(--space-0); padding-top: var(--space-0); border-top: 0; }
+  .gw-folder-menu--grouped .gw-folder-menu__group:last-child { grid-column: 1 / -1; }
+}
+.gw-folder-menu svg { flex: none; width: var(--size-16); height: var(--size-16); color: var(--accent); }
 .gw-folder-menu .gw-folder-menu__danger { color: var(--danger-text); }
 .gw-folder-menu .gw-folder-menu__danger svg { color: currentcolor; }
 

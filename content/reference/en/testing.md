@@ -29,6 +29,13 @@ stair authoring, aligned cross-map token/raster projections, closing openings,
 revoking map access, automatic player traversal in combat and EN/PT/ES manager
 and editor windows at desktop/mobile sizes. No operator data is used.
 
+`tests/e2e/floor_marking.py` draws with the pointer in the same harness: openings that
+join, reach the border and show the floor below to a player; stairs drawn on two floors,
+crossed by a player and removed from both; a token that falls through an opening and comes
+back up; the grouped scene menu; the full editor behind **More options**; a
+transfer cell; the faint marks of the GM; regions and hidden tokens at hand in the game; a floor moved below with its openings; and the
+translated 390px windows.
+
 
 Tests load the project's `.env` unless a process variable overrides it. For local HTTP browser tests, use a shell with these settings rather than inheriting a production HTTPS origin or external Redis:
 
@@ -95,6 +102,13 @@ PY
 ```
 
 Coverage includes module lifetimes and contracts, shader parsing, board input, tile scheduling, visibility, walls, selection, token routes and PDF field mapping. Pure geometry/model tests do not replace checking the actual GPU-rendered board.
+
+`tests/e2e/grid_zoom.py` checks the actual board's grid pixels at nine zoom levels,
+two pan positions, two grid offsets and display densities of 1 and 2. Grid strokes
+stay one screen pixel wide instead of disappearing at fractional map scales.
+Run with the project Python environment after rebuilding map assets; optionally
+pass `--browser-executable` and `--output`. It uses synthetic geometry without a
+database or campaign and saves captures under `data/grid-zoom-check/` by default.
 
 Module tests cover multipart card-image uploads from a module,
 its activation, native permissions and cancelled operations. The Django
@@ -192,7 +206,7 @@ and optionally `--browser-executable`.
 
 `tests/e2e/shared_drawings.py` connects a GM, four players and a streamer to the
 same Map Builder fixture. It checks that a player's area measurement and drawings
-reach every other client, GM-layer measurements and drawings stay out of player
+reach every other client, GM only measurements and drawings stay out of player
 and streamer state and socket frames, players cannot erase peers' drawings,
 concurrent drawings are all kept, undo and **Clear my drawings** affect only the
 author's rows, GMs can erase players' drawings, and the player Mini Paint panel at
@@ -1090,7 +1104,7 @@ first matching rendered WebGL pixel, socket acknowledgements/projections and
 image fetch/decode/upload counts. Screenshot polling is outside the timed
 interval. Compare runs on the same host and fixture; timings are observations,
 not pass/fail thresholds. The scenario also checks faint GM-only Empty markers,
-art and drawings across tabs, GM-only editing and player payload privacy. Use
+art and drawings across tabs, their selection in Game and player payload privacy. Use
 the usual fresh `--output` and `--browser-executable` options. Image-art model
 tests cover reuse, bounded eviction, failures, stale results and disposal;
 `gravewright.realtime.tests.test_scene_update_priority` covers real socket

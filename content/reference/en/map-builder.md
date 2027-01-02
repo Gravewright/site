@@ -46,7 +46,7 @@ base raster becomes a project background; representable walls, doors and lights
 become editable objects. Opening creates no duplicate scene and changes neither
 the broadcast nor the GM's scene selection. Subsequent openings reuse the same
 project. Use **Update scene** to apply edits to that scene.
-With a scene open, GMs can also choose **Edit Scene** in the top
+With a scene open, GMs can also choose **Edit with MapBuilder** in the top
 bar beside Game, GM and Effects. It edits the scene currently viewed by that GM,
 including a private selection. The button is hidden when no scene is open.
 
@@ -1124,14 +1124,14 @@ target remain editable drafts and are skipped with a diagnostic when executed.
 Undo/Redo, automatic saving and scene updates keep
 its identity and behavior.
 
-For ordinary images, levers and torches, use **Move to GM image layer** in the
-context menu to hide them. Switch to **GM**, right-click the object and choose
-**Move to image layer** to return it to the game. The **Images** tab edits public
-images; private images are selected on GM. Returning a mixed selection leaves
-Empty Objects on GM. Private images and Empty Object markers remain visible to
-the GM at 55% opacity across tabs; private drawings also multiply their authored
-opacity by 55%. Players and streamers receive none of these private elements.
-Changing tabs updates editing controls without rebuilding the rendered scene.
+To hide an image, lever or torch from players, right-click it in the **Images** tab and
+choose **Hide**. It stays on the map at 30% opacity for the GM, who selects it in
+**Game** or **Images** and chooses **Bring to the game** to show it again. The same two
+choices work for tokens (**Hide token**), and for drawings in the Mini Paint menu.
+Empty Objects stay with the GM. In **Game**, a click selects a hidden image, an Empty
+Object or a region; dragging over one that is not selected sweeps the table instead.
+Private drawings also multiply their authored opacity by 30%. Players and streamers
+receive none of these private elements.
 
 ## Automatic saving
 

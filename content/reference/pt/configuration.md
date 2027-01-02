@@ -46,6 +46,33 @@ O endpoint MCP e o assistente executam programas no computador do servidor, por
 isso são ligados no `.env` e não no VTT. Instalar um módulo por arquivo ZIP não
 precisa de catálogo.
 
+## Usuários
+
+**Configurações → Usuários** lista todas as contas da instalação: nome, e-mail,
+mesas e último acesso, ou **Conectado** enquanto a pessoa está com uma mesa aberta.
+Convidados de um link de streamer não são contas e ficam fora da lista. Cada
+mudança vale na hora, sem **Salvar configurações**.
+
+| Ação | Efeito |
+| --- | --- |
+| Criar conta | Uma conta de participante que já pode entrar. Ela ainda entra nas mesas com um código de convite |
+| Editar | Muda o nome e o e-mail usado para entrar |
+| Nova senha | Troca a senha e desconecta a pessoa de todos os lugares |
+| Bloquear / Desbloquear | Desconecta a pessoa e recusa novos acessos. Mesas, fichas e mensagens ficam como estão, e **Desbloquear** devolve o acesso |
+| Excluir | Tira a conta de todas as mesas. As fichas e as mensagens do chat ficam. Uma conta que é dona de mesas não pode ser excluída |
+
+A conta do próprio proprietário muda em **Perfil**, que pede a senha atual. Contas
+com privilégios da administração do Django pertencem a quem opera o servidor e não
+podem ser alteradas aqui. O cadastro em `/register` continua aberto, então uma
+pessoa bloqueada ainda pode criar outra conta; sem um código de convite, ela não
+tem acesso a nenhuma mesa. Cada ação fica registrada em **Administração →
+Diagnóstico**.
+
+As regras ficam em `gravewright/administration/users.py` e os endpoints em
+`/api/admin/users`, só para o proprietário. Esta aba é uma exceção ao congelamento
+de funcionalidades pedida pelo dono do projeto em 02/01/2027. Ela cobre o controle
+das contas e não cria papéis nem convites. `tests/e2e/installation_users.py` a cobre.
+
 ## Configurações no VTT
 
 O dono da instalação abre **Configurações** pela barra superior. A tela tem uma

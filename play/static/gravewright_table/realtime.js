@@ -1,7 +1,7 @@
-import { bindRollResult } from '/static/gravewright_modules/roll-results.js';
-import { confirmRemoval } from './form-modal.js';
+import { confirmRemoval, showError } from './form-modal.js';
 import { createRollSoundTracker, playTableSound } from './sound-effects.js';
 import { createTranslator } from '/static/gravewright_modules/i18n.js';
+import { commandChoices, liveReceived, messageHidden, messageShown, runCommand, serverClock } from '/static/gravewright_modules/table-hooks.js';
 import { openDetachedWindow } from './window-controls.js';
 import {createCommandRecovery, createFrameAssembler, createProjectionState, createResourceCache} from './realtime-state.js';
 import {indexedResourceStorage} from '/static/gravewright_web/resource-cache.js';
@@ -60,7 +60,7 @@ function status(presence) {
   mergePatch({_presence: presence});
   if (presence !== 'seated') {
     mergePatch({_onlineCount: 0});
-    if (roster) roster.innerHTML = emptyRoster;
+    if (roster) { roster.innerHTML = emptyRoster; roster.sent = undefined; }
   }
 }
 function send(type, payload = {}) {
@@ -92,6 +92,7 @@ function refuseTooLarge(type, payload) {
 }
 // After a TOO_LARGE close the page cannot tell which queued command was refused:
 // none is sent again, so reconnecting cannot repeat the close.
+const chatError = message => showError(message, {owner: document.getElementById('chat-panel')});
 function refuseQueued() {
   const refused = () => Object.assign(new Error(TOO_LARGE_MESSAGE), {code: 'too_large'});
   for (const commands of [resourceCommands, mapCommands, journalCommands, tableCommands, rolls]) {
@@ -100,7 +101,8 @@ function refuseQueued() {
   }
   if (pending) {
     pending = undefined;
-    mergePatch({_chatPending: false, _chatError: TOO_LARGE_MESSAGE});
+    mergePatch({_chatPending: false});
+    chatError(TOO_LARGE_MESSAGE);
   }
 }
 // A cached module first reads its stored copy, so the request names the copy's digest.
@@ -128,7 +130,7 @@ function renderMessages(entries, live = false) {
   const ordered = [...messages.values()].sort((a,b) => Number(a.id)-Number(b.id)).slice(-100);
   const retained = new Set(ordered.map(m => m.id));
   for (const id of messages.keys()) if (!retained.has(id)) messages.delete(id);
-  for (const node of [...log.children]) if (!retained.has(node.dataset.messageId)) node.remove();
+  for (const node of [...log.children]) if (!retained.has(node.dataset.messageId)) { messageHidden(node.dataset.messageId); node.remove(); }
   for (const entry of ordered) {
     if (!log.querySelector(`[data-message-id="${entry.id}"]`)) {
       const template = document.createElement('template');
@@ -139,7 +141,6 @@ function renderMessages(entries, live = false) {
         // Chat fragments are shared across recipients; localize only marked interface text.
         for (const node of element.querySelectorAll('[data-roll-text]')) node.textContent = t(node.dataset.rollText);
         for (const node of element.querySelectorAll('[data-roll-title]')) node.title = t(node.dataset.rollTitle);
-        if (entry.roll) bindRollResult(element.querySelector('[data-roll-result]'), entry);
         const next = [...log.children].find(n => Number(n.dataset.messageId) > Number(entry.id));
         if (root.dataset.role === 'gm') {
           const remove = document.createElement('button');
@@ -150,6 +151,7 @@ function renderMessages(entries, live = false) {
           element.append(remove);
         }
         log.insertBefore(element, next || null);
+        messageShown(entry, element, live);
       }
     }
   }
@@ -182,6 +184,7 @@ function receive(event) {
   const complete = projections.receive(type, payload);
   if (!complete) {
     if (type === 'tokens.state') send('tokens.sync', {mapId: payload.mapId});
+    else if (type === 'live.state') send('api.watch');
     else if (type === 'resources.state') send('resources.sync', {
       module: payload.module, ...(tableSubscriptions.get(payload.module) || {sceneId: payload.sceneId}),
     });
@@ -193,6 +196,7 @@ function receive(event) {
   if (type === 'table.joined') {
     joined = true;
     limits = payload.limits || null;
+    serverClock(payload.serverTime);
     retry = 500;
     status('seated');
     // Restore the scene before directory, chat and optional module subscriptions.
@@ -215,15 +219,22 @@ function receive(event) {
     for (const roll of rolls.values()) send('dice.roll', roll.payload);
   } else if (type === 'session.ping') {
     send('session.pong');
+  } else if (type === 'live.state') {
+    liveReceived(payload);
   } else if (type === 'table.presence') {
     mergePatch({_onlineCount: payload.members.length});
     if (roster && typeof payload.html === 'string') {
-      roster.innerHTML = payload.html;
-      // One broadcast serves every member, so each page names the roles itself.
-      for (const role of roster.querySelectorAll('.game-roster__member small, .game-roster__empty')) role.textContent = t(role.textContent);
+      // The list repeats on every heartbeat; an equal one keeps the focused button in place.
+      if (roster.sent !== payload.html) {
+        roster.sent = payload.html; roster.innerHTML = payload.html;
+        // One broadcast serves every member, so each page names the roles itself.
+        for (const role of roster.querySelectorAll('.game-roster__member small, .game-roster__empty')) role.textContent = t(role.textContent);
+        roster.dispatchEvent(new CustomEvent('gravewright:roster', {bubbles: true}));
+      }
     }
       window.dispatchEvent(new CustomEvent('gravewright:presence', {detail:payload}));
   } else if (type === 'chat.history') {
+    for (const id of messages.keys()) messageHidden(id);
     messages.clear(); log.replaceChildren(); renderMessages(payload.messages || []);
   } else if (type === 'chat.message') {
     renderMessages([payload], true);
@@ -232,7 +243,7 @@ function receive(event) {
     if (pending?.requestId === payload.requestId) {
       if (getPath('_chatDraft') === pending.text) mergePatch({_chatDraft: ''});
       pending = undefined;
-      mergePatch({_chatPending: false, _chatError: ''});
+      mergePatch({_chatPending: false});
     }
   } else if (type === 'scene.viewport.ready') {
     if (streamRegion && payload.region?.generation === streamRegion.generation && payload.region?.mapId === streamRegion.mapId)
@@ -298,7 +309,7 @@ function receive(event) {
       not_a_member: 'You no longer have access to this table.',
       too_large: TOO_LARGE_MESSAGE,
     };
-    mergePatch({_chatError: errors[payload.code] || 'Could not send the message. Please try again.'});
+    chatError(errors[payload.code] || 'Could not send the message. Please try again.');
     if (!payload.requestId || payload.requestId === pending?.requestId) {
       pending = undefined;
       mergePatch({_chatPending: false});
@@ -335,7 +346,8 @@ function connect() {
     } else if (!stopping) {
       pending = undefined;
       clearContent();
-      mergePatch({_chatPending: false, _chatError: 'You no longer have access to this table.'});
+      mergePatch({_chatPending: false});
+      chatError('You no longer have access to this table.');
       for (const roll of rolls.values()) roll.reject(new Error('You no longer have access to this table.'));
       rolls.clear();
       for (const command of journalCommands.values()) command.reject(new Error('You no longer have access to this table.'));
@@ -427,17 +439,24 @@ window.gravewrightRealtime = {
     const command = text.trim().match(/^\/(roll|r|rs|gmroll)\s+([\s\S]+)$/i);
     if (command) {
       const kind = command[1].toLowerCase(), sceneRoll = kind === 'rs', gmRoll = kind === 'gmroll';
-      mergePatch({_chatPending: true, _chatError: ''});
+      mergePatch({_chatPending: true});
       this.roll({expression: command[2], visibility: gmRoll ? 'gm' : 'public',
         ...(!gmRoll ? {scope: sceneRoll ? 'scene' : 'campaign'} : {})},
         {mapId: sceneRoll || gmRoll ? chatMapId : null})
         .then(() => { if (getPath('_chatDraft')===text) mergePatch({_chatDraft:''}); })
-        .catch(error => mergePatch({_chatError: error.message}))
+        .catch(error => chatError(error.message))
         .finally(() => mergePatch({_chatPending:false}));
       return;
     }
+    // A module's command runs in this browser and is never sent as a message.
+    const ran = runCommand(text);
+    if (ran) {
+      mergePatch({_chatDraft: ''});
+      ran.catch(error => chatError(error.message));
+      return;
+    }
     pending = {text, mapId:chatMapId, requestId: crypto.randomUUID()};
-    mergePatch({_chatPending: true, _chatError: ''});
+    mergePatch({_chatPending: true});
     if (!send('chat.say', pending)) { pending = undefined; mergePatch({_chatPending: false}); }
   },
   toggleChat() {
@@ -527,7 +546,7 @@ if (composer && root.dataset.role !== 'streamer') {
   }
   composer.addEventListener('input', () => {
     const value = composer.value;
-    matches = /^\/\S*$/.test(value) ? commands.filter(([token]) => token.startsWith(value.toLowerCase())) : [];
+    matches = /^\/\S*$/.test(value) ? [...commands, ...commandChoices()].filter(([token]) => token.startsWith(value.toLowerCase())) : [];
     menu.replaceChildren(); selected = 0;
     if (!matches.length) { hide(); return; }
     matches.forEach(([token, description], index) => {

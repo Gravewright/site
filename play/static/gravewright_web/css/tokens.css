@@ -343,7 +343,6 @@
 }
 
 [data-table-layer="game"] { --layer-accent-rgb: 192, 154, 90; }
-[data-table-layer="gm"] { --layer-accent-rgb: 220, 105, 105; }
 [data-table-layer="composition"] { --layer-accent-rgb: 117, 158, 232; }
 [data-table-layer="audio"] { --layer-accent-rgb: 115, 190, 133; }
 [data-table-layer="effects"] { --layer-accent-rgb: 175, 137, 215; }

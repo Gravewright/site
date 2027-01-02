@@ -898,7 +898,6 @@
       "pt": "Escadas no Gravewright 0.6.1: saída, destino, retorno e acompanhamento do jogador. Campanha sintética de teste; interface em inglês."
     },
     "articleSlugs": [
-      "floors",
       "release-0-6-1"
     ],
     "version": "0.6.1",
@@ -918,10 +917,68 @@
       "pt": "Superfície do andar no Gravewright 0.6.1 com alturas, canais e prévia geométrica. Campanha sintética de teste; interface em inglês."
     },
     "articleSlugs": [
-      "floors",
       "release-0-6-1"
     ],
     "version": "0.6.1",
     "origin": "Native Chromium capture from tests/e2e/floor_spatial.py against the isolated 0.6.1 release checkout (599e11c); synthetic accounts and maps, no operator campaign data."
+  },
+  {
+    "id": "floor-openings-062",
+    "file": "assets/images/floor-openings-062.png",
+    "width": 1440,
+    "height": 1000,
+    "alt": {
+      "en": "Gravewright 0.6.2: an opening between floors drawn as a polygon, with the token passage in the same window. Synthetic test campaign; English interface.",
+      "pt": "Gravewright 0.6.2: abertura entre andares desenhada como polígono, com a passagem de tokens na mesma janela. Campanha sintética de teste; interface em inglês."
+    },
+    "caption": {
+      "en": "Gravewright 0.6.2: an opening between floors drawn as a polygon, with the token passage in the same window. Synthetic test campaign; English interface.",
+      "pt": "Gravewright 0.6.2: abertura entre andares desenhada como polígono, com a passagem de tokens na mesma janela. Campanha sintética de teste; interface em inglês."
+    },
+    "articleSlugs": [
+      "floors",
+      "release-0-6-2"
+    ],
+    "version": "0.6.2",
+    "origin": "Native Chromium capture from tests/e2e/floor_marking.py against the 0.6.2 release source (1e01c47); synthetic accounts and maps, no operator campaign data."
+  },
+  {
+    "id": "floor-arrival-062",
+    "file": "assets/images/floor-arrival-062.png",
+    "width": 1440,
+    "height": 1000,
+    "alt": {
+      "en": "Gravewright 0.6.2: the arrival of a staircase drawn on the other floor. Synthetic test campaign; English interface.",
+      "pt": "Gravewright 0.6.2: chegada da escada desenhada no outro andar. Campanha sintética de teste; interface em inglês."
+    },
+    "caption": {
+      "en": "Gravewright 0.6.2: the arrival of a staircase drawn on the other floor. Synthetic test campaign; English interface.",
+      "pt": "Gravewright 0.6.2: chegada da escada desenhada no outro andar. Campanha sintética de teste; interface em inglês."
+    },
+    "articleSlugs": [
+      "floors"
+    ],
+    "version": "0.6.2",
+    "origin": "Native Chromium capture from tests/e2e/floor_marking.py against the 0.6.2 release source (1e01c47); synthetic accounts and maps, no operator campaign data."
+  },
+  {
+    "id": "scene-menu-062",
+    "file": "assets/images/scene-menu-062.png",
+    "width": 1440,
+    "height": 1000,
+    "alt": {
+      "en": "Gravewright 0.6.2: scene menu in titled groups; what does not apply to the map is disabled. Synthetic test campaign; English interface.",
+      "pt": "Gravewright 0.6.2: menu da cena em grupos com título; o que não se aplica ao mapa fica desativado. Campanha sintética de teste; interface em inglês."
+    },
+    "caption": {
+      "en": "Gravewright 0.6.2: scene menu in titled groups; what does not apply to the map is disabled. Synthetic test campaign; English interface.",
+      "pt": "Gravewright 0.6.2: menu da cena em grupos com título; o que não se aplica ao mapa fica desativado. Campanha sintética de teste; interface em inglês."
+    },
+    "articleSlugs": [
+      "floors",
+      "release-0-6-2"
+    ],
+    "version": "0.6.2",
+    "origin": "Native Chromium capture from tests/e2e/floor_marking.py against the 0.6.2 release source (1e01c47); synthetic accounts and maps, no operator campaign data."
   }
 ]

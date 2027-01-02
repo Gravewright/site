@@ -3,7 +3,7 @@ import { cameraArea, followViewport } from "../runtime/widgets/game-board/model/
 import { observed, prefetchSnapshot } from "../runtime/widgets/game-board/model/prefetch-metrics.js";
 import { tileBlobCache } from "../runtime/widgets/game-board/model/tile-blob-cache.js";
 import { pingShapes, PING_DURATION } from "../runtime/widgets/game-board/model/map-ping.js";
-import { GM_MIN_SCALE, GM_MAX_SCALE, LONG_PRESS_MS, MAX_SCALE, movedBeyondThreshold, zoomAround } from "../runtime/widgets/game-board/model/board-input.js";
+import { gmMinimumScale, GM_MAX_SCALE, LONG_PRESS_MS, MAX_SCALE, movedBeyondThreshold, zoomAround } from "../runtime/widgets/game-board/model/board-input.js";
 import { PRIORITY, TileScheduler } from "../runtime/widgets/game-board/model/tile-scheduler.js";
 import { fitToSurface, planTiles, regionTileUrls, sameRegion, visibleRange, worldPoint } from "../runtime/widgets/game-board/model/board-view.js";
 import { StableRegionHeartbeat } from "../runtime/widgets/game-board/model/stable-region-heartbeat.js";
@@ -217,7 +217,6 @@ function createBoard(element, options, emit) {
     if (board && props.state && props.manifest && !disposed) {
       sceneLayers ??= new SceneLayers(board);
       sceneLayers.render({ ...props.state, servedVision: props.state.vision, ...props.tokenPresentation }, props.grid?.cellSize ?? 70, props.manifest.width, props.manifest.height, !!props.gm, props.grid);
-      sceneLayers.setEditingLayer(props.editingLayer || "game");
       sceneLayers.setDrawingOverlay(!!props.drawingOverlay);
     }
   }
@@ -285,7 +284,7 @@ function createBoard(element, options, emit) {
     if (!engine)
       return;
     const view = engine.viewport();
-    const next = zoomAround(surfacePoint(event), { x: view.x, y: view.y }, view.scale, event.deltaY, props.gm ? GM_MIN_SCALE : void 0, props.gm ? GM_MAX_SCALE : void 0);
+    const next = zoomAround(surfacePoint(event), { x: view.x, y: view.y }, view.scale, event.deltaY, props.gm ? gmMinimumScale(engine.surface, props.manifest) : void 0, props.gm ? GM_MAX_SCALE : void 0);
     engine.setViewport({ x: next.position.x, y: next.position.y, scale: next.scale });
     refreshTiles();
   }
@@ -574,12 +573,9 @@ function createBoard(element, options, emit) {
       look();
     });
   }
-  return { viewport, worldAt, settled, still: () => ready ? board?.still?.() : void 0, followToken, cancelTokenFollow, drawingOverlay(active) {
+  return { viewport, worldAt, settled, moduleGraphics: () => ready ? board?.moduleGraphics?.() : void 0, still: () => ready ? board?.still?.() : void 0, followToken, cancelTokenFollow, drawingOverlay(active) {
     props.drawingOverlay = active;
     sceneLayers?.setDrawingOverlay(active);
-  }, editingLayer(layer) {
-    props.editingLayer = layer;
-    sceneLayers?.setEditingLayer(layer);
   }, previewSelection(value) {
     sceneLayers?.previewSelection(value);
   }, previewImage(value) {

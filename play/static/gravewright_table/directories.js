@@ -1,4 +1,4 @@
-import { confirmRemoval, openFormModal, modalText } from './form-modal.js';
+import { confirmRemoval, openFormModal, modalText, showError } from './form-modal.js';
 import { writeReference } from './references.js';
 import { restoreWindow } from './window-controls.js';
 import { gravewright } from '/static/gravewright_modules/frontend-api.js';
@@ -18,18 +18,17 @@ const itemFolderKey=`gravewright.directory.${table}.items`;
 let closedItemFolders=new Set(),itemMenu,itemMenuReturn,itemDirectoryProjection;
 try{closedItemFolders=new Set(JSON.parse(localStorage.getItem(itemFolderKey)||'[]'));}catch{}
 const panel=name=>document.querySelector(`[data-native-directory="${name}"]`);
-function notify(name,error){const node=panel(name)?.querySelector('[data-error]');if(node){node.hidden=!error;node.textContent=error?.message||'';}}
+function notify(name,error){showError(error?.message,{owner:panel(name)});}
 async function refresh(name){const requestedScene=scene;const data=await gravewright[name].state({sceneId:scene});if(name==='combat'&&requestedScene!==scene)return states[name];states[name]=data;render(name);return data;}
 async function command(name,action,data){
  if(pending[name])throw Error(modalText('Wait for the current change to finish.'));
- pending[name]=true;notify(name);
+ pending[name]=true;
  panel(name)?.querySelectorAll('button,input,select').forEach(el=>el.disabled=true);
  try{const result=await executeNative(gravewright,name,action,{sceneId:scene,...data});await refresh(name);return result;}
- catch(e){notify(name,e);throw e;}
  finally{pending[name]=false;panel(name)?.querySelectorAll('button,input,select').forEach(el=>el.disabled=false);render(name);}
 }
 
-function button(text,action){const el=document.createElement('button');el.type='button';el.textContent=text;el.onclick=()=>Promise.resolve().then(action).catch(e=>{const p=el.closest('[role=dialog],aside')?.querySelector('[role=alert]');if(p){p.hidden=false;p.textContent=e.message;}});return el;}
+function button(text,action){const el=document.createElement('button');el.type='button';el.textContent=text;el.onclick=()=>Promise.resolve().then(action).catch(e=>{const p=el.closest('[role=dialog]')?.querySelector('[role=alert]');if(p){p.hidden=false;p.textContent=e.message;}else showError(e.message,{owner:el});});return el;}
 function dialog(title,fields,save,options={}){return openFormModal(title,fields,save,{key:'directory-form:'+fields.map(field=>field.name).join('-'),...options});}
 
 function itemTypeLabel(type){
@@ -208,8 +207,8 @@ window.addEventListener('gravewright:module-scene',()=>{const next=window.gravew
 window.addEventListener('gravewright:search-open',({detail})=>{if(detail.type==='item')void refresh('items').then(()=>{const item=states.items.items.find(i=>i.id===detail.id);if(item)itemSheet(item);});if(detail.type==='compendium'){panel('compendiums').hidden=false;void refresh('compendiums');}});
 const combat=panel('combat');
 function combatantIdentity(id){const entry=states.combat?.combatants.find(row=>row.id===id);return entry?.token_id?{tokenId:entry.token_id}:{actorId:entry?.actor_id};}
-combat?.addEventListener('change',e=>{if(e.target.dataset.combatInitiative)void command('combat','initiative',{...combatantIdentity(e.target.dataset.combatInitiative),value:states.combat.config?.input==='text'?e.target.value:Number(e.target.value),version:Number(e.target.dataset.combatVersion)}).catch(()=>{});});
-combat?.querySelector('[data-initiative-config]')?.addEventListener('submit',e=>{e.preventDefault();void command('combat','configure',{formula:e.target.elements.formula.value,version:states.combat?.version||0}).catch(()=>{});});
+combat?.addEventListener('change',e=>{if(e.target.dataset.combatInitiative)void command('combat','initiative',{...combatantIdentity(e.target.dataset.combatInitiative),value:states.combat.config?.input==='text'?e.target.value:Number(e.target.value),version:Number(e.target.dataset.combatVersion)}).catch(error=>notify('combat',error));});
+combat?.querySelector('[data-initiative-config]')?.addEventListener('submit',e=>{e.preventDefault();void command('combat','configure',{formula:e.target.elements.formula.value,version:states.combat?.version||0}).catch(error=>notify('combat',error));});
 combat?.addEventListener('click',async e=>{const b=e.target.closest('[data-combat-action]');if(!b)return;const action=b.dataset.combatAction,tokenId=b.dataset.combatantId;try{
  if(action==='resource/edit'){
   const entry=states.combat?.combatants.find(row=>row.id===tokenId),slot=b.dataset.resourceSlot;

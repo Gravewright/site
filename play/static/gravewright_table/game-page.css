@@ -16,9 +16,6 @@
 .game-table__empty-actions button:hover { border-color: var(--accent); color: var(--accent); }
 .game-table__empty-actions svg { width: var(--size-20); height: var(--size-20); }
 .game-table__scene-notice { margin: var(--space-3) var(--space-0) var(--space-0); font-size: var(--text-md); }
-/* GM mode marks the chrome itself, not just the switch: the bar and the dock take the mode's hue. */
-[data-table-layer="gm"] .game-menubar { border-bottom-color: rgba(var(--layer-accent-rgb), .42); box-shadow: 0 var(--size-13) var(--size-34) calc(var(--size-34) * -1) rgba(var(--layer-accent-rgb), .55); }
-[data-table-layer="gm"] .game-dock { border-color: rgba(var(--layer-accent-rgb), .38); }
 
 /* The dock: tools of the active layer, then the panels. Icons lift on hover from their base edge,
    and a running dot marks what is open — the two gestures that read as a dock rather than a bar. */

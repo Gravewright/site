@@ -2,6 +2,7 @@ import { createTools } from "./tools.js";
 import { journalPins } from './journal-pins.js';
 import { stockPins } from '/static/gravewright_trade/map-pins.js';
 import { exploredNames } from './hexcrawl/labels.js';
+import { floorMarks } from './floor-marks.js';
 import { hexWorkspace } from './hexcrawl/workspace.js';
 import { travelWorkspace } from './hexcrawl/travel.js';
 import { lightingWorkspace } from "./lighting.js";
@@ -95,7 +96,7 @@ export function createLayers(surface, board, map, gm, initial) {
     menu,
     confirm,
     painting = false,
-    lighting, extra, pins, stocks, hexes, travel;
+    lighting, extra, pins, stocks, hexes, travel, floors;
   const walls = node("svg", { class: "wall-workspace" }),
     doors = node("svg", { class: "door-controls" });
   surface.append(doors, walls);
@@ -119,7 +120,7 @@ export function createLayers(surface, board, map, gm, initial) {
     return next;
   };
   function update(next) {
-    if (closed || next.sceneId !== map.id || next.version < state.version)
+    if (closed || next.sceneId !== map.id || (next.levelId ?? null) !== (map.levelId ?? null) || next.version < state.version)
       return;
     for (const sound of doorSounds.update(next.walls)) playTableSound(sound);
     state = next;
@@ -129,6 +130,7 @@ export function createLayers(surface, board, map, gm, initial) {
     extra?.update(state);
     pins?.update(state);
     stocks?.update(state);
+    floors?.update(state);
     hexes?.update(state.exploration, state.travel);
     travel?.update(state.travel, state.exploration);
     paint();
@@ -573,6 +575,10 @@ export function createLayers(surface, board, map, gm, initial) {
   pins.update(state);
   stocks = stockPins(surface, board, map, gm, {command, read});
   stocks.update(state);
+  if (gm) {
+    floors = floorMarks(surface, board, map, { scenes: () => window.gravewrightMaps.scenes, t: key => translator.t(key) });
+    floors.update(state);
+  }
   hexes = gm ? hexWorkspace(surface, board, map) : exploredNames(surface, board, map);
   hexes.update(state.exploration, state.travel);
   travel = travelWorkspace(surface, board, map, gm);
@@ -604,6 +610,7 @@ export function createLayers(surface, board, map, gm, initial) {
       extra?.destroy();
       pins?.destroy();
       stocks?.destroy();
+      floors?.destroy();
       hexes?.destroy();
       travel?.destroy();
       lighting?.destroy();

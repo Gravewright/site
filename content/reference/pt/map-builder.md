@@ -46,7 +46,7 @@ MapBuilder**. A imagem base vira o fundo do projeto; paredes, portas e luzes
 compatíveis viram objetos editáveis. Abrir não duplica a cena, não muda a
 transmissão e não altera a seleção de cena do mestre. As aberturas seguintes
 reutilizam o mesmo projeto. Use **Atualizar cena** para aplicar as edições à cena.
-Com uma cena aberta, o mestre também pode usar **Editar Cena**
+Com uma cena aberta, o mestre também pode usar **Editar com MapBuilder**
 na barra superior, ao lado de Jogo, GM e Efeitos. O botão edita a cena que o mestre
 está vendo, incluindo uma seleção privada, e fica oculto quando não há cena aberta.
 
@@ -1181,15 +1181,14 @@ sem alvo compatível continuam editáveis e são ignorados com um diagnóstico n
 execução. Desfazer/refazer, salvamento
 automático e atualizações da cena mantêm sua identidade e seu comportamento.
 
-Para imagens comuns, alavancas e tochas, use **Mover para camada de imagens do
-GM** no menu de contexto para ocultá-las. Vá à aba **GM**, clique com o botão
-direito no objeto e escolha **Mover para camada de imagens** para devolvê-lo ao
-jogo. A aba **Imagens** edita imagens públicas; as privadas são selecionadas em
-GM. Devolver uma seleção mista mantém Objetos vazios no GM. Imagens privadas e
-marcadores de Objetos vazios continuam visíveis para o mestre com 55% de opacidade
-em todas as abas; desenhos privados também multiplicam sua opacidade original
-por 55%. Jogadores e streamers não recebem esses elementos privados. Trocar de
-aba atualiza os controles de edição sem reconstruir a cena renderizada.
+Para ocultar uma imagem, alavanca ou tocha dos jogadores, clique com o botão direito nela
+na aba **Imagens** e escolha **Ocultar**. Ela continua no mapa com 30% de opacidade para o
+mestre, que a seleciona em **Jogo** ou **Imagens** e escolhe **Trazer para o jogo** para
+mostrá-la de novo. As mesmas duas opções valem para tokens (**Ocultar token**) e para
+desenhos, no menu do Mini Paint. Objetos vazios ficam só com o mestre. Em **Jogo**, um
+clique seleciona uma imagem oculta, um Objeto vazio ou uma região; arrastar por cima de um
+que não está selecionado faz a seleção por área. Desenhos privados também multiplicam sua
+opacidade original por 30%. Jogadores e streamers não recebem esses elementos privados.
 
 ## Salvamento automático
 

@@ -1,4 +1,4 @@
-import { createTranslator } from '/static/gravewright_modules/i18n.js';
+import { showError } from './form-modal.js';
 import { effect, filtered, mergePatch } from '/static/gravewright_web/vendor/datastar-1.0.3.js';
 import { bindEscape } from '/static/gravewright_web/escape.js';
 
@@ -27,14 +27,8 @@ export function detachWindow(element, id, title, {width = 420, height = 754} = {
     return source.defaultView;
   }
   const child = openDetachedWindow({source:source.defaultView, width, height});
-  const error = element.querySelector('[data-window-error]');
-  error?.remove();
   if (!child) {
-    const message = source.createElement('p');
-    message.dataset.windowError = '';
-    message.setAttribute('role', 'alert');
-    message.textContent = createTranslator().t('The window could not open. Allow pop-ups for this site and try again.');
-    element.append(message);
+    showError('The window could not open. Allow pop-ups for this site and try again.', {owner: element});
     return;
   }
   detachedWindows.set(element, child);

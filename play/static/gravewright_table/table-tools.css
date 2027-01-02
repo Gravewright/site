@@ -851,7 +851,6 @@ body[data-game-layout="classic"] .game-panel[data-modal-id^="panel-settings-"] .
 .gw-compendiums__entry .gw-compendiums__name{justify-content:flex-start;text-align:left;display:block;width:100%;padding:var(--space-1) var(--space-0);min-height:28px;border:0;background:transparent;font-size:var(--text-sm);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .gw-compendiums__entry :is(.gw-compendiums__name,.gw-compendiums__import):hover,.gw-compendiums__permissions:hover{color:var(--accent);background:var(--accent-glow)}
 .gw-compendiums__empty{margin:var(--space-2) var(--space-0);color:var(--text-muted);font-size:var(--text-sm)}
-.gw-compendiums__error{margin:var(--space-0);color:var(--danger-text, #ffaaaa);font-size:var(--text-sm)}
 .gw-compendium-drop{outline:var(--size-2) solid var(--accent);outline-offset:calc(-1 * var(--size-3))}
 .ownership-modal-overlay>.table-modal-window.gw-compendium-preview{width:min(680px,calc(100vw - 32px));height:auto;min-height:0;max-height:calc(100dvh - 32px);overflow:hidden}
 .gw-compendium-preview>.table-modal-body{flex:0 1 auto;min-width:0;gap:var(--space-3);padding:var(--space-3);overscroll-behavior:contain}

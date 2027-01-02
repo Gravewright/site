@@ -823,7 +823,9 @@ zone. Links are directional: a return trip requires a link on the destination.
 A validated controlled-token move stops at the first entered stair region and
 atomically transfers that token, preserving the shared encounter. The destination
 must be accessible, enabled and accept the token under its filters, elevation,
-bounds, walls and occupancy. Controller following changes only the moving
+bounds, walls and occupancy. When no free cell fits entirely inside the landing, the
+token takes the closest free one up to two footprints away, never across a wall; the
+move is refused when there is none. Controller following changes only the moving
 player's persistent destination. Arrival gates prevent immediate return until
 that token leaves and re-enters the landing.
 
@@ -923,10 +925,17 @@ const result = await api.objects.update({area: 'surfaces', action: 'create', dat
 const sight = await api.visibility.query({observerId, targetId, channel: 'vision'});
 ```
 
-`kind` is `floor` or `ceiling`. Polygons are convex and simple, with at most 64 vertices;
-up to 16 openings have at most 32 vertices each, lie strictly inside the surface
-and do not overlap. `bottom <= top` allows a zero-thickness plane. The scene limit
+`kind` is `floor` or `ceiling`. The surface polygon is convex and simple, with at most 64
+vertices. Up to 16 openings have at most 64 vertices each and lie strictly inside the
+surface. An opening may be concave, but its edges cannot cross or touch each other.
+Openings may touch or overlap; each one keeps its own opaque border. `bottom <= top` allows a zero-thickness plane. The scene limit
 is 128 surfaces; omitted channels default to `block`, and `enabled` defaults to `true`.
+The optional `passage` is `both`, `down` or `none` and makes the openings of a `floor`
+surface move tokens between related maps. It applies when the surface spans the lower
+elevation of its map. A controlled move stops at the first opening it enters and
+transfers the token, with the same `floorTransition` response, access rules and replay
+as stairs. `down` leads to the floor below; `both` also leads up from under the opening,
+to the closest free place beside it. Without the field it is `down`; `none` affects sight only.
 Crossing a level boundary requires a `floor` surface on that level to span its
 lower elevation and admit the ray through an opening or its channel. Image
 transparency alone never authorizes sight.

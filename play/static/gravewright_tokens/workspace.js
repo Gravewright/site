@@ -12,6 +12,9 @@ import { quickControls, conditionLayout, conditionTooltip, conditionDurationFiel
 import { markerArt, markerLabel } from './death-marker-art.js';
 import { lootMarkers } from '/static/gravewright_trade/loot-markers.js';
 import { attachTokenConditionsSurfaces } from './conditions-surface.js';
+import { moduleMenu, tokensDrawn } from '/static/gravewright_modules/table-hooks.js';
+/** The one token this person just moved to another floor, and how the open map selects it. */
+let carried, arrive;
 export function createTokens(surface, board, map, gm, initial) {
   const translator = createTranslator(), text = (key, params) => translator.t(key, params);
   const camera = new TokenCamera();
@@ -135,7 +138,7 @@ export function createTokens(surface, board, map, gm, initial) {
       dynamic: state.lighting.mode === "dynamic",
       measureValue: map.measureValue,
       measureUnit: map.measureUnit,
-      tool: ["game", "gm"].includes(getPath("_layer") || "game")
+      tool: (getPath("_layer") || "game") === "game"
         ? getPath("_tool")
         : "inactive",
     };
@@ -147,7 +150,7 @@ export function createTokens(surface, board, map, gm, initial) {
     });
     if (!r.ok) throw Error("Tokens unavailable.");
     const value = await r.json();
-    if (!closed && revision === readRevision) {
+    if (!closed && revision === readRevision && (value.levelId ?? null) === (map.levelId ?? null)) {
       rows = teleports.apply(snapshots.accept(value.tokens), value.teleports);
       controller.update({ tokens: rows });
     }
@@ -160,6 +163,15 @@ export function createTokens(surface, board, map, gm, initial) {
         ...data,
         mapId: map.id,
       });
+      if (result.floorTransition?.followedController) {
+        // The player's map may have changed before this answer arrived.
+        carried = { scene: result.floorTransition.destinationSceneId, token: data.id };
+        arrive?.();
+      }
+      if (result.mapId && result.mapId !== map.id) {
+        const transferred = new Set(result.floorTransition?.transferredIds || []);
+        return { ...result, tokens: rows.filter(token => !transferred.has(token.id)) };
+      }
       if (closed) return result;
       readRevision++;
       return { ...result, tokens: teleports.apply(snapshots.confirm(pending, result.tokens), result.teleports) };
@@ -173,6 +185,12 @@ export function createTokens(surface, board, map, gm, initial) {
     y: view.y + (token.gridY + (token.heightCells ?? token.cells)) * g.cell * view.scale,
     size: token.cells * g.cell * view.scale,
   }));
+  // Module elements attached to a token follow it here, during a drag too.
+  const showModules = (tokens, view, g) => tokensDrawn({ sceneId: map.id, rows: tokens, place: token => ({
+    x: view.x + token.gridX * g.cell * view.scale, y: view.y + token.gridY * g.cell * view.scale,
+    width: token.cells * g.cell * view.scale, height: (token.heightCells ?? token.cells) * g.cell * view.scale,
+  }), area: token => ({ x: g.x + token.gridX * g.cell, y: g.y + token.gridY * g.cell,
+    width: token.cells * g.cell, height: (token.heightCells ?? token.cells) * g.cell }) });
   const quick = quickControls(surface, { campaign, gm, command, read, repaint,
     openSheet: token => controller.call('openSheet', token) });
   const conditionsChanged = () => repaint();
@@ -196,6 +214,11 @@ export function createTokens(surface, board, map, gm, initial) {
       if (type === "changed") {
         rows = args[0];
         controller?.update({ tokens: rows });
+      }
+      // The server already takes a player along with the token.
+      if (type === "floor" && gm) {
+        carried = { scene: args[0], token: args[1] };
+        window.gravewrightMaps.follow(args[0]);
       }
       if (type === "ping") {
         const g = grid();
@@ -399,7 +422,7 @@ export function createTokens(surface, board, map, gm, initial) {
       if (v.context) {
         const t = v.context.token,
           items = [];
-        const item = (glyph, label, run, disabled = false, danger = false) =>
+        const item = (glyph, label, run, disabled = false, danger = false, dress) =>
           items.push({
             icon: glyph,
             label,
@@ -409,6 +432,7 @@ export function createTokens(surface, board, map, gm, initial) {
             },
             disabled,
             danger,
+            dress,
           });
         if (v.selection.length === 1 && t.canOpenSheet)
           item("BookOpenText", "Open character sheet", () =>
@@ -438,7 +462,7 @@ export function createTokens(surface, board, map, gm, initial) {
             item('UsersThree', 'Permissions', () => openPermissions('tokens', t.id));
           item(
             t.hidden ? "Eye" : "EyeSlash",
-            text(t.hidden ? 'Move to game layer' : 'Move to GM layer'),
+            text(t.hidden ? 'Bring to the game' : 'Hide token'),
             () => controller.call("command", "hidden", { hidden: !t.hidden }),
           );
           item("Binoculars", "Vision", () => controller.call("edit", "vision"));
@@ -450,6 +474,8 @@ export function createTokens(surface, board, map, gm, initial) {
         if (t.canControl) item("Heart", "Conditions", () =>
           controller.call("edit", "conditions"),
         );
+        for (const entry of moduleMenu('tokens', { token: t, tokens: v.selection }))
+          item(entry.glyph, entry.label, entry.run, entry.disabled, entry.danger, entry.dress);
         if (gm) {
           item("Copy", "Copy", () => controller.call("copy"));
           item(
@@ -513,6 +539,7 @@ export function createTokens(surface, board, map, gm, initial) {
       y: view.y + token.gridY * g.cell * scale,
     }));
     showLoot(v.displayed, view, g);
+    showModules(v.displayed, view, g);
     svg.classList.toggle("token-workspace--pass", !v.interactive);
     svg.classList.toggle("token-workspace--routing", !!v.route.length);
     const group = node("g", {
@@ -778,6 +805,7 @@ export function createTokens(surface, board, map, gm, initial) {
         }[t.disposition] || "#c09a5a",
       rotation: t.rotation,
       hidden: t.hidden,
+      crossLevel: t.crossLevel === true,
       selected: v.selected.includes(t.id),
       hovered: hover === t.id,
       nameDisplay: t.nameDisplay,
@@ -795,6 +823,7 @@ export function createTokens(surface, board, map, gm, initial) {
     const vision = v.displayed
       .filter(
         (t) =>
+          !t.crossLevel &&
           t.visionEnabled !== false &&
           (gm || !t.hidden) &&
           (preview ? v.selected.includes(t.id) : !gm && t.canControl),
@@ -804,7 +833,7 @@ export function createTokens(surface, board, map, gm, initial) {
         x: g.x + (t.gridX + t.cells / 2) * g.cell,
         y: g.y + (t.gridY + (t.heightCells ?? t.cells) / 2) * g.cell,
         radius: (t.visionRange || 0) * g.cell,
-        elevation: t.elevation || 0,
+        elevation: (t.elevation || 0) + (t.observerHeight || 0),
       }));
     const presentation = {
       pieces,
@@ -828,13 +857,17 @@ export function createTokens(surface, board, map, gm, initial) {
   }
   const motion = (e) => controller.receiveMotion(e.detail),
     snapshot = (e) => {
-      if (e.detail.mapId !== map.id) return;
+      if (closed || e.detail.mapId !== map.id) return;
+      // Revoked scene access sends an empty reset without disclosing a floor.
+      if (Object.hasOwn(e.detail, 'levelId')) {
+        if ((e.detail.levelId ?? null) !== (map.levelId ?? null)) return;
+      } else if (e.detail.tokens?.length !== 0) return;
       readRevision++;
       rows = teleports.apply(snapshots.accept(e.detail.tokens), e.detail.teleports);
       controller.update({ tokens: rows });
     },
     layers = (e) => {
-      if (e.detail.sceneId !== map.id) return;
+      if (closed || e.detail.sceneId !== map.id || (e.detail.levelId ?? null) !== (map.levelId ?? null)) return;
       state = e.detail;
       controller.update(props());
     },
@@ -848,6 +881,7 @@ export function createTokens(surface, board, map, gm, initial) {
         y: next.y + token.gridY * g.cell * next.scale,
       }));
       showLoot(v.displayed, next, g);
+      showModules(v.displayed, next, g);
       controller.update({ viewport: next }, false);
       // Panning only translates the existing world-coordinate hit targets.
       if (previous?.scale === next.scale && svg.firstElementChild)
@@ -858,7 +892,9 @@ export function createTokens(surface, board, map, gm, initial) {
     const token=rows.find(row=>row.id===detail.id);if(!token)return;
     const g=grid();board.ping({x:g.x+(token.gridX+token.cells/2)*g.cell,y:g.y+(token.gridY+(token.heightCells||token.cells)/2)*g.cell},true);
   };
+  const openTokenSheet=({detail})=>{const token=rows.find(row=>row.id===detail.id);if(token?.canOpenSheet)controller.call('openSheet',token);};
   window.addEventListener('gravewright:focus-token',focusToken);
+  window.addEventListener('gravewright:open-token-sheet',openTokenSheet);
   window.addEventListener("gravewright:token.drag", motion);
   window.addEventListener("gravewright:tokens.state", snapshot);
   window.addEventListener("gravewright:map-layers", layers);
@@ -920,7 +956,13 @@ export function createTokens(surface, board, map, gm, initial) {
   surface.addEventListener("dragover", dragover);
   surface.addEventListener("drop", drop);
   window.gravewrightRealtime.tokensSubscribe(map.id);
-  read().catch((e) => {
+  // The token that changed floors stays selected, so the arrow keys go on moving it.
+  const select = arrive = () => {
+    if (closed || carried?.scene !== map.id || !rows.some(row => row.id === carried.token && !row.crossLevel)) return;
+    controller.call("select", [carried.token]);
+    carried = undefined;
+  };
+  read().then(select).catch((e) => {
     setStatus(e.message, true);
   });
   return {
@@ -940,6 +982,7 @@ export function createTokens(surface, board, map, gm, initial) {
       snapshots.clear();
       quick.destroy();
       loot.destroy();
+      tokensDrawn({ sceneId: map.id, rows: [] });
       window.removeEventListener('storage', conditionsChanged);
       window.removeEventListener('gravewright:combat-state', combatChanged);
       window.removeEventListener('gravewright:condition-layout', conditionsChanged);
@@ -952,6 +995,7 @@ export function createTokens(surface, board, map, gm, initial) {
       window.gravewrightRealtime.tokensSubscribe(null);
       for (const [name, fn] of [
         ["gravewright:focus-token", focusToken],
+        ["gravewright:open-token-sheet", openTokenSheet],
         ["gravewright:token.drag", motion],
         ["gravewright:tokens.state", snapshot],
         ["gravewright:tokens.sight", sightStatus],
@@ -970,6 +1014,9 @@ export function createTokens(surface, board, map, gm, initial) {
       confirmation?.close(true);
       menu?.remove();
       sheet?.close();
+      window.gravewrightTokenSelection = [];
+      window.gravewrightTokenState = { tokens: [] };
+      window.dispatchEvent(new CustomEvent('gravewright:token-selection'));
     },
   };
 }

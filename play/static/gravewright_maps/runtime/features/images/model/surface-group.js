@@ -1,4 +1,5 @@
 // features/images/model/surface-group.js
+import { GM_OPACITY } from "./image-layer.js";
 function surfaceGroupBounds(rows, width, height) {
   const points = rows.flatMap((row) => {
     const w = row.natural_width * row.scale / 2, h = row.natural_height * row.scale / 2;
@@ -34,7 +35,7 @@ function surfaceGroupCanvas(rows, images, bounds) {
     if (!image) continue;
     context.save();
     context.globalCompositeOperation = row.surfacePlane.operation === "erase" ? "destination-out" : "source-over";
-    context.globalAlpha = ["gm", "gm-image-layer"].includes(row.layer) ? 0.55 : 1;
+    context.globalAlpha = ["gm", "gm-image-layer"].includes(row.layer) ? GM_OPACITY : 1;
     context.translate(row.x - bounds.left, row.y - bounds.top);
     context.rotate(row.rotation * Math.PI / 180);
     context.scale(row.scale, row.scale);

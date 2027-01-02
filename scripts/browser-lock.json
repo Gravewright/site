@@ -1,7 +1,7 @@
 {
   "host": {
     "repository": "https://github.com/Gravewright/gravewright",
-    "revision": "ee3ecdbafca052c56fcec90c30b7a0386e4a320a",
+    "revision": "1e01c47d105aa45f4e5f504899daab85f37228a7",
     "patches": []
   },
   "python": "3.14.2",
@@ -125,9 +125,9 @@
   ],
   "packages": [
     {
-      "name": "translator-0.2.0.zip",
-      "url": "https://github.com/Gravewright/marketplace/releases/download/gravewright.translator-v0.2.0/translator-0.2.0.zip",
-      "sha256": "1ff592d1a27ddc711f30ac9a6874263f4d430163af1d5a5893a585173be6dfbf"
+      "name": "translator-0.2.2.zip",
+      "url": "https://github.com/Gravewright/marketplace/releases/download/gravewright.translator-v0.2.2/translator-0.2.2.zip",
+      "sha256": "73a0d1e758d685552b9f03cb532eebd88e11eed673172657d0f7d0d19a28e658"
     }
   ]
 }

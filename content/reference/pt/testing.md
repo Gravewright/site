@@ -29,6 +29,13 @@ superfícies e escadas, projeção alinhada de tokens/imagens entre mapas, fecha
 de aberturas, revogação de acesso, travessia automática durante combate e janelas
 de gerenciamento/edição EN/PT/ES em desktop/celular. Não usa dados do operador.
 
+`tests/e2e/floor_marking.py` desenha com o ponteiro na mesma fixture: aberturas que se
+juntam, chegam à borda e mostram o andar de baixo a um jogador; escada desenhada em dois
+andares, atravessada por um jogador e removida dos dois; um token que cai por uma abertura e
+volta; o menu da cena em grupos; o editor completo em **Mais
+opções**; célula de transferência; marcas apagadas do mestre; regiões e tokens ocultos à mão no jogo; um andar movido para baixo com
+suas aberturas; e as janelas traduzidas em 390px.
+
 
 Os testes carregam `.env` quando uma variável do processo não a substitui. Para testes HTTP locais, use um shell com estes valores em vez de herdar origem HTTPS de produção ou Redis externo:
 
@@ -95,6 +102,14 @@ PY
 ```
 
 A cobertura inclui ciclos de vida e contratos de módulos, parsing de shaders, entradas do tabuleiro, agendamento de tiles, visibilidade, paredes, seleção, rotas de tokens e mapeamento PDF. Testes de geometria/modelos não substituem a conferência da renderização real na GPU.
+
+`tests/e2e/grid_zoom.py` verifica os pixels do grid no tabuleiro real em nove
+níveis de zoom, duas posições de deslocamento, dois deslocamentos do grid e
+densidades de tela de 1 e 2. As linhas mantêm um pixel de espessura na tela, sem
+desaparecer em escalas fracionárias do mapa. Execute com o Python do projeto após
+recompilar os assets de mapas; opcionalmente passe `--browser-executable` e
+`--output`. O cenário usa geometria sintética, sem banco ou campanha, e salva
+capturas em `data/grid-zoom-check/` por padrão.
 
 Os testes de módulos cobrem uploads multipart de imagens de cartas na
 inicialização, duração de ativação, permissões nativas e operações canceladas.
@@ -199,7 +214,7 @@ persistência após recarregar, os dois modos de interface e a barra de texto em
 
 `tests/e2e/shared_drawings.py` conecta um GM, quatro jogadores e um streamer à
 mesma fixture do Map Builder. Verifica que a medição de área e os desenhos de um
-jogador chegam a todos os outros clientes, que medições e desenhos da aba GM ficam
+jogador chegam a todos os outros clientes, que medições e desenhos ocultos pelo GM ficam
 fora do estado e dos frames de socket de jogadores e streamers, que jogadores não
 apagam desenhos alheios, que desenhos simultâneos são todos mantidos, que desfazer
 e **Limpar meus desenhos** afetam só as linhas do autor, que GMs apagam desenhos de

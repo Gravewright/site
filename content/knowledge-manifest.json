@@ -1,6 +1,6 @@
 {
-  "version": "0.6.1",
-  "sourceRevision": "599e11c1354c20e5e7570c923c99abeb9db2cc34",
+  "version": "0.6.2",
+  "sourceRevision": "1e01c47d105aa45f4e5f504899daab85f37228a7",
   "pages": [
     {
       "path": "wiki/en/index.html",
@@ -21,6 +21,13 @@
       "hub": true
     },
     {
+      "path": "wiki/en/release-0-6-2.html",
+      "locale": "en",
+      "area": "wiki",
+      "slug": "release-0-6-2",
+      "images": 2
+    },
+    {
       "path": "wiki/en/release-0-6-1.html",
       "locale": "en",
       "area": "wiki",
@@ -32,7 +39,7 @@
       "locale": "en",
       "area": "wiki",
       "slug": "floors",
-      "images": 2
+      "images": 3
     },
     {
       "path": "wiki/en/release-0-6-0.html",
@@ -1026,6 +1033,13 @@
       "hub": true
     },
     {
+      "path": "wiki/pt-BR/release-0-6-2.html",
+      "locale": "pt",
+      "area": "wiki",
+      "slug": "release-0-6-2",
+      "images": 2
+    },
+    {
       "path": "wiki/pt-BR/release-0-6-1.html",
       "locale": "pt",
       "area": "wiki",
@@ -1037,7 +1051,7 @@
       "locale": "pt",
       "area": "wiki",
       "slug": "floors",
-      "images": 2
+      "images": 3
     },
     {
       "path": "wiki/pt-BR/release-0-6-0.html",

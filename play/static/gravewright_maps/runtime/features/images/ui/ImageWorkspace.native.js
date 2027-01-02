@@ -1,6 +1,6 @@
 // features/images/ui/ImageWorkspace.native.js
 import { snapPoint } from "/static/gravewright_maps/hex-grid.js";
-import { confirmRemoval, modalText } from "/static/gravewright_table/form-modal.js";
+import { confirmRemoval } from "/static/gravewright_table/form-modal.js";
 import { text as gwText } from "../../../shared/config/i18n/text.js";
 import DirectoryContextMenu from "../../../shared/ui/directory/DirectoryContextMenu.native.js";
 import { widget } from "../../../native/widget.js";
@@ -112,7 +112,7 @@ var ImageWorkspace_native_default = widget([{ "tag": "svg", "attrs": { "ref": "r
   }
   function layerLabel() {
     const image = props.images.find((i) => i.id === selected.value);
-    return ["gm", "gm-image-layer"].includes(image?.layer) ? modalText("Move to image layer") : modalText("Move to GM image layer");
+    return ["gm", "gm-image-layer"].includes(image?.layer) ? gwText("Bring to the game") : gwText("Hide");
   }
   async function moveLayer() {
     const image = props.images.find((i) => i.id === selected.value);

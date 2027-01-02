@@ -1,6 +1,7 @@
 // Generated from contracts/frontend.json; run scripts/generate_frontend_api.py.
 export const FRONTEND_CONTRACT = {
-  "version": "1.4.0",
+  "version": "1.0.1",
+  "replaces": "1.4.0",
   "presentations": {
     "kinds": [
       "actor",
@@ -16,6 +17,14 @@ export const FRONTEND_CONTRACT = {
     ]
   },
   "domains": {
+    "levels": {
+      "list": "list",
+      "create": "create",
+      "update": "update",
+      "remove": "remove",
+      "select": "select",
+      "assign": "assign"
+    },
     "mindmaps": {
       "create": "create",
       "update": "update",
@@ -76,10 +85,14 @@ export const FRONTEND_CONTRACT = {
       "addCondition": "condition-add",
       "removeCondition": "condition-remove",
       "setDeathMarker": "death-marker-set",
-      "clearDeathMarker": "death-marker-clear"
+      "clearDeathMarker": "death-marker-clear",
+      "transfer": "transfer"
     },
     "maps": {
       "update": "update",
+      "setFloor": "floor",
+      "convertLevels": "convert-levels",
+      "createStairs": "stairs-create",
       "move": "move",
       "delete": "delete",
       "activate": "activate",
@@ -212,7 +225,8 @@ export const FRONTEND_CONTRACT = {
       "deleteTemplate": "deleteTemplate",
       "test": "test",
       "testDraft": "testDraft",
-      "control": "control"
+      "control": "control",
+      "capabilities": "capabilities"
     },
     "library": {
       "createFolder": "folder-create",
@@ -227,9 +241,15 @@ export const FRONTEND_CONTRACT = {
     "ownership": {
       "read": "read",
       "update": "update"
+    },
+    "visibility": {
+      "query": "query"
     }
   },
   "reads": {
+    "levels": [
+      "list"
+    ],
     "mindmaps": [
       "read",
       "resources",
@@ -254,6 +274,9 @@ export const FRONTEND_CONTRACT = {
     ],
     "ownership": [
       "read"
+    ],
+    "visibility": [
+      "query"
     ]
   },
   "services": {
@@ -381,38 +404,17 @@ export const FRONTEND_CONTRACT = {
       "install",
       "state",
       "configure",
-      "activation",
       "update",
       "removalPreview",
       "remove",
       "defaultMarketplace",
       "configureDefaultMarketplace",
-      "acknowledge",
       "localInstallationInfo",
       "installLocal"
     ]
   },
-  "surfaces": [
-    "actor.directory",
-    "actor.sheet",
-    "token.sheet",
-    "item.directory",
-    "item.sheet",
-    "scene.directory",
-    "scene.controls",
-    "scene.overlay",
-    "chat.log",
-    "combat.tracker",
-    "journal.sheet",
-    "preferences",
-    "table.interface",
-    "dice.result",
-    "token.conditions",
-    "scene.travel"
-  ],
   "local": {
     "ui": [
-      "register",
       "openModal"
     ],
     "i18n": [
@@ -422,6 +424,402 @@ export const FRONTEND_CONTRACT = {
       "number",
       "register",
       "onChange"
+    ]
+  },
+  "modules": {
+    "areas": {
+      "toolbar": [
+        "onChange",
+        "addButton",
+        "root",
+        "tool",
+        "select"
+      ],
+      "sheet": [
+        "onOpen",
+        "onClose",
+        "onChange",
+        "open",
+        "addButton",
+        "addSection",
+        "replace",
+        "root"
+      ],
+      "chat": [
+        "onOpen",
+        "onClose",
+        "onChange",
+        "open",
+        "addButton",
+        "addMenu",
+        "addSection",
+        "replace",
+        "root",
+        "onMessage",
+        "command",
+        "addCard",
+        "action"
+      ],
+      "dice": [
+        "addButton",
+        "addMenu",
+        "addSection",
+        "replace",
+        "root",
+        "onRoll"
+      ],
+      "combat": [
+        "onOpen",
+        "onClose",
+        "onChange",
+        "open",
+        "addButton",
+        "addSection",
+        "replace",
+        "root"
+      ],
+      "map": [
+        "onOpen",
+        "onClose",
+        "onChange",
+        "open",
+        "addButton",
+        "addMenu",
+        "addSection",
+        "root",
+        "pick",
+        "attach",
+        "focus",
+        "scene",
+        "toScreen",
+        "toMap",
+        "level",
+        "setLevel"
+      ],
+      "tokens": [
+        "onChange",
+        "addButton",
+        "addMenu",
+        "addSection",
+        "attach",
+        "selected",
+        "onSelect",
+        "onMove"
+      ],
+      "scenes": [
+        "onOpen",
+        "onClose",
+        "onChange",
+        "open",
+        "addButton",
+        "addSection",
+        "replace",
+        "root",
+        "levels"
+      ],
+      "travel": [
+        "onOpen",
+        "onClose",
+        "onChange",
+        "addButton",
+        "addSection",
+        "root",
+        "read",
+        "update"
+      ],
+      "objects": [
+        "onChange",
+        "list",
+        "update"
+      ],
+      "actors": [
+        "onOpen",
+        "onClose",
+        "onChange",
+        "open",
+        "addButton",
+        "addSection",
+        "replace",
+        "root"
+      ],
+      "items": [
+        "onOpen",
+        "onClose",
+        "onChange",
+        "open",
+        "addButton",
+        "addSection",
+        "replace",
+        "root"
+      ],
+      "journals": [
+        "onOpen",
+        "onClose",
+        "onChange",
+        "open",
+        "addButton",
+        "addSection",
+        "replace",
+        "root"
+      ],
+      "settings": [
+        "onOpen",
+        "onClose",
+        "open",
+        "addSection",
+        "root"
+      ],
+      "cards": [
+        "onChange"
+      ],
+      "audio": [
+        "onChange"
+      ],
+      "compendiums": [
+        "onOpen",
+        "onClose",
+        "onChange",
+        "open",
+        "addButton",
+        "addSection",
+        "root"
+      ],
+      "trade": [
+        "onChange"
+      ],
+      "clocks": [
+        "onChange"
+      ],
+      "clues": [
+        "onChange"
+      ],
+      "mindmaps": [
+        "onChange"
+      ],
+      "mapBuilder": [],
+      "blueprints": [],
+      "library": [],
+      "system": [],
+      "ownership": []
+    },
+    "instances": {
+      "sheet": [
+        "kind",
+        "actor",
+        "token",
+        "item",
+        "data",
+        "canEdit",
+        "save",
+        "size",
+        "addTab",
+        "beforeClose"
+      ],
+      "chat": [
+        "text",
+        "author",
+        "roll"
+      ]
+    },
+    "domains": {
+      "scenes": "maps"
+    },
+    "moved": {
+      "maps.travel": "travel.read",
+      "maps.updateTravel": "travel.update",
+      "maps.layers": "objects.list",
+      "maps.updateObjects": "objects.update"
+    },
+    "limits": {
+      "liveValueBytes": 16384,
+      "liveItems": 200,
+      "liveTotalBytes": 1048576,
+      "liveWritesPerSecond": 10,
+      "commands": 40,
+      "tools": 12,
+      "renderLayers": 8,
+      "renderObjects": 500,
+      "renderSprites": 256,
+      "renderVertices": 256,
+      "renderAnimations": 64,
+      "renderTotalLayers": 32,
+      "renderTotalObjects": 2000,
+      "renderTotalAnimations": 256,
+      "renderTimelines": 8,
+      "renderTotalTimelines": 32,
+      "renderTimelineTracks": 32,
+      "renderTimelineKeyframes": 128,
+      "renderTimelineMarkers": 128,
+      "renderMedia": 16,
+      "renderTotalMedia": 64,
+      "renderMediaBytes": 33554432,
+      "renderMediaPixels": 16777216,
+      "renderMediaTotalPixels": 67108864,
+      "renderVideos": 4,
+      "renderTotalVideos": 8,
+      "renderAtlasFrames": 512,
+      "databaseCollections": 16,
+      "databaseRecordBytes": 32768,
+      "databaseTotalBytes": 16777216,
+      "databaseRecords": 10000,
+      "databaseIndexes": 4,
+      "databasePage": 50,
+      "databasePageMax": 100,
+      "databaseWritesPerSecond": 10,
+      "pdfDocuments": 8,
+      "operationCommands": 32,
+      "operationBytes": 1048576,
+      "workflowSteps": 64,
+      "workflowTypes": 32,
+      "workflowRecords": 10000,
+      "eventRetentionSeconds": 604800,
+      "eventRecords": 10000,
+      "eventPage": 100,
+      "operationRecords": 10000,
+      "operationStoredBytes": 67108864,
+      "workflowStoredBytes": 1048576,
+      "workflowTotalBytes": 67108864,
+      "eventCursors": 128,
+      "workflowControls": 256,
+      "renderFiltersPerObject": 4,
+      "renderFilters": 32,
+      "renderTotalFilters": 128,
+      "presentationObjects": 64,
+      "presentationSounds": 8,
+      "presentationBytes": 65536,
+      "presentationDurationMs": 600000,
+      "presentationPreparationMs": 10000,
+      "operationsPreconditions": 64,
+      "workflowPublicationRecipients": 32,
+      "workflowPublicationReferences": 32,
+      "eventsBaselineDocuments": 100,
+      "eventsBaselineScan": 256,
+      "eventsDocumentProjections": 2048,
+      "blueprintSubgraphCalls": 32,
+      "blueprintSubgraphDepth": 8,
+      "blueprintSubgraphPorts": 16,
+      "blueprintSubgraphBytes": 262144,
+      "presentationPlanes": 4,
+      "presentationObservers": 4,
+      "presentationMaskSide": 32,
+      "presentationGeometryChecks": 500000
+    },
+    "screen": [
+      "window",
+      "modal",
+      "stage",
+      "form",
+      "confirm",
+      "aside"
+    ],
+    "live": [
+      "value",
+      "list",
+      "image",
+      "play",
+      "presentations",
+      "clock"
+    ],
+    "renderer": [
+      "addLayer",
+      "getLayer",
+      "timeline",
+      "load"
+    ],
+    "database": [
+      "insert",
+      "get",
+      "find",
+      "count",
+      "update",
+      "remove"
+    ],
+    "support": {
+      "i18n": [
+        "locale",
+        "t",
+        "has",
+        "number",
+        "register",
+        "onChange"
+      ],
+      "storage": [
+        "user",
+        "table",
+        "local"
+      ],
+      "assets": [
+        "url",
+        "text",
+        "json",
+        "bytes",
+        "private"
+      ],
+      "styles": [
+        "load"
+      ]
+    },
+    "pdf": [
+      "open",
+      "show",
+      "read"
+    ],
+    "events": [
+      "read",
+      "subscribe"
+    ],
+    "operations": [
+      "commit",
+      "get",
+      "revert"
+    ],
+    "workflows": [
+      "register",
+      "start",
+      "get",
+      "list",
+      "subscribe",
+      "accept",
+      "respond",
+      "cancel"
+    ],
+    "features": {
+      "events.committed.v1": true,
+      "workflows.v1": true,
+      "operations.atomic.v1": true,
+      "blueprints.movementGate.v1": true,
+      "tokens.transfer.v1": true,
+      "renderer.timelines.v1": true,
+      "renderer.media.v1": true,
+      "scenes.levels.v1": true,
+      "renderer.masks.v1": true,
+      "renderer.filters.v1": true,
+      "visibility.volumes.v1": true,
+      "scenes.surfaces.v1": true,
+      "operations.preconditions.v1": true,
+      "workflows.publications.v1": true,
+      "live.presentations.v1": true,
+      "notifications.durable.v1": true,
+      "events.documents.v1": true,
+      "blueprints.subgraphs.v1": true,
+      "blueprints.nativeEvents.v1": true,
+      "live.spatialPresentations.v1": true
+    },
+    "visibility": [
+      "query"
+    ],
+    "eventTypes": [
+      "combat.changed",
+      "doors.changed",
+      "items.changed",
+      "journals.changed",
+      "scenes.changed",
+      "sheets.changed",
+      "tokens.changed",
+      "tokens.created",
+      "tokens.moved",
+      "tokens.removed",
+      "workflows.published"
     ]
   }
 };

@@ -53,7 +53,7 @@
 .map-pointer__name{position:absolute;top:10px;left:0;transform:translateX(-50%);max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:white;font:14px sans-serif;text-shadow:0 1px 2px #000,0 -1px 2px #000}
 
 /* The way from the largest map to this one. */
-.map-trail { position: fixed; z-index: 6; top: calc(var(--game-menubar-height) + var(--space-2)); left: var(--space-3); display: flex; align-items: center; gap: var(--space-half); box-sizing: border-box; max-width: calc(100vw - 460px); min-width: 0; padding: var(--space-half); border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--surface); color: var(--text); font-size: 13px; }
+.map-trail { position: fixed; z-index: 6; top: calc(var(--game-menubar-height) + var(--space-2)); left: var(--space-3); display: flex; align-items: center; gap: var(--space-half); box-sizing: border-box; max-width: max(calc(100vw - 460px), min(360px, calc(100vw - var(--space-3) * 2))); min-width: 0; padding: var(--space-half); border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--surface); color: var(--text); font-size: 13px; }
 .map-trail[hidden] { display: none; }
 body[data-interface-mode=classic] .map-trail { left: calc(var(--classic-rail-width) + 4px); }
 .map-trail button { display: inline-flex; flex-shrink: 1; align-items: center; gap: var(--space-1); min-width: 28px; min-height: 28px; padding: var(--space-half) var(--space-2); border: 0; border-radius: var(--radius-sm); background: none; color: inherit; font: inherit; cursor: pointer; }
@@ -63,6 +63,7 @@ body[data-interface-mode=classic] .map-trail { left: calc(var(--classic-rail-wid
 .map-trail button[aria-current] { color: var(--accent); font-weight: 700; }
 .map-trail button span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .map-trail button[data-trail-below] { color: var(--text-muted); }
+.map-trail [data-trail-floor] { flex-shrink: 0; padding: var(--space-0) var(--space-1); border: 1px solid var(--border-strong); border-radius: var(--radius-sm); color: var(--text-muted); font-size: 12px; font-weight: 400; white-space: nowrap; }
 .map-trail button[data-trail-layers] { flex-shrink: 0; min-width: 24px; justify-content: center; padding: var(--space-half); color: var(--text-muted); }
 .map-trail button svg { flex-shrink: 0; width: 14px; height: 14px; }
 
@@ -83,3 +84,53 @@ body[data-interface-mode=classic] .map-trail { left: calc(var(--classic-rail-wid
 /* Where a dragged map or folder would go. Only the outline changes, so nothing moves under the pointer. */
 .game-directory__scene[data-scene-drop] { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 16%, transparent); }
 [data-map-folder][data-scene-drop] { outline: 1px solid color-mix(in srgb, var(--accent) 60%, transparent); outline-offset: -1px; border-radius: var(--radius-sm); }
+.scene-floor-choices { display:grid; gap:var(--space-1); min-width:0; margin:var(--space-2) var(--space-0); padding:var(--space-2); border:1px solid var(--border); border-radius:var(--radius-md); max-height:260px; overflow:auto; }
+.scene-floor-choices label { display:flex!important; align-items:center; gap:var(--space-2); overflow-wrap:anywhere; }
+.scene-floor-choices input[type=checkbox] { width:16px; height:16px; min-height:0; flex-shrink:0; }
+[data-window-key=scene-floor] [data-fields] > [hidden] { display:none; }
+.floor-object-list, .floor-opening-list { display:grid; gap:var(--space-2); min-width:0; }
+.floor-object-row { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:var(--space-2); padding:var(--space-2); border:1px solid var(--border); border-radius:var(--radius-md); }
+.floor-object-row strong, .floor-object-row > span { grid-column:1 / -1; overflow-wrap:anywhere; }
+.floor-object-row > span { color:var(--text-muted); font-size:12px; }
+.floor-shape-fields { display:grid; gap:var(--space-2); min-width:0; padding:var(--space-2); margin:var(--space-0); border:1px solid var(--border); border-radius:var(--radius-md); }
+.floor-shape-fields label { min-width:0; }
+.floor-shape-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--space-2); }
+.floor-shape-vertices { display:grid; gap:var(--space-2); }
+.floor-shape-vertex { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--space-2); }
+.floor-shape-vertex button { grid-column:1 / -1; }
+.floor-geometry-preview { display:block; width:100%; height:180px; background:var(--bg); border:1px solid var(--border); border-radius:var(--radius-md); }
+.floor-geometry-boundary { fill:color-mix(in srgb,var(--accent) 15%,transparent); stroke:var(--accent); stroke-width:2; }
+.floor-geometry-opening { fill:var(--bg); stroke:var(--accent); stroke-dasharray:4 3; stroke-width:2; }
+/* Marking on the map: the cover takes the pointer, the window keeps the controls. */
+.map-marker { position:absolute; inset:0; z-index:89; cursor:crosshair; touch-action:none; }
+.map-marker:focus-visible { outline:2px solid var(--accent); outline-offset:-2px; }
+/* The drawing changes under the pointer, and a double click needs one lasting target. */
+.map-marker svg { display:block; width:100%; height:100%; pointer-events:none; }
+.map-marker__shape { fill:color-mix(in srgb,var(--accent) 30%,transparent); stroke:var(--accent); stroke-width:2; }
+.map-marker__draft { fill:color-mix(in srgb,var(--accent) 30%,transparent); stroke:var(--text); stroke-width:1; stroke-dasharray:5 4; }
+.map-marker__existing { fill:#7fb2d926; stroke:#7fb2d9; stroke-width:2; }
+.map-marker__selected { fill:#ef999940; stroke:#ef9999; stroke-width:3; }
+.map-marker__preview { fill:none; stroke:var(--text); stroke-width:1; stroke-dasharray:5 4; }
+.map-marker__context { fill:none; stroke:var(--text-muted); stroke-width:2; stroke-dasharray:2 4; }
+.map-marker__corner { fill:var(--surface); stroke:var(--accent); stroke-width:2; }
+.gw-module-window.map-marker-window { left:auto; right:12px; width:min(320px,calc(100vw - 24px)); z-index:1200; transform:none; }
+.map-marker-window .gw-module-window__body { display:grid; gap:var(--space-2); }
+.map-marker-window [hidden] { display:none; }
+.map-marker-window b { overflow-wrap:anywhere; }
+.map-marker-window [data-note] { color:var(--text-muted); font-size:12px; }
+.map-marker-window [data-options] { display:flex; align-items:center; justify-content:space-between; gap:var(--space-2); }
+.map-marker-window [data-more], .scene-floor-more summary { padding:var(--space-0); border:0; background:none; color:var(--text-muted); font-size:12px; cursor:pointer; }
+.map-marker-window [data-more]:hover, .scene-floor-more summary:hover { color:var(--text); }
+.scene-floor-more > label { margin-top:var(--space-2); }
+.map-marker-window [role=alert] { margin:var(--space-0); color:#ef9999; }
+.map-marker-window label { display:flex; align-items:center; gap:var(--space-2); }
+.map-marker-window select { flex:1; min-width:0; }
+.map-marker-window footer, .floor-shape-actions { display:flex; flex-wrap:wrap; justify-content:flex-end; gap:var(--space-2); }
+.floor-marks { position:absolute; inset:0; width:100%; height:100%; z-index:3; pointer-events:none; opacity:.3; }
+.floor-marks[hidden] { display:none; }
+.floor-marks polygon { fill:none; stroke:#7fb2d9; stroke-width:2; stroke-dasharray:8 5; }
+.floor-marks .floor-marks__opening { fill:#7fb2d926; stroke-dasharray:3 4; }
+.floor-marks .floor-marks__stairs { stroke:var(--accent); stroke-dasharray:none; }
+.floor-marks [data-enabled=false] { opacity:.45; }
+.floor-marks text, .map-marker text { fill:#fff; stroke:#10151b; stroke-width:.25em; paint-order:stroke; }
+[data-window-key=floor-surface-editor], [data-window-key=floor-stairs-editor] { width:520px; max-width:calc(100vw - 24px); }

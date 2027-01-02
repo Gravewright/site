@@ -209,7 +209,7 @@ The table's scene directory reads the optional `builderProjectId` from the GM
 projection of `maps.services.state()`. It is resolved in one campaign-scoped ID
 query from the project's current scene link; non-GM projections do not include
 it. Linked scenes keep the same compact row and map icon, colored with `--danger`,
-and expose **Edit Scene** in the context menu. **Scene settings** opens the
+and expose **Edit with MapBuilder** in the context menu. **Scene settings** opens the
 existing scene configuration form; editing opens Map Builder for the chosen row. Shift+F10 or the context-menu key opens the menu from a focused scene.
 Menus render in the directory's document, including detached windows; the edit
 action opens the editor in the main game tab. The project endpoint
@@ -1113,6 +1113,7 @@ stay on the existing active scene. The server creates
 ordinary lossless map tiles within the configured image and tile-count limits,
 so existing rendering, permissions, tools and campaign archives continue to work.
 
+The path at the top of the board tells the GM the height of each floor.
 The GM scene directory shows player dots in each player's saved identification
 color and a **GM** badge on the scene currently being viewed. Dot tooltips identify
 players, including offline members whose destinations persist. The context menu's
@@ -1161,7 +1162,9 @@ The integration scenario `tests/e2e/table_translator.py` accepts an explicit
 `es.json` catalogs. It installs a disposable package and checks the new table
 controls, uploaded Smart Objects, circular areas, authored values and fallback.
 Only authorized viewers of the same scene receive positions. Streamers receive
-pointers without sending them, and the GM layer does not publish mouse movement.
+pointers without sending them, and the GM's
+movement is not published while hidden things are selected, drawn or measured, nor
+outside the Game layer.
 
 **Table settings → Preferences → Customize the dock** controls tool order within
 each layer and panel order in the dock and Panels menu. Tools can be shown or
@@ -1183,7 +1186,7 @@ or `T` shortcut. Existing shared area markers remain visible, and their stored
 data and public APIs remain compatible. `Measure` shares completed measurements
 and titles with authorized viewers of the scene and saves them with the campaign.
 Players can edit their own measurements; GMs can edit all measurements. Measurements
-created in the GM workspace are omitted from player and streamer projections.
+marked **GM only** are omitted from player and streamer projections.
 Streamers receive public scene changes with read-only access. Enable **Title** to
 edit a label above its dimensions; it follows movement and zoom and remains visible
 when the tool closes. Edits use each marker's revision, so changes to another
@@ -1191,11 +1194,11 @@ participant's marker do not overwrite concurrent work. A conflict refreshes the
 scene and reports an error without forcing the write.
 
 Mini Paint follows the same rules for every participant except streamers. Drawings
-made on the Game layer reach everyone viewing the scene; a GM's drawings on the GM
-layer stay with GMs. The server records each drawing's author and revision: players
+reach everyone viewing the scene; the ones a GM makes with **GM only**, or hides from the
+drawing's menu, stay with GMs. The server records each drawing's author and revision: players
 erase, move, restyle and clear only their own drawings (**Clear my drawings**),
-while GMs edit every drawing and **Clear layer** removes all drawings of the active
-layer. Mini Paint and GM selection send only the drawings they changed
+while GMs edit every drawing, and clearing removes the public ones or, with **GM only**
+chosen, the hidden ones. Mini Paint and GM selection send only the drawings they changed
 (`drawings` `patch`), so participants can draw at the same time. Undo and redo
 restore only the author's own changed drawings. Drawings from peers that arrive
 during a gesture are shown when the gesture ends. The GM-only `drawings` `replace`
@@ -1211,8 +1214,11 @@ rejects a GM's ordinary door gesture if the door has since been locked.
 Explicit state edits and authored player interaction graphs retain their contracts.
 Locating an element from Automation smoothly centers it and brings zoom to at
 least 150%. A closer user-selected zoom is preserved; ordinary focus pings retain
-the current zoom. The GM can zoom out to 10% to see a wider map area; other roles
-retain the 35% minimum. All roles retain the 320% maximum.
+the current zoom. The GM's minimum zoom is the smaller of 10% and half the scale
+that fits the current map in the viewport. This allows viewing at least twice
+the map's width and height, including large maps and narrow windows. The limit
+uses the current scene and viewport dimensions on each wheel gesture. Other roles
+retain the 35% minimum. Maximum zoom is 1280% for the GM and 320% for other roles.
 
 Dock actions that change shared scene data use the existing server projections:
 drawings, tokens, images, walls and doors, lighting, effects, cards and audio.
@@ -1334,8 +1340,9 @@ with explicit `removeView: true, releaseGlobalResources: false` options: boolean
 `true` also releases process-wide pools still used by other boards and previews.
 Scene-owned textures and renderer resources still end with their owner.
 
-GM-private images and Empty Object markers remain visible at 55% opacity in all
-workspaces, with selection and interaction restricted to GM. Private drawings
+GM-private images, tokens, regions and Empty Object markers remain visible at 30% opacity
+(`GM_OPACITY`) in all workspaces. There is no GM workspace: `selection-scope.js` gives them
+to Game, where regions and hidden images answer a click but are left out of sweeps. Private drawings
 multiply their authored opacity by the same factor. Server projections still
 exclude private elements from player/streamer clients.
 
@@ -1449,7 +1456,7 @@ and surviving objects stay selected with the server diagnostic. Completed batche
 remain applied. Closing the workspace stops batches that have not been sent.
 
 
-The menubar uses F1–F7 in visual order: Game, GM, Images, Sound, Effects, Walls and Lighting. These global bindings are listed in shortcut settings and can be reassigned. F5 selects Effects instead of reloading while the table accepts shortcuts; Ctrl+R remains available to reload. Hidden or unavailable actions do not run, and typing or modal focus does not switch layers.
+The menubar uses F1–F6 in visual order: Game, Images, Sound, Effects, Walls and Lighting. These global bindings are listed in shortcut settings and can be reassigned. F5 selects Walls instead of reloading while the table accepts shortcuts; Ctrl+R remains available to reload. Hidden or unavailable actions do not run, and typing or modal focus does not switch layers.
 
 The bottom dock separates current-layer tools from labeled Chat, Actors and Combat buttons by default. The Panels disclosure lists scene and content directories, search, settings and campaign tools. Personal preferences can reorder, hide or pin these controls. The original actions and keyboard mappings remain available: shortcuts work with the disclosure closed, while unavailable controls remain unavailable. Escape returns focus to the disclosure button; outside clicks and focus leaving the disclosure close it. Narrow screens wrap pinned controls into additional rows and keep the panel list scrollable.
 
@@ -1569,6 +1576,11 @@ Removals in the table go through `confirmRemoval({title, name, text, action})` o
 Both open the same window: Cancel holds the focus and the red button on the right
 performs the removal. `tests/e2e/removal_confirmation.py` walks through them.
 
+Errors of the side panels (chat, scenes, characters, items, journals, combat and
+compendiums) open in one window through `showError(message, {owner})` from the same
+file, with an error icon and **Close**. Errors that arrive while it is open join it.
+A form keeps its own errors inside the form. `tests/e2e/panel_errors.py` covers them.
+
 Wall, light, particle and shader selectors and editors also use this frame,
 including editors embedded in Map Builder and the table asset library. Selector
 headers precede their previews and scrollable choices. Window movement belongs
@@ -1641,7 +1653,7 @@ The standalone `exemplo/` study is not imported by the application.
 
 Both interface modes use the same 36px menubar (`menubar.html`, `menubar.css`
 and `menubar.js`). Layer controls use normal-case labels and a subtle active
-indicator in the color of each context. Edit Scene is available through the scene directory context menu. A single-row overflow menu retains
+indicator in the color of each context. Edit with MapBuilder is available through the scene directory context menu. A single-row overflow menu retains
 the original controls and their configured shortcuts, always keeping the active
 layer visible. The campaign name truncates on desktop and yields on narrow
 screens. Library, personal audio, settings, participants and Leave remain
@@ -1909,11 +1921,11 @@ The scene context menu provides **Configure as floor**, **Floor settings** and
 existing empty, upload, Map Builder and Universal VTT paths. Creation and the
 floor relationship commit together; a stale parent revision or overlapping range
 rolls back the new map and files. The old Scene Levels top-bar context, dock and
-F8 binding have been removed. **Edit Scene** remains in the chosen scene's context
+F8 binding have been removed. **Edit with MapBuilder** remains in the chosen scene's context
 menu. All relationship editors use shared modals.
 
 Floor metadata contains lower/upper elevation and X/Y alignment in base-map
-pixels. Linking changes no artwork, grid, token position or object identity.
+pixels. The windows ask only for a place above or below the other floors, derive the heights from it and always save zero alignment. Linking changes no artwork, grid, token position or object identity.
 **Transfer tokens here** maps the proposed arrival through both grids, their
 physical scales and alignment offsets, and permits editing the arrival position
 and choosing followers. Tokens keep their IDs and formation; a building shares
@@ -1934,7 +1946,15 @@ and openings with a geometry preview; **Stairs** creates paired presence regions
 optionally bidirectional and following the controlling player. Both use shared
 modals. Existing rectangular regions can also configure an automatic destination.
 Entering stairs transfers the controlled token atomically and preserves combat;
-arrival cannot loop back until the token leaves and re-enters.
+arrival cannot loop back until the token leaves and re-enters. Openings with a `passage`
+follow the same path in `floor_transitions.py`.
+
+The menu items open the map instead of those managers: `drawOpenings` and `drawStairs` fill
+everything but the drawn shapes, and **More options** leads to the managers, where
+**Mark on map** fills the geometries with the pointer. `map-marker.js` draws over the
+open board, `map-shapes.js` holds the pure geometry and `scene-floors.js` changes maps
+and sets the windows aside. `floor-marks.js` shows the GM surfaces, openings and stairs,
+faintly.
 
 Cross-map visibility transforms geometry by physical scale and alignment. Tokens
 are read-only projections and lower-map rasters arrive as one server-clipped PNG;

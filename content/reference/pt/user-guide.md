@@ -4,7 +4,7 @@
 
 ## Contas e campanhas
 
-Crie o primeiro proprietário em `/setup` e entre por `/login`. Outros usuários se cadastram em `/register`. O proprietário administra a instância e cria campanhas em `/inside`. A campanha também aparece como `container` nas rotas HTTP e `table` nas interfaces do navegador/tempo real.
+Crie o primeiro proprietário em `/setup` e entre por `/login`. Outros usuários se cadastram em `/register`, ou o proprietário cria as contas deles em [Configurações → Usuários](configuration.md#usuários). O proprietário administra a instância e cria campanhas em `/inside`. A campanha também aparece como `container` nas rotas HTTP e `table` nas interfaces do navegador/tempo real.
 
 O sistema nativo é **Gravewright PDF System**, com atores `character`. Convide jogadores usando o código da campanha; o mestre da campanha configura validade e máximo de usos e pode revogar códigos. Entradas bem-sucedidas de novos membros incrementam automaticamente o contador de usos. O vínculo permite acessar a campanha, enquanto permissões de documentos e cenas definem o que pode ser visto ou alterado. Um link de transmissão oferece acesso restrito de leitura e não equivale a uma conta de jogador.
 
@@ -34,7 +34,7 @@ ferramentas nativas continuam disponíveis nesse espaço.
 4. Prepare diários, materiais e recursos, concedendo acesso intencionalmente. Confira em uma sessão separada de jogador antes de compartilhar.
 5. Convide os jogadores, use controles de lobby/prontidão quando habilitados e transmita a cena desejada.
 
-As ferramentas incluem seleção, movimento, desenho, medição, paredes, neblina, iluminação, pings e efeitos. Permissões e ferramenta ativa determinam as ações disponíveis. O mestre pode preparar material oculto sem transmiti-lo. A renderização depende do WebGL do navegador e da complexidade da cena.
+As ferramentas incluem seleção, movimento, desenho, medição, paredes, neblina, iluminação, pings e efeitos. Permissões e ferramenta ativa determinam as ações disponíveis. O mestre pode preparar material oculto sem transmiti-lo: clique com o botão direito em um token ou imagem e escolha **Ocultar token** ou **Ocultar**, ou marque **Somente o mestre** ao desenhar ou medir. O que está oculto fica apagado no mapa do mestre até **Trazer para o jogo**. A renderização depende do WebGL do navegador e da complexidade da cena.
 
 ### Entrar no Map Builder
 
@@ -49,7 +49,7 @@ Como mestre da campanha, abra **Nova cena**. Escolha o fluxo conforme sua origem
 
 Importar uma imagem não detecta paredes nem reconstrói suas camadas originais.
 O importador do diretório de cenas cria somente a cena nativa. O importador do
-Builder também cria o projeto vinculado. Use **Editar Cena** na
+Builder também cria o projeto vinculado. Use **Editar com MapBuilder** na
 barra superior da mesa para abrir ou adotar a cena existente selecionada;
 geometria nativa compatível permanece editável sobre o fundo. O
 [guia do importador/exportador](universal-vtt.md) explica os campos aceitos e avisos.

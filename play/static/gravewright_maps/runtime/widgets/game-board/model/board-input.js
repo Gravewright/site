@@ -6,6 +6,11 @@ var GM_MIN_SCALE = 0.1;
 var MAX_SCALE = 3.2;
 var GM_MAX_SCALE = 12.8;
 var ZOOM_STEP = 1.15;
+function gmMinimumScale(surface, map) {
+  if (!map || ![surface.width, surface.height, map.width, map.height].every((value) => Number.isFinite(value) && value > 0))
+    return GM_MIN_SCALE;
+  return Math.min(GM_MIN_SCALE, surface.width / (2 * map.width), surface.height / (2 * map.height));
+}
 function movedBeyondThreshold(origin, current, threshold = MOVE_THRESHOLD) {
   return Math.hypot(current.x - origin.x, current.y - origin.y) > threshold;
 }
@@ -21,6 +26,7 @@ export {
   MAX_SCALE,
   MIN_SCALE,
   MOVE_THRESHOLD,
+  gmMinimumScale,
   movedBeyondThreshold,
   zoomAround
 };

@@ -21,7 +21,8 @@ import { doorArt } from "../model/door-art.js";
 import { imageComponentKeys, imageComponentTransform } from "../../../features/images/model/image-components.js";
 import { RememberedImages, sameView } from "../model/remembered-images.js";
 import { closesView } from "../model/sight-walls.js";
-import { isGMImage, imageMarkerVisible } from "../../../features/images/model/image-layer.js";
+import { GM_OPACITY, isGMImage } from "../../../features/images/model/image-layer.js";
+import { CrossLevelRaster } from "./cross-level-raster.js";
 var SceneLayers = class {
   board;
   #layers = [];
@@ -159,6 +160,7 @@ var SceneLayers = class {
   #imagePlacements = [];
   #imageRows = /* @__PURE__ */ new Map();
   #imageLayer;
+  #crossLevelRaster;
   // Never on the board: the explored terrain copies these sprites under its own mask.
   #rememberedLayer;
   #remembered = new RememberedImages();
@@ -167,16 +169,6 @@ var SceneLayers = class {
   #sight = [];
   #completed = { sight: [], polygons: [] };
   #gmImageLayer;
-  #editingLayer = "game";
-  setEditingLayer(layer) {
-    if (layer === this.#editingLayer) return;
-    this.#editingLayer = layer;
-    for (const row of this.#imagePlacements) {
-      const sprite = this.#imageSprites.get(row.id);
-      if (sprite) sprite.visible = imageMarkerVisible(row, layer, this.#gm);
-    }
-    this.board.invalidate?.();
-  }
   syncImages(images) {
     this.#imagePlacements = images;
     this.#imageRows = new Map(images.map((row) => [row.id, row]));
@@ -219,8 +211,8 @@ var SceneLayers = class {
     const hidden = isGMImage(row);
     const layer = row.remembered ? this.#rememberedLayer : hidden ? this.#gmImageLayer : this.#imageLayer;
     if (layer && sprite.parent !== layer) layer.addChild(sprite);
-    sprite.alpha = hidden ? 0.55 : 1;
-    sprite.visible = imageMarkerVisible(row, this.#editingLayer, this.#gm);
+    sprite.alpha = hidden ? GM_OPACITY : 1;
+    sprite.visible = !hidden || this.#gm;
     sprite.zIndex = row.z_index;
     sprite.position.set(row.x, row.y);
     sprite.angle = row.rotation;
@@ -349,6 +341,7 @@ var SceneLayers = class {
       if (key.startsWith(prefix) && !retained?.has(key)) this.#selectionNodes.delete(key);
   }
   clear(preserveImageArt = false) {
+    this.#crossLevelRaster?.clear();
     this.#generation++;
     this.#effectRun++;
     this.#imageArt.reset(preserveImageArt);
@@ -449,6 +442,7 @@ var SceneLayers = class {
     }
     this.#last = keys;
     this.#geometry = [cell, width, height];
+    (this.#crossLevelRaster ??= new CrossLevelRaster(this.board)).sync(state.crossLevelRaster);
     const changed = {};
     for (const name of Object.keys(keys)) changed[name] = keys[name] !== last?.[name];
     if (changed.images) this.syncImageLayers(state.images, width, height, gm);
@@ -623,7 +617,7 @@ var SceneLayers = class {
       node.addChild(text);
       node.position.set(a.x, a.y);
       node.angle = row.rotation ?? 0;
-      node.alpha = row.opacity * (gm && row.audience === "gm" ? 0.55 : 1);
+      node.alpha = row.opacity * (gm && row.audience === "gm" ? GM_OPACITY : 1);
       return node;
     }
     const g = new Graphics();
@@ -644,7 +638,7 @@ var SceneLayers = class {
     if (row.fill !== "none" && ["rect", "ellipse"].includes(row.kind))
       g.fill(row.fill);
     g.stroke({ color: row.color, width: row.width, cap: "round", join: "round" });
-    g.alpha = row.opacity * (gm && row.audience === "gm" ? 0.55 : 1);
+    g.alpha = row.opacity * (gm && row.audience === "gm" ? GM_OPACITY : 1);
     g.pivot.set(a.x, a.y);
     g.position.set(a.x, a.y);
     g.angle = row.rotation ?? 0;
@@ -911,6 +905,7 @@ var SceneLayers = class {
     this.#visionIdentity = "";
     this.#visionLayer?.dispose();
     this.#visionLayer = void 0;
+    this.board.pieceVision?.(void 0);
     this.#visionTexture?.destroy(true);
     this.#visionTexture = void 0;
     this.#visionSprite = void 0;
@@ -1046,6 +1041,7 @@ var SceneLayers = class {
       this.#visionTexture.source.update();
     this.#visionSprite.scale.set(1 / scale);
     this.#visionSprite.alpha = gm && !state.previewTokenVision ? 0.5 : 1;
+    this.board.pieceVision?.(this.#visionTexture, scale, this.#visionSprite.alpha);
   }
   clearFog() {
     this.#fogLayer?.dispose();
@@ -1197,6 +1193,7 @@ var SceneLayers = class {
     if (key === this.#zoneKey) return;
     this.#zoneKey = key;
     const zones = this.#zoneLayer ??= this.layer("zones", 180);
+    zones.alpha = gm ? GM_OPACITY : 1;
     for (const child of zones.removeChildren()) child.destroy();
     for (const id of this.#selectionNodes.keys()) if (id.startsWith("zone:")) this.#selectionNodes.delete(id);
     for (const zone of state.zones.filter((z) => z.enabled || gm && z.region)) {

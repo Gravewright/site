@@ -185,7 +185,8 @@ api.dice.onRoll(({ roll, author }) => { if (roll.total === 20) celebrate(author)
 
 - **Mensagens.** `api.chat.onMessage(fn)` recebe cada mensagem que está na tela, inclusive o
   histórico, com `id`, `text`, `author`, `roll`, `card`, `visibility`, `sceneId` e `at`. A mensagem
-  tem seus próprios `addButton` e `addSection`.
+  tem seus próprios `addButton` e `addSection`. `author.name` é `GM` para um mestre e o nome do personagem
+  quando o mestre vinculou o jogador a uma ficha; `author.id` é sempre o usuário.
 - **Rolagens.** `api.dice.onRoll(fn)` recebe só rolagens novas. `roll.total` é o número que o chat
   mostra, ou `null` quando o resultado não é um número só; `roll.expression`, `roll.result` e
   `roll.batch` trazem os detalhes.

@@ -215,7 +215,7 @@ O diretório de cenas da mesa lê o campo opcional `builderProjectId` da projeç
 de mestre em `maps.services.state()`. Uma consulta de IDs limitada à campanha
 resolve o vínculo atual do projeto com a cena; projeções de outros papéis não
 incluem esse campo. A cena vinculada mantém a linha compacta e o mesmo ícone de
-mapa, colorido com `--danger`, e oferece **Editar Cena** no menu de contexto.
+mapa, colorido com `--danger`, e oferece **Editar com MapBuilder** no menu de contexto.
 **Configurações da cena** abre o formulário existente; a edição abre o Map Builder
 para a linha escolhida. Shift+F10 ou a tecla de menu de contexto abre
 o menu da cena focada. O menu usa o documento do diretório, inclusive em janelas
@@ -1183,6 +1183,7 @@ perda de qualidade, respeitando os limites configurados de imagem e quantidade
 de tiles. Renderização, permissões, ferramentas e arquivos de campanha seguem
 os fluxos existentes.
 
+O caminho no topo do tabuleiro mostra ao mestre a altura de cada andar.
 A lista de cenas do mestre mostra bolinhas com a cor de identificação salva de
 cada jogador e a marca **GM** na cena visualizada. As dicas das bolinhas identificam
 os jogadores, incluindo participantes desconectados com destino persistido.
@@ -1232,7 +1233,8 @@ O cenário `tests/e2e/table_translator.py` aceita
 e `es.json`. Ele instala um pacote descartável e verifica os novos controles,
 Smart Objects enviados pelo usuário, áreas circulares, valores autorais e fallback.
 Somente destinatários autorizados na mesma cena recebem as posições. Streamers
-apenas recebem ponteiros, e a camada GM não transmite o movimento do mouse.
+apenas recebem ponteiros, e o movimento do mestre não é
+transmitido enquanto ele seleciona, desenha ou mede algo oculto, nem fora da camada Jogo.
 
 **Configurações da mesa → Preferências → Personalizar a dock** controla a ordem
 das ferramentas em cada camada e dos painéis na dock e no menu de painéis.
@@ -1254,19 +1256,19 @@ Retângulos e elipses pertencem a esse editor; não há ferramenta Formas separa
 nem atalho `T`. Os marcadores de área compartilhados existentes continuam
 visíveis, com os dados salvos e as APIs públicas compatíveis. `Medir` compartilha
 medições concluídas e títulos com quem tem acesso à cena e os salva na campanha.
-Jogadores editam suas próprias medições; GMs podem editar todas. Medições criadas
-na aba GM são omitidas das projeções dos jogadores e streamers. Streamers recebem
+Jogadores editam suas próprias medições; GMs podem editar todas. Medições marcadas
+com **Somente o mestre** são omitidas das projeções dos jogadores e streamers. Streamers recebem
 alterações públicas sem permissão de edição. Ative **Título** para editar um rótulo
 acima das dimensões; ele acompanha movimento e zoom e permanece ao fechar a
 ferramenta. Cada marcador tem sua revisão, evitando sobrescrever alterações de
 outros participantes. Conflitos atualizam a cena e exibem erro sem forçar a gravação.
 
 O Mini Paint segue as mesmas regras para todos os participantes, exceto streamers.
-Desenhos feitos na aba Jogo chegam a todos que veem a cena; desenhos de um GM na
-aba GM ficam só com os GMs. O servidor registra o autor e a revisão de cada
+Os desenhos chegam a todos que veem a cena; os que um GM faz com **Somente o mestre**, ou
+oculta pelo menu do desenho, ficam só com os GMs. O servidor registra o autor e a revisão de cada
 desenho: jogadores apagam, movem, alteram o estilo e limpam apenas os próprios
-desenhos (**Limpar meus desenhos**), enquanto GMs editam todos e **Limpar camada**
-remove todos os desenhos da aba ativa. O Mini Paint e a seleção do GM enviam só os
+desenhos (**Limpar meus desenhos**), enquanto GMs editam todos e limpar remove os desenhos
+públicos ou, com **Somente o mestre** marcado, os ocultos. O Mini Paint e a seleção do GM enviam só os
 desenhos alterados (`drawings` `patch`), permitindo desenhar ao mesmo tempo. Desfazer
 e refazer restauram apenas os desenhos do próprio autor. Desenhos de outros
 participantes recebidos durante um gesto aparecem quando ele termina. O comando
@@ -1284,9 +1286,12 @@ trancada nesse intervalo. Edições explícitas de estado e interações program
 para jogadores mantêm seus contratos.
 Localizar um elemento pela Automação centraliza-o suavemente e aproxima o zoom
 até pelo menos 150%. Um zoom maior escolhido pelo usuário é preservado; pings
-comuns de foco mantêm o zoom atual. O GM pode afastar até 10% para enxergar uma
-área maior do mapa; os demais perfis mantêm o mínimo de 35%. Todos mantêm o
-máximo de 320%.
+comuns de foco mantêm o zoom atual. O zoom mínimo do GM é o menor entre 10% e
+metade da escala que enquadra o mapa atual na tela. Isso permite enxergar pelo
+menos o dobro da largura e da altura do mapa, inclusive em mapas grandes e
+janelas estreitas. O limite usa as dimensões atuais da cena e da tela a cada
+gesto da roda do mouse. Os demais perfis mantêm o mínimo de 35%. O zoom máximo
+é de 1280% para o GM e 320% para os demais perfis.
 
 Ações da dock que alteram dados compartilhados usam as projeções existentes do
 servidor: desenhos, tokens, imagens, paredes e portas, iluminação, efeitos, cartas
@@ -1419,8 +1424,10 @@ explícitas `removeView: true, releaseGlobalResources: false`: o booleano `true`
 também libera pools globais ainda usados por outros tabuleiros e prévias.
 Texturas da cena e recursos do renderizador continuam sendo liberados pelo dono.
 
-Imagens privadas do GM e marcadores de Objetos vazios continuam visíveis com 55%
-de opacidade em todas as abas; seleção e interação ficam restritas a GM. Desenhos
+Imagens, tokens e regiões ocultos e marcadores de Objetos vazios continuam visíveis para o
+GM com 30% de opacidade (`GM_OPACITY`) em todas as abas. Não há aba do mestre:
+`selection-scope.js` os entrega ao Jogo, onde regiões e imagens ocultas respondem ao clique,
+mas ficam fora da seleção por área. Desenhos
 privados multiplicam sua opacidade original pelo mesmo fator. As projeções do
 servidor continuam excluindo elementos privados de jogadores/streamers.
 
@@ -1541,7 +1548,7 @@ diagnóstico do servidor. Lotes concluídos permanecem aplicados. Fechar o espa�
 de trabalho interrompe os lotes que ainda não foram enviados.
 
 
-A barra superior usa F1–F7 na ordem visual: Jogo, Mestre, Imagens, Som, Efeitos, Paredes e Iluminação. Esses atalhos globais aparecem nas configurações e podem ser alterados. F5 seleciona Efeitos em vez de recarregar quando a mesa aceita atalhos; Ctrl+R continua disponível para recarregar. Ações ocultas ou indisponíveis não são acionadas, e digitar ou usar um modal não troca de aba.
+A barra superior usa F1–F6 na ordem visual: Jogo, Imagens, Som, Efeitos, Paredes e Iluminação. Esses atalhos globais aparecem nas configurações e podem ser alterados. F5 seleciona Paredes em vez de recarregar quando a mesa aceita atalhos; Ctrl+R continua disponível para recarregar. Ações ocultas ou indisponíveis não são acionadas, e digitar ou usar um modal não troca de aba.
 
 A barra inferior separa, por padrão, as ferramentas da camada atual dos botões com nome de Chat, Personagens e Combate. O botão Painéis lista os diretórios de cenas e conteúdo, busca, configurações e ferramentas da campanha. As preferências pessoais permitem ordenar, ocultar ou fixar esses controles. As ações e os atalhos originais são preservados: os atalhos funcionam com o menu fechado, e controles indisponíveis continuam indisponíveis. Escape devolve o foco ao botão Painéis; clicar fora ou mover o foco para fora fecha o menu. Em telas estreitas, os controles fixados ocupam linhas adicionais e a lista de painéis permite rolagem.
 
@@ -1671,6 +1678,12 @@ As remoções na mesa passam por `confirmRemoval({title, name, text, action})` o
 As duas abrem a mesma janela: Cancelar recebe o foco e o botão vermelho à direita
 faz a remoção. `tests/e2e/removal_confirmation.py` percorre essas remoções.
 
+Os erros dos painéis laterais (chat, cenas, personagens, itens, diários, combate e
+compêndios) abrem em uma única janela com `showError(message, {owner})`, do mesmo
+arquivo, com um ícone de erro e **Fechar**. Os erros que chegam com ela aberta entram
+nela. Um formulário mantém os próprios erros dentro dele. `tests/e2e/panel_errors.py`
+cobre esses casos.
+
 Seletores e editores de paredes, luzes, partículas e shaders também usam essa
 moldura, incluindo os editores do construtor de mapas e a biblioteca da mesa.
 Os cabeçalhos dos seletores vêm antes das prévias e das opções com rolagem.
@@ -1746,7 +1759,7 @@ O estudo independente em `exemplo/` não é importado pela aplicação.
 
 Os dois modos de interface usam o mesmo menu superior de 36px (`menubar.html`,
 `menubar.css` e `menubar.js`). As camadas usam rótulos sem caixa alta forçada e
-um indicador discreto na cor de cada contexto. Editar Cena fica no menu de
+um indicador discreto na cor de cada contexto. Editar com MapBuilder fica no menu de
 contexto do diretório de cenas. O menu de
 excedentes mantém uma única linha, os controles originais e seus atalhos
 configurados, sempre preservando a camada ativa visível. O nome da campanha
@@ -2033,11 +2046,11 @@ e **Adicionar andar**. A adição aceita um mapa existente ou cria um mapa pelos
 fluxos de mapa vazio, upload, Map Builder e Universal VTT. Criação e vínculo são
 confirmados juntos: revisão desatualizada da base ou alturas sobrepostas desfazem
 o novo mapa e seus arquivos. O contexto superior Scene Levels, seu dock e o
-atalho F8 foram removidos. **Editar Cena** continua no menu da cena escolhida.
+atalho F8 foram removidos. **Editar com MapBuilder** continua no menu da cena escolhida.
 Todos os formulários usam as modais compartilhadas.
 
 O vínculo contém alturas inferior/superior e alinhamento X/Y em pixels do mapa
-base. Vincular não altera imagem, grade, posição dos tokens nem identidade dos
+base. As janelas pedem só a posição, acima ou abaixo dos outros andares, calculam as alturas a partir dela e sempre salvam alinhamento zero. Vincular não altera imagem, grade, posição dos tokens nem identidade dos
 objetos. **Transferir tokens para cá** calcula a chegada pelas grades, escalas
 físicas e deslocamentos, permite editar a posição e escolher acompanhantes.
 Tokens mantêm IDs e formação; o prédio compartilha um encontro. Encontros
@@ -2059,6 +2072,14 @@ regiões de presença pareadas, com retorno e acompanhamento opcionais. Ambas us
 modais compartilhadas. Regiões retangulares existentes também permitem configurar
 um destino automático. Entrar na escada transfere o token controlado atomicamente
 e preserva o combate; a chegada não provoca retorno até sair e entrar novamente.
+Aberturas com `passage` seguem o mesmo caminho em `floor_transitions.py`.
+
+Os itens do menu abrem o mapa em vez desses gerenciadores: `drawOpenings` e `drawStairs`
+preenchem tudo, menos as formas desenhadas. **Mais opções** leva aos gerenciadores, onde
+**Marcar no mapa** preenche as geometrias com o ponteiro. `map-marker.js` cuida do
+desenho sobre o tabuleiro aberto, `map-shapes.js` da geometria pura e `scene-floors.js`
+da troca de mapas e das janelas. `floor-marks.js` mostra ao mestre, apagadas, as
+superfícies, aberturas e escadas.
 
 A visão entre mapas transforma a geometria pela escala física e alinhamento.
 Tokens são projeções sem controle direto e imagens inferiores chegam em um PNG

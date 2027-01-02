@@ -2,10 +2,10 @@
 
 [Documentação](../README.pt-BR.md) · [English](../en/upgrading.md)
 
-Este guia cobre a **Gravewright 0.6.0 — Alpha**. Usuários instalam e atualizam
+Este guia cobre a **Gravewright 0.6.2 — Alpha**. Usuários instalam e atualizam
 pelo aplicativo nativo e pelos pacotes completos de Windows, Linux ou macOS.
-O `Gravewright-0.6.0-django.zip` é payload interno de atualizações compatíveis,
-não um instalador público. Veja as [notas da release](../releases/0.6.0.md).
+O `Gravewright-0.6.2-django.zip` é payload interno de atualizações compatíveis,
+não um instalador público. Veja as [notas da release](../releases/0.6.2.md).
 
 ## Antes de atualizar
 
@@ -92,6 +92,20 @@ Um host que já informa **0.5.2** não recebe uma reedição da 0.5.2 pela desco
 de versões. Siga a atualização manual com o ZIP substituto e seu próprio
 checksum. Não faça downgrade de um banco apenas sobrepondo código antigo;
 recuperação exige código, banco e mídias correspondentes.
+
+## Atualização da 0.6.1 para a 0.6.2
+
+Aplique a atualização compatível pelo aplicativo nativo ou pela Administração. A migração
+0009 de `gravewright_campaigns` acrescenta o vínculo opcional entre jogador e ficha; ninguém
+é vinculado automaticamente. Não há dependências novas. Atualize o Translator para 0.2.2 e
+recarregue as abas da mesa depois.
+
+- As aberturas salvas na 0.6.1 só mostravam o andar de baixo. Agora elas também derrubam o
+  token que entra nelas. Para manter uma só para visão, abra **Aberturas entre andares** e
+  escolha **Só visão** em **Passagem de tokens**.
+- A aba **Mestre** saiu da barra, e os atalhos vão de F1 a F6. Teclas que você trocou nas
+  configurações de atalhos mantêm a sua escolha.
+- Um arquivo de campanha com aberturas côncavas ou encostadas pode ser recusado pela 0.6.1.
 
 ## Atualização da 0.5.2 para a 0.6.0
 

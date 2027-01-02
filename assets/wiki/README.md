@@ -134,3 +134,18 @@ controles nativos, sem interface gerada ou composição de imagens.
 | --- | --- |
 | `assets/images/floor-stairs-061.png` | `719d207dd6267089d2d6ac0dc62bef1a61925b0b6a47cc4c64c1fd1b78793149` |
 | `assets/images/floor-surface-061.png` | `9a9f62f15c2111ccfec15a894cd27e44bf56a548c0a4b2c6943790b43145634a` |
+
+## Floors in 0.6.2 / Andares na 0.6.2
+
+These unmodified PNG captures come from `tests/e2e/floor_marking.py` running the
+0.6.2 release source (`1e01c47d105aa45f4e5f504899daab85f37228a7`), in English at
+1440 × 1000, with synthetic accounts, maps and tokens only.
+
+Estas capturas PNG sem alteração vêm do teste `floor_marking.py` com o código da
+0.6.2, em inglês e 1440 × 1000, somente com contas, mapas e tokens sintéticos.
+
+| File / Arquivo | SHA-256 |
+| --- | --- |
+| `assets/images/floor-openings-062.png` | `657e26297ad244780212eaf2d324426b2cb3f4a10b37709ffbd131c3e2d8e193` |
+| `assets/images/floor-arrival-062.png` | `c07d0991cd3581fc9dc95505d37a29ea30eeef4ca6b40732b7ba4dbf551603bd` |
+| `assets/images/scene-menu-062.png` | `86995764a0f05962381a6a5552c2901496fa3ad637c19aba70ef163019ed6146` |

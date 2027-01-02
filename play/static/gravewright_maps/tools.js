@@ -6,7 +6,7 @@ import { createSharedMeasurements } from "./runtime/features/measurement/model/s
 import Images from "./runtime/features/images/ui/ImageWorkspace.native.js";
 import { previewBoardImage } from "./runtime/features/images/model/image-preview.js";
 import { createLeverControls } from "./runtime/features/images/ui/lever-controls.js";
-import { imageInWorkspace } from "./runtime/features/images/model/image-layer.js";
+import { canMoveImageToGame } from "./runtime/features/images/model/image-layer.js";
 import { openRegionEditor } from "./runtime/features/regions/ui/region-editor.js";
 import Sources from "./runtime/features/scene-layers/ui/SceneSourcesWorkspace.native.js";
 import Library from "./runtime/features/table-library/ui/AssetUploadLibrary.native.js";
@@ -38,7 +38,7 @@ var HttpClient = class {
   }
 };
 function createTools(surface, board, map, gm, api, stateAPI) {
-  let state = api.state, drawing, images, effects, library, libraryHost, regionEditor, closed = false;
+  let state = api.state, audience = "campaign", measured = "campaign", drawing, images, effects, library, libraryHost, regionEditor, closed = false;
   const hosts = { drawing: document.createElement("div"), images: document.createElement("div"), effects: document.createElement("div"), measurement: document.createElement("div"), markers: document.createElement("div") };
   for (const host of Object.values(hosts)) {
     host.style.display = "contents";
@@ -61,7 +61,11 @@ function createTools(surface, board, map, gm, api, stateAPI) {
   measureError.setAttribute("role", "alert");
   surface.append(measureError);
   const levers = createLeverControls(surface, board, gm, api, stateAPI);
-  const measurement = Measurement(hosts.measurement, { ...common, props: { ...base(), active: false, shared: true, rows: measureRows, maxRows: state.capabilities?.maxMarkers, measureValue: map.measureValue, measureUnit: map.measureUnit }, emit(type, value) {
+  const measurement = Measurement(hosts.measurement, { ...common, props: { ...base(), gm, active: false, shared: true, rows: measureRows, maxRows: state.capabilities?.maxMarkers, measureValue: map.measureValue, measureUnit: map.measureUnit }, emit(type, value) {
+    if (type === "audience") {
+      measured = value;
+      sync();
+    }
     if (type === "change") {
       measureRows = value;
       sharedMeasurements?.edit(value);
@@ -92,19 +96,22 @@ function createTools(surface, board, map, gm, api, stateAPI) {
     if (closed || !board.viewport())
       return;
     const layer = stateAPI.getPath("_layer"), tool = stateAPI.getPath("_tool");
-    board.editingLayer?.(layer || "game");
     levers.update(state);
     selection?.update(state);
     const measure = tool === "measure";
     const streamer = document.querySelector("#table-workspace")?.dataset.role === "streamer";
-    measurement.update({ ...base(), active: tool === "measure" && !streamer, audience: layer === "gm" ? "gm" : "campaign", maxRows: state.capabilities?.maxMarkers, measureValue: map.measureValue, measureUnit: map.measureUnit });
-    const drawLayer = layer || "game";
-    const draw = tool === "draw" && !streamer && (drawLayer === "game" || gm && drawLayer === "gm");
+    measurement.update({ ...base(), active: tool === "measure" && !streamer, gm, maxRows: state.capabilities?.maxMarkers, measureValue: map.measureValue, measureUnit: map.measureUnit });
+    const draw = tool === "draw" && !streamer && (layer || "game") === "game";
+    document.querySelector("#table-workspace")?.toggleAttribute("data-private-work", draw && audience === "gm" || measure && measured === "gm");
     board.drawingOverlay?.(draw);
     if (draw && !drawing)
-      drawing = Drawing(hosts.drawing, { ...common, props: { ...base(), gm, document: state.drawings, audience: drawLayer === "gm" ? "gm" : "campaign" }, emit(type) {
+      drawing = Drawing(hosts.drawing, { ...common, props: { ...base(), gm, document: state.drawings, audience }, emit(type, value) {
         if (type === "refresh")
           void api.read();
+        if (type === "audience") {
+          audience = value;
+          sync();
+        }
         if (type === "close") {
           stateAPI.mergePatch({ _tool: "select" });
           sync();
@@ -114,9 +121,9 @@ function createTools(surface, board, map, gm, api, stateAPI) {
       drawing.destroy();
       drawing = void 0;
     } else
-      drawing?.update({ ...base(), gm, document: state.drawings, audience: drawLayer === "gm" ? "gm" : "campaign" });
+      drawing?.update({ ...base(), gm, document: state.drawings, audience });
     const compose = gm && layer === "composition" && !measure;
-    const editableImages = state.images.filter((image) => imageInWorkspace(image, layer));
+    const editableImages = state.images.filter((image) => canMoveImageToGame(image));
     if (compose && !images)
       images = Images(hosts.images, { ...common, props: { ...base(), images: editableImages, tool }, emit(type, value) {
         if (type === "refresh")
@@ -196,7 +203,7 @@ function createTools(surface, board, map, gm, api, stateAPI) {
       } });
     }
     if (object.kind === "drawing") {
-      stateAPI.mergePatch({ _layer: object.data.audience === "gm" ? "gm" : "game", _tool: "draw" });
+      stateAPI.mergePatch({ _layer: "game", _tool: "draw" });
       sync();
       drawing?.call("editId", object.id);
     }
@@ -238,6 +245,7 @@ function createTools(surface, board, map, gm, api, stateAPI) {
     sync();
   }, destroy() {
     closed = true;
+    document.querySelector("#table-workspace")?.removeAttribute("data-private-work");
     sharedMeasurements.destroy();
     measureError.remove();
     regionEditor?.close(true);

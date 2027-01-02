@@ -2,9 +2,9 @@
 
 [English](README.md) · [Português (Brasil)](README.pt-BR.md)
 
-O download público e a referência técnica acompanham o **Gravewright 0.6.1 Alpha**,
-commit **599e11c1354c20e5e7570c923c99abeb9db2cc34**. [Todas as mudanças](wiki/pt-BR/release-0-6-1.html) ·
-[Download e checksums](https://github.com/Gravewright/gravewright/releases/tag/v0.6.1).
+O download público e a referência técnica acompanham o **Gravewright 0.6.2 Alpha**,
+commit **1e01c47d105aa45f4e5f504899daab85f37228a7**. [Todas as mudanças](wiki/pt-BR/release-0-6-2.html) ·
+[Download e checksums](https://github.com/Gravewright/gravewright/releases/tag/v0.6.2).
 
 O site é bilíngue em inglês/português brasileiro. Publica arquivos gerados pelo
 GitHub Pages em `gravewright.com`. A versão do pacote acompanha o download
@@ -25,7 +25,7 @@ muito estreitas podem continuar ocultas, e iluminação/áudio nativos são loca
 O projeto está em feature freeze enquanto prepara a primeira versão estável.
 **A API não está congelada, e esta release continua Alpha.**
 
-O [Translator 0.2.1](https://github.com/Gravewright/translator/releases/tag/v0.2.1)
+O [Translator 0.2.2](https://github.com/Gravewright/translator/releases/tag/v0.2.2)
 cobre os controles de andares em inglês, português brasileiro e espanhol. O
 conteúdo autoral da campanha permanece. Sistemas opcionais e outros módulos
 mantêm releases e requisitos próprios de host/API; esta atualização do site não
@@ -41,16 +41,16 @@ sistemas reúnem fichas, itens, regras, traduções e imagens em um único pacot
 
 URLs antigas de tutoriais/exemplos continuam acessíveis como páginas de migração.
 Fontes e ZIPs permanecem no repositório com as declarações originais de versão;
-não foram adaptados ou validados para o VTT 0.6.1. O antigo
+não foram adaptados ou validados para o VTT 0.6.2. O antigo
 `content/extension-contracts.json` é a fixture histórica da 0.5.2/SDK 1.4.0.
 O contrato atual confirmado no Git fica em `content/module-contracts.json`.
 Os testes independentes dos exemplos verificam o acervo, não suporte ao host atual.
 
 ## Versões da demonstração e da mídia
 
-**Demo** continua abrindo a mesa original da **0.5.2** em `/play/`, com campanha
-Moonfall privada guardada no navegador. A revisão própria em
-`scripts/browser-lock.json` não mudou. Ela não demonstra os andares da 0.6.1.
+**Demo** abre a mesa original da **0.6.2** em `/play/`, com campanha
+Moonfall privada guardada no navegador. A revisão usada fica em
+`scripts/browser-lock.json`. Campanhas salvas em demos anteriores são mantidas.
 Veja a [arquitetura no navegador](docs/pt-BR/browser-instance.md).
 
 Capturas mantêm versões e licenças registradas em `content/media.json`,
@@ -90,8 +90,8 @@ ferramentas gerenciadas ficam na instalação extraída.
 Execute `scripts/test-site.py --browser /caminho/do/chromium` após gerar e iniciar
 o servidor local. Ele verifica os dois idiomas, layouts responsivos, downloads,
 guias atuais/de migração, busca, clipboard e navegação sem JavaScript. Resultados
-ficam em `test-results/`, ignorado. A demo tem testes próprios; esta atualização
-não afirma ter reconstruído a demo ou validado o VTT nativo pelos testes do site.
+ficam em `test-results/`, ignorado. A demo tem testes próprios;
+os testes do site não validam o VTT nativo.
 
 ## Verificações
 

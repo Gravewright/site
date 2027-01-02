@@ -55,7 +55,6 @@
 /* Each layer owns a hue, and its button wears it before it is chosen, so the
  * bar reads as planes rather than labels. */
 .gw-layer-hud__button[data-layer="game"] { --layer-button-rgb: 192, 154, 90; }
-.gw-layer-hud__button[data-layer="gm"] { --layer-button-rgb: 208, 111, 111; }
 
 .gw-layer-hud__button svg {
     color: rgba(var(--layer-button-rgb), 0.85);

@@ -84,7 +84,7 @@ storage, and an <code>IMMEDIATE</code> transaction held the lock for the whole r
 Questions to a module&#39;s collections (<code>gravewright/modules/database.py</code>) follow the same
 rule, and are GET requests because a streamer may send no other.</p></li></ul>
 <p>This guide describes the current transport. The approved
-<a href="https://github.com/Gravewright/gravewright/blob/599e11c1354c20e5e7570c923c99abeb9db2cc34/docs/en/realtime-direction.md">realtime design direction</a> records planned changes to it and
+<a href="https://github.com/Gravewright/gravewright/blob/1e01c47d105aa45f4e5f504899daab85f37228a7/docs/en/realtime-direction.md">realtime design direction</a> records planned changes to it and
 the status of each stage.</p>
 <p>The default database is SQLite with <code>transaction_mode=&#39;IMMEDIATE&#39;</code>. Services express
 serialization with atomic transactions and campaign/membership locks. SQLite does
@@ -104,7 +104,7 @@ workers) at most once per half TTL in each process, reading before it deletes.</
 same domain and effective port, and an address allowed by <strong>Settings → Network</strong>.
 An HTTPS page can use a local WebSocket behind a TLS proxy; an HTTP page cannot
 open a socket that arrived over TLS. No pinned public-origin environment variable
-is required. The <a href="https://github.com/Gravewright/gravewright/blob/599e11c1354c20e5e7570c923c99abeb9db2cc34/config/proxy.py">proxy adapter</a> accepts one valid
+is required. The <a href="https://github.com/Gravewright/gravewright/blob/1e01c47d105aa45f4e5f504899daab85f37228a7/config/proxy.py">proxy adapter</a> accepts one valid
 <code>X-Forwarded-Proto</code> from loopback/private network peers; untrusted or ambiguous
 headers cannot override the transport. Without that header, a matching Origin
 can establish the scheme for a trusted peer. See <a href="configuration.html">Configuration</a>
@@ -147,7 +147,7 @@ so sockets in other processes revalidate at once (<code>gravewright/realtime/acc
 and <code>signals.py</code>). Code that changes those rows without model signals, such as
 <code>QuerySet.update</code>, must call <code>access.revoke</code>; edits made directly in the database are
 noticed when the cached result expires. Write commands are still authorized by their
-services. See <a href="https://github.com/Gravewright/gravewright/blob/599e11c1354c20e5e7570c923c99abeb9db2cc34/docs/en/realtime-direction.md#stage-6-cached-transport-authorization">stage 6 of the realtime direction</a>.</p>
+services. See <a href="https://github.com/Gravewright/gravewright/blob/1e01c47d105aa45f4e5f504899daab85f37228a7/docs/en/realtime-direction.md#stage-6-cached-transport-authorization">stage 6 of the realtime direction</a>.</p>
 <p>Samples reuse the answer to &quot;may this member see this scene&quot; under the same rule
 (<code>SceneStreamMixin.scene_answer</code> in <code>scene_stream.py</code>): relayed cursors, the sender&#39;s
 pointer identity and the tile drain reuse an answer for at most
@@ -252,7 +252,7 @@ handler failure still runs disconnect cleanup before Daphne closes the socket, s
 its lanes, channel groups and presence lease do not outlive it.
 Heavy projection reads share a configurable per-event-loop concurrency limit;
 per-projection locks still preserve read/send order. Presence, samples, writes and
-socket sends do not consume those permits. See <a href="https://github.com/Gravewright/gravewright/blob/599e11c1354c20e5e7570c923c99abeb9db2cc34/docs/en/realtime-direction.md">Realtime direction</a>.
+socket sends do not consume those permits. See <a href="https://github.com/Gravewright/gravewright/blob/1e01c47d105aa45f4e5f504899daab85f37228a7/docs/en/realtime-direction.md">Realtime direction</a>.
 <code>resource_changed</code> handlers are
 callbacks inside the process, not durable jobs across processes.</p>
 <h2 id="domain-behavior">Domain behavior</h2>
@@ -322,7 +322,7 @@ what. During a concealed combatant&#39;s turn, players keep seeing the last visi
 combatant as current. If that combatant is theirs, <strong>Next</strong> stays available and
 the server refuses it with &quot;It is not your turn.&quot;</p>
 <p><code>gridType</code> selects a square or hexagonal scene grid. Positions are cells in both: the
-<a href="https://github.com/Gravewright/gravewright/blob/599e11c1354c20e5e7570c923c99abeb9db2cc34/docs/en/hexcrawl-direction.md">hexcrawl direction</a> records the coordinate rule.</p>
+<a href="https://github.com/Gravewright/gravewright/blob/1e01c47d105aa45f4e5f504899daab85f37228a7/docs/en/hexcrawl-direction.md">hexcrawl direction</a> records the coordinate rule.</p>
 <h4 id="which-tokens-a-player-receives">Which tokens a player receives</h4>
 <p><code>tokens/visibility.py</code> is the only rule for tokens outside a player&#39;s sight. Token
 state, dragging, combat, search, token sheets, actor pictures and death markers all
@@ -439,8 +439,8 @@ authorization, and commits a <code>Message</code> with its result and fixed reci
 A successful retry retrieves the stored result; an expired/interrupted claim
 requires a new request rather than silently rerolling. The pure <code>api.dice.evaluate</code>
 entry point does not persist or publish anything. See the existing
-<a href="https://github.com/Gravewright/gravewright/blob/599e11c1354c20e5e7570c923c99abeb9db2cc34/gravewright/dice/grammar/ARCHITECTURE.md">grammar architecture</a> and
-<a href="https://github.com/Gravewright/gravewright/blob/599e11c1354c20e5e7570c923c99abeb9db2cc34/gravewright/dice/grammar/notation/GRAMMAR.md">notation specification</a>.</p>
+<a href="https://github.com/Gravewright/gravewright/blob/1e01c47d105aa45f4e5f504899daab85f37228a7/gravewright/dice/grammar/ARCHITECTURE.md">grammar architecture</a> and
+<a href="https://github.com/Gravewright/gravewright/blob/1e01c47d105aa45f4e5f504899daab85f37228a7/gravewright/dice/grammar/notation/GRAMMAR.md">notation specification</a>.</p>
 <h3 id="items-combat-cards-audio-and-compendiums">Items, combat, cards, audio and compendiums</h3>
 <p>These five domains use <code>table/domain.py</code> for membership, transactions and receipts.
 Their internal <code>state(who, ...)</code> and <code>command(who, ...)</code> helpers expect that boundary;
@@ -498,4 +498,4 @@ status. <code>administration/automatic_updates.py</code> hands owner-requested u
 migration, restart and recovery. Host preferences and audit
 records are separate models; feature toggles come from configuration. See
 <a href="deployment.html">Deployment</a> and <a href="development.html">Development</a> before extending
-these workflows.</p></div></article><nav class="kb-pagination" aria-label="Continue reading"><a href="getting-started.html"><span>Previous ←</span><strong>Getting started</strong></a><a href="code-map.html"><span>Next →</span><strong>Code map</strong></a></nav><aside class="kb-ai-callout"><span class="kb-eyebrow">Build with AI</span><h2>How to use AI for this task</h2><p>Give the assistant the relevant files, a concrete goal and the validation steps. These guides include prompts you can adapt.</p><div class="kb-ai-links"><a href="ai-debug-bug.html">How to use AI to investigate a bug</a><a href="ai-contribute-core.html">How to use AI to contribute to the core</a><a href="ai.html">Explore all AI guides →</a></div></aside><div class="kb-sources"><p>Source in the project</p><a href="https://github.com/Gravewright/gravewright/blob/599e11c1354c20e5e7570c923c99abeb9db2cc34/docs/en/architecture.md">docs/en/architecture.md</a><a href="https://github.com/Gravewright/gravewright/blob/599e11c1354c20e5e7570c923c99abeb9db2cc34/docs/pt-BR/architecture.md">docs/pt-BR/architecture.md</a></div><footer class="kb-page-footer"><p>Based on Gravewright <strong>0.6.1</strong> · <a href="https://github.com/Gravewright/gravewright/commit/599e11c1354c20e5e7570c923c99abeb9db2cc34">599e11c</a></p><a href="#main-content">Back to top ↑</a></footer></main><aside class="kb-toc"><nav aria-label="On this page"><p>On this page</p><ul><li><a href="#runtime-boundaries">Runtime boundaries</a></li><li><a href="#identity-and-authorization">Identity and authorization</a></li><li><a href="#commands-retries-and-revisions">Commands, retries and revisions</a></li><li><a href="#domain-behavior">Domain behavior</a></li><li><a href="#archives-and-host-administration">Archives and host administration</a></li></ul></nav><div class="kb-reference-version"><span>Reference version</span><strong>0.6.1</strong><span>Developer docs</span></div></aside></div><div class="toast" role="status" aria-live="polite" data-toast></div></body></html>
+these workflows.</p></div></article><nav class="kb-pagination" aria-label="Continue reading"><a href="getting-started.html"><span>Previous ←</span><strong>Getting started</strong></a><a href="code-map.html"><span>Next →</span><strong>Code map</strong></a></nav><aside class="kb-ai-callout"><span class="kb-eyebrow">Build with AI</span><h2>How to use AI for this task</h2><p>Give the assistant the relevant files, a concrete goal and the validation steps. These guides include prompts you can adapt.</p><div class="kb-ai-links"><a href="ai-debug-bug.html">How to use AI to investigate a bug</a><a href="ai-contribute-core.html">How to use AI to contribute to the core</a><a href="ai.html">Explore all AI guides →</a></div></aside><div class="kb-sources"><p>Source in the project</p><a href="https://github.com/Gravewright/gravewright/blob/1e01c47d105aa45f4e5f504899daab85f37228a7/docs/en/architecture.md">docs/en/architecture.md</a><a href="https://github.com/Gravewright/gravewright/blob/1e01c47d105aa45f4e5f504899daab85f37228a7/docs/pt-BR/architecture.md">docs/pt-BR/architecture.md</a></div><footer class="kb-page-footer"><p>Based on Gravewright <strong>0.6.2</strong> · <a href="https://github.com/Gravewright/gravewright/commit/1e01c47d105aa45f4e5f504899daab85f37228a7">1e01c47</a></p><a href="#main-content">Back to top ↑</a></footer></main><aside class="kb-toc"><nav aria-label="On this page"><p>On this page</p><ul><li><a href="#runtime-boundaries">Runtime boundaries</a></li><li><a href="#identity-and-authorization">Identity and authorization</a></li><li><a href="#commands-retries-and-revisions">Commands, retries and revisions</a></li><li><a href="#domain-behavior">Domain behavior</a></li><li><a href="#archives-and-host-administration">Archives and host administration</a></li></ul></nav><div class="kb-reference-version"><span>Reference version</span><strong>0.6.2</strong><span>Developer docs</span></div></aside></div><div class="toast" role="status" aria-live="polite" data-toast></div></body></html>

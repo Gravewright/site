@@ -1,5 +1,6 @@
 import { mountModal } from './modal.js';
 import { createTranslator } from '/static/gravewright_modules/i18n.js';
+import { uiIcon } from './ui-icons.js';
 
 const translator = createTranslator();
 export const modalText = source => translator.t(source);
@@ -47,6 +48,38 @@ export function openFormModal(title, fields, save, {key = 'form', submitLabel, n
     finally { saving = false; submit.disabled = close.disabled = cancel.disabled = false; }
   };
   return mountModal(modal, {canClose: () => !saving, nested});
+}
+
+let failure;
+/**
+ * The one window for an error of a side panel. Errors that arrive while it is open join it, each message once.
+ * `message` is a source text or one the server already translated; `owner` is the panel, which may be detached.
+ */
+export function showError(message, {owner} = {}) {
+  const text = modalText(String(message || '').trim() || 'Could not complete this action.');
+  // A closed detached window leaves its document without a view.
+  const open = failure?.isConnected && failure.ownerDocument.defaultView;
+  const modal = open ? failure : openFormModal(modalText('Error'), [], () => {}, {key: 'error', submitLabel: modalText('Close'), nested: true, owner});
+  const document = modal.ownerDocument;
+  let messages = modal.querySelector('.error-modal__messages');
+  if (!messages) {
+    modal.classList.add('error-modal');
+    modal.setAttribute('role', 'alertdialog');
+    modal.querySelector('[data-cancel]').remove();
+    const content = document.createElement('div'); content.className = 'error-modal__content';
+    messages = document.createElement('div'); messages.className = 'error-modal__messages';
+    messages.id = 'error-message-' + crypto.randomUUID();
+    content.append(uiIcon('WarningCircle') || '', messages);
+    modal.querySelector('[data-fields]').replaceWith(content);
+    modal.setAttribute('aria-describedby', messages.id);
+    failure = modal;
+    modal.addEventListener('close', () => { if (failure === modal) failure = undefined; }, {once: true});
+  }
+  if (![...messages.children].some(line => line.textContent === text)) {
+    const line = document.createElement('p'); line.textContent = text; messages.append(line);
+  }
+  modal.querySelector('[type=submit]').focus();
+  return modal;
 }
 
 let removal;

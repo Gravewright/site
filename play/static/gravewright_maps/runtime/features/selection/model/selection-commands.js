@@ -10,6 +10,7 @@ async function applySelection(api, tokens, container, block, map, cell, state, o
     const d = o.data, p = point(o);
     try {
       if (["hide", "show"].includes(action)) {
+        if (o.kind === "token") await tokens.command(container, map, "hidden", { tokenIds: [o.id], hidden: action === "hide" });
         if (o.kind !== "image" || action === "show" && !canMoveImageToGame(d)) continue;
         await command("images", "update", { placement_id: o.id, layer: action === "hide" ? "gm-image-layer" : "map", expected_version: d.version });
       } else if (action === "flip") {

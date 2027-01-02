@@ -2,18 +2,12 @@
 function isGMImage(image) {
   return image.empty === true || ["gm", "gm-image-layer"].includes(image.layer);
 }
-function imageInWorkspace(image, layer = "game") {
-  return isGMImage(image) ? layer === "gm" : layer !== "gm";
-}
+var GM_OPACITY = 0.3;
 function canMoveImageToGame(image) {
   return image.empty !== true;
 }
-function imageMarkerVisible(image, layer = "game", gm = true) {
-  return !isGMImage(image) || gm;
-}
 export {
+  GM_OPACITY,
   canMoveImageToGame,
-  imageInWorkspace,
-  imageMarkerVisible,
   isGMImage
 };

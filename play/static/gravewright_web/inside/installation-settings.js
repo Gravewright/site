@@ -1,5 +1,6 @@
 /** Settings (installation owner): tabs, change tracking and saving without a restart. */
 import { HttpClient } from '/static/gravewright_modules/http-client.js';
+import { installationUsers } from './installation-users.js';
 
 const http = new HttpClient();
 
@@ -43,6 +44,7 @@ export function installationSettings(root) {
   const alert = root.querySelector('[role=alert]'), status = root.querySelector('[role=status]');
   const tabs = [...root.querySelectorAll('[data-settings-tab]')];
   const events = new AbortController(), listen = { signal: events.signal };
+  const users = installationUsers(root.querySelector('[data-settings-panel=users]'), http, translate, listen);
   let busy = false;
 
   function select(tab, focus = false) {
@@ -52,6 +54,10 @@ export function installationSettings(root) {
       other.tabIndex = active ? 0 : -1;
       root.querySelector(`[data-settings-panel="${other.dataset.settingsTab}"]`).hidden = !active;
     }
+    // Accounts change at once; only the other tabs are saved together.
+    const accounts = tab.dataset.settingsTab === 'users';
+    form.hidden = accounts;
+    if (accounts) { clearErrors(); void users.load(); }
     if (focus) tab.focus();
   }
   function say(element, text) { element.textContent = text; element.hidden = !text; }

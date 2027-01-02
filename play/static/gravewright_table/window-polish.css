@@ -111,7 +111,6 @@
 .gw-window.gw-window--detached{position:static!important;inset:auto!important;transform:none!important;width:100%!important;height:100dvh!important;min-width:0!important;max-width:none!important;max-height:100dvh!important;resize:none;border:0;border-radius:0}
 .gw-window--detached [data-window=detach],.gw-window--detached [data-window=minimize]{display:none}
 .gw-window.gw-window--minimized{height:auto!important;min-height:0!important;bottom:auto!important;resize:none}
-[data-window-error]{padding:var(--space-2);color:var(--danger, #ef9999);font-size:var(--text-md)}
 .dice-tray.dice-tray--detached{position:static!important;inset:auto!important;transform:none!important;width:100%!important;height:100dvh!important;max-height:100dvh!important;min-width:0!important;max-width:none!important;margin:var(--space-0);resize:none;border:0;border-radius:0}
 .dice-tray--detached [data-dice-action=detach],.dice-tray--detached [data-dice-action=minimize]{display:none}
 :is(.game-panel--detached,.journal-window--detached)>header :is([data-map-panel=detach],[data-map-panel=minimize],[data-actor-panel=detach],[data-actor-panel=minimize],[data-journal-directory=detach],[data-journal-directory=minimize],[data-visibility-action=detach],[data-visibility-action=minimize],[data-action=detach],[data-action=minimize]){display:none}
@@ -230,6 +229,12 @@
 #chat-panel.game-panel--detached > header button:first-child { display: grid; }
 #chat-panel.game-panel--detached > header button:is([data-chat-action=detach],[data-chat-action=minimize],[data-window-action=reset]) { display: none; }
 #chat-panel.game-panel--detached .chat-panel__actions:not(:has([data-chat-clear])) { display: none; }
+
+.ownership-modal-overlay > .error-modal { width: min(440px, calc(100vw - 32px)); min-height: 0; resize: none; }
+.error-modal__content { display: flex; align-items: flex-start; gap: var(--space-3); }
+.error-modal__content > svg { flex-shrink: 0; width: 32px; height: 32px; color: var(--danger, #ef9999); }
+.error-modal__messages { display: grid; gap: var(--space-2); flex: 1; min-width: 0; align-self: center; overflow-wrap: anywhere; }
+.error-modal__messages p { margin: var(--space-0); }
 
 .ownership-modal-overlay > .removal-modal { width: min(440px, calc(100vw - 32px)); min-height: 0; resize: none; }
 .removal-modal .removal-modal__message p { margin: var(--space-0); }

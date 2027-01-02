@@ -45,6 +45,29 @@ pessoa antes de enviar a remoção. O serviço da campanha verifica novamente o
 vínculo de mestre de quem solicita e recusa remover outro mestre ou o próprio
 vínculo do solicitante.
 
+### Participantes na mesa
+
+A lista de participantes, no topo da mesa, mostra jogadores e mestres, conectados ou
+não; o número no botão conta só quem está conectado. Cada jogador tem ali duas ações
+do mestre:
+
+- **Vincular ficha** escolhe o personagem daquele jogador. A partir daí, mensagens,
+  rolagens, cartões, negociações e iniciativa dele no chat são assinados pelo
+  personagem, com o nome que a ficha tiver no momento. As mensagens anteriores mantêm
+  o nome com que foram enviadas. O jogador também se torna dono da ficha; escolher
+  **Nenhum personagem** desfaz o vínculo e mantém essa permissão. Apagar a ficha desfaz
+  o vínculo.
+- **Expulsar da mesa** encerra na hora o acesso do jogador. Um convite ainda válido
+  permite que ele entre de novo; revogue o convite para impedir isso.
+
+Um sussurro aceita o nome do personagem e também o nome do próprio jogador, a menos
+que outra pessoa apareça na mesa com esse nome. Todo mestre aparece
+no chat como **GM**, inclusive nas mensagens anteriores, seja qual for o nome da conta, e
+`/w GM` chega só aos mestres. `tests/e2e/participants.py` cobre as duas ações.
+
+O responsável autorizou isto em 2027-01-02 como exceção delimitada ao congelamento de
+funcionalidades do `AGENTS.md`: estas duas ações e os nomes no chat, e nada mais.
+
 Diários e missões usam os mesmos modelos de documento e editores do jogo.
 O gerenciamento não introduz outro formato de notas nem outro sistema de missões.
 Páginas de diário exclusivas do mestre e documentos privados mantêm suas regras

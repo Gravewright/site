@@ -4,7 +4,7 @@
 
 ## Accounts and campaigns
 
-Create the first VTT owner at `/setup`, then sign in at `/login`. Other users register at `/register`. The owner manages the host and creates campaigns from `/inside`. A campaign is also called a `container` in HTTP routes and a `table` in browser/realtime interfaces.
+Create the first VTT owner at `/setup`, then sign in at `/login`. Other users register at `/register`, or the owner creates their accounts in [Settings → Users](configuration.md#users). The owner manages the host and creates campaigns from `/inside`. A campaign is also called a `container` in HTTP routes and a `table` in browser/realtime interfaces.
 
 The native ruleset is **Gravewright PDF System**, with `character` actors. Invite players using a campaign join code; the campaign GM configures expiration and maximum uses and can revoke codes. Successful first-time joins increment the usage count automatically. Membership gives a player access to a campaign, while document and scene permissions determine what they can actually see or change. A streamer link provides a restricted read-only view and is not a player account.
 
@@ -34,7 +34,7 @@ other native tools remain available from that workspace.
 4. Prepare journals, handouts and resources, granting access intentionally. Check with a separate player session before sharing.
 5. Invite players, use the lobby/readiness controls where enabled, and broadcast the intended scene.
 
-Board tools include selection, movement, drawing, measurement, walls, fog, lighting, map pings and effects. Permissions and the active tool determine available actions. The GM can prepare hidden material without broadcasting it. Rendering depends on browser WebGL capability and the scene's complexity.
+Board tools include selection, movement, drawing, measurement, walls, fog, lighting, map pings and effects. Permissions and the active tool determine available actions. The GM can prepare hidden material without broadcasting it: right-click a token or image and choose **Hide token** or **Hide**, or tick **GM only** while drawing or measuring. It stays faint on the GM's map until **Bring to the game**. Rendering depends on browser WebGL capability and the scene's complexity.
 
 ### Enter Map Builder
 
@@ -49,7 +49,7 @@ As the campaign GM, open **New scene**. Choose the workflow that matches your so
 
 Importing an image does not detect walls or reconstruct its original layers.
 The scene-directory importer creates only a native scene. The Builder importer
-also creates a linked project. Use **Edit Scene** in the table's
+also creates a linked project. Use **Edit with MapBuilder** in the table's
 top bar to open or adopt the selected existing scene; compatible native geometry
 remains editable over its background. The
 [importer/exporter guide](universal-vtt.md) explains supported fields and warnings.

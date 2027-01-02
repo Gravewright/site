@@ -14,7 +14,8 @@ export function mountMapPointers(table, { getScene, send }) {
     let local, sentMap, viewedMap, sending = 0, painting = 0, lastFrame = 0, lastPublished = 0;
     function remove(id) { peers.get(id)?.node.remove(); peers.delete(id); }
     function clear() { for (const id of peers.keys()) remove(id); }
-    function canShare() { return sharePointer && table.dataset.role !== 'streamer' && table.dataset.tableLayer === 'game'; }
+    function canShare() { return sharePointer && table.dataset.role !== 'streamer' && table.dataset.tableLayer === 'game'
+        && !table.hasAttribute('data-private-work') && !table.hasAttribute('data-private-selection'); }
     function applyPreference(value) {
         showPointers = value?.show !== false; sharePointer = value?.share !== false;
         if (visibility) visibility.checked = showPointers;
@@ -133,7 +134,7 @@ export function mountMapPointers(table, { getScene, send }) {
         if (local && !sending) publish();
     }, 1000);
     const observer = new MutationObserver(() => { if (!canShare()) leave(); });
-    observer.observe(table, { attributes: true, attributeFilter: ['data-table-layer'] });
+    observer.observe(table, { attributes: true, attributeFilter: ['data-table-layer', 'data-private-work', 'data-private-selection'] });
     function dispose() {
         leave(); clear(); clearInterval(timer); observer.disconnect(); abort.abort();
         if (painting) cancelAnimationFrame(painting);
